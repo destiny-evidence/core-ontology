@@ -14,13 +14,30 @@ def obs(i, name, outcome, ctx, loc, **kw):
     return {"@id": i, "@type": "Observation", "name": name, ("measures" if measured else "concerns"): ref(outcome),
             "hasContext": ref(ctx), **kw, "sourceLocation": loc}
 
-def est(pe, lo=None, hi=None, metric="meanDifference", loc=None, gap=None, derived=None):
+def test(kind=None, stat=None, df=None, df2=None, p=None, below=False, name=None, adjustment=None, text=None):
+    t = {"@type": "TestResult"}
+    if kind: t["testType"] = ref(NS + kind)
+    if name: t["name"] = name
+    if stat is not None: t["testStatistic"] = stat
+    if df is not None: t["degreesOfFreedom"] = df
+    if df2 is not None: t["denominatorDegreesOfFreedom"] = df2
+    if p is not None: t["pValue"] = p
+    if below: t["pValueComparator"] = ref(NS + "lessThan")
+    if adjustment: t["multiplicityAdjustment"] = adjustment
+    if text: t["supportingText"] = text
+    return t
+
+WILCOXON = lambda: test("wilcoxonSignedRankTest", stat=0, p=0.016)
+T_ROUND = {"ng1": 37.12, "sn1": 54.80, "ng2": 30.61, "sn2": 22.55}
+
+def est(pe, lo=None, hi=None, metric="meanDifference", loc=None, gap=None, derived=None, tests=None):
     e = {"@type": "EffectEstimate", "pointEstimate": pe}
     if lo is not None: e.update(confidenceLevel=0.95, confidenceIntervalLower=lo, confidenceIntervalUpper=hi)
     if metric: e["effectSizeMetric"] = ref(SCHEME + metric)
     e["estimateSource"] = ref(NS + "extractedFromPaper")
     if derived: e["derivedFrom"] = [ref(d) for d in derived]
     if loc: e["sourceLocation"] = loc
+    if tests: e["hasTestResult"] = tests
     if gap: e["_gap"] = gap
     return e
 
@@ -69,7 +86,7 @@ for i, (rid, label, desc, att, women, pre, post, gain, lo, hi, norm) in enumerat
         "compares": [ref(f"_:{rid}_post"), ref(f"_:{rid}_pre")], "comparator": ref(f"_:{rid}_pre"),
         "hasEffectEstimate": [
             est(gain, lo, hi, loc="Table 3", derived=[f"_:{rid}_post", f"_:{rid}_pre"],
-                gap="Paired t(6) and p < 0.001 have no home: core has no test statistic, degrees of freedom or p-value. Nothing marks the comparison as paired."),
+                tests=[test("pairedTTest", T_ROUND[rid], 6, p=0.001, below=True), WILCOXON()]),
             est(norm, metric=None, loc="Table 3", gap="Normalized (Hake) gain. Not in EffectSizeMetricScheme, and EffectEstimate has no name, so this number is unlabelled.")]})
 
 pooled = {"@id": "_:arm_pooled", "@type": "Arm", "name": "All rounds pooled", "description": "1042 attendances across the four rounds.", "n": 1042,
@@ -83,25 +100,32 @@ for c, n, pre, post in AREAS:
     findings.append({"@type": "Finding", "compares": [ref(f"_:{c}_post"), ref(f"_:{c}_pre")], "comparator": ref(f"_:{c}_pre"),
                      "hasEffectEstimate": [est(round(post - pre, 1), loc="Table 6", derived=[f"_:{c}_post", f"_:{c}_pre"])]})
 findings.append({"@type": "Finding", "compares": [ref("_:all_post"), ref("_:all_pre")], "comparator": ref("_:all_pre"),
-                 "hasEffectEstimate": [est(53.8, 51.4, 56.3, loc="Table 3", derived=["_:all_post", "_:all_pre"])]})
+                 "hasEffectEstimate": [est(53.8, 51.4, 56.3, loc="Table 3", derived=["_:all_post", "_:all_pre"],
+                                           tests=[test("pairedTTest", 44.78, 27, p=0.001, below=True)])]})
 arms.append(pooled)
 
-for a, b, d, lo, hi in [("sn1", "ng1", 10.44, 7.26, 13.62), ("ng2", "sn1", -11.06, -14.69, -7.42), ("sn2", "sn1", -11.26, -16.18, -6.34),
-                        ("ng2", "ng1", -0.61, -6.41, 5.18), ("sn2", "ng1", -0.81, -6.24, 4.61), ("sn2", "ng2", -0.20, -5.40, 5.00)]:
+for a, b, d, lo, hi, t, holm, tukey in [
+        ("sn1", "ng1", 10.44, 7.26, 13.62, 8.04, 0.0012, 0.0002), ("ng2", "sn1", -11.06, -14.69, -7.42, -7.44, 0.0015, 0.0001),
+        ("sn2", "sn1", -11.26, -16.18, -6.34, -5.60, 0.0055, 0.0001), ("ng2", "ng1", -0.61, -6.41, 5.18, -0.26, 1.000, 0.989),
+        ("sn2", "ng1", -0.81, -6.24, 4.61, -0.37, 1.000, 0.975), ("sn2", "ng2", -0.20, -5.40, 5.00, -0.09, 1.000, 1.000)]:
     findings.append({"@type": "Finding", "name": f"Gain in {LABEL[a]} vs gain in {LABEL[b]}",
                      "comparisonType": ref(NS + "differenceInDifferences"),
                      "compares": [ref(f"_:gain_{a}"), ref(f"_:gain_{b}")],
                      "comparator": ref(f"_:gain_{b}"),
-                     "hasEffectEstimate": [est(d, lo, hi, loc="Table 5")]})
+                     "hasEffectEstimate": [est(d, lo, hi, loc="Table 5", tests=[
+                         test("pairedTTest", t, 6, p=holm, adjustment="Holm"),
+                         test(name="Tukey HSD", df=18, p=tukey, adjustment="Tukey HSD")])]})
 all8 = [ref(f"_:gain_{r[0]}") for r in ROUNDS]
-findings.append({"@type": "Finding", "name": "Difference in gain between the four rounds",
-    "compares": all8, "hasEffectEstimate": [est(0.72, metric=None, loc="Table 4",
-    gap="Partial eta-squared for the round effect, F(3,18) = 15.63, p < 0.001. Metric not in the scheme; F and p have no home.")],
+findings.append({"@type": "Finding", "name": "Difference in gain between the four rounds", "compares": all8,
+    "hasTestResult": [test("anova", 15.63, 3, 18, p=0.001, below=True)],
+    "hasEffectEstimate": [est(0.72, metric=None, loc="Table 4",
+    gap="Partial eta-squared for the round effect. The metric is not in EffectSizeMetricScheme, so the number is unlabelled.")],
     "sourceLocation": "Table 4"})
-for label, d, lo, hi in [("country (Senegal - Nigeria)", 5.12, 2.21, 8.03), ("phase (Phase 2 - Phase 1)", -5.94, -8.84, -3.03),
-                         ("country x phase interaction", -5.32, -8.23, -2.41)]:
+for label, d, lo, hi, f, pv, below in [("country (Senegal - Nigeria)", 5.12, 2.21, 8.03, 13.70, 0.0016, False),
+                                       ("phase (Phase 2 - Phase 1)", -5.94, -8.84, -3.03, 18.40, 0.001, True),
+                                       ("country x phase interaction", -5.32, -8.23, -2.41, 14.79, 0.0012, False)]:
     findings.append({"@type": "Finding", "name": f"Contrast: {label}", "compares": all8,
-        "hasEffectEstimate": [est(d, lo, hi, loc="Section 4.3.1")],
+        "hasEffectEstimate": [est(d, lo, hi, loc="Section 4.3.1", tests=[test("anova", f, 1, 18, p=pv, below=below)])],
         "_gap": "A contrast between groups of arms. No comparison type covers it, so the name is the only thing that says which arms are set against which."})
 
 arms.append({"@id": "_:arm_sn_diag", "@type": "Arm", "name": "Senegal diagnostic sample",
@@ -124,7 +148,9 @@ findings.append({"@type": "Finding", "compares": [ref("_:sn_heard_women"), ref("
     "comparisonType": ref(NS + "betweenGroups"),
     "description": "Whether a farmer reported being listened to by advisers differed significantly by gender. The direction is not reported.",
     "supportingText": "a dependency test found that gender significantly influenced whether a farmer was heard",
-    "sourceLocation": "Section 4.6"})
+    "sourceLocation": "Section 4.6",
+    "hasTestResult": [test(name="Dependency test")],
+    "_gap": "The paper names no test and gives no statistic or p-value, so the TestResult holds only a name: numbers are never inferred from prose."})
 arms.append({"@id": "_:arm_ng_diag", "@type": "Arm", "name": "Nigeria diagnostic sample", "description": "Enugu and Ebonyi needs assessment and validation workshops.",
     "hasObservation": [
         obs("_:ng_fin_barrier", "Farmers citing poor awareness of climate finance as primary barrier", "_:o_other", "_:c_diag", "Section 4.2", description="65.1%")]})

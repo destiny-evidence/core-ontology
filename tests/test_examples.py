@@ -49,10 +49,18 @@ def test_example_references_resolve(example: Graph) -> None:
 
 def test_a_finding_compares_at_least_two_observations(example: Graph) -> None:
     """A Finding is a comparison. A result with nothing to compare is an
-    Observation on its own. Version 1 Findings do not use `compares`."""
+    Observation on its own. Version 1 Findings do not use `compares`.
+
+    The one exception is a one-sample test: a single Observation compared with
+    a fixed value, which the TestResult must state as its comparatorValue."""
     compares = URIRef(NS + "compares")
     for finding in set(example.subjects(compares, None)):
-        assert len(set(example.objects(finding, compares))) >= 2, finding
+        compared = set(example.objects(finding, compares))
+        against_fixed_value = any(
+            (test, URIRef(NS + "comparatorValue"), None) in example
+            for test in example.objects(finding, URIRef(NS + "hasTestResult"))
+        )
+        assert len(compared) >= 2 or (len(compared) == 1 and against_fixed_value), finding
 
 
 def test_a_finding_concerns_only_what_its_observations_do(example: Graph) -> None:

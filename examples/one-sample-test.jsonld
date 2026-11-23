@@ -1,0 +1,32 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
+  "_comment": "Illustrative only, not from a study. Shows the one exception to 'a Finding compares at least two Observations': a single Observation tested against a fixed value, here a prevalence against a 10% benchmark.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "hasArm": {
+      "@type": "Arm",
+      "name": "Survey sample",
+      "hasObservation": {
+        "@id": "_:prevalence",
+        "@type": "Observation",
+        "measures": { "@type": "Outcome", "name": "Condition present" },
+        "hasContext": { "@type": "Context", "timePoint": "at survey" },
+        "n": 400,
+        "events": 60
+      }
+    },
+    "hasFinding": {
+      "@type": "Finding",
+      "compares": { "@id": "_:prevalence" },
+      "hasTestResult": {
+        "@type": "TestResult",
+        "testType": { "@id": "https://vocab.evidence-repository.org/zTest" },
+        "comparatorValue": 0.10,
+        "testStatistic": 3.33,
+        "pValue": 0.001,
+        "pValueComparator": { "@id": "https://vocab.evidence-repository.org/lessThan" }
+      }
+    }
+  }
+}

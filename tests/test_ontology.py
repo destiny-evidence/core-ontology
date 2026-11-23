@@ -167,3 +167,32 @@ def test_a_finding_can_compare_findings(ontology: Graph) -> None:
             comparator_ranges.update(Collection(ontology, union))
     assert comparator_ranges == ranges
     assert (EVREPO("comparator"), RDFS.subPropertyOf, EVREPO("compares")) in ontology
+
+
+# --- Test results: the hypothesis tests a paper reports ---
+
+
+def test_a_test_result_attaches_to_a_finding_or_an_estimate(ontology: Graph) -> None:
+    assert (EVREPO("TestResult"), RDF.type, OWL.Class) in ontology
+    assert domain_classes(ontology, EVREPO("hasTestResult")) == {EVREPO("Finding"), EVREPO("EffectEstimate")}
+
+
+def test_p_value_comparator_is_a_closed_set(ontology: Graph) -> None:
+    from rdflib.collection import Collection
+
+    members = next(ontology.objects(EVREPO("PValueComparator"), OWL.oneOf))
+    assert set(Collection(ontology, members)) == {EVREPO("equalTo"), EVREPO("lessThan"), EVREPO("greaterThan")}
+
+
+def test_every_statistical_test_maps_to_an_obo_term(ontology: Graph) -> None:
+    """Our test types are our own concepts, each tied to STATO or OBI for meaning."""
+    tests = set(ontology.subjects(SKOS.inScheme, EVREPO("StatisticalTestScheme")))
+    assert len(tests) >= 10
+    for concept in tests:
+        matches = set(ontology.objects(concept, SKOS.exactMatch)) | set(ontology.objects(concept, SKOS.closeMatch))
+        assert any(str(m).startswith("http://purl.obolibrary.org/obo/") for m in matches), concept
+
+
+def test_provenance_applies_to_test_results(ontology: Graph) -> None:
+    for prop in ("supportingText", "codedBy", "sourceLocation", "name"):
+        assert EVREPO("TestResult") in domain_classes(ontology, EVREPO(prop)), prop
