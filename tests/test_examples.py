@@ -77,3 +77,13 @@ def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
         for arm_n in example.objects(arm, n):
             for obs_n in example.objects(obs, n):
                 assert float(obs_n) <= float(arm_n), (arm, obs)
+
+
+def test_a_version_2_finding_states_no_context(example: Graph) -> None:
+    """Finding stays in the domain of hasContext only so that version 1
+    records remain valid. A Finding that compares Observations takes its
+    Context from them; stating one on the Finding as well could contradict
+    them, and a comparison often spans more than one Context."""
+    compares, has_context = URIRef(NS + "compares"), URIRef(NS + "hasContext")
+    for finding in set(example.subjects(compares, None)):
+        assert (finding, has_context, None) not in example, finding

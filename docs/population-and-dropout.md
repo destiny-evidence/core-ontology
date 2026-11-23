@@ -29,6 +29,13 @@ A Context lower down adds to or replaces what is stated above it. An
 Observation's Context need only say what differs, and an Observation with
 nothing specific to say needs none.
 
+**Not on a version 2 Finding.** `Finding` remains in the domain of
+`hasContext`, but only so that version 1 records, which state the Context
+once on the Finding, stay valid. Removing it would make every such record
+wrong. A Finding that compares Observations takes its Context from them, and
+often spans more than one. The tests reject an example that states a Context
+on a Finding using `compares`.
+
 **A count can be stated at any level.**
 
 | `n` on | Counts |

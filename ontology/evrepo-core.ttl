@@ -181,7 +181,7 @@ evrepo:hasContext a owl:ObjectProperty ;
         owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation evrepo:Finding )
     ] ;
     rdfs:range evrepo:Context ;
-    rdfs:comment "The population, setting and time that apply. On an Investigation: the whole study population and setting. On an Arm: the units allocated to that Arm. On an Observation: what was specific to that measurement, such as its time point. A Context lower down adds to or replaces what is stated above it, so an Observation's Context need only say what differs. Records made before version 2 state it once on the Finding."@en .
+    rdfs:comment "The population, setting and time that apply. On an Investigation: the whole study population and setting. On an Arm: the units allocated to that Arm. On an Observation: what was specific to that measurement, such as its time point. A Context lower down adds to or replaces what is stated above it, so an Observation's Context need only say what differs. Finding is in the domain only for records made before version 2, which state the Context once on the Finding. A Finding that compares Observations states no Context of its own: it takes them from its Observations."@en .
 
 evrepo:hasOutcome a owl:ObjectProperty ;
     rdfs:label "has outcome"@en ;
