@@ -41,23 +41,26 @@ supporting text is visibly unsupported.
 | `differenceInDifferences` | The change in one Arm against the change in another | The reference Arm at the reference time |
 | `association` | Measures taken on the same Arm | None |
 
-### One encoding for a difference in differences
+### Findings that compare Findings
 
-A difference in differences is written as a single Finding that compares four
-Observations, two Arms at two times, and names one reference: the reference
-Arm at the reference time. Each of the other three shares an Arm or a Context
-with it, so the estimate reads unambiguously as
+`compares` accepts a Finding as well as an Observation, and
+`referenceFinding` names the one compared against. This is for comparisons
+whose parts are themselves comparisons: the change in one Arm against the
+change in another.
 
-    (other Arm: later − earlier) − (reference Arm: later − earlier)
+### Shapes
 
-Observations the paper does not report are included without statistics. The
-tests enforce this shape on every example typed `differenceInDifferences`.
+[docs/shapes.md](shapes.md) is a catalogue of the kinds of result we expect,
+with one prescribed way to write each. A difference in differences has two:
+nested where the paper reports each Arm's change, flat where it reports only
+the estimate.
 
-Considered and not adopted:
+Considered and not adopted for a difference in differences:
 
-- **Nested Findings** (a Finding comparing two change Findings). Self-describing,
-  but when a paper reports no within-arm changes every inner Finding is empty.
-  On Piper et al. (2018) that would be 136 empty Findings.
+- **Nesting always.** When a paper reports no within-arm changes every inner
+  Finding is empty. On Piper et al. (2018) that would be 136 empty Findings.
+- **Flat always.** Discards the within-arm changes when a paper does report
+  them, and cannot express anything deeper than two by two.
 - **Change-score Observations.** Hides that the estimate is a difference of
   changes, and detaches the reported baseline values from it.
 - **An endline comparison with a baseline Adjustment.** Apt for a randomised
@@ -69,16 +72,24 @@ Considered and not adopted:
 Other encodings are still valid records; the ontology cannot forbid them. They
 are contained in two ways. The comparison type is the same however the
 Observations are arranged, so a reader can find every difference in
-differences. And there is one documented, tested shape for each type.
+differences. And the shapes catalogue prescribes how each kind of result is
+written, with a check for every typed Finding.
 
 ## What it was tested on
 
 - `examples/did-cluster-trial.jsonld` — one result from Piper et al. (2018),
   a cluster-randomised trial that reports baseline means and estimates but no
   endline means.
-- `examples/scale-extension.jsonld` — the six pairwise comparisons between
-  rounds are now typed and their sign is recoverable; the ANOVA contrasts have
-  names; the gender result has a description and its source sentence.
+- `examples/scale-extension.jsonld` — the gain in each round is a
+  change-over-time Finding, and the six comparisons between rounds are nested
+  differences in differences over them, so their sign is recoverable. The
+  ANOVA contrasts have names; the gender result has a description and its
+  source sentence.
+- `examples/two-arm-trial.jsonld` — the between-groups shape.
+
+The shape check found an error in the SCALE example on its first run: a
+comparison of women's and men's priorities had been written as two
+Observations on one Arm.
 
 ## Not covered
 

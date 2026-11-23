@@ -230,8 +230,10 @@ evrepo:comparedTo a owl:ObjectProperty ;
 evrepo:compares a owl:ObjectProperty ;
     rdfs:label "compares"@en ;
     rdfs:domain evrepo:Finding ;
-    rdfs:range evrepo:Observation ;
-    rdfs:comment "The Observations this Finding compares: at least two."@en ;
+    rdfs:range [ a owl:Class ;
+        owl:unionOf ( evrepo:Observation evrepo:Finding )
+    ] ;
+    rdfs:comment "What this Finding compares: at least two Observations, or Findings where the things compared are themselves comparisons (the change in one Arm against the change in another)."@en ;
     evrepo:allowMultiple true .
 
 evrepo:referenceObservation a owl:ObjectProperty ;
@@ -240,6 +242,13 @@ evrepo:referenceObservation a owl:ObjectProperty ;
     rdfs:domain evrepo:Finding ;
     rdfs:range evrepo:Observation ;
     rdfs:comment "The compared Observation that a directional comparison is made against (control, pre-test, unexposed, etc.). A positive effect size means the other compared Observation(s) exceeded this one. Omitted for comparisons with no direction, such as correlations."@en .
+
+evrepo:referenceFinding a owl:ObjectProperty ;
+    rdfs:subPropertyOf evrepo:compares ;
+    rdfs:label "reference finding"@en ;
+    rdfs:domain evrepo:Finding ;
+    rdfs:range evrepo:Finding ;
+    rdfs:comment "Where a Finding compares Findings, the one the comparison is made against (e.g. the change in the control Arm). A positive effect size means the other compared Finding exceeded this one."@en .
 
 # --- Quantitative data ---
 
@@ -661,7 +670,7 @@ evrepo:differenceInDifferences a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;
     skos:topConceptOf evrepo:ComparisonTypeScheme ;
     skos:prefLabel "Difference in differences"@en ;
-    skos:definition "Compares the change over time in one Arm with the change in another. The Finding compares four Observations, two Arms at two times, and the referenceObservation is the reference Arm at the reference time. The estimate is (other Arm: other time minus reference time) minus (reference Arm: other time minus reference time). Observations the paper does not report are included without statistics."@en .
+    skos:definition "Compares the change over time in one Arm with the change in another. Written in one of two ways. Where the paper reports each Arm's change, the Finding compares those two change-over-time Findings and names the reference Arm's with referenceFinding. Where it reports only the estimate, the Finding compares four Observations, two Arms at two times, and names the reference Arm at the reference time with referenceObservation; Observations the paper does not report are included without statistics. Either way the estimate is (other Arm: later minus earlier) minus (reference Arm: later minus earlier)."@en .
 
 evrepo:association a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;

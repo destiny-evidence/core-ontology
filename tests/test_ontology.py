@@ -149,3 +149,17 @@ def test_comparison_type_is_a_coded_field_on_a_finding(ontology: Graph) -> None:
     assert EVREPO("differenceInDifferences") in types
     for concept in types:
         assert (concept, SKOS.definition, None) in ontology, concept
+
+
+def test_a_finding_can_compare_findings(ontology: Graph) -> None:
+    """Needed where the things compared are themselves comparisons, such as
+    the change in one Arm against the change in another."""
+    from rdflib.collection import Collection
+
+    ranges = set()
+    for rng in ontology.objects(EVREPO("compares"), RDFS.range):
+        for union in ontology.objects(rng, OWL.unionOf):
+            ranges.update(Collection(ontology, union))
+    assert ranges == {EVREPO("Observation"), EVREPO("Finding")}
+    assert (EVREPO("referenceFinding"), RDFS.subPropertyOf, EVREPO("compares")) in ontology
+    assert (EVREPO("referenceFinding"), RDFS.range, EVREPO("Finding")) in ontology

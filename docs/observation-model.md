@@ -164,5 +164,5 @@ with a `_gap` note):
     rename means deprecating it along with `hasFinding`. Kept for now.
 
 18. **More than one valid encoding.** The same design can still be written
-    in more than one way. Contained, not solved: each comparison type has one
-    documented and tested shape.
+    in more than one way. Contained by [docs/shapes.md](shapes.md), which
+    prescribes one shape per kind of result and checks typed Findings.

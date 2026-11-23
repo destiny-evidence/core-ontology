@@ -12,6 +12,10 @@ See `docs/finding-description-and-type.md`. Adds only.
   `sourceLocation` to `Finding`.
 - Added `comparisonType` and a `ComparisonTypeScheme` of four concepts:
   `betweenGroups`, `changeOverTime`, `differenceInDifferences`, `association`.
+- Widened the range of `compares` to Observation or Finding, and added
+  `referenceFinding`, so a Finding can compare Findings.
+- Added `docs/shapes.md`, a catalogue of prescribed shapes, checked by the
+  tests for every typed Finding.
 
 ## Proposed: populations and dropout
 
