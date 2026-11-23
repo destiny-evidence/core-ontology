@@ -74,6 +74,12 @@ for its main results: paired t-tests and Wilcoxon confirmations for each
 round, the ANOVA and its three contrasts, and pairwise comparisons under Holm
 and Tukey adjustments.
 
+## Rule: no numbers from prose
+
+A TestResult records what the paper reports. If a paper says a result was
+"significant" and gives no p-value, no `pValue` is coded, even where the
+paper states its alpha. The sentence goes in `supportingText`.
+
 ## Deliberately left out
 
 - **Tails, alpha and assumption checks** (Shapiro–Wilk, Levene). Not worth
@@ -91,5 +97,3 @@ and Tukey adjustments.
    A Wald test may report z or chi-square.
 2. Is free text right for `multiplicityAdjustment`, or should it be a small
    scheme matched to STATO as well?
-3. Inferring `p < 0.05` from the word "significantly", as the example does
-   once, is a coding decision. Should the guidance allow it?
