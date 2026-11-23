@@ -97,5 +97,5 @@ Observations on one Arm.
   (staggered roll-out, event studies). They have no type and rely on `name`
   and `description`.
 - **Exposure versus outcome** in an association.
-- **Whether `description` elsewhere** (Arm, Outcome, Intervention) should
+- **Whether `description` elsewhere** (Arm, Variable, Intervention) should
   also be backed by `supportingText`. Coders have used it for page quotes.
