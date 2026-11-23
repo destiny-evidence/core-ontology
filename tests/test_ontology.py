@@ -110,3 +110,13 @@ def test_reference_observation_is_one_of_the_compared(ontology: Graph) -> None:
 def test_compared_to_keeps_its_version_1_meaning(ontology: Graph) -> None:
     assert (EVREPO("comparedTo"), RDFS.range, EVREPO("Condition")) in ontology
     assert (EVREPO("comparedTo"), OWL.deprecated, None) in ontology
+
+
+def test_measures_is_one_way_of_concerning_a_variable(ontology: Graph) -> None:
+    """concerns is the general link to a Variable. measures is the specific
+    case of a measurement; a qualitative Observation, or a Finding, uses
+    concerns directly."""
+    assert domain_classes(ontology, EVREPO("concerns")) == {EVREPO("Observation"), EVREPO("Finding")}
+    assert (EVREPO("concerns"), RDFS.range, EVREPO("Variable")) in ontology
+    assert (EVREPO("measures"), RDFS.subPropertyOf, EVREPO("concerns")) in ontology
+    assert (EVREPO("hasOutcome"), RDFS.subPropertyOf, EVREPO("concerns")) in ontology

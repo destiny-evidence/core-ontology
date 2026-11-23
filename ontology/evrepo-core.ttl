@@ -187,11 +187,22 @@ evrepo:hasOutcome a owl:ObjectProperty ;
     rdfs:label "has outcome"@en ;
     rdfs:domain evrepo:Finding ;
     rdfs:range evrepo:Outcome ;
+    rdfs:subPropertyOf evrepo:concerns ;
     owl:deprecated true ;
     dcterms:isReplacedBy evrepo:measures ;
     rdfs:comment "Deprecated in version 2: each Observation says what it measured with measures. The outcome a version 1 Finding is about."@en .
 
+evrepo:concerns a owl:ObjectProperty ;
+    rdfs:label "concerns"@en ;
+    rdfs:domain [ a owl:Class ;
+        owl:unionOf ( evrepo:Observation evrepo:Finding )
+    ] ;
+    rdfs:range evrepo:Variable ;
+    rdfs:comment "A Variable this Observation or Finding is about. The general relation: use measures where an Observation is a measurement of the Variable, and concerns directly for a qualitative Observation. A Finding may use it to say which Variables it is about, and may only name ones its Observations measure or concern."@en ;
+    evrepo:allowMultiple true .
+
 evrepo:measures a owl:ObjectProperty ;
+    rdfs:subPropertyOf evrepo:concerns ;
     rdfs:label "measures"@en ;
     rdfs:domain evrepo:Observation ;
     rdfs:range evrepo:Variable ;

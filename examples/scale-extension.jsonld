@@ -233,7 +233,7 @@
             "@id": "_:sn2_gesi",
             "@type": "Observation",
             "name": "Reported better understanding of gender equality and social inclusion",
-            "measures": {
+            "concerns": {
               "@id": "_:o_other"
             },
             "hasContext": {
@@ -503,7 +503,7 @@
             "@id": "_:sn_fin_unaware",
             "@type": "Observation",
             "name": "Extension agents unaware of climate finance opportunities",
-            "measures": {
+            "concerns": {
               "@id": "_:o_other"
             },
             "hasContext": {
@@ -516,7 +516,7 @@
             "@id": "_:sn_fin_access",
             "@type": "Observation",
             "name": "Extension agents with access to financial resources for adaptation",
-            "measures": {
+            "concerns": {
               "@id": "_:o_other"
             },
             "hasContext": {
@@ -529,7 +529,7 @@
             "@id": "_:sn_women_agents",
             "@type": "Observation",
             "name": "Women among surveyed extension agents",
-            "measures": {
+            "concerns": {
               "@id": "_:o_other"
             },
             "hasContext": {
@@ -542,7 +542,7 @@
             "@id": "_:sn_heard",
             "@type": "Observation",
             "name": "Farmers reporting that advisers listen to them",
-            "measures": {
+            "concerns": {
               "@id": "_:o_other"
             },
             "hasContext": {
@@ -603,7 +603,7 @@
             "@id": "_:ng_fin_barrier",
             "@type": "Observation",
             "name": "Farmers citing poor awareness of climate finance as primary barrier",
-            "measures": {
+            "concerns": {
               "@id": "_:o_other"
             },
             "hasContext": {
@@ -616,7 +616,7 @@
             "@id": "_:ng_prio_women",
             "@type": "Observation",
             "name": "Training priorities of female farmers",
-            "measures": {
+            "concerns": {
               "@id": "_:o_other"
             },
             "hasContext": {
@@ -629,7 +629,7 @@
             "@id": "_:ng_prio_men",
             "@type": "Observation",
             "name": "Training priorities of male farmers",
-            "measures": {
+            "concerns": {
               "@id": "_:o_other"
             },
             "hasContext": {
@@ -650,7 +650,7 @@
             "@id": "_:ng_bottles",
             "@type": "Observation",
             "name": "Upcycled-bottle crop protection, Nwanyi Bu Ihe cooperative, Nsukka",
-            "measures": {
+            "concerns": {
               "@id": "_:o_other"
             },
             "hasContext": {
@@ -676,7 +676,7 @@
             "@id": "_:ng_mou",
             "@type": "Observation",
             "name": "Five-year MoU with Enugu State Ministry of Agriculture",
-            "measures": {
+            "concerns": {
               "@id": "_:o_other"
             },
             "hasContext": {

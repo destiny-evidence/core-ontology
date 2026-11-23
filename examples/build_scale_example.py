@@ -10,7 +10,8 @@ ref = lambda i: {"@id": i}
 SCHEME = NS
 
 def obs(i, name, outcome, ctx, loc, **kw):
-    return {"@id": i, "@type": "Observation", "name": name, "measures": ref(outcome),
+    measured = any(k in kw for k in ("n", "mean", "events"))
+    return {"@id": i, "@type": "Observation", "name": name, ("measures" if measured else "concerns"): ref(outcome),
             "hasContext": ref(ctx), **kw, "sourceLocation": loc}
 
 def est(pe, lo=None, hi=None, metric="meanDifference", loc=None, gap=None, derived=None):

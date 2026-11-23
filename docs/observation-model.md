@@ -89,6 +89,12 @@ write a record. These were added and need confirming:
   valid. `hasOutcome` was not reused: "an Observation has an outcome" reads
   wrongly, and stretching a version 1 property over a second class left it
   unclear whether a version 2 Finding should carry one.
+- **`concerns`.** The general link from an Observation or a Finding to a
+  Variable. `measures` is a sub-property of it, for measurements; a
+  qualitative Observation uses `concerns` directly. A Finding may use it to
+  say which Variables it is about, limited to those its Observations measure
+  or concern. A reader that does not apply sub-property reasoning has to ask
+  for both properties.
 - **`Intervention` and `hasIntervention` on Arm.** The worked examples label
   arms by intervention; the diagram has no entity for it.
 - **`referenceObservation`.** "Compares two or more observations" loses the

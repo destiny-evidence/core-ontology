@@ -18,8 +18,9 @@ Adds the Observation-centred model. See `docs/observation-model.md`.
   `description` to Arm, Observation and Adjustment.
 - Added `Variable`, the neutral class for anything measured, with `Outcome`
   as a kind of it.
-- Added `measures` (Observation → Variable) and deprecated `hasOutcome`, whose
-  domain stays as version 1 had it.
+- Added `concerns` (Observation or Finding → Variable) and its sub-property
+  `measures` (Observation → Variable). Deprecated `hasOutcome`, whose domain
+  stays as version 1 had it; it is also a sub-property of `concerns`.
 - Moved the summary statistics from `ObservedResult` to `Observation`.
   `ObservedResult` is now a subclass of `Observation`, so they still apply.
 

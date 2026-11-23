@@ -51,3 +51,19 @@ def test_a_finding_compares_at_least_two_observations(example: Graph) -> None:
     compares = URIRef(NS + "compares")
     for finding in set(example.subjects(compares, None)):
         assert len(set(example.objects(finding, compares))) >= 2, finding
+
+
+def test_a_finding_concerns_only_what_its_observations_do(example: Graph) -> None:
+    """A Finding may say which Variables it is about, so it can be found by
+    topic. It cannot name one that none of its Observations measures or
+    concerns, so the statement cannot contradict them."""
+    ev = lambda name: URIRef(NS + name)  # noqa: E731
+    for finding in set(example.subjects(ev("compares"), None)):
+        stated = set(example.objects(finding, ev("concerns")))
+        observed = {
+            v
+            for obs in example.objects(finding, ev("compares"))
+            for prop in ("measures", "concerns")
+            for v in example.objects(obs, ev(prop))
+        }
+        assert stated <= observed, finding
