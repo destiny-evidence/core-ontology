@@ -1,0 +1,55 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
+  "_comment": "One result from Piper et al. (2018), World Development 106, 324-336, doi:10.1016/j.worlddev.2018.01.018: the effect of teacher professional development and coaching on grade 1 English letter fluency, against control. A cluster-randomised trial analysed by difference in differences. The paper reports baseline means and the estimate, but no endline means and no sample size per arm, so the endline Observations carry no statistics. Shows the standard encoding of a difference in differences.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "hasArm": [
+      {
+        "@type": "Arm",
+        "name": "PD and coaching, grade 1",
+        "hasIntervention": { "@type": "Intervention", "name": "Teacher professional development and instructional coaching" },
+        "hasObservation": [
+          { "@id": "_:pd_baseline", "@type": "Observation",
+            "measures": { "@id": "_:letter_fluency", "@type": "Outcome", "name": "English letter fluency", "description": "Letters read correctly per minute." },
+            "hasContext": { "@id": "_:baseline", "@type": "Context", "timePoint": "baseline, March 2013" },
+            "mean": 5.2, "se": 2.1, "sourceLocation": "Table 2" },
+          { "@id": "_:pd_endline", "@type": "Observation",
+            "measures": { "@id": "_:letter_fluency" },
+            "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline, October 2014" } }
+        ]
+      },
+      {
+        "@type": "Arm",
+        "name": "Control, grade 1",
+        "hasObservation": [
+          { "@id": "_:control_baseline", "@type": "Observation",
+            "measures": { "@id": "_:letter_fluency" }, "hasContext": { "@id": "_:baseline" },
+            "mean": 2.0, "se": 0.7, "sourceLocation": "Table 2" },
+          { "@id": "_:control_endline", "@type": "Observation",
+            "measures": { "@id": "_:letter_fluency" }, "hasContext": { "@id": "_:endline" } }
+        ]
+      }
+    ],
+    "hasFinding": {
+      "@type": "Finding",
+      "name": "PD and coaching vs control: grade 1 English letter fluency",
+      "comparisonType": { "@id": "https://vocab.evidence-repository.org/differenceInDifferences" },
+      "compares": [ { "@id": "_:pd_endline" }, { "@id": "_:pd_baseline" }, { "@id": "_:control_endline" }, { "@id": "_:control_baseline" } ],
+      "comparator": { "@id": "_:control_baseline" },
+      "description": "Letter fluency rose by 7.1 more correct letters per minute in the PD and coaching group than in the control group.",
+      "supportingText": "There were statistically significant effects for English letter fluency at the 0.10 level, increasing results by 7.1 correct letters per minute (clpm) (p < .10)",
+      "sourceLocation": "Section 4.1 and Table 4",
+      "hasEffectEstimate": [
+        { "@type": "EffectEstimate", "pointEstimate": 7.1, "standardError": 3.8,
+          "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" },
+          "estimateSource": { "@id": "https://vocab.evidence-repository.org/extractedFromPaper" },
+          "clusteringAdjusted": "yes", "sourceLocation": "Table 4" },
+        { "@type": "EffectEstimate", "pointEstimate": 0.57,
+          "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/cohensD" },
+          "estimateSource": { "@id": "https://vocab.evidence-repository.org/extractedFromPaper" },
+          "sourceLocation": "Table 4" }
+      ]
+    }
+  }
+}

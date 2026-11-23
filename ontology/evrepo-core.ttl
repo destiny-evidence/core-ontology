@@ -84,7 +84,7 @@ evrepo:Condition a owl:Class ;
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment )
+        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
@@ -92,10 +92,10 @@ evrepo:name a owl:DatatypeProperty ;
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment )
+        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding )
     ];
     rdfs:range xsd:string ;
-    rdfs:comment "Free-text description. For a qualitative Observation this carries the observation itself."@en .
+    rdfs:comment "Free-text description in the coder's own words. For a qualitative Observation this carries the observation itself; for a Finding, what the comparison found. The verbatim source passage belongs in supportingText, not here."@en .
 
 evrepo:Intervention a owl:Class ;
     rdfs:subClassOf evrepo:Condition ;
@@ -224,8 +224,8 @@ evrepo:comparedTo a owl:ObjectProperty ;
     rdfs:domain evrepo:Finding ;
     rdfs:range evrepo:Condition ;
     owl:deprecated true ;
-    dcterms:isReplacedBy evrepo:referenceObservation ;
-    rdfs:comment "Deprecated in version 2: use referenceObservation. The condition being compared against (control, pre-test, etc.)."@en .
+    dcterms:isReplacedBy evrepo:comparator ;
+    rdfs:comment "Deprecated in version 2: use comparator. The condition being compared against (control, pre-test, etc.)."@en .
 
 evrepo:compares a owl:ObjectProperty ;
     rdfs:label "compares"@en ;
@@ -234,12 +234,12 @@ evrepo:compares a owl:ObjectProperty ;
     rdfs:comment "The Observations this Finding compares: at least two."@en ;
     evrepo:allowMultiple true .
 
-evrepo:referenceObservation a owl:ObjectProperty ;
+evrepo:comparator a owl:ObjectProperty ;
     rdfs:subPropertyOf evrepo:compares ;
-    rdfs:label "reference observation"@en ;
+    rdfs:label "comparator"@en ;
     rdfs:domain evrepo:Finding ;
     rdfs:range evrepo:Observation ;
-    rdfs:comment "The compared Observation that a directional comparison is made against (control, pre-test, unexposed, etc.). A positive effect size means the other compared Observation(s) exceeded this one. Omitted for comparisons with no direction, such as correlations."@en .
+    rdfs:comment "The one a directional comparison is made against: the control, the pre-test, the unexposed group. It is one of the things the Finding compares. A positive effect size means the others exceeded it. Omitted for comparisons with no direction, such as correlations."@en .
 
 # --- Quantitative data ---
 
@@ -309,7 +309,7 @@ evrepo:codedValue a rdf:Property ;
 evrepo:supportingText a rdf:Property ;
     rdfs:label "supporting text"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate )
+        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding )
     ] ;
     rdfs:range xsd:string ;
     rdfs:comment "Verbatim or near-verbatim text from the source material that supports the coded value."@en .
@@ -317,14 +317,14 @@ evrepo:supportingText a rdf:Property ;
 evrepo:codedBy a rdf:Property ;
     rdfs:label "coded by"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate )
+        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding )
     ] ;
     rdfs:comment "The agent (human coder or LLM) who performed the coding."@en .
 
 evrepo:sourceLocation a rdf:Property ;
     rdfs:label "source location"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Observation evrepo:EffectEstimate )
+        owl:unionOf ( evrepo:Observation evrepo:EffectEstimate evrepo:Finding )
     ] ;
     rdfs:range xsd:string ;
     rdfs:comment "Location in the source document where the data was found (e.g. table number, page reference)."@en .
@@ -620,3 +620,51 @@ evrepo:authorProvided a evrepo:EstimateSourceConcept , skos:Concept ;
     skos:inScheme evrepo:EstimateSourceScheme ;
     skos:topConceptOf evrepo:EstimateSourceScheme ;
     skos:prefLabel "Author provided"@en .
+
+# =============================================================================
+# Comparison Type — what kind of comparison a Finding makes
+#
+# The same design can be written down in more than one way. The comparison
+# type is the part that does not vary: it says what the estimate means however
+# the Observations are arranged, and fixes how the comparator is read.
+# =============================================================================
+
+evrepo:comparisonType a owl:ObjectProperty ;
+    rdfs:label "comparison type"@en ;
+    rdfs:domain evrepo:Finding ;
+    rdfs:range evrepo:ComparisonTypeConcept ;
+    rdfs:comment "What kind of comparison this Finding makes. Determines how compares and comparator are to be read."@en .
+
+evrepo:ComparisonTypeConcept a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Comparison Type Concept"@en .
+
+evrepo:ComparisonTypeScheme a skos:ConceptScheme ;
+    rdfs:label "Comparison Type"@en ;
+    rdfs:comment "Controlled vocabulary of the kinds of comparison a Finding can make."@en ;
+    skos:hasTopConcept evrepo:betweenGroups , evrepo:changeOverTime ,
+        evrepo:differenceInDifferences , evrepo:association .
+
+evrepo:betweenGroups a evrepo:ComparisonTypeConcept , skos:Concept ;
+    skos:inScheme evrepo:ComparisonTypeScheme ;
+    skos:topConceptOf evrepo:ComparisonTypeScheme ;
+    skos:prefLabel "Between groups"@en ;
+    skos:definition "Compares Observations of different Arms at the same time. The comparator is the Observation of the Arm compared against (e.g. control)."@en .
+
+evrepo:changeOverTime a evrepo:ComparisonTypeConcept , skos:Concept ;
+    skos:inScheme evrepo:ComparisonTypeScheme ;
+    skos:topConceptOf evrepo:ComparisonTypeScheme ;
+    skos:prefLabel "Change over time"@en ;
+    skos:definition "Compares Observations of the same Arm at different times. The comparator is the earlier one (e.g. baseline)."@en .
+
+evrepo:differenceInDifferences a evrepo:ComparisonTypeConcept , skos:Concept ;
+    skos:inScheme evrepo:ComparisonTypeScheme ;
+    skos:topConceptOf evrepo:ComparisonTypeScheme ;
+    skos:prefLabel "Difference in differences"@en ;
+    skos:definition "Compares the change over time in one Arm with the change in another. The Finding compares four Observations, two Arms at two times, and the comparator is the comparator Arm at the earlier time. The estimate is (other Arm: other time minus earlier time) minus (comparator Arm: other time minus earlier time). Observations the paper does not report are included without statistics."@en .
+
+evrepo:association a evrepo:ComparisonTypeConcept , skos:Concept ;
+    skos:inScheme evrepo:ComparisonTypeScheme ;
+    skos:topConceptOf evrepo:ComparisonTypeScheme ;
+    skos:prefLabel "Association"@en ;
+    skos:definition "Relates two or more measures taken on the same Arm, as in a correlation or regression. There is no comparator."@en .

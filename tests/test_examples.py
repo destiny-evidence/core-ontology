@@ -79,3 +79,18 @@ def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
         for arm_n in example.objects(arm, n):
             for obs_n in example.objects(obs, n):
                 assert float(obs_n) <= float(arm_n), (arm, obs)
+
+
+def test_difference_in_differences_uses_the_standard_encoding(example: Graph) -> None:
+    """One way to write a difference in differences: the Finding compares the
+    four Observations of two Arms at two times, and names the comparator Arm's
+    reference-time Observation. The sign is then
+    (other arm: other time - earlier time) - (reference arm: same)."""
+    ev = lambda name: URIRef(NS + name)  # noqa: E731
+    for finding in example.subjects(ev("comparisonType"), ev("differenceInDifferences")):
+        compared = set(example.objects(finding, ev("compares")))
+        arms = {arm for obs in compared for arm in example.subjects(ev("hasObservation"), obs)}
+        contexts = {ctx for obs in compared for ctx in example.objects(obs, ev("hasContext"))}
+        references = set(example.objects(finding, ev("comparator")))
+        assert (len(compared), len(arms), len(contexts)) == (4, 2, 2), finding
+        assert len(references) == 1 and references <= compared, finding

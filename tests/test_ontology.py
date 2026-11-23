@@ -102,8 +102,8 @@ def test_an_outcome_is_a_variable(ontology: Graph) -> None:
         assert EVREPO("Outcome") not in domain
 
 
-def test_reference_observation_is_one_of_the_compared(ontology: Graph) -> None:
-    assert (EVREPO("referenceObservation"), RDFS.subPropertyOf, EVREPO("compares")) in ontology
+def test_the_comparator_is_one_of_the_compared(ontology: Graph) -> None:
+    assert (EVREPO("comparator"), RDFS.subPropertyOf, EVREPO("compares")) in ontology
 
 
 def test_compared_to_keeps_its_version_1_meaning(ontology: Graph) -> None:
@@ -132,3 +132,20 @@ def test_context_is_left_as_it_was(ontology: Graph) -> None:
 def test_a_count_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Graph) -> None:
     """A paper's counts are recorded at the level it reports them."""
     assert domain_classes(ontology, EVREPO("n")) == {EVREPO("Investigation"), EVREPO("Arm"), EVREPO("Observation")}
+
+
+# --- Describing a Finding: what it says, and what kind of comparison it is ---
+
+
+def test_a_finding_can_be_named_described_and_evidenced(ontology: Graph) -> None:
+    """description is the coder's wording; supportingText is the verbatim source."""
+    for prop in ("name", "description", "supportingText", "codedBy", "sourceLocation"):
+        assert EVREPO("Finding") in domain_classes(ontology, EVREPO(prop)), prop
+
+
+def test_comparison_type_is_a_coded_field_on_a_finding(ontology: Graph) -> None:
+    assert domain_classes(ontology, EVREPO("comparisonType")) == {EVREPO("Finding")}
+    types = set(ontology.subjects(SKOS.inScheme, EVREPO("ComparisonTypeScheme")))
+    assert EVREPO("differenceInDifferences") in types
+    for concept in types:
+        assert (concept, SKOS.definition, None) in ontology, concept

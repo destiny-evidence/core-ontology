@@ -4,6 +4,15 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: describing a Finding
+
+See `docs/finding-description-and-type.md`. Adds only.
+
+- Widened `name`, `description`, `supportingText`, `codedBy` and
+  `sourceLocation` to `Finding`.
+- Added `comparisonType` and a `ComparisonTypeScheme` of four concepts:
+  `betweenGroups`, `changeOverTime`, `differenceInDifferences`, `association`.
+
 ## Proposed: counts at study, Arm and Observation level
 
 See `docs/counts.md`. Adds only.
@@ -16,7 +25,7 @@ See `docs/counts.md`. Adds only.
 Adds the Observation-centred model. See `docs/observation-model.md`.
 
 - Added `Arm`, `Observation`, `Adjustment`, `hasArm`, `hasObservation`,
-  `hasIntervention`, `compares`, `referenceObservation`, `hasAdjustment`,
+  `hasIntervention`, `compares`, `comparator`, `hasAdjustment`,
   `informedBy` and `timePoint`.
 - Deprecated `ObservedResult`, `Condition`, `ControlCondition`,
   `TemporalCondition`, `evaluates`, `comparedTo`, `hasArmData`, `forCondition`,

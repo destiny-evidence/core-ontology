@@ -697,6 +697,9 @@
     "hasFinding": [
       {
         "@type": "Finding",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
         "compares": [
           {
             "@id": "_:ng1_post"
@@ -705,7 +708,7 @@
             "@id": "_:ng1_pre"
           }
         ],
-        "referenceObservation": {
+        "comparator": {
           "@id": "_:ng1_pre"
         },
         "hasEffectEstimate": [
@@ -745,6 +748,9 @@
       },
       {
         "@type": "Finding",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
         "compares": [
           {
             "@id": "_:sn1_post"
@@ -753,7 +759,7 @@
             "@id": "_:sn1_pre"
           }
         ],
-        "referenceObservation": {
+        "comparator": {
           "@id": "_:sn1_pre"
         },
         "hasEffectEstimate": [
@@ -793,6 +799,9 @@
       },
       {
         "@type": "Finding",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
         "compares": [
           {
             "@id": "_:ng2_post"
@@ -801,7 +810,7 @@
             "@id": "_:ng2_pre"
           }
         ],
-        "referenceObservation": {
+        "comparator": {
           "@id": "_:ng2_pre"
         },
         "hasEffectEstimate": [
@@ -841,6 +850,9 @@
       },
       {
         "@type": "Finding",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
         "compares": [
           {
             "@id": "_:sn2_post"
@@ -849,7 +861,7 @@
             "@id": "_:sn2_pre"
           }
         ],
-        "referenceObservation": {
+        "comparator": {
           "@id": "_:sn2_pre"
         },
         "hasEffectEstimate": [
@@ -897,7 +909,7 @@
             "@id": "_:A1_pre"
           }
         ],
-        "referenceObservation": {
+        "comparator": {
           "@id": "_:A1_pre"
         },
         "hasEffectEstimate": [
@@ -932,7 +944,7 @@
             "@id": "_:A7_pre"
           }
         ],
-        "referenceObservation": {
+        "comparator": {
           "@id": "_:A7_pre"
         },
         "hasEffectEstimate": [
@@ -967,7 +979,7 @@
             "@id": "_:A4_pre"
           }
         ],
-        "referenceObservation": {
+        "comparator": {
           "@id": "_:A4_pre"
         },
         "hasEffectEstimate": [
@@ -1002,7 +1014,7 @@
             "@id": "_:A6_pre"
           }
         ],
-        "referenceObservation": {
+        "comparator": {
           "@id": "_:A6_pre"
         },
         "hasEffectEstimate": [
@@ -1037,7 +1049,7 @@
             "@id": "_:A3_pre"
           }
         ],
-        "referenceObservation": {
+        "comparator": {
           "@id": "_:A3_pre"
         },
         "hasEffectEstimate": [
@@ -1072,7 +1084,7 @@
             "@id": "_:A5_pre"
           }
         ],
-        "referenceObservation": {
+        "comparator": {
           "@id": "_:A5_pre"
         },
         "hasEffectEstimate": [
@@ -1107,7 +1119,7 @@
             "@id": "_:A2_pre"
           }
         ],
-        "referenceObservation": {
+        "comparator": {
           "@id": "_:A2_pre"
         },
         "hasEffectEstimate": [
@@ -1142,7 +1154,7 @@
             "@id": "_:all_pre"
           }
         ],
-        "referenceObservation": {
+        "comparator": {
           "@id": "_:all_pre"
         },
         "hasEffectEstimate": [
@@ -1172,6 +1184,10 @@
       },
       {
         "@type": "Finding",
+        "name": "Gain in Senegal Phase 1 vs gain in Nigeria Phase 1",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/differenceInDifferences"
+        },
         "compares": [
           {
             "@id": "_:sn1_post"
@@ -1186,6 +1202,9 @@
             "@id": "_:ng1_pre"
           }
         ],
+        "comparator": {
+          "@id": "_:ng1_pre"
+        },
         "hasEffectEstimate": [
           {
             "@type": "EffectEstimate",
@@ -1201,11 +1220,14 @@
             },
             "sourceLocation": "Table 5"
           }
-        ],
-        "_gap": "A difference between two gains. compares lists four Observations but one referenceObservation cannot say which arm is the reference or that pre is subtracted from post, so the sign of the estimate is not recoverable from the graph."
+        ]
       },
       {
         "@type": "Finding",
+        "name": "Gain in Nigeria Phase II vs gain in Senegal Phase 1",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/differenceInDifferences"
+        },
         "compares": [
           {
             "@id": "_:ng2_post"
@@ -1220,6 +1242,9 @@
             "@id": "_:sn1_pre"
           }
         ],
+        "comparator": {
+          "@id": "_:sn1_pre"
+        },
         "hasEffectEstimate": [
           {
             "@type": "EffectEstimate",
@@ -1235,11 +1260,14 @@
             },
             "sourceLocation": "Table 5"
           }
-        ],
-        "_gap": "A difference between two gains. compares lists four Observations but one referenceObservation cannot say which arm is the reference or that pre is subtracted from post, so the sign of the estimate is not recoverable from the graph."
+        ]
       },
       {
         "@type": "Finding",
+        "name": "Gain in Senegal Phase 2 vs gain in Senegal Phase 1",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/differenceInDifferences"
+        },
         "compares": [
           {
             "@id": "_:sn2_post"
@@ -1254,6 +1282,9 @@
             "@id": "_:sn1_pre"
           }
         ],
+        "comparator": {
+          "@id": "_:sn1_pre"
+        },
         "hasEffectEstimate": [
           {
             "@type": "EffectEstimate",
@@ -1269,11 +1300,14 @@
             },
             "sourceLocation": "Table 5"
           }
-        ],
-        "_gap": "A difference between two gains. compares lists four Observations but one referenceObservation cannot say which arm is the reference or that pre is subtracted from post, so the sign of the estimate is not recoverable from the graph."
+        ]
       },
       {
         "@type": "Finding",
+        "name": "Gain in Nigeria Phase II vs gain in Nigeria Phase 1",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/differenceInDifferences"
+        },
         "compares": [
           {
             "@id": "_:ng2_post"
@@ -1288,6 +1322,9 @@
             "@id": "_:ng1_pre"
           }
         ],
+        "comparator": {
+          "@id": "_:ng1_pre"
+        },
         "hasEffectEstimate": [
           {
             "@type": "EffectEstimate",
@@ -1303,11 +1340,14 @@
             },
             "sourceLocation": "Table 5"
           }
-        ],
-        "_gap": "A difference between two gains. compares lists four Observations but one referenceObservation cannot say which arm is the reference or that pre is subtracted from post, so the sign of the estimate is not recoverable from the graph."
+        ]
       },
       {
         "@type": "Finding",
+        "name": "Gain in Senegal Phase 2 vs gain in Nigeria Phase 1",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/differenceInDifferences"
+        },
         "compares": [
           {
             "@id": "_:sn2_post"
@@ -1322,6 +1362,9 @@
             "@id": "_:ng1_pre"
           }
         ],
+        "comparator": {
+          "@id": "_:ng1_pre"
+        },
         "hasEffectEstimate": [
           {
             "@type": "EffectEstimate",
@@ -1337,11 +1380,14 @@
             },
             "sourceLocation": "Table 5"
           }
-        ],
-        "_gap": "A difference between two gains. compares lists four Observations but one referenceObservation cannot say which arm is the reference or that pre is subtracted from post, so the sign of the estimate is not recoverable from the graph."
+        ]
       },
       {
         "@type": "Finding",
+        "name": "Gain in Senegal Phase 2 vs gain in Nigeria Phase II",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/differenceInDifferences"
+        },
         "compares": [
           {
             "@id": "_:sn2_post"
@@ -1356,6 +1402,9 @@
             "@id": "_:ng2_pre"
           }
         ],
+        "comparator": {
+          "@id": "_:ng2_pre"
+        },
         "hasEffectEstimate": [
           {
             "@type": "EffectEstimate",
@@ -1371,11 +1420,11 @@
             },
             "sourceLocation": "Table 5"
           }
-        ],
-        "_gap": "A difference between two gains. compares lists four Observations but one referenceObservation cannot say which arm is the reference or that pre is subtracted from post, so the sign of the estimate is not recoverable from the graph."
+        ]
       },
       {
         "@type": "Finding",
+        "name": "Difference in gain between the four rounds",
         "compares": [
           {
             "@id": "_:ng1_post"
@@ -1413,10 +1462,11 @@
             "_gap": "Partial eta-squared for the round effect, F(3,18) = 15.63, p < 0.001. Metric not in the scheme; F and p have no home."
           }
         ],
-        "_gap": "Omnibus ANOVA across four arms. The n-ary compares fits this."
+        "sourceLocation": "Table 4"
       },
       {
         "@type": "Finding",
+        "name": "Contrast: country (Senegal - Nigeria)",
         "compares": [
           {
             "@id": "_:ng1_post"
@@ -1459,10 +1509,11 @@
             "sourceLocation": "Section 4.3.1"
           }
         ],
-        "_gap": "Orthogonal contrast: country (Senegal - Nigeria). Identical in the graph to the omnibus Finding and the other two contrasts: Finding has no name or description and compares carries no weights or roles. This note is the only thing telling them apart."
+        "_gap": "A contrast between groups of arms. No comparison type covers it, so the name is the only thing that says which arms are set against which."
       },
       {
         "@type": "Finding",
+        "name": "Contrast: phase (Phase 2 - Phase 1)",
         "compares": [
           {
             "@id": "_:ng1_post"
@@ -1505,10 +1556,11 @@
             "sourceLocation": "Section 4.3.1"
           }
         ],
-        "_gap": "Orthogonal contrast: phase (Phase 2 - Phase 1). Identical in the graph to the omnibus Finding and the other two contrasts: Finding has no name or description and compares carries no weights or roles. This note is the only thing telling them apart."
+        "_gap": "A contrast between groups of arms. No comparison type covers it, so the name is the only thing that says which arms are set against which."
       },
       {
         "@type": "Finding",
+        "name": "Contrast: country x phase interaction",
         "compares": [
           {
             "@id": "_:ng1_post"
@@ -1551,7 +1603,7 @@
             "sourceLocation": "Section 4.3.1"
           }
         ],
-        "_gap": "Orthogonal contrast: country x phase interaction. Identical in the graph to the omnibus Finding and the other two contrasts: Finding has no name or description and compares carries no weights or roles. This note is the only thing telling them apart."
+        "_gap": "A contrast between groups of arms. No comparison type covers it, so the name is the only thing that says which arms are set against which."
       },
       {
         "@type": "Finding",
@@ -1563,7 +1615,12 @@
             "@id": "_:sn_heard_men"
           }
         ],
-        "_gap": "The paper reports that gender significantly influenced whether a farmer was heard. The sparse Observations say what was compared, but the result itself (a significant dependency test, direction not stated) still has nowhere to go: no test result, and no description on Finding."
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/betweenGroups"
+        },
+        "description": "Whether a farmer reported being listened to by advisers differed significantly by gender. The direction is not reported.",
+        "supportingText": "a dependency test found that gender significantly influenced whether a farmer was heard",
+        "sourceLocation": "Section 4.6"
       },
       {
         "@type": "Finding",
@@ -1575,7 +1632,11 @@
             "@id": "_:ng_prio_men"
           }
         ],
-        "_gap": "A qualitative comparison with no effect estimate. This fits the model well."
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/betweenGroups"
+        },
+        "description": "Female farmers prioritised financial literacy and low-input pest management; male farmers prioritised advanced agro-technologies and ICT tools.",
+        "sourceLocation": "Section 4.2"
       }
     ]
   },
