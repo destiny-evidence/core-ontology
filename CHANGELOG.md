@@ -4,6 +4,19 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: test results
+
+See `docs/test-results.md`. Adds only; nothing existing changes meaning.
+
+- Added `TestResult`, `hasTestResult`, `testType`, `testStatistic`,
+  `degreesOfFreedom`, `denominatorDegreesOfFreedom`, `pValue`,
+  `pValueComparator`, `referenceValue` and `multiplicityAdjustment`.
+- Added the `PValueComparator` enumeration (`equalTo`, `lessThan`,
+  `greaterThan`) and a `StatisticalTestScheme` of 14 tests, each matched to a
+  STATO or OBI term.
+- Widened `name`, `supportingText`, `codedBy` and `sourceLocation` to
+  `TestResult`.
+
 ## Proposed: describing a Finding
 
 See `docs/finding-description-and-type.md`. Adds only.

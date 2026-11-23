@@ -141,8 +141,8 @@ with a `_gap` note):
    Addressed for a difference in differences by the same proposal. Contrasts
    between groups of arms, and designs with more than two periods, remain
    open.
-9. **No test statistics.** t, F, degrees of freedom and p-value have no
-   property. Proposed: a `TestResult` class on Finding or EffectEstimate.
+9. **No test statistics.** Addressed by the `TestResult` proposal: see
+   [docs/test-results.md](test-results.md).
 10. **Observation has no generic value or unit.** A percentage reported
     without a denominator fits neither `mean` nor `events`/`n`.
 11. **No unit of analysis.** `n` may count people, clusters or something else.
@@ -154,11 +154,9 @@ with a `_gap` note):
 15. **System-level results** (a policy adopted) are not measurements on a
     group of units.
 
-16. **One-sample comparisons.** A test of one Observation against a fixed
-    value (a prevalence against a benchmark, a mean change against zero) is a
-    comparison with a single Observation. To be handled as an explicit
-    exception when `TestResult` is designed, which needs somewhere to hold the
-    reference value.
+16. **One-sample comparisons.** Addressed by the `TestResult` proposal: a
+    Finding may compare a single Observation when its TestResult states the
+    `referenceValue` it was tested against.
 17. **The name `Finding`.** It invites recording one for every result.
     `Comparison` would be clearer, but `Finding` is a released term, so a
     rename means deprecating it along with `hasFinding`. Kept for now.

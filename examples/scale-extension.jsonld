@@ -756,7 +756,28 @@
               }
             ],
             "sourceLocation": "Table 3",
-            "_gap": "Paired t(6) and p < 0.001 have no home: core has no test statistic, degrees of freedom or p-value. Nothing marks the comparison as paired."
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
+                },
+                "testStatistic": 37.12,
+                "degreesOfFreedom": 6,
+                "pValue": 0.001,
+                "pValueComparator": {
+                  "@id": "https://vocab.evidence-repository.org/lessThan"
+                }
+              },
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/wilcoxonSignedRankTest"
+                },
+                "testStatistic": 0,
+                "pValue": 0.016
+              }
+            ]
           },
           {
             "@type": "EffectEstimate",
@@ -809,7 +830,28 @@
               }
             ],
             "sourceLocation": "Table 3",
-            "_gap": "Paired t(6) and p < 0.001 have no home: core has no test statistic, degrees of freedom or p-value. Nothing marks the comparison as paired."
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
+                },
+                "testStatistic": 54.8,
+                "degreesOfFreedom": 6,
+                "pValue": 0.001,
+                "pValueComparator": {
+                  "@id": "https://vocab.evidence-repository.org/lessThan"
+                }
+              },
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/wilcoxonSignedRankTest"
+                },
+                "testStatistic": 0,
+                "pValue": 0.016
+              }
+            ]
           },
           {
             "@type": "EffectEstimate",
@@ -862,7 +904,28 @@
               }
             ],
             "sourceLocation": "Table 3",
-            "_gap": "Paired t(6) and p < 0.001 have no home: core has no test statistic, degrees of freedom or p-value. Nothing marks the comparison as paired."
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
+                },
+                "testStatistic": 30.61,
+                "degreesOfFreedom": 6,
+                "pValue": 0.001,
+                "pValueComparator": {
+                  "@id": "https://vocab.evidence-repository.org/lessThan"
+                }
+              },
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/wilcoxonSignedRankTest"
+                },
+                "testStatistic": 0,
+                "pValue": 0.016
+              }
+            ]
           },
           {
             "@type": "EffectEstimate",
@@ -915,7 +978,28 @@
               }
             ],
             "sourceLocation": "Table 3",
-            "_gap": "Paired t(6) and p < 0.001 have no home: core has no test statistic, degrees of freedom or p-value. Nothing marks the comparison as paired."
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
+                },
+                "testStatistic": 22.55,
+                "degreesOfFreedom": 6,
+                "pValue": 0.001,
+                "pValueComparator": {
+                  "@id": "https://vocab.evidence-repository.org/lessThan"
+                }
+              },
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/wilcoxonSignedRankTest"
+                },
+                "testStatistic": 0,
+                "pValue": 0.016
+              }
+            ]
           },
           {
             "@type": "EffectEstimate",
@@ -1207,7 +1291,21 @@
                 "@id": "_:all_pre"
               }
             ],
-            "sourceLocation": "Table 3"
+            "sourceLocation": "Table 3",
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
+                },
+                "testStatistic": 44.78,
+                "degreesOfFreedom": 27,
+                "pValue": 0.001,
+                "pValueComparator": {
+                  "@id": "https://vocab.evidence-repository.org/lessThan"
+                }
+              }
+            ]
           }
         ]
       },
@@ -1241,7 +1339,26 @@
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
-            "sourceLocation": "Table 5"
+            "sourceLocation": "Table 5",
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
+                },
+                "testStatistic": 8.04,
+                "degreesOfFreedom": 6,
+                "pValue": 0.0012,
+                "multiplicityAdjustment": "Holm"
+              },
+              {
+                "@type": "TestResult",
+                "name": "Tukey HSD",
+                "degreesOfFreedom": 18,
+                "pValue": 0.0002,
+                "multiplicityAdjustment": "Tukey HSD"
+              }
+            ]
           }
         ]
       },
@@ -1275,7 +1392,26 @@
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
-            "sourceLocation": "Table 5"
+            "sourceLocation": "Table 5",
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
+                },
+                "testStatistic": -7.44,
+                "degreesOfFreedom": 6,
+                "pValue": 0.0015,
+                "multiplicityAdjustment": "Holm"
+              },
+              {
+                "@type": "TestResult",
+                "name": "Tukey HSD",
+                "degreesOfFreedom": 18,
+                "pValue": 0.0001,
+                "multiplicityAdjustment": "Tukey HSD"
+              }
+            ]
           }
         ]
       },
@@ -1309,7 +1445,26 @@
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
-            "sourceLocation": "Table 5"
+            "sourceLocation": "Table 5",
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
+                },
+                "testStatistic": -5.6,
+                "degreesOfFreedom": 6,
+                "pValue": 0.0055,
+                "multiplicityAdjustment": "Holm"
+              },
+              {
+                "@type": "TestResult",
+                "name": "Tukey HSD",
+                "degreesOfFreedom": 18,
+                "pValue": 0.0001,
+                "multiplicityAdjustment": "Tukey HSD"
+              }
+            ]
           }
         ]
       },
@@ -1343,7 +1498,26 @@
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
-            "sourceLocation": "Table 5"
+            "sourceLocation": "Table 5",
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
+                },
+                "testStatistic": -0.26,
+                "degreesOfFreedom": 6,
+                "pValue": 1.0,
+                "multiplicityAdjustment": "Holm"
+              },
+              {
+                "@type": "TestResult",
+                "name": "Tukey HSD",
+                "degreesOfFreedom": 18,
+                "pValue": 0.989,
+                "multiplicityAdjustment": "Tukey HSD"
+              }
+            ]
           }
         ]
       },
@@ -1377,7 +1551,26 @@
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
-            "sourceLocation": "Table 5"
+            "sourceLocation": "Table 5",
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
+                },
+                "testStatistic": -0.37,
+                "degreesOfFreedom": 6,
+                "pValue": 1.0,
+                "multiplicityAdjustment": "Holm"
+              },
+              {
+                "@type": "TestResult",
+                "name": "Tukey HSD",
+                "degreesOfFreedom": 18,
+                "pValue": 0.975,
+                "multiplicityAdjustment": "Tukey HSD"
+              }
+            ]
           }
         ]
       },
@@ -1411,7 +1604,26 @@
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
-            "sourceLocation": "Table 5"
+            "sourceLocation": "Table 5",
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
+                },
+                "testStatistic": -0.09,
+                "degreesOfFreedom": 6,
+                "pValue": 1.0,
+                "multiplicityAdjustment": "Holm"
+              },
+              {
+                "@type": "TestResult",
+                "name": "Tukey HSD",
+                "degreesOfFreedom": 18,
+                "pValue": 1.0,
+                "multiplicityAdjustment": "Tukey HSD"
+              }
+            ]
           }
         ]
       },
@@ -1432,6 +1644,21 @@
             "@id": "_:gain_sn2"
           }
         ],
+        "hasTestResult": [
+          {
+            "@type": "TestResult",
+            "testType": {
+              "@id": "https://vocab.evidence-repository.org/anova"
+            },
+            "testStatistic": 15.63,
+            "degreesOfFreedom": 3,
+            "denominatorDegreesOfFreedom": 18,
+            "pValue": 0.001,
+            "pValueComparator": {
+              "@id": "https://vocab.evidence-repository.org/lessThan"
+            }
+          }
+        ],
         "hasEffectEstimate": [
           {
             "@type": "EffectEstimate",
@@ -1440,7 +1667,7 @@
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Table 4",
-            "_gap": "Partial eta-squared for the round effect, F(3,18) = 15.63, p < 0.001. Metric not in the scheme; F and p have no home."
+            "_gap": "Partial eta-squared for the round effect. The metric is not in EffectSizeMetricScheme, so the number is unlabelled."
           }
         ],
         "sourceLocation": "Table 4"
@@ -1475,7 +1702,19 @@
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
-            "sourceLocation": "Section 4.3.1"
+            "sourceLocation": "Section 4.3.1",
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/anova"
+                },
+                "testStatistic": 13.7,
+                "degreesOfFreedom": 1,
+                "denominatorDegreesOfFreedom": 18,
+                "pValue": 0.0016
+              }
+            ]
           }
         ],
         "_gap": "A contrast between groups of arms. No comparison type covers it, so the name is the only thing that says which arms are set against which."
@@ -1510,7 +1749,22 @@
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
-            "sourceLocation": "Section 4.3.1"
+            "sourceLocation": "Section 4.3.1",
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/anova"
+                },
+                "testStatistic": 18.4,
+                "degreesOfFreedom": 1,
+                "denominatorDegreesOfFreedom": 18,
+                "pValue": 0.001,
+                "pValueComparator": {
+                  "@id": "https://vocab.evidence-repository.org/lessThan"
+                }
+              }
+            ]
           }
         ],
         "_gap": "A contrast between groups of arms. No comparison type covers it, so the name is the only thing that says which arms are set against which."
@@ -1545,7 +1799,19 @@
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
-            "sourceLocation": "Section 4.3.1"
+            "sourceLocation": "Section 4.3.1",
+            "hasTestResult": [
+              {
+                "@type": "TestResult",
+                "testType": {
+                  "@id": "https://vocab.evidence-repository.org/anova"
+                },
+                "testStatistic": 14.79,
+                "degreesOfFreedom": 1,
+                "denominatorDegreesOfFreedom": 18,
+                "pValue": 0.0012
+              }
+            ]
           }
         ],
         "_gap": "A contrast between groups of arms. No comparison type covers it, so the name is the only thing that says which arms are set against which."
@@ -1565,7 +1831,14 @@
         },
         "description": "Whether a farmer reported being listened to by advisers differed significantly by gender. The direction is not reported.",
         "supportingText": "a dependency test found that gender significantly influenced whether a farmer was heard",
-        "sourceLocation": "Section 4.6"
+        "sourceLocation": "Section 4.6",
+        "hasTestResult": [
+          {
+            "@type": "TestResult",
+            "name": "Dependency test"
+          }
+        ],
+        "_gap": "The paper names no test and gives no statistic or p-value, so the TestResult holds only a name: numbers are never inferred from prose."
       },
       {
         "@type": "Finding",
