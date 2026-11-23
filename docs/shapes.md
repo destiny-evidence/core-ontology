@@ -31,7 +31,7 @@ The base rule applies to every Finding: it compares at least two things.
 
 Prevalence, a descriptive statistic, a qualitative observation.
 
-- One Arm, one Observation with its Context and Outcome.
+- One Arm, one Observation with its Context and the Variable it measures.
 - **No Finding.** A Finding is a comparison.
 
 ## 2. Between groups
@@ -39,7 +39,7 @@ Prevalence, a descriptive statistic, a qualitative observation.
 Treatment against control; exposed against unexposed; any groups compared at
 the same time.
 
-- One Arm per group, each with an Observation on the same Outcome.
+- One Arm per group, each with an Observation of the same Variable.
 - The Finding compares Observations from at least two Arms.
 - `comparator` names the Observation of the group compared against. Omit it when
   no group is the comparator, as in a test across several arms.
@@ -83,7 +83,7 @@ does report them throws those results away.
 Correlation, or a regression of one measure on another, within one group.
 
 - One Arm, with an Observation for each measure.
-- The Finding compares Observations on at least two Outcomes.
+- The Finding compares Observations of at least two Variables.
 - No comparator.
 
 Not yet settled: how to say which measure is the exposure.
@@ -94,7 +94,7 @@ A paper gives a comparison ("significantly higher in women") and none of the
 underlying numbers.
 
 - Write the shape for its type as usual.
-- The Observations carry their Arm, Outcome and Context, and **no
+- The Observations carry their Arm, Variable and Context, and **no
   statistics**.
 - The result goes in the Finding's `description`, with the source sentence in
   `supportingText`. Numbers are never inferred from prose.
