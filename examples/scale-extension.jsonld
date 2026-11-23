@@ -554,6 +554,46 @@
         ]
       },
       {
+        "@id": "_:arm_sn_women",
+        "@type": "Arm",
+        "name": "Senegal diagnostic sample: women farmers",
+        "_gap": "A subgroup of the Senegal diagnostic sample. Core cannot say so: Arms cannot be composed.",
+        "hasObservation": [
+          {
+            "@id": "_:sn_heard_women",
+            "@type": "Observation",
+            "hasOutcome": {
+              "@id": "_:o_heard"
+            },
+            "hasContext": {
+              "@id": "_:c_diag"
+            },
+            "sourceLocation": "Section 4.6",
+            "_comment": "Sparse Observation: the paper says this group was measured but reports no figures for it. It records what was compared so the Finding has something to refer to."
+          }
+        ]
+      },
+      {
+        "@id": "_:arm_sn_men",
+        "@type": "Arm",
+        "name": "Senegal diagnostic sample: men farmers",
+        "_gap": "A subgroup of the Senegal diagnostic sample. Core cannot say so: Arms cannot be composed.",
+        "hasObservation": [
+          {
+            "@id": "_:sn_heard_men",
+            "@type": "Observation",
+            "hasOutcome": {
+              "@id": "_:o_heard"
+            },
+            "hasContext": {
+              "@id": "_:c_diag"
+            },
+            "sourceLocation": "Section 4.6",
+            "_comment": "Sparse Observation: the paper says this group was measured but reports no figures for it. It records what was compared so the Finding has something to refer to."
+          }
+        ]
+      },
+      {
         "@id": "_:arm_ng_diag",
         "@type": "Arm",
         "name": "Nigeria diagnostic sample",
@@ -1511,10 +1551,13 @@
         "@type": "Finding",
         "compares": [
           {
-            "@id": "_:sn_heard"
+            "@id": "_:sn_heard_women"
+          },
+          {
+            "@id": "_:sn_heard_men"
           }
         ],
-        "_gap": "The paper reports that gender significantly influenced whether a farmer was heard, with no figures by gender. A Finding needs two or more Observations to compare; the paper gives none, so this Finding is invalid as written and the result itself has nowhere to be stated."
+        "_gap": "The paper reports that gender significantly influenced whether a farmer was heard. The sparse Observations say what was compared, but the result itself (a significant dependency test, direction not stated) still has nowhere to go: no test result, and no description on Finding."
       },
       {
         "@type": "Finding",
@@ -1582,6 +1625,11 @@
       "@type": "Outcome",
       "name": "Other reported results",
       "_gap": "Catch-all. hasOutcome is the only way to say what an Observation measured, so one-off results each need an Outcome node."
+    },
+    {
+      "@id": "_:o_heard",
+      "@type": "Outcome",
+      "name": "Farmer reports being listened to by advisers"
     },
     {
       "@id": "_:c_pre",

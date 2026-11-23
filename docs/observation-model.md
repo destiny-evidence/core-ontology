@@ -106,9 +106,13 @@ From the hackathon model itself:
 Found by mapping real records (`examples/scale-extension.jsonld` marks each
 with a `_gap` note):
 
-6. **A Finding cannot exist without its Observations.** Papers often report
-   only the comparison (a test result, an odds ratio). Whether to allow that
-   is a question for the shapes.
+6. **Findings reported without group-level data.** Papers often give only
+   the comparison (a test result, an odds ratio). Handled with *sparse
+   Observations*: an Observation that says which Arm and Outcome were
+   measured, in which Context, and carries no statistics. Every statistic is
+   already optional, so this needs no new terms. Still to decide: how a reader
+   tells "not reported by the paper" from "not extracted". Proposed: allow
+   `status` (`notReported`) on an Observation.
 7. **Findings over the same Observations are indistinguishable.** Finding and
    EffectEstimate have no `name` or `description`, and `compares` carries no
    roles. An omnibus test and its contrasts look identical.
@@ -127,7 +131,7 @@ with a `_gap` note):
 15. **System-level results** (a policy adopted) are not measurements on a
     group of units.
 
-Questions 6 to 8 are structural and should be settled before release.
+Questions 7 and 8 are structural and should be settled before release.
 
 ## Examples
 

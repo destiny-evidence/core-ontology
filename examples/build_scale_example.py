@@ -107,8 +107,16 @@ arms.append({"@id": "_:arm_sn_diag", "@type": "Arm", "name": "Senegal diagnostic
         obs("_:sn_fin_access", "Extension agents with access to financial resources for adaptation", "_:o_other", "_:c_diag", "Section 4.2", description="16.67%"),
         obs("_:sn_women_agents", "Women among surveyed extension agents", "_:o_other", "_:c_diag", "Section 4.2", description="8.33%"),
         obs("_:sn_heard", "Farmers reporting that advisers listen to them", "_:o_other", "_:c_diag", "Section 4.6", description="70%")]})
-findings.append({"@type": "Finding", "compares": [ref("_:sn_heard")],
-    "_gap": "The paper reports that gender significantly influenced whether a farmer was heard, with no figures by gender. A Finding needs two or more Observations to compare; the paper gives none, so this Finding is invalid as written and the result itself has nowhere to be stated."})
+outcomes.append({"@id": "_:o_heard", "@type": "Outcome", "name": "Farmer reports being listened to by advisers"})
+SPARSE = ("Sparse Observation: the paper says this group was measured but reports no figures for it. "
+          "It records what was compared so the Finding has something to refer to.")
+for sex in ("women", "men"):
+    arms.append({"@id": f"_:arm_sn_{sex}", "@type": "Arm", "name": f"Senegal diagnostic sample: {sex} farmers",
+        "_gap": "A subgroup of the Senegal diagnostic sample. Core cannot say so: Arms cannot be composed.",
+        "hasObservation": [{"@id": f"_:sn_heard_{sex}", "@type": "Observation", "hasOutcome": ref("_:o_heard"),
+                            "hasContext": ref("_:c_diag"), "sourceLocation": "Section 4.6", "_comment": SPARSE}]})
+findings.append({"@type": "Finding", "compares": [ref("_:sn_heard_women"), ref("_:sn_heard_men")],
+    "_gap": "The paper reports that gender significantly influenced whether a farmer was heard. The sparse Observations say what was compared, but the result itself (a significant dependency test, direction not stated) still has nowhere to go: no test result, and no description on Finding."})
 arms.append({"@id": "_:arm_ng_diag", "@type": "Arm", "name": "Nigeria diagnostic sample", "description": "Enugu and Ebonyi needs assessment and validation workshops.",
     "hasObservation": [
         obs("_:ng_fin_barrier", "Farmers citing poor awareness of climate finance as primary barrier", "_:o_other", "_:c_diag", "Section 4.2", description="65.1%"),
