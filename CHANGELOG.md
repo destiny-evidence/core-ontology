@@ -4,6 +4,15 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: describing a Finding
+
+See `docs/finding-description-and-type.md`. Adds only.
+
+- Widened `name`, `description`, `supportingText`, `codedBy` and
+  `sourceLocation` to `Finding`.
+- Added `comparisonType` and a `ComparisonTypeScheme` of four concepts:
+  `betweenGroups`, `changeOverTime`, `differenceInDifferences`, `association`.
+
 ## Proposed: populations and dropout
 
 See `docs/population-and-dropout.md`. Adds only.

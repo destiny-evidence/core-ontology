@@ -132,3 +132,20 @@ def test_context_can_describe_a_study_an_arm_or_an_observation(ontology: Graph) 
 def test_a_count_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Graph) -> None:
     """Dropout is the difference between an Arm's count and an Observation's."""
     assert domain_classes(ontology, EVREPO("n")) == {EVREPO("Investigation"), EVREPO("Arm"), EVREPO("Observation")}
+
+
+# --- Describing a Finding: what it says, and what kind of comparison it is ---
+
+
+def test_a_finding_can_be_named_described_and_evidenced(ontology: Graph) -> None:
+    """description is the coder's wording; supportingText is the verbatim source."""
+    for prop in ("name", "description", "supportingText", "codedBy", "sourceLocation"):
+        assert EVREPO("Finding") in domain_classes(ontology, EVREPO(prop)), prop
+
+
+def test_comparison_type_is_a_coded_field_on_a_finding(ontology: Graph) -> None:
+    assert domain_classes(ontology, EVREPO("comparisonType")) == {EVREPO("Finding")}
+    types = set(ontology.subjects(SKOS.inScheme, EVREPO("ComparisonTypeScheme")))
+    assert EVREPO("differenceInDifferences") in types
+    for concept in types:
+        assert (concept, SKOS.definition, None) in ontology, concept

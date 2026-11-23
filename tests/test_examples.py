@@ -87,3 +87,18 @@ def test_a_version_2_finding_states_no_context(example: Graph) -> None:
     compares, has_context = URIRef(NS + "compares"), URIRef(NS + "hasContext")
     for finding in set(example.subjects(compares, None)):
         assert (finding, has_context, None) not in example, finding
+
+
+def test_difference_in_differences_uses_the_standard_encoding(example: Graph) -> None:
+    """One way to write a difference in differences: the Finding compares the
+    four Observations of two Arms at two times, and names the reference Arm's
+    reference-time Observation. The sign is then
+    (other arm: other time - reference time) - (reference arm: same)."""
+    ev = lambda name: URIRef(NS + name)  # noqa: E731
+    for finding in example.subjects(ev("comparisonType"), ev("differenceInDifferences")):
+        compared = set(example.objects(finding, ev("compares")))
+        arms = {arm for obs in compared for arm in example.subjects(ev("hasObservation"), obs)}
+        contexts = {ctx for obs in compared for ctx in example.objects(obs, ev("hasContext"))}
+        references = set(example.objects(finding, ev("referenceObservation")))
+        assert (len(compared), len(arms), len(contexts)) == (4, 2, 2), finding
+        assert len(references) == 1 and references <= compared, finding
