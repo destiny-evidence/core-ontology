@@ -1,0 +1,35 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
+  "_comment": "The between-groups shape: two Arms, one Observation each on the same Outcome at the same time, and a Finding that names the control Observation as its comparator. Figures are from a two-arm trial of a music therapy reading programme; the same result is written in the version 1 shape in v1-two-arm-trial.jsonld.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "hasArm": [
+      { "@type": "Arm", "name": "Music therapy",
+        "hasIntervention": { "@type": "Intervention", "name": "Music therapy sessions" },
+        "hasObservation": {
+          "@id": "_:music_post", "@type": "Observation",
+          "measures": { "@id": "_:isf", "@type": "Outcome", "name": "DIBELS Initial Sounds Fluency" },
+          "hasContext": { "@id": "_:post", "@type": "Context", "timePoint": "post-test" },
+          "n": 22, "mean": 14.27, "sd": 8.469 } },
+      { "@type": "Arm", "name": "Control", "description": "Business as usual",
+        "hasObservation": {
+          "@id": "_:control_post", "@type": "Observation",
+          "measures": { "@id": "_:isf" }, "hasContext": { "@id": "_:post" },
+          "n": 20, "mean": 11.9, "sd": 6.415 } }
+    ],
+    "hasFinding": {
+      "@type": "Finding",
+      "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+      "compares": [ { "@id": "_:music_post" }, { "@id": "_:control_post" } ],
+      "comparator": { "@id": "_:control_post" },
+      "hasEffectEstimate": {
+        "@type": "EffectEstimate",
+        "derivedFrom": [ { "@id": "_:music_post" }, { "@id": "_:control_post" } ],
+        "pointEstimate": 2.37, "standardError": 2.306,
+        "confidenceIntervalLower": -2.15, "confidenceIntervalUpper": 6.89,
+        "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" }
+      }
+    }
+  }
+}

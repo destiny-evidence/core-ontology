@@ -65,7 +65,7 @@ for i, (rid, label, desc, att, women, pre, post, gain, lo, hi, norm) in enumerat
         arm["hasObservation"].append(obs("_:sn2_gesi", "Reported better understanding of gender equality and social inclusion", "_:o_other", "_:c_post",
             "Section 4.3", description="97% of participants.", _gap="A bare percentage with no denominator. No core property holds it: mean and events/n both misstate it."))
     arms.append(arm)
-    findings.append({"@type": "Finding", "comparisonType": ref(NS + "changeOverTime"),
+    findings.append({"@id": f"_:gain_{rid}", "@type": "Finding", "name": f"Gain in {label}", "comparisonType": ref(NS + "changeOverTime"),
         "compares": [ref(f"_:{rid}_post"), ref(f"_:{rid}_pre")], "comparator": ref(f"_:{rid}_pre"),
         "hasEffectEstimate": [
             est(gain, lo, hi, loc="Table 3", derived=[f"_:{rid}_post", f"_:{rid}_pre"],
@@ -90,10 +90,10 @@ for a, b, d, lo, hi in [("sn1", "ng1", 10.44, 7.26, 13.62), ("ng2", "sn1", -11.0
                         ("ng2", "ng1", -0.61, -6.41, 5.18), ("sn2", "ng1", -0.81, -6.24, 4.61), ("sn2", "ng2", -0.20, -5.40, 5.00)]:
     findings.append({"@type": "Finding", "name": f"Gain in {LABEL[a]} vs gain in {LABEL[b]}",
                      "comparisonType": ref(NS + "differenceInDifferences"),
-                     "compares": [ref(f"_:{a}_post"), ref(f"_:{a}_pre"), ref(f"_:{b}_post"), ref(f"_:{b}_pre")],
-                     "comparator": ref(f"_:{b}_pre"),
+                     "compares": [ref(f"_:gain_{a}"), ref(f"_:gain_{b}")],
+                     "comparator": ref(f"_:gain_{b}"),
                      "hasEffectEstimate": [est(d, lo, hi, loc="Table 5")]})
-all8 = [ref(f"_:{r[0]}_{t}") for r in ROUNDS for t in ("post", "pre")]
+all8 = [ref(f"_:gain_{r[0]}") for r in ROUNDS]
 findings.append({"@type": "Finding", "name": "Difference in gain between the four rounds",
     "compares": all8, "hasEffectEstimate": [est(0.72, metric=None, loc="Table 4",
     gap="Partial eta-squared for the round effect, F(3,18) = 15.63, p < 0.001. Metric not in the scheme; F and p have no home.")],
@@ -127,11 +127,13 @@ findings.append({"@type": "Finding", "compares": [ref("_:sn_heard_women"), ref("
     "sourceLocation": "Section 4.6"})
 arms.append({"@id": "_:arm_ng_diag", "@type": "Arm", "name": "Nigeria diagnostic sample", "description": "Enugu and Ebonyi needs assessment and validation workshops.",
     "hasObservation": [
-        obs("_:ng_fin_barrier", "Farmers citing poor awareness of climate finance as primary barrier", "_:o_other", "_:c_diag", "Section 4.2", description="65.1%"),
-        obs("_:ng_prio_women", "Training priorities of female farmers", "_:o_other", "_:c_diag", "Section 4.2",
-            description="Financial literacy and organic, chemical-free pest and disease management to reduce input costs."),
-        obs("_:ng_prio_men", "Training priorities of male farmers", "_:o_other", "_:c_diag", "Section 4.2",
-            description="Advanced agro-technologies such as push-pull systems, and ICT tools for real-time weather forecasts.")]})
+        obs("_:ng_fin_barrier", "Farmers citing poor awareness of climate finance as primary barrier", "_:o_other", "_:c_diag", "Section 4.2", description="65.1%")]})
+outcomes.append({"@id": "_:o_priorities", "@type": "Outcome", "name": "Training priorities"})
+for sex, text in (("women", "Financial literacy and organic, chemical-free pest and disease management to reduce input costs."),
+                  ("men", "Advanced agro-technologies such as push-pull systems, and ICT tools for real-time weather forecasts.")):
+    arms.append({"@id": f"_:arm_ng_{sex}", "@type": "Arm", "name": f"Nigeria diagnostic sample: {sex} farmers",
+        "_gap": "A subgroup of the Nigeria diagnostic sample. Core cannot say so: Arms cannot be composed.",
+        "hasObservation": [obs(f"_:ng_prio_{sex}", "Training priorities", "_:o_priorities", "_:c_diag", "Section 4.2", description=text)]})
 findings.append({"@type": "Finding", "compares": [ref("_:ng_prio_women"), ref("_:ng_prio_men")],
     "comparisonType": ref(NS + "betweenGroups"),
     "description": "Female farmers prioritised financial literacy and low-input pest management; male farmers prioritised advanced agro-technologies and ICT tools.",

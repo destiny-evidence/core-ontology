@@ -81,16 +81,63 @@ def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
                 assert float(obs_n) <= float(arm_n), (arm, obs)
 
 
-def test_difference_in_differences_uses_the_standard_encoding(example: Graph) -> None:
-    """One way to write a difference in differences: the Finding compares the
-    four Observations of two Arms at two times, and names the comparator Arm's
-    reference-time Observation. The sign is then
-    (other arm: other time - earlier time) - (reference arm: same)."""
-    ev = lambda name: URIRef(NS + name)  # noqa: E731
-    for finding in example.subjects(ev("comparisonType"), ev("differenceInDifferences")):
-        compared = set(example.objects(finding, ev("compares")))
-        arms = {arm for obs in compared for arm in example.subjects(ev("hasObservation"), obs)}
-        contexts = {ctx for obs in compared for ctx in example.objects(obs, ev("hasContext"))}
-        references = set(example.objects(finding, ev("comparator")))
-        assert (len(compared), len(arms), len(contexts)) == (4, 2, 2), finding
-        assert len(references) == 1 and references <= compared, finding
+# --- Shapes: one checked way to write each kind of comparison (docs/shapes.md) ---
+
+EV = lambda name: URIRef(NS + name)  # noqa: E731
+
+
+def _parts(g: Graph, finding) -> dict:
+    compared = set(g.objects(finding, EV("compares")))
+    observations = {c for c in compared if (c, RDF.type, EV("Observation")) in g}
+    return {
+        "compared": compared,
+        "observations": observations,
+        "findings": {c for c in compared if (c, RDF.type, EV("Finding")) in g},
+        "arms": {a for o in observations for a in g.subjects(EV("hasObservation"), o)},
+        "contexts": {c for o in observations for c in g.objects(o, EV("hasContext"))},
+        "outcomes": {c for o in observations for p in ("measures", "concerns") for c in g.objects(o, EV(p))},
+        "comparator_observations": {c for c in g.objects(finding, EV("comparator")) if (c, RDF.type, EV("Finding")) not in g},
+        "comparator_findings": {c for c in g.objects(finding, EV("comparator")) if (c, RDF.type, EV("Finding")) in g},
+    }
+
+
+def _between_groups(g: Graph, f, p: dict) -> None:
+    assert not p["findings"] and len(p["arms"]) >= 2, "compares Observations of different Arms"
+    assert len(p["comparator_observations"]) <= 1
+
+
+def _change_over_time(g: Graph, f, p: dict) -> None:
+    assert not p["findings"] and len(p["arms"]) == 1, "compares Observations of one Arm"
+    assert len(p["contexts"]) >= 2, "at different times"
+    assert len(p["comparator_observations"]) == 1, "names the earlier Observation"
+
+
+def _difference_in_differences(g: Graph, f, p: dict) -> None:
+    if p["findings"]:  # nested: the two changes are reported results in their own right
+        assert len(p["findings"]) == 2 and not p["observations"]
+        for inner in p["findings"]:
+            assert (inner, EV("comparisonType"), EV("changeOverTime")) in g
+        assert len(p["comparator_findings"]) == 1 and p["comparator_findings"] <= p["findings"]
+    else:  # flat: only the estimate is reported
+        assert (len(p["observations"]), len(p["arms"]), len(p["contexts"])) == (4, 2, 2)
+        assert len(p["comparator_observations"]) == 1
+
+
+def _association(g: Graph, f, p: dict) -> None:
+    assert not p["findings"] and len(p["arms"]) == 1, "relates measures on one Arm"
+    assert len(p["outcomes"]) >= 2 and not p["comparator_observations"]
+
+
+SHAPES = {
+    "betweenGroups": _between_groups,
+    "changeOverTime": _change_over_time,
+    "differenceInDifferences": _difference_in_differences,
+    "association": _association,
+}
+
+
+def test_typed_findings_follow_the_shape_for_their_type(example: Graph) -> None:
+    for finding, kind in example.subject_objects(EV("comparisonType")):
+        parts = _parts(example, finding)
+        assert parts["comparator_observations"] <= parts["observations"]
+        SHAPES[str(kind)[len(NS):]](example, finding, parts)
