@@ -90,7 +90,17 @@ def test_has_outcome_is_left_as_version_1_had_it(ontology: Graph) -> None:
 
 def test_an_observation_says_what_it_measures(ontology: Graph) -> None:
     assert domain_classes(ontology, EVREPO("measures")) == {EVREPO("Observation")}
-    assert (EVREPO("measures"), RDFS.range, EVREPO("Outcome")) in ontology
+    assert (EVREPO("measures"), RDFS.range, EVREPO("Variable")) in ontology
+
+
+def test_an_outcome_is_a_variable(ontology: Graph) -> None:
+    """Variable is the neutral class for anything measured. Outcome stays, as
+    a kind of Variable, so version 1 records and domain vocabularies that
+    build on Outcome remain valid."""
+    assert (EVREPO("Outcome"), RDFS.subClassOf, EVREPO("Variable")) in ontology
+    assert (EVREPO("Outcome"), OWL.deprecated, None) not in ontology
+    for prop in ("name", "description"):
+        assert EVREPO("Variable") in domain_classes(ontology, EVREPO(prop))
 
 
 def test_reference_observation_is_one_of_the_compared(ontology: Graph) -> None:

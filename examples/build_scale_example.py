@@ -25,7 +25,7 @@ def est(pe, lo=None, hi=None, metric="meanDifference", loc=None, gap=None, deriv
 
 outcomes = [{"@id": "_:o_knowledge", "@type": "Outcome", "name": "Knowledge assessment score",
              "description": "Percentage of correct responses, averaged over seven co-designed knowledge areas."},
-            {"@id": "_:o_women", "@type": "Outcome", "name": "Women's share of attendances"}]
+            {"@id": "_:o_women", "@type": "Variable", "name": "Women's share of attendances"}]
 AREAS = [("A1", "ICT tools and emerging technologies", 26.2, 83.7), ("A7", "Gender equity, diversity and inclusion", 25.0, 82.2),
          ("A4", "Community mobilization and engagement", 27.4, 82.7), ("A6", "Climate financing", 22.6, 75.7),
          ("A3", "Agroecology and agroforestry", 29.0, 81.7), ("A5", "Research and policy advocacy", 25.1, 76.9),

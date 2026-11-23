@@ -57,9 +57,14 @@ evrepo:Context a owl:Class ;
     rdfs:label "Context"@en ;
     rdfs:comment "The population, setting and time in which evidence was observed. Attached to an Observation; records made before version 2 attach it to a Finding."@en .
 
+evrepo:Variable a owl:Class ;
+    rdfs:label "Variable"@en ;
+    rdfs:comment "Something that was measured or recorded: an outcome, an exposure, a predictor, a characteristic. Says what an Observation is a measurement of. Whether a Variable is the outcome or the predictor is its role in a particular Finding, not a property of the Variable."@en .
+
 evrepo:Outcome a owl:Class ;
+    rdfs:subClassOf evrepo:Variable ;
     rdfs:label "Outcome"@en ;
-    rdfs:comment "Something that was measured: the type of measure and its description. Named for its usual role, but an Observation may equally measure an exposure or a predictor. Attached to an Observation with measures; records made before version 2 attach it to a Finding with hasOutcome."@en .
+    rdfs:comment "A Variable recorded as an outcome. Version 1 records attach it to a Finding with hasOutcome, and domain vocabularies build their outcome coding on it. In version 2 an Observation points to it, or to any other Variable, with measures."@en .
 
 # =============================================================================
 # Condition Hierarchy (version 1)
@@ -79,7 +84,7 @@ evrepo:Condition a owl:Class ;
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Condition evrepo:Outcome evrepo:Arm evrepo:Observation evrepo:Adjustment )
+        owl:unionOf ( evrepo:Condition evrepo:Outcome evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
@@ -87,7 +92,7 @@ evrepo:name a owl:DatatypeProperty ;
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Condition evrepo:Outcome evrepo:Arm evrepo:Observation evrepo:Adjustment )
+        owl:unionOf ( evrepo:Condition evrepo:Outcome evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Free-text description. For a qualitative Observation this carries the observation itself."@en .
@@ -189,7 +194,7 @@ evrepo:hasOutcome a owl:ObjectProperty ;
 evrepo:measures a owl:ObjectProperty ;
     rdfs:label "measures"@en ;
     rdfs:domain evrepo:Observation ;
-    rdfs:range evrepo:Outcome ;
+    rdfs:range evrepo:Variable ;
     rdfs:comment "What this Observation measured. Whether that is an outcome, an exposure or a predictor depends on the Finding it takes part in, not on the Observation."@en .
 
 

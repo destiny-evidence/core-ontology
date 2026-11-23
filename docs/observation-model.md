@@ -15,7 +15,7 @@ erDiagram
     ARM ||--o{ INTERVENTION : "hasIntervention"
     ARM ||--|{ OBSERVATION : "hasObservation"
     OBSERVATION ||--|| CONTEXT : "hasContext"
-    OBSERVATION }o--o| OUTCOME : "measures"
+    OBSERVATION }o--o| VARIABLE : "measures"
     FINDING }o--|{ OBSERVATION : "compares"
     FINDING ||--o{ EFFECT_ESTIMATE : "hasEffectEstimate"
     EFFECT_ESTIMATE ||--o{ ADJUSTMENT : "hasAdjustment"
@@ -82,11 +82,13 @@ that when they move here.
 The notes define the entities and relationships but not everything needed to
 write a record. These were added and need confirming:
 
-- **`Outcome`, and `measures` on Observation.** The hackathon diagram has no
-  Outcome, but an Observation has to say what it measured. `hasOutcome` was
-  not reused: "an Observation has an outcome" reads wrongly, and stretching a
-  version 1 property over a second class left it unclear whether a version 2
-  Finding should carry one.
+- **`Variable`, and `measures` on Observation.** The hackathon diagram has no
+  entity for what an Observation measured. `Variable` is the neutral class:
+  an outcome, an exposure, a predictor. `Outcome` is kept as a kind of
+  Variable, so version 1 records and domain vocabularies built on it remain
+  valid. `hasOutcome` was not reused: "an Observation has an outcome" reads
+  wrongly, and stretching a version 1 property over a second class left it
+  unclear whether a version 2 Finding should carry one.
 - **`Intervention` and `hasIntervention` on Arm.** The worked examples label
   arms by intervention; the diagram has no entity for it.
 - **`referenceObservation`.** "Compares two or more observations" loses the

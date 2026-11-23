@@ -1582,7 +1582,7 @@
     },
     {
       "@id": "_:o_women",
-      "@type": "Outcome",
+      "@type": "Variable",
       "name": "Women's share of attendances"
     },
     {
