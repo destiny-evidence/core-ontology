@@ -23,6 +23,7 @@ released as numbered versions; consumers pin a version.
 | Path | What it is |
 |------|------------|
 | `ontology/evrepo-core.ttl` | The ontology (OWL, Turtle) |
+| `docs/` | The model explained, with open questions |
 | `examples/` | Worked records, checked against the ontology by the tests |
 | `tests/` | Checks run on every change |
 | `CHANGELOG.md` | What changed in each version |
@@ -37,14 +38,17 @@ Not here yet:
 - A version IRI. The ontology declares `owl:versionInfo` only, until it is
   decided where released versions are published.
 
-## The model (version 1)
+## The model
 
-A `LinkedDataEnhancement` contains `Investigation`s. An Investigation reports
-`Finding`s: each is one comparison on one `Outcome`, in a `Context`, between
-the `Condition` it `evaluates` and the one it is `comparedTo`. A Finding
-carries per-arm `ObservedResult`s and one or more `EffectEstimate`s. Coded
-values are wrapped in a `CodingAnnotation` that records supporting text, coder
-and status.
+This branch carries the version 2 pre-release, which adds the
+Observation-centred model alongside version 1. An `Investigation` has `Arm`s;
+each Arm holds `Observation`s, each in a `Context`; a `Finding` compares
+Observations and carries `EffectEstimate`s, which may record `Adjustment`s.
+Coded values are wrapped in a `CodingAnnotation` that records supporting text,
+coder and status.
+
+See [docs/observation-model.md](docs/observation-model.md) for the model, how
+it relates to version 1, and the questions still open. Version 1 is on `main`.
 
 ## Rules for changes
 

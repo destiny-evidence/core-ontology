@@ -45,3 +45,47 @@ def test_deprecated_terms_say_so_in_their_comment(ontology: Graph) -> None:
 def test_version_is_declared(ontology: Graph) -> None:
     assert (URIRef(NS), RDF.type, OWL.Ontology) in ontology
     assert (URIRef(NS), OWL.versionInfo, None) in ontology
+
+
+# --- Version 2: Observation-centred model, added without breaking version 1 ---
+
+EVREPO = lambda name: URIRef(NS + name)  # noqa: E731
+
+
+def domain_classes(graph: Graph, prop: URIRef) -> set[URIRef]:
+    from rdflib.collection import Collection
+
+    classes: set[URIRef] = set()
+    for domain in graph.objects(prop, RDFS.domain):
+        if isinstance(domain, URIRef):
+            classes.add(domain)
+        for union in graph.objects(domain, OWL.unionOf):
+            classes.update(Collection(graph, union))
+    return classes
+
+
+def test_observation_model_classes_exist(ontology: Graph) -> None:
+    for name in ("Arm", "Observation", "Adjustment"):
+        assert (EVREPO(name), RDF.type, OWL.Class) in ontology, name
+
+
+def test_version_1_results_are_still_observations(ontology: Graph) -> None:
+    """ObservedResult is kept as a deprecated kind of Observation, so the
+    statistics properties (now on Observation) still apply to old records."""
+    assert (EVREPO("ObservedResult"), RDFS.subClassOf, EVREPO("Observation")) in ontology
+    assert (EVREPO("ObservedResult"), OWL.deprecated, None) in ontology
+    assert domain_classes(ontology, EVREPO("mean")) == {EVREPO("Observation")}
+
+
+def test_context_and_outcome_attach_to_findings_and_observations(ontology: Graph) -> None:
+    for prop in ("hasContext", "hasOutcome"):
+        assert domain_classes(ontology, EVREPO(prop)) == {EVREPO("Finding"), EVREPO("Observation")}
+
+
+def test_reference_observation_is_one_of_the_compared(ontology: Graph) -> None:
+    assert (EVREPO("referenceObservation"), RDFS.subPropertyOf, EVREPO("compares")) in ontology
+
+
+def test_compared_to_keeps_its_version_1_meaning(ontology: Graph) -> None:
+    assert (EVREPO("comparedTo"), RDFS.range, EVREPO("Condition")) in ontology
+    assert (EVREPO("comparedTo"), OWL.deprecated, None) in ontology

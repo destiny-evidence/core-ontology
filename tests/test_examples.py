@@ -1,0 +1,45 @@
+"""Every example must be expressible with the ontology as it stands."""
+
+import pytest
+from rdflib import RDF, RDFS, Graph, URIRef
+
+from conftest import NS, ROOT
+from test_ontology import core_terms, domain_classes
+
+def with_superclasses(ontology: Graph, classes: set) -> set:
+    """Version 1 records rely on subclassing (an ObservedResult is an Observation)."""
+    return {parent for cls in classes for parent in ontology.transitive_objects(cls, RDFS.subClassOf)}
+
+
+EXAMPLES = sorted((ROOT / "examples").glob("*.jsonld"))
+
+
+@pytest.fixture(params=EXAMPLES, ids=lambda p: p.name)
+def example(request: pytest.FixtureRequest) -> Graph:
+    return Graph().parse(request.param, format="json-ld")
+
+
+def test_example_uses_only_defined_terms(example: Graph, ontology: Graph) -> None:
+    used = {
+        str(term)
+        for triple in example
+        for term in triple[1:]
+        if isinstance(term, URIRef) and str(term).startswith(NS)
+    }
+    assert used - core_terms(ontology) == set()
+
+
+def test_example_respects_property_domains(example: Graph, ontology: Graph) -> None:
+    for subject, prop, _ in example:
+        allowed = domain_classes(ontology, prop)
+        if allowed:
+            types = with_superclasses(ontology, set(example.objects(subject, RDF.type)))
+            assert types & allowed, f"{prop} used on {types or 'an untyped node'}"
+
+
+def test_example_references_resolve(example: Graph) -> None:
+    """Every node pointed at is described somewhere in the record."""
+    from rdflib import BNode
+
+    dangling = {o for _, _, o in example if isinstance(o, BNode) and (o, None, None) not in example}
+    assert dangling == set()

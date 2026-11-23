@@ -4,6 +4,24 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## 2.0.0-alpha.1 (pre-release)
+
+Adds the Observation-centred model. See `docs/observation-model.md`.
+
+- Added `Arm`, `Observation`, `Adjustment`, `hasArm`, `hasObservation`,
+  `hasIntervention`, `compares`, `referenceObservation`, `hasAdjustment`,
+  `informedBy` and `timePoint`.
+- Deprecated `ObservedResult`, `Condition`, `ControlCondition`,
+  `TemporalCondition`, `evaluates`, `comparedTo`, `hasArmData`, `forCondition`,
+  `preMean` and `preSd`. None are removed.
+- Widened `hasContext` and `hasOutcome` to Finding or Observation, and `name`
+  and `description` to Arm, Observation and Adjustment.
+- Moved the summary statistics from `ObservedResult` to `Observation`.
+  `ObservedResult` is now a subclass of `Observation`, so they still apply.
+
+Numbered as a major version because `Finding` and `Context` are described more
+broadly than before, although version 1 records remain valid.
+
 ## 1.0.0
 
 The core vocabulary as it stood in

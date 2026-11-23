@@ -1,0 +1,29 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
+  "_comment": "A record in the version 1 shape, core terms only: one Finding per outcome, with its own Context, Outcome and per-condition ObservedResults. Kept to show that version 1 records remain valid under version 2. Figures are from a two-arm trial of a music therapy reading programme.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "hasFinding": {
+      "@type": "Finding",
+      "evaluates": { "@id": "_:intervention", "@type": "Intervention", "name": "Music therapy sessions" },
+      "comparedTo": { "@id": "_:control", "@type": "ControlCondition", "description": "With business as usual" },
+      "hasContext": { "@type": "Context" },
+      "hasOutcome": { "@type": "Outcome", "name": "DIBELS Initial Sounds Fluency" },
+      "hasArmData": [
+        { "@id": "_:obs_intervention", "@type": "ObservedResult", "forCondition": { "@id": "_:intervention" }, "n": 22, "mean": 14.27, "sd": 8.469 },
+        { "@id": "_:obs_control", "@type": "ObservedResult", "forCondition": { "@id": "_:control" }, "n": 20, "mean": 11.9, "sd": 6.415 }
+      ],
+      "hasEffectEstimate": {
+        "@type": "EffectEstimate",
+        "derivedFrom": [ { "@id": "_:obs_intervention" }, { "@id": "_:obs_control" } ],
+        "pointEstimate": 2.37,
+        "standardError": 2.306,
+        "confidenceIntervalLower": -2.15,
+        "confidenceIntervalUpper": 6.89,
+        "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" },
+        "baselineAdjusted": false
+      }
+    }
+  }
+}
