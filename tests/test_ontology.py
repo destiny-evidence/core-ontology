@@ -100,7 +100,10 @@ def test_an_outcome_is_a_variable(ontology: Graph) -> None:
     assert (EVREPO("Outcome"), RDFS.subClassOf, EVREPO("Variable")) in ontology
     assert (EVREPO("Outcome"), OWL.deprecated, None) not in ontology
     for prop in ("name", "description"):
-        assert EVREPO("Variable") in domain_classes(ontology, EVREPO(prop))
+        domain = domain_classes(ontology, EVREPO(prop))
+        assert EVREPO("Variable") in domain
+        # Listing Outcome as well would be redundant: every Outcome is a Variable.
+        assert EVREPO("Outcome") not in domain
 
 
 def test_reference_observation_is_one_of_the_compared(ontology: Graph) -> None:

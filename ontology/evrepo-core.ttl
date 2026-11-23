@@ -84,7 +84,7 @@ evrepo:Condition a owl:Class ;
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Condition evrepo:Outcome evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment )
+        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
@@ -92,7 +92,7 @@ evrepo:name a owl:DatatypeProperty ;
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Condition evrepo:Outcome evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment )
+        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Free-text description. For a qualitative Observation this carries the observation itself."@en .
