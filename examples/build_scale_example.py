@@ -10,7 +10,7 @@ ref = lambda i: {"@id": i}
 SCHEME = NS
 
 def obs(i, name, outcome, ctx, loc, **kw):
-    return {"@id": i, "@type": "Observation", "name": name, "hasOutcome": ref(outcome),
+    return {"@id": i, "@type": "Observation", "name": name, "measures": ref(outcome),
             "hasContext": ref(ctx), **kw, "sourceLocation": loc}
 
 def est(pe, lo=None, hi=None, metric="meanDifference", loc=None, gap=None, derived=None):
@@ -32,7 +32,7 @@ AREAS = [("A1", "ICT tools and emerging technologies", 26.2, 83.7), ("A7", "Gend
          ("A2", "Smart agriculture and value addition", 30.4, 79.5)]
 outcomes += [{"@id": f"_:o_{c}", "@type": "Outcome", "name": f"Knowledge: {n}"} for c, n, _, _ in AREAS]
 outcomes += [{"@id": "_:o_other", "@type": "Outcome", "name": "Other reported results",
-              "_gap": "Catch-all. hasOutcome is the only way to say what an Observation measured, so one-off results each need an Outcome node."}]
+              "_gap": "Catch-all. measures is the only way to say what an Observation measured, so one-off results each need an Outcome node."}]
 
 contexts = [{"@id": "_:c_pre", "@type": "Context", "timePoint": "pre-training"},
             {"@id": "_:c_post", "@type": "Context", "timePoint": "post-training"},
@@ -113,7 +113,7 @@ SPARSE = ("Sparse Observation: the paper says this group was measured but report
 for sex in ("women", "men"):
     arms.append({"@id": f"_:arm_sn_{sex}", "@type": "Arm", "name": f"Senegal diagnostic sample: {sex} farmers",
         "_gap": "A subgroup of the Senegal diagnostic sample. Core cannot say so: Arms cannot be composed.",
-        "hasObservation": [{"@id": f"_:sn_heard_{sex}", "@type": "Observation", "hasOutcome": ref("_:o_heard"),
+        "hasObservation": [{"@id": f"_:sn_heard_{sex}", "@type": "Observation", "measures": ref("_:o_heard"),
                             "hasContext": ref("_:c_diag"), "sourceLocation": "Section 4.6", "_comment": SPARSE}]})
 findings.append({"@type": "Finding", "compares": [ref("_:sn_heard_women"), ref("_:sn_heard_men")],
     "_gap": "The paper reports that gender significantly influenced whether a farmer was heard. The sparse Observations say what was compared, but the result itself (a significant dependency test, direction not stated) still has nowhere to go: no test result, and no description on Finding."})

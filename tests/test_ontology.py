@@ -77,9 +77,20 @@ def test_version_1_results_are_still_observations(ontology: Graph) -> None:
     assert domain_classes(ontology, EVREPO("mean")) == {EVREPO("Observation")}
 
 
-def test_context_and_outcome_attach_to_findings_and_observations(ontology: Graph) -> None:
-    for prop in ("hasContext", "hasOutcome"):
-        assert domain_classes(ontology, EVREPO(prop)) == {EVREPO("Finding"), EVREPO("Observation")}
+def test_context_attaches_to_findings_and_observations(ontology: Graph) -> None:
+    assert domain_classes(ontology, EVREPO("hasContext")) == {EVREPO("Finding"), EVREPO("Observation")}
+
+
+def test_has_outcome_is_left_as_version_1_had_it(ontology: Graph) -> None:
+    """hasOutcome is not stretched to cover Observations. It keeps its
+    version 1 domain and is deprecated in favour of measures."""
+    assert domain_classes(ontology, EVREPO("hasOutcome")) == {EVREPO("Finding")}
+    assert (EVREPO("hasOutcome"), OWL.deprecated, None) in ontology
+
+
+def test_an_observation_says_what_it_measures(ontology: Graph) -> None:
+    assert domain_classes(ontology, EVREPO("measures")) == {EVREPO("Observation")}
+    assert (EVREPO("measures"), RDFS.range, EVREPO("Outcome")) in ontology
 
 
 def test_reference_observation_is_one_of_the_compared(ontology: Graph) -> None:

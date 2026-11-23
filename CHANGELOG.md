@@ -14,8 +14,10 @@ Adds the Observation-centred model. See `docs/observation-model.md`.
 - Deprecated `ObservedResult`, `Condition`, `ControlCondition`,
   `TemporalCondition`, `evaluates`, `comparedTo`, `hasArmData`, `forCondition`,
   `preMean` and `preSd`. None are removed.
-- Widened `hasContext` and `hasOutcome` to Finding or Observation, and `name`
-  and `description` to Arm, Observation and Adjustment.
+- Widened `hasContext` to Finding or Observation, and `name` and
+  `description` to Arm, Observation and Adjustment.
+- Added `measures` (Observation → Outcome) and deprecated `hasOutcome`, whose
+  domain stays as version 1 had it.
 - Moved the summary statistics from `ObservedResult` to `Observation`.
   `ObservedResult` is now a subclass of `Observation`, so they still apply.
 

@@ -15,7 +15,7 @@ erDiagram
     ARM ||--o{ INTERVENTION : "hasIntervention"
     ARM ||--|{ OBSERVATION : "hasObservation"
     OBSERVATION ||--|| CONTEXT : "hasContext"
-    OBSERVATION }o--o| OUTCOME : "hasOutcome"
+    OBSERVATION }o--o| OUTCOME : "measures"
     FINDING }o--|{ OBSERVATION : "compares"
     FINDING ||--o{ EFFECT_ESTIMATE : "hasEffectEstimate"
     EFFECT_ESTIMATE ||--o{ ADJUSTMENT : "hasAdjustment"
@@ -67,7 +67,8 @@ to keep that true.
 | `Intervention` | Kept, still a subclass of `Condition`. Attached to an Arm with `hasIntervention`. |
 | `evaluates` | Deprecated. Use `compares`. |
 | `comparedTo` | Deprecated, meaning unchanged. Use `referenceObservation`. |
-| `hasContext`, `hasOutcome` | Domain widened from Finding to Finding or Observation. |
+| `hasContext` | Domain widened from Finding to Finding or Observation. |
+| `hasOutcome` | Deprecated, domain unchanged. An Observation says what it measured with `measures`. |
 | `preMean`, `preSd` | Deprecated. A baseline is its own Observation. |
 | `n`, `mean`, `sd` and the other statistics | Domain is now `Observation`. |
 | `derivedFrom` | Range is now `Observation`. |
@@ -81,8 +82,11 @@ that when they move here.
 The notes define the entities and relationships but not everything needed to
 write a record. These were added and need confirming:
 
-- **`Outcome` and `hasOutcome` on Observation.** The hackathon diagram has no
-  Outcome, but an Observation has to say what it measured.
+- **`Outcome`, and `measures` on Observation.** The hackathon diagram has no
+  Outcome, but an Observation has to say what it measured. `hasOutcome` was
+  not reused: "an Observation has an outcome" reads wrongly, and stretching a
+  version 1 property over a second class left it unclear whether a version 2
+  Finding should carry one.
 - **`Intervention` and `hasIntervention` on Arm.** The worked examples label
   arms by intervention; the diagram has no entity for it.
 - **`referenceObservation`.** "Compares two or more observations" loses the

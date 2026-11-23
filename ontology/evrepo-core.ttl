@@ -59,7 +59,7 @@ evrepo:Context a owl:Class ;
 
 evrepo:Outcome a owl:Class ;
     rdfs:label "Outcome"@en ;
-    rdfs:comment "What was measured — the outcome (or exposure) type and description. Attached to an Observation; records made before version 2 attach it to a Finding."@en .
+    rdfs:comment "Something that was measured: the type of measure and its description. Named for its usual role, but an Observation may equally measure an exposure or a predictor. Attached to an Observation with measures; records made before version 2 attach it to a Finding with hasOutcome."@en .
 
 # =============================================================================
 # Condition Hierarchy (version 1)
@@ -180,11 +180,17 @@ evrepo:hasContext a owl:ObjectProperty ;
 
 evrepo:hasOutcome a owl:ObjectProperty ;
     rdfs:label "has outcome"@en ;
-    rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Finding evrepo:Observation )
-    ] ;
+    rdfs:domain evrepo:Finding ;
     rdfs:range evrepo:Outcome ;
-    rdfs:comment "What this Observation measured. May also be stated on a Finding, as records made before version 2 do, to say what the comparison is about."@en .
+    owl:deprecated true ;
+    dcterms:isReplacedBy evrepo:measures ;
+    rdfs:comment "Deprecated in version 2: each Observation says what it measured with measures. The outcome a version 1 Finding is about."@en .
+
+evrepo:measures a owl:ObjectProperty ;
+    rdfs:label "measures"@en ;
+    rdfs:domain evrepo:Observation ;
+    rdfs:range evrepo:Outcome ;
+    rdfs:comment "What this Observation measured. Whether that is an outcome, an exposure or a predictor depends on the Finding it takes part in, not on the Observation."@en .
 
 
 # --- Comparison structure ---
