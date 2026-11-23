@@ -59,7 +59,7 @@ evrepo:Context a owl:Class ;
 
 evrepo:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
-    rdfs:comment "Something that was measured or recorded: an outcome, an exposure, a predictor, a characteristic. Says what an Observation is a measurement of. Whether a Variable is the outcome or the predictor is its role in a particular Finding, not a property of the Variable."@en .
+    rdfs:comment "The specific thing a study measured or recorded: a particular test, scale, count or question, as that study used it. It is not the shared concept. Two studies that use different literacy tests have two Variables; a domain vocabulary links each to the same concept, and that link is where results are joined across studies. Whether a Variable is the outcome or the predictor is its role in a particular Finding, not a property of the Variable."@en .
 
 evrepo:Outcome a owl:Class ;
     rdfs:subClassOf evrepo:Variable ;

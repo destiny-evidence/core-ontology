@@ -84,7 +84,10 @@ write a record. These were added and need confirming:
 
 - **`Variable`, and `measures` on Observation.** The hackathon diagram has no
   entity for what an Observation measured. `Variable` is the neutral class:
-  an outcome, an exposure, a predictor. `Outcome` is kept as a kind of
+  an outcome, an exposure, a predictor. It is the specific measure a study
+  used, not the shared concept: two studies with different literacy tests
+  have two Variables, and a domain vocabulary links each to the same concept.
+  That link is where results are joined across studies. `Outcome` is kept as a kind of
   Variable, so version 1 records and domain vocabularies built on it remain
   valid. `hasOutcome` was not reused: "an Observation has an outcome" reads
   wrongly, and stretching a version 1 property over a second class left it
