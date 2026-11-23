@@ -115,9 +115,10 @@ From the hackathon model itself:
 1. **Pre/post has two allowed shapes** (two Arms, or one Arm observed twice).
    Two encodings of one design will not be comparable.
 2. **Context is one per Observation and includes time**, so population and
-   setting repeat for every time point.
+   setting repeat for every time point. Addressed by the proposal in
+   [docs/population-and-dropout.md](population-and-dropout.md).
 3. **Population appears twice**: in the Arm ("a group of units") and in the
-   Context.
+   Context. Addressed by the same proposal.
 4. **`baselineAdjusted` and `clusteringAdjusted` overlap with `Adjustment`.**
 5. **Adjustment → Context** says where a characteristic comes from, not its
    value.

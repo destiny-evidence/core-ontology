@@ -178,10 +178,10 @@ evrepo:hasFinding a owl:ObjectProperty ;
 evrepo:hasContext a owl:ObjectProperty ;
     rdfs:label "has context"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Finding evrepo:Observation )
+        owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation evrepo:Finding )
     ] ;
     rdfs:range evrepo:Context ;
-    rdfs:comment "The population, setting and time in which this Observation was made. Records made before version 2 state it once on the Finding."@en .
+    rdfs:comment "The population, setting and time that apply. On an Investigation: the whole study population and setting. On an Arm: the units allocated to that Arm. On an Observation: what was specific to that measurement, such as its time point. A Context lower down adds to or replaces what is stated above it, so an Observation's Context need only say what differs. Records made before version 2 state it once on the Finding."@en .
 
 evrepo:hasOutcome a owl:ObjectProperty ;
     rdfs:label "has outcome"@en ;
@@ -391,8 +391,11 @@ evrepo:NumericCodingAnnotation a owl:Class ;
 
 evrepo:n a owl:DatatypeProperty ;
     rdfs:label "sample size"@en ;
-    rdfs:domain evrepo:Observation ;
-    rdfs:range xsd:integer .
+    rdfs:domain [ a owl:Class ;
+        owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
+    ] ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "A count of units. On an Investigation: units enrolled in the study. On an Arm: units allocated to that Arm. On an Observation: units that contributed to that measurement. The difference between an Arm's count and an Observation's is the dropout or exclusion for that measurement."@en .
 
 evrepo:mean a owl:DatatypeProperty ;
     rdfs:label "mean"@en ;

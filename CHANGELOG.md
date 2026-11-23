@@ -4,6 +4,15 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: populations and dropout
+
+See `docs/population-and-dropout.md`. Adds only.
+
+- Widened `hasContext` to Investigation and Arm, so a population and setting
+  can be stated once and refined lower down.
+- Widened `n` to Investigation and Arm. Dropout is the difference between an
+  Arm's count and an Observation's.
+
 ## 2.0.0-alpha.1 (pre-release)
 
 Adds the Observation-centred model. See `docs/observation-model.md`.

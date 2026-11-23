@@ -51,7 +51,7 @@ N_GAP = "n is the 7 knowledge areas (the paper's unit of analysis), not people. 
 
 arms, findings = [], []
 for i, (rid, label, desc, att, women, pre, post, gain, lo, hi, norm) in enumerate(ROUNDS):
-    arm = {"@id": f"_:arm_{rid}", "@type": "Arm", "name": label, "description": desc + " Attendances, not unique individuals.",
+    arm = {"@id": f"_:arm_{rid}", "@type": "Arm", "name": label, "description": desc + " Attendances, not unique individuals.", "n": att,
            "hasIntervention": ({"@id": "_:int_workshop", "@type": "Intervention", "name": "Brokered capacity-strengthening workshop",
                                 "description": "Participatory workshop for farmers, extension agents and researchers on seven co-designed modules.",
                                 "_gap": "One Intervention shared by four arms, although Phase 2 curricula differed. Sharing or splitting is the coder's call."}
@@ -70,7 +70,7 @@ for i, (rid, label, desc, att, women, pre, post, gain, lo, hi, norm) in enumerat
                 gap="Paired t(6) and p < 0.001 have no home: core has no test statistic, degrees of freedom or p-value. Nothing marks the comparison as paired."),
             est(norm, metric=None, loc="Table 3", gap="Normalized (Hake) gain. Not in EffectSizeMetricScheme, and EffectEstimate has no name, so this number is unlabelled.")]})
 
-pooled = {"@id": "_:arm_pooled", "@type": "Arm", "name": "All rounds pooled", "description": "1042 attendances across the four rounds.",
+pooled = {"@id": "_:arm_pooled", "@type": "Arm", "name": "All rounds pooled", "description": "1042 attendances across the four rounds.", "n": 1042,
           "_gap": "A union of the four round arms. Core cannot say an Arm is made of other Arms, so the pooled results look like a fifth independent group.",
           "hasObservation": [obs("_:all_pre", "Pre-training score", "_:o_knowledge", "_:c_pre", "Table 3", n=28, mean=26.5),
                              obs("_:all_post", "Post-training score", "_:o_knowledge", "_:c_post", "Table 3", n=28, mean=80.3),
@@ -139,7 +139,10 @@ arms.append({"@id": "_:arm_ng_adopt", "@type": "Arm", "name": "Nigeria participa
 doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "_outcomes": "@nest", "_contexts": "@nest"},
        "_comment": "Hand mapping of Ozor et al. (2026), Sustainability 18, 8996, doi:10.3390/su18178996, onto the version 2 core model, core terms only. _gap keys mark where the model could not hold what the paper reports.",
        "@type": "LinkedDataEnhancement",
-       "hasInvestigation": {"@type": "Investigation", "hasArm": arms, "hasFinding": findings},
+       "hasInvestigation": {"@type": "Investigation", "n": 1042,
+           "hasContext": {"@type": "Context", "timePoint": "August 2025 to May 2026",
+                          "_gap": "The whole-study Context: farmers, extension agents and researchers in Nigeria and Senegal. Core Context still holds only timePoint, so the population itself needs a domain vocabulary."},
+           "hasArm": arms, "hasFinding": findings},
        "@included": outcomes + contexts}
 from pathlib import Path
 json.dump(doc, open(Path(__file__).parent / "scale-extension.jsonld", "w"), indent=2, ensure_ascii=False)

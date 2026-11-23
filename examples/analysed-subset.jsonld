@@ -1,0 +1,30 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
+  "_comment": "Counts at two levels. The study sample is 87; the correlation was computed on 45 of them. The Arm states the first and the Observations the second, so the 42 units not analysed are visible without a separate attrition field. From the Cooperation Databank export of Bruntsch & Wagner (2015), 'Personality, character strengths, and behavior in economic games'. The export does not name the trait, so the predictor is left unnamed.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "n": 87,
+    "hasContext": { "@id": "_:study", "@type": "Context" },
+    "hasArm": {
+      "@type": "Arm",
+      "name": "Study sample",
+      "n": 87,
+      "hasObservation": [
+        { "@id": "_:trait", "@type": "Observation", "n": 45,
+          "measures": { "@type": "Variable", "name": "Personality trait (not named in the source export)" } },
+        { "@id": "_:cooperation", "@type": "Observation", "n": 45,
+          "measures": { "@type": "Outcome", "name": "Cooperation", "description": "Choice in a one-shot prisoner's dilemma." } }
+      ]
+    },
+    "hasFinding": {
+      "@type": "Finding",
+      "compares": [ { "@id": "_:trait" }, { "@id": "_:cooperation" } ],
+      "hasEffectEstimate": {
+        "@type": "EffectEstimate", "pointEstimate": 0.3, "variance": 0.02116279,
+        "confidenceIntervalLower": 0.01487025, "confidenceIntervalUpper": 0.5851298,
+        "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/correlationR" }
+      }
+    }
+  }
+}
