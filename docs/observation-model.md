@@ -33,8 +33,12 @@ erDiagram
 | Adjustment | A characteristic an effect estimate was adjusted for | Age |
 
 A Finding's observations may come from different Arms (treatment vs control)
-or the same Arm (pre vs post). Evidence with nothing to compare (prevalence,
-qualitative) is represented by Observations alone.
+or the same Arm (pre vs post).
+
+**A Finding is a comparison, not any result.** It always compares at least two
+Observations. "Prevalence was 12%" is a finding in the everyday sense but has
+no `Finding` here: it is an Observation on its own. To list what a study
+found, read its Observations as well as its Findings.
 
 ## Why
 
@@ -130,6 +134,15 @@ with a `_gap` note):
     variance-explained measures. Candidate source and mapping target: STATO.
 15. **System-level results** (a policy adopted) are not measurements on a
     group of units.
+
+16. **One-sample comparisons.** A test of one Observation against a fixed
+    value (a prevalence against a benchmark, a mean change against zero) is a
+    comparison with a single Observation. To be handled as an explicit
+    exception when `TestResult` is designed, which needs somewhere to hold the
+    reference value.
+17. **The name `Finding`.** It invites recording one for every result.
+    `Comparison` would be clearer, but `Finding` is a released term, so a
+    rename means deprecating it along with `hasFinding`. Kept for now.
 
 Questions 7 and 8 are structural and should be settled before release.
 

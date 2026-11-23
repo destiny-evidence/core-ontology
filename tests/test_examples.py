@@ -43,3 +43,11 @@ def test_example_references_resolve(example: Graph) -> None:
 
     dangling = {o for _, _, o in example if isinstance(o, BNode) and (o, None, None) not in example}
     assert dangling == set()
+
+
+def test_a_finding_compares_at_least_two_observations(example: Graph) -> None:
+    """A Finding is a comparison. A result with nothing to compare is an
+    Observation on its own. Version 1 Findings do not use `compares`."""
+    compares = URIRef(NS + "compares")
+    for finding in set(example.subjects(compares, None)):
+        assert len(set(example.objects(finding, compares))) >= 2, finding

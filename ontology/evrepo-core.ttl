@@ -51,7 +51,7 @@ evrepo:Observation a owl:Class ;
 
 evrepo:Finding a owl:Class ;
     rdfs:label "Finding"@en ;
-    rdfs:comment "A comparison. A Finding compares two or more Observations, which may come from different Arms (treatment vs control) or the same Arm (pre vs post), and is only needed when something is compared. Records made before version 2 describe a Finding as one Condition evaluated against another, carrying its own Context, Outcome and ObservedResults."@en .
+    rdfs:comment "A comparison, not any result of a study. A Finding compares two or more Observations, which may come from different Arms (treatment vs control) or the same Arm (pre vs post). A result with nothing to compare, such as a prevalence or a qualitative observation, is an Observation on its own and has no Finding. Where a paper reports a comparison without the underlying figures, the Finding compares Observations that carry no statistics. Records made before version 2 describe a Finding as one Condition evaluated against another, carrying its own Context, Outcome and ObservedResults."@en .
 
 evrepo:Context a owl:Class ;
     rdfs:label "Context"@en ;
@@ -209,7 +209,7 @@ evrepo:compares a owl:ObjectProperty ;
     rdfs:label "compares"@en ;
     rdfs:domain evrepo:Finding ;
     rdfs:range evrepo:Observation ;
-    rdfs:comment "The Observations this Finding compares."@en ;
+    rdfs:comment "The Observations this Finding compares: at least two."@en ;
     evrepo:allowMultiple true .
 
 evrepo:referenceObservation a owl:ObjectProperty ;
