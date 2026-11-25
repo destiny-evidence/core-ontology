@@ -23,6 +23,7 @@ released as numbered versions; consumers pin a version.
 | Path | What it is |
 |------|------------|
 | `ontology/evrepo-core.ttl` | The ontology (OWL, Turtle) |
+| `shapes/evrepo-core-shapes.ttl` | SHACL shapes for version 2: validation, and what a form needs |
 | `docs/` | The model explained, with open questions |
 | `examples/` | Worked records, checked against the ontology by the tests |
 | `migration/` | Version 1 fixtures and a script that rewrites them as version 2 |
@@ -31,9 +32,10 @@ released as numbered versions; consumers pin a version.
 
 Not here yet:
 
-- The SHACL shapes, which currently live in destiny-repository
-  (`app/static/evrepo-core-shapes.ttl`). They should be versioned with the
-  ontology.
+- The version 1 SHACL shapes, which live in destiny-repository
+  (`app/static/evrepo-core-shapes.ttl`). The version 2 shapes in `shapes/`
+  were written fresh from the ontology and `docs/shapes.md` and have not been
+  reconciled with them.
 - A JSON-LD context. The taxonomy builder generates one today.
 - A licence.
 - A version IRI. The ontology declares `owl:versionInfo` only, until it is
