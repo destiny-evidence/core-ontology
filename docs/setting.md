@@ -132,6 +132,6 @@ This departs from the hackathon model, in which Context is a named entity.
   unrelated Settings.
 - **A TimePoint may be a period,** such as "during the project". The name is
   kept because most are points.
-- **Who was studied still has no home.** That is for a proposal of its own.
+- **Who was studied.** Covered by [population.md](population.md).
 - **Country** is common to every sector and has a standard code list. It is
   left to the Setting's name, or to a domain vocabulary, for now.

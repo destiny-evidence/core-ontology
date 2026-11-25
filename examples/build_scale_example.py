@@ -187,6 +187,9 @@ doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "_outcomes": "
        "_comment": "Hand mapping of Ozor et al. (2026), Sustainability 18, 8996, doi:10.3390/su18178996, onto the version 2 core model, core terms only. _gap keys mark where the model could not hold what the paper reports.",
        "@type": "LinkedDataEnhancement",
        "hasInvestigation": {"@type": "Investigation", "n": 1042, "unitOfAnalysis": "attendance",
+           "hasPopulation": {"@type": "Population", "name": "Farmers, extension agents and researchers",
+                             "description": "Attending capacity-strengthening workshops.",
+                             "_gap": "Described in words. Participant type as a coded value needs a domain vocabulary. The Arms state no Population of their own: each round's mix of participants is still in its description."},
            "hasSetting": SETTING, "hasArm": arms, "hasFinding": findings},
        "@included": outcomes + times}
 from pathlib import Path

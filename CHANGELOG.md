@@ -4,6 +4,17 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: Population
+
+See `docs/population.md`. Adds terms. The design is not settled.
+
+- Added the class `Population`, with a `name` and a `description`. Domain
+  vocabularies attach coded characteristics to it.
+- Added `hasPopulation` on Investigation, Arm and Observation, and
+  `subPopulationOf` to link each Population to the broader one it is part of.
+  Where two neighbouring levels state a Population, the lower must be the
+  same one or part of it.
+
 ## Proposed: TimePoint and Setting, in place of Context
 
 See `docs/setting.md`. Removes terms.

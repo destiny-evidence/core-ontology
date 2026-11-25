@@ -88,6 +88,13 @@ evsh:InvestigationShape a sh:NodeShape ;
         sh:description "Where the study took place. A study in several places has one Setting for each."@en ;
         sh:class evrepo:Setting ;
         dash:editor dash:DetailsEditor ;
+        sh:group evsh:AboutGroup ; sh:order 1.6
+    ] , [
+        sh:path evrepo:hasPopulation ;
+        sh:name "Population"@en ;
+        sh:description "Everyone or everything the study enrolled."@en ;
+        sh:class evrepo:Population ; sh:maxCount 1 ;
+        dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 1.7
     ] , [
         sh:path evrepo:hasArm ;
@@ -141,6 +148,13 @@ evsh:ArmShape a sh:NodeShape ;
         sh:name "Settings"@en ;
         sh:description "Where this group was, only when it differs from or narrows the study's."@en ;
         sh:class evrepo:Setting ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:AboutGroup ; sh:order 3.6
+    ] , [
+        sh:path evrepo:hasPopulation ;
+        sh:name "Population"@en ;
+        sh:description "The units allocated to this Arm. Make it part of the study population."@en ;
+        sh:class evrepo:Population ; sh:maxCount 1 ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 3.7
     ] , [
@@ -226,6 +240,31 @@ evsh:TimePointOrderRule a sh:NodeShape ;
             SELECT $this WHERE { $this evrepo:follows+ $this }"""
     ] .
 
+evsh:PopulationShape a sh:NodeShape ;
+    sh:targetClass evrepo:Population ;
+    rdfs:label "Population"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "Who or what was studied, briefly: grade 1 pupils, smallholder farmers."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:order 1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:description "Eligibility, how they were recruited, anything else the paper says about who they are."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 2
+    ] , [
+        sh:path evrepo:subPopulationOf ;
+        sh:name "Part of"@en ;
+        sh:description "The broader Population this one is drawn from: the study population for an Arm, the Arm's for an analysed subset."@en ;
+        sh:class evrepo:Population ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:order 3
+    ] .
+
 evsh:SettingShape a sh:NodeShape ;
     sh:targetClass evrepo:Setting ;
     rdfs:label "Setting"@en ;
@@ -284,6 +323,13 @@ evsh:ObservationShape a sh:NodeShape ;
         sh:name "Settings"@en ;
         sh:description "Where this measurement was made, only when it differs from its Arm's."@en ;
         sh:class evrepo:Setting ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:AboutGroup ; sh:order 5.9
+    ] , [
+        sh:path evrepo:hasPopulation ;
+        sh:name "Population"@en ;
+        sh:description "Only when this measurement rests on fewer or different units than the Arm: an analysed subset, a subgroup. Make it part of the Arm's population."@en ;
+        sh:class evrepo:Population ; sh:maxCount 1 ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 6
     ] , [
@@ -816,6 +862,47 @@ evsh:ArmCountRule a sh:NodeShape ;
                 OPTIONAL { $this evrepo:unitOfAnalysis ?armUnit }
                 OPTIONAL { ?value evrepo:unitOfAnalysis ?obsUnit }
                 FILTER (?obsN > ?armN && COALESCE(?armUnit, "") = COALESCE(?obsUnit, ""))
+            }"""
+    ] .
+
+evsh:PopulationNestingRule a sh:NodeShape ;
+    sh:targetClass evrepo:Population ;
+    rdfs:label "Population nesting"@en ;
+    sh:sparql [
+        sh:message "A Population cannot be part of itself, directly or through other Populations."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this WHERE { $this evrepo:subPopulationOf ?value . ?value evrepo:subPopulationOf* $this }"""
+    ] .
+
+# The chain from study to Arm to measurement. Where two neighbouring levels
+# both state a Population, the lower one is the same Population or part of it.
+
+evsh:ArmPopulationRule a sh:NodeShape ;
+    sh:targetClass evrepo:Arm ;
+    rdfs:label "Arm population"@en ;
+    sh:sparql [
+        sh:message "An Arm's Population is the study's Population or part of it."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this evrepo:hasPopulation ?value .
+                ?investigation evrepo:hasArm $this ; evrepo:hasPopulation ?broader .
+                FILTER NOT EXISTS { ?value evrepo:subPopulationOf* ?broader }
+            }"""
+    ] .
+
+evsh:ObservationPopulationRule a sh:NodeShape ;
+    sh:targetClass evrepo:Observation ;
+    rdfs:label "Observation population"@en ;
+    sh:sparql [
+        sh:message "An Observation's Population is its Arm's Population or part of it."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this evrepo:hasPopulation ?value .
+                ?arm evrepo:hasObservation $this ; evrepo:hasPopulation ?broader .
+                FILTER NOT EXISTS { ?value evrepo:subPopulationOf* ?broader }
             }"""
     ] .
 

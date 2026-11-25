@@ -1,0 +1,119 @@
+# Proposal: Population
+
+Status: proposed, on branch `proposal/population`. Builds on
+[setting.md](setting.md). **The design is not settled**: see "Decisions to
+make" before reviewing the detail.
+
+## The problem
+
+Nothing in the core says who was studied. Nothing says either how the people
+a measurement rests on relate to the Arm they were drawn from, beyond the two
+counts.
+
+## The design
+
+**Who was studied is a `Population`,** a class with a `name` and a
+`description`. Domain vocabularies attach coded characteristics that define
+membership, such as an age band, to it.
+
+**It follows the structure of the study.**
+
+| `hasPopulation` on | Points to |
+|--------------------|-----------|
+| Investigation | Everyone or everything the study enrolled |
+| Arm | The units allocated to that Arm |
+| Observation | The units that measurement rests on, stated only when they are fewer than or different from the Arm's |
+
+**`subPopulationOf` links each to the one above it.** An Arm's Population is
+part of the study's; the Population of an Observation that rests on an
+analysed subset is part of its Arm's.
+
+```
+Investigation --hasPopulation--> Study participants (87)
+     |                                  ^
+   hasArm                               | the same Population
+     v                                  |
+    Arm ---------hasPopulation----------+   (one Arm, the whole sample)
+     |                                  ^
+ hasObservation                         | subPopulationOf
+     v                                  |
+ Observation ----hasPopulation--> Analysed participants (45)
+```
+
+The narrowing from study to Arm to measurement is stated in the data. Where
+two neighbouring levels both state a Population, the shapes and the example
+tests require the lower one to be the same Population or a sub-population of
+it, and reject a Population that is part of itself.
+
+**A Context no longer says who.** It states where and when: a Setting and a
+time point.
+
+## Why Population is not on Context
+
+An earlier draft put `hasPopulation` on Context and linked Contexts with a
+`subContextOf`. Two things were wrong with it.
+
+- **Time is shared across Arms and population is not.** `post-test` is one
+  Context used by every Arm in a trial. It could not also name one Arm's
+  Population, so a coder had to choose between sharing the time and stating
+  who. With Population on the Arm, the time Context stays shared.
+- **There would be two ways to say the same thing.** With `hasPopulation` on
+  both an Arm and a Context, an Arm's population could be written directly or
+  through its Context. [shapes.md](shapes.md) exists to stop that.
+
+What `subContextOf` was used for was always a statement about people: these
+45 are among those 87. `subPopulationOf` says that directly.
+
+## What it was tested on
+
+- `examples/analysed-subset.jsonld`: the study and its single Arm share one
+  Population; the two Observations point at a sub-population of 45.
+- `examples/scale-extension.jsonld`: the study states a Population.
+- Three new deliberate mistakes are rejected: a Population that is part of
+  itself, an Arm's Population unconnected to the study's, and an
+  Observation's unconnected to its Arm's.
+
+## Decisions to make
+
+- **Can an Arm involve more than one Population?** In
+  `examples/did-cluster-trial.jsonld` the intervention is professional
+  development for teachers and the outcome is pupils' letter fluency.
+  Teachers are not a sub-population of pupils, or the reverse. A trial that
+  reports a teacher-level and a pupil-level outcome for the same Arm would
+  fail the chain check as written, because an Arm takes one Population. The
+  smallest fix: let an Arm point at several, and require an Observation's
+  Population to be within one of them.
+- **When does an Observation state its own Population?** Proposed: only when
+  the paper describes that group, such as an analysed subset or a described
+  subgroup. Where units are lost between time points, the counts are all that
+  records it.
+- **Should Population carry a count?** The three `n` values are the sizes of
+  the three Populations. Proposed: no. `n` stays beside the mean and standard
+  deviation it qualifies on an Observation, as [counts.md](counts.md) argues,
+  and a
+  Population with no count has nothing to disagree with.
+- **Whether a school is a setting or a unit depends on the study.** For pupil
+  test scores it is a Setting. For a school-level outcome the schools are the
+  Population and the district is the Setting.
+
+## Still open
+
+- **An Arm and its Population say nearly the same thing.** An Arm is "a group
+  of units". The Arm holds the Intervention and the Observations; the
+  Population describes who is in it. Open question 3 in
+  [observation-model.md](observation-model.md) is narrowed, not closed.
+- **An Observation with no Population is read as resting on its Arm's.** That
+  is what "a measurement on an Arm" means, and it is reached by a link, but
+  it is still something a reader has to know.
+- **The chain can be left half-built.** If an Observation states a Population
+  and its Arm does not, nothing connects it to anything and no check fires.
+- **Subgroups have two homes.** [shapes.md](shapes.md) says compared
+  subgroups are Arms. A subgroup that is only described can now be an
+  Observation's Population. The rule for coders: if a Finding compares it,
+  make it an Arm.
+- **Pooled Arms.** A pooled Arm's Population is the union of other Arms'.
+  `subPopulationOf` can point the parts at the whole; nothing says the whole
+  is exactly those parts.
+- **Narrowing is checked by link, not by meaning.**
+- **`informedBy`** points an Adjustment at a Context. With who was studied
+  now on Population, it probably points at the wrong class.

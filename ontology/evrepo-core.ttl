@@ -67,7 +67,7 @@ evrepo:Outcome a owl:Class ;
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
@@ -75,7 +75,7 @@ evrepo:name a owl:DatatypeProperty ;
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Free-text description in the coder's own words. For a qualitative Observation this carries the observation itself; for a Finding, what the comparison found. The verbatim source passage belongs in supportingText, not here."@en .
@@ -113,9 +113,28 @@ evrepo:hasTimePoint a owl:ObjectProperty ;
     rdfs:range evrepo:TimePoint ;
     rdfs:comment "When this Observation was made. Observations made at the same time point to the same TimePoint."@en .
 
+evrepo:Population a owl:Class ;
+    rdfs:label "Population"@en ;
+    rdfs:comment "Who or what was studied: the kind of units (e.g. grade 1 pupils in public schools; smallholder farmers). A study's population, the part of it allocated to an Arm, and the part of that a measurement rests on are each a Population, linked by subPopulationOf. Domain vocabularies attach coded characteristics, such as age band or sex, to it."@en .
+
 evrepo:Setting a owl:Class ;
     rdfs:label "Setting"@en ;
     rdfs:comment "Where evidence was observed: a country, region, institution or type of place (e.g. rural primary schools, Kenya). Described once and pointed to from wherever it applies: the study, an Arm, or a single Observation. Domain vocabularies attach coded characteristics, such as country, to it."@en .
+
+evrepo:hasPopulation a owl:ObjectProperty ;
+    rdfs:label "has population"@en ;
+    rdfs:domain [ a owl:Class ;
+        owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
+    ] ;
+    rdfs:range evrepo:Population ;
+    rdfs:comment "Who this is about. On an Investigation: everyone or everything the study enrolled. On an Arm: the units allocated to that Arm. On an Observation: the units that measurement rests on, stated only when they are fewer than or different from the Arm's. Each is linked to the one above it with subPopulationOf, so the narrowing from study to Arm to measurement is stated, not implied by position."@en .
+
+evrepo:subPopulationOf a owl:ObjectProperty ;
+    rdfs:label "sub-population of"@en ;
+    rdfs:domain evrepo:Population ;
+    rdfs:range evrepo:Population ;
+    rdfs:comment "This Population is part of the other: every unit in it is also in the broader one. What is said of the broader Population's make-up therefore holds here unless this one narrows it. An Arm's Population is a sub-population of its Investigation's; the Population of an Observation that rests on fewer units is a sub-population of its Arm's."@en ;
+    evrepo:allowMultiple true .
 
 evrepo:hasSetting a owl:ObjectProperty ;
     rdfs:label "has setting"@en ;

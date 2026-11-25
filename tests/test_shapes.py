@@ -1,7 +1,7 @@
 """The SHACL shapes accept every example and reject the mistakes they exist to catch.
 
-The shapes also say what a form needs to draw each field, so a shape that is
-wrong here produces a wrong form."""
+The shapes also drive the record builder in form/, so a shape that is wrong
+here produces a wrong form there."""
 
 import copy
 import json
@@ -30,7 +30,7 @@ def problems(record: Graph, shapes: Graph, ontology: Graph) -> str:
 
 
 def test_counts_of_different_units_are_not_compared(shapes: Graph, ontology: Graph) -> None:
-    """Seven test items are not more than ten pupils."""
+    """Seven knowledge areas are not more than five people."""
 
     def edit(inv: dict) -> None:
         inv["hasArm"][0].update(n=10, unitOfAnalysis="pupil")
@@ -166,6 +166,20 @@ def _observation_larger_than_arm(inv: dict) -> None:
     inv["hasArm"][0]["n"] = 10
 
 
+def _population_part_of_itself(inv: dict) -> None:
+    inv["hasPopulation"] = {"@id": "_:all", "@type": "Population", "name": "Pupils", "subPopulationOf": {"@id": "_:all"}}
+
+
+def _arm_population_not_part_of_the_study(inv: dict) -> None:
+    inv["hasPopulation"] = {"@type": "Population", "name": "Kindergarten pupils"}
+    inv["hasArm"][0]["hasPopulation"] = {"@type": "Population", "name": "Pupils given music therapy"}
+
+
+def _observation_population_not_part_of_the_arm(inv: dict) -> None:
+    inv["hasArm"][0]["hasPopulation"] = {"@type": "Population", "name": "Pupils given music therapy"}
+    inv["hasArm"][0]["hasObservation"]["hasPopulation"] = {"@type": "Population", "name": "Pupils tested"}
+
+
 def _negative_sd(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"]["sd"] = -1
 
@@ -230,6 +244,9 @@ MISTAKES = {
     _benchmark_with_no_name: "MinCountConstraintComponent",
     _concerns_something_unmeasured: "may only concern a Variable",
     _observation_larger_than_arm: "cannot count more units than its Arm",
+    _population_part_of_itself: "cannot be part of itself",
+    _arm_population_not_part_of_the_study: "the study's Population or part of it",
+    _observation_population_not_part_of_the_arm: "its Arm's Population or part of it",
     _negative_sd: "MinInclusiveConstraintComponent",
     _text_for_a_number: "OrConstraintComponent",
     _time_point_that_follows_two: "follows at most one other",
