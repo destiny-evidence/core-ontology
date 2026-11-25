@@ -90,14 +90,20 @@ def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
                 assert float(obs_n) <= float(arm_n), (arm, obs)
 
 
-def test_contexts_nest_without_loops(example: Graph) -> None:
-    """A Context takes nothing from where it sits in the record. It says what
-    it states, plus what the Contexts it names with subContextOf state, so
-    that chain has to end."""
+def test_populations_narrow_from_study_to_arm_to_observation(example: Graph) -> None:
+    """Who a measurement rests on is stated by links, not by where a node
+    sits. subPopulationOf never loops, and where an Arm and its Investigation,
+    or an Observation and its Arm, both state a Population, the lower one is
+    the same Population or part of it."""
     ev = lambda name: URIRef(NS + name)  # noqa: E731
-    for context in set(example.subjects(ev("subContextOf"), None)):
-        broader = set(example.transitive_objects(context, ev("subContextOf"))) - {context}
-        assert all(context not in example.transitive_objects(b, ev("subContextOf")) for b in broader), context
+    part_of = lambda p: set(example.transitive_objects(p, ev("subPopulationOf")))  # noqa: E731
+    for population in set(example.subjects(ev("subPopulationOf"), None)):
+        assert all(population not in part_of(b) for b in part_of(population) - {population}), population
+    for link in ("hasArm", "hasObservation"):
+        for upper, lower in example.subject_objects(ev(link)):
+            for broad in example.objects(upper, ev("hasPopulation")):
+                for narrow in example.objects(lower, ev("hasPopulation")):
+                    assert broad in part_of(narrow), (upper, lower)
 
 
 # --- Shapes: one checked way to write each kind of comparison (docs/shapes.md) ---

@@ -476,7 +476,7 @@ function draw () {
       <input type="text" id="reference" value="${esc(reference)}" placeholder="DOI or citation of the paper being coded">
       <p class="hint">Kept beside the record, not in it: the core has no term that links an enhancement to its reference, so the repository has to carry it.</p></div></div>
     <div class="section"><header><h2>Described once, picked wherever they apply</h2></header>
-      <p class="hint">Two Observations are comparable because they point at the same Variable and Context, and two Contexts describe the same people because they point at the same Population. So these are defined here and picked where they apply.</p></div>
+      <p class="hint">Two Observations are comparable because they point at the same Variable and Context. A study, its Arms and a measurement on fewer units each point at a Population, linked by "Part of". So these are defined here and picked where they apply.</p></div>
     ${poolHtml}
     <div class="section"><header><h2>The record</h2></header>${root ? drawNode(root, null) : ''}</div>`
   if (active && $(active)) $(active).focus()

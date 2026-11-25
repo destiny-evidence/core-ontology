@@ -52,13 +52,12 @@ outcomes += [{"@id": f"_:o_{c}", "@type": "Outcome", "name": f"Knowledge: {n}"} 
 outcomes += [{"@id": "_:o_other", "@type": "Outcome", "name": "Other reported results",
               "_gap": "Catch-all. measures is the only way to say what an Observation measured, so one-off results each need an Outcome node."}]
 
-STUDY = ref("_:c_study")
-contexts = [{"@id": "_:c_pre", "@type": "Context", "timePoint": "pre-training", "subContextOf": STUDY},
-            {"@id": "_:c_post", "@type": "Context", "timePoint": "post-training", "subContextOf": STUDY},
-            {"@id": "_:c_event", "@type": "Context", "timePoint": "at workshop", "subContextOf": STUDY},
+contexts = [{"@id": "_:c_pre", "@type": "Context", "timePoint": "pre-training"},
+            {"@id": "_:c_post", "@type": "Context", "timePoint": "post-training"},
+            {"@id": "_:c_event", "@type": "Context", "timePoint": "at workshop"},
             {"@id": "_:c_diag", "@type": "Context", "timePoint": "diagnostic needs assessment, Jan-Aug 2024",
-             "_gap": "Before the study period, so not within the study Context. Its population and setting are not stated here."},
-            {"@id": "_:c_project", "@type": "Context", "timePoint": "during project, Aug 2025-May 2026", "subContextOf": STUDY,
+             "_gap": "Before the study period. Who took part in the needs assessment is in the diagnostic Arms' names only."},
+            {"@id": "_:c_project", "@type": "Context", "timePoint": "during project, Aug 2025-May 2026",
              "_gap": "Each round's place and mix of participants is still Arm free text: the Arms have no Context of their own, and the five time Contexts are shared by all Arms, so they cannot carry it."}]
 
 ROUNDS = [  # id, label, description, attendances, women, pre, post, gain, lo, hi, norm
@@ -179,11 +178,12 @@ doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "_outcomes": "
        "_comment": "Hand mapping of Ozor et al. (2026), Sustainability 18, 8996, doi:10.3390/su18178996, onto the version 2 core model, core terms only. _gap keys mark where the model could not hold what the paper reports.",
        "@type": "LinkedDataEnhancement",
        "hasInvestigation": {"@type": "Investigation", "n": 1042, "unitOfAnalysis": "attendance",
-           "hasContext": {"@id": "_:c_study", "@type": "Context", "timePoint": "August 2025 to May 2026",
-                          "hasPopulation": {"@type": "Population", "name": "Farmers, extension agents and researchers",
-                                            "description": "Attending capacity-strengthening workshops."},
+           "hasPopulation": {"@type": "Population", "name": "Farmers, extension agents and researchers",
+                             "description": "Attending capacity-strengthening workshops.",
+                             "_gap": "Described in words. Participant type as a coded value needs a domain vocabulary. The Arms state no Population of their own: each round's mix of participants is still in its description."},
+           "hasContext": {"@type": "Context", "timePoint": "August 2025 to May 2026",
                           "hasSetting": {"@type": "Setting", "name": "Nigeria and Senegal"},
-                          "_gap": "Population and Setting are described in words. Country and participant type as coded values need a domain vocabulary."},
+                          "_gap": "One Setting for the study. Each round's country and place is still in its Arm's description."},
            "hasArm": arms, "hasFinding": findings},
        "@included": outcomes + contexts}
 from pathlib import Path

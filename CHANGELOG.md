@@ -4,17 +4,21 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
-## Proposed: a fuller Context, linked explicitly
+## Proposed: Population, Setting and a thinner Context
 
 See `docs/context.md`. Adds terms; withdraws a reading rule that was never
 released.
 
 - Added the classes `Population` and `Setting`, each with a `name` and a
-  `description`, and `hasPopulation` and `hasSetting` to point a `Context` at
-  them. Domain vocabularies attach coded characteristics to these.
-- Added `subContextOf`, the only way one Context draws on another. The rule
-  that a Context "adds to or replaces" the one above it in the record is
-  withdrawn.
+  `description`. Domain vocabularies attach coded characteristics to these.
+- Added `hasPopulation` on Investigation, Arm and Observation, and
+  `subPopulationOf` to link each Population to the broader one it is part of.
+  Where two neighbouring levels state a Population, the lower must be the
+  same one or part of it.
+- Added `hasSetting` on `Context`. A Context now states where and when, not
+  who.
+- Withdrew the rule that a Context "adds to or replaces" the one above it in
+  the record. Contexts are not linked to one another.
 - Added `unitOfAnalysis` beside `n` on Investigation, Arm and Observation. The
   check that an Observation counts no more units than its Arm now applies only
   when both count the same unit.

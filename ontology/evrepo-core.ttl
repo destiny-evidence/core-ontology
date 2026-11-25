@@ -55,7 +55,7 @@ evrepo:Finding a owl:Class ;
 
 evrepo:Context a owl:Class ;
     rdfs:label "Context"@en ;
-    rdfs:comment "Who was studied, where and when: a Population, a Setting and a time point, any of which may be left unstated. Stated for an Investigation, an Arm or an Observation. A Context says only what it states. Nothing is taken from another Context unless subContextOf links them."@en .
+    rdfs:comment "Where and when evidence was observed: a Setting and a time point, either of which may be left unstated. Stated for an Investigation, an Arm or an Observation. Who was observed is a Population, stated separately with hasPopulation. A Context says only what it states: nothing is taken from another Context because of where it sits in a record."@en .
 
 evrepo:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
@@ -108,7 +108,7 @@ evrepo:timePoint a owl:DatatypeProperty ;
 
 evrepo:Population a owl:Class ;
     rdfs:label "Population"@en ;
-    rdfs:comment "Who or what was studied: the kind of units a Context is about (e.g. grade 1 pupils in public schools; smallholder farmers). Described once and pointed to by every Context it applies to. Domain vocabularies attach coded characteristics, such as age band or sex, to it."@en .
+    rdfs:comment "Who or what was studied: the kind of units a Context is about (e.g. grade 1 pupils in public schools; smallholder farmers). A study's population, the part of it allocated to an Arm, and the part of that a measurement rests on are each a Population, linked by subPopulationOf. Domain vocabularies attach coded characteristics, such as age band or sex, to it."@en .
 
 evrepo:Setting a owl:Class ;
     rdfs:label "Setting"@en ;
@@ -116,22 +116,24 @@ evrepo:Setting a owl:Class ;
 
 evrepo:hasPopulation a owl:ObjectProperty ;
     rdfs:label "has population"@en ;
-    rdfs:domain evrepo:Context ;
+    rdfs:domain [ a owl:Class ;
+        owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
+    ] ;
     rdfs:range evrepo:Population ;
-    rdfs:comment "The Population this Context is about."@en .
+    rdfs:comment "Who this is about. On an Investigation: everyone or everything the study enrolled. On an Arm: the units allocated to that Arm. On an Observation: the units that measurement rests on, stated only when they are fewer than or different from the Arm's. Each is linked to the one above it with subPopulationOf, so the narrowing from study to Arm to measurement is stated, not implied by position."@en .
+
+evrepo:subPopulationOf a owl:ObjectProperty ;
+    rdfs:label "sub-population of"@en ;
+    rdfs:domain evrepo:Population ;
+    rdfs:range evrepo:Population ;
+    rdfs:comment "This Population is part of the other: every unit in it is also in the broader one. What is said of the broader Population's make-up therefore holds here unless this one narrows it. An Arm's Population is a sub-population of its Investigation's; the Population of an Observation that rests on fewer units is a sub-population of its Arm's."@en ;
+    evrepo:allowMultiple true .
 
 evrepo:hasSetting a owl:ObjectProperty ;
     rdfs:label "has setting"@en ;
     rdfs:domain evrepo:Context ;
     rdfs:range evrepo:Setting ;
     rdfs:comment "The Setting this Context is in."@en .
-
-evrepo:subContextOf a owl:ObjectProperty ;
-    rdfs:label "sub-context of"@en ;
-    rdfs:domain evrepo:Context ;
-    rdfs:range evrepo:Context ;
-    rdfs:comment "This Context lies within the other: its population is that population or part of it, its setting is within that setting, its time within that time. Whatever the broader Context states therefore holds here too. A sub-context may narrow what the broader one states and may not contradict it. This is the only way one Context takes anything from another; where a Context sits in a record implies nothing."@en ;
-    evrepo:allowMultiple true .
 
 # =============================================================================
 # Structural Relationships
@@ -173,7 +175,7 @@ evrepo:hasContext a owl:ObjectProperty ;
         owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
     ] ;
     rdfs:range evrepo:Context ;
-    rdfs:comment "The population, setting and time that apply. On an Investigation: the whole study population and setting. On an Arm: the units allocated to that Arm. On an Observation: what was specific to that measurement, such as its time point. Each stands on its own: an Observation's Context does not take anything from its Arm's or its Investigation's unless subContextOf says so. A Finding states no Context of its own: it takes them from what it compares."@en .
+    rdfs:comment "The setting and time that apply. On an Investigation: the setting and period of the whole study. On an Arm: what was specific to that Arm, such as its site. On an Observation: what was specific to that measurement, usually its time point. Each stands on its own: an Observation's Context does not take anything from its Arm's or its Investigation's. A Finding states no Context of its own: it takes them from what it compares."@en .
 
 evrepo:concerns a owl:ObjectProperty ;
     rdfs:label "concerns"@en ;

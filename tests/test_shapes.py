@@ -84,8 +84,18 @@ def _observation_larger_than_arm(inv: dict) -> None:
     inv["hasArm"][0]["n"] = 10
 
 
-def _context_within_itself(inv: dict) -> None:
-    inv["hasArm"][0]["hasObservation"]["hasContext"]["subContextOf"] = {"@id": "_:post"}
+def _population_part_of_itself(inv: dict) -> None:
+    inv["hasPopulation"] = {"@id": "_:all", "@type": "Population", "name": "Pupils", "subPopulationOf": {"@id": "_:all"}}
+
+
+def _arm_population_not_part_of_the_study(inv: dict) -> None:
+    inv["hasPopulation"] = {"@type": "Population", "name": "Kindergarten pupils"}
+    inv["hasArm"][0]["hasPopulation"] = {"@type": "Population", "name": "Pupils given music therapy"}
+
+
+def _observation_population_not_part_of_the_arm(inv: dict) -> None:
+    inv["hasArm"][0]["hasPopulation"] = {"@type": "Population", "name": "Pupils given music therapy"}
+    inv["hasArm"][0]["hasObservation"]["hasPopulation"] = {"@type": "Population", "name": "Pupils tested"}
 
 
 def _negative_sd(inv: dict) -> None:
@@ -111,7 +121,9 @@ MISTAKES = {
     _reference_not_compared: "reference must be one of the things",
     _concerns_something_unmeasured: "may only concern a Variable",
     _observation_larger_than_arm: "cannot count more units than its Arm",
-    _context_within_itself: "cannot lie within itself",
+    _population_part_of_itself: "cannot be part of itself",
+    _arm_population_not_part_of_the_study: "the study's Population or part of it",
+    _observation_population_not_part_of_the_arm: "its Arm's Population or part of it",
     _negative_sd: "MinInclusiveConstraintComponent",
     _text_for_a_number: "OrConstraintComponent",
     _unknown_metric: "ClassConstraintComponent",

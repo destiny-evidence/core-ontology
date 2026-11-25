@@ -29,8 +29,9 @@ Each Context stands on its own. An earlier draft said that a Context lower
 down "adds to or replaces" what is stated above it. Review found that rule
 hard to enforce and open to two readings (most specific Context wins, or most
 specific value wins), so it is withdrawn: where a Context sits implies
-nothing. One Context draws on another only through an explicit `subContextOf`
-link. See [context.md](context.md).
+nothing. Who was studied is now a `Population` on the Investigation, the Arm
+or the Observation, each linked to the broader one with `subPopulationOf`.
+See [context.md](context.md).
 
 **Not on a Finding.** A Finding takes its Context from what it compares, and
 often spans more than one, so `Finding` is not in the domain of `hasContext`.

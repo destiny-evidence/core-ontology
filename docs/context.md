@@ -1,4 +1,4 @@
-# Proposal: a fuller Context, linked explicitly
+# Proposal: Population, Setting and a thinner Context
 
 Status: proposed, on branch `proposal/record-builder`. Builds on
 [population-and-dropout.md](population-and-dropout.md) and replaces its
@@ -18,103 +18,103 @@ Building a form from the shapes made two things plain.
 
 ## The design
 
-**A Context states who, where and when.**
+**Who was studied is a `Population`, and it follows the structure of the
+study.**
 
-| Property | Points to |
-|----------|-----------|
-| `hasPopulation` | A `Population`: who or what was studied |
-| `hasSetting` | A `Setting`: country, region, type of institution |
-| `timePoint` | When, relative to the study (free text, unchanged) |
+| `hasPopulation` on | Points to |
+|--------------------|-----------|
+| Investigation | Everyone or everything the study enrolled |
+| Arm | The units allocated to that Arm |
+| Observation | The units that measurement rests on, stated only when they are fewer than or different from the Arm's |
 
-All are optional. `Population` and `Setting` are classes of their own, each
-with a `name` and a `description`. A first draft held them as strings on the
-Context; they became classes for three reasons:
-
-- **They are described once and reused.** The pre-test and post-test Contexts
-  of one Arm point at the same Population. As strings the text would be
-  typed twice, and two spellings would read as two populations.
-- **Domain vocabularies have somewhere to attach.** An age band belongs to a
-  Population and a country to a Setting. On a Context they would sit beside
-  the time point, with nothing to say which they describe.
-- **Records can be joined on them.** Two Arms with the same Setting node are
-  in the same place by statement, not by matching text.
-
-**A Context says only what it states.** Where it sits in a record implies
-nothing. To learn who an Observation rests on, follow the record: the
-Observation's own Context, and the Arm that holds it and that Arm's Context.
-Each of those is a link in the data.
-
-**`subContextOf` is the one way a Context draws on another.** It says the
-narrower Context lies within the broader: its population is that population
-or part of it, its setting within that setting, its time within that time.
-What the broader one states therefore holds for the narrower because of what
-the link means, not because of a reading rule. A sub-context may narrow and
-may not contradict, so there is never a question of which value wins.
+**`subPopulationOf` links each to the one above it.** An Arm's Population is
+part of the study's; the Population of an Observation that rests on an
+analysed subset is part of its Arm's.
 
 ```
-study     hasPopulation -> Study participants
-  ^
-  | subContextOf
-analysed  hasPopulation -> Analysed participants (the 45 the correlation rests on)
+Investigation --hasPopulation--> Study participants (87)
+     |                                  ^
+   hasArm                               | subPopulationOf
+     v                                  |
+    Arm ---------hasPopulation----------+   (one Arm, the whole sample)
+     |                                  ^
+ hasObservation                         | subPopulationOf
+     v                                  |
+ Observation ----hasPopulation--> Analysed participants (45)
 ```
 
-A Context may lie within more than one other, and the chain must not loop
-back on itself. Both the shapes and the example tests check that.
+The narrowing from study to Arm to measurement is stated in the data. Where
+two neighbouring levels both state a Population, the shapes and the example
+tests require the lower one to be the same Population or a sub-population of
+it, and reject a Population that is part of itself.
+
+**Where and when is a `Context`.** It points to a `Setting` with
+`hasSetting` and states a `timePoint`. It no longer says who. Contexts are
+not linked to one another, and where one sits in a record implies nothing.
+
+**`Population` and `Setting` are classes,** each with a `name` and a
+`description`, so they are described once and reused, and so a domain
+vocabulary has somewhere to attach coded values: an age band to a
+Population, a country to a Setting.
 
 **`unitOfAnalysis` sits beside `n`,** on an Investigation, an Arm or an
-Observation, and says what that count counts. It is not on Context. In
-`scale-extension` the Observations that share the "pre-training" Context
-count knowledge areas in one place and workshop rounds in another, so a unit
-stated on the Context would be wrong for some of them. The rule that an
-Observation cannot count more units than its Arm now applies only when the
-two counts state the same unit, or neither states one.
+Observation, and says what that count counts. The rule that an Observation
+cannot count more units than its Arm applies only when the two counts state
+the same unit, or neither states one.
+
+## Why Population is not on Context
+
+An earlier draft put `hasPopulation` on Context and linked Contexts with
+`subContextOf`. Two things were wrong with it.
+
+- **Time is shared across Arms and population is not.** `post-test` is one
+  Context used by every Arm in a trial. It could not also name one Arm's
+  Population, so a coder had to choose between sharing the time and stating
+  who. With Population on the Arm, the time Context stays shared.
+- **There would be two ways to say the same thing.** With `hasPopulation` on
+  both an Arm and a Context, an Arm's population could be written directly or
+  through its Context. [shapes.md](shapes.md) exists to stop that.
+
+What `subContextOf` was used for was always a statement about people: these
+45 are among those 87. `subPopulationOf` says that directly.
 
 ## What follows from it
 
-- **Two ways to say who an Observation rests on, and a rule for choosing.**
-  Where every Arm is measured at the same times and the paper describes the
-  population once, share one Context per time point across the Arms, as
-  `two-arm-trial` does. Where Arms differ in population or setting, give each
-  Arm's Observations Contexts of their own that point at that Arm's
-  Population, and reuse the Population node across time points. A shared
-  time Context cannot also name one Arm's Population.
 - **The catalogue counts time points.** A change-over-time Finding needs two
   distinct `timePoint` values, where it used to need two distinct Context
-  nodes. Two Contexts that differ only in Population no longer pass as two
-  times. The cost: `timePoint` is free text, so "post-test" and "Post test"
+  nodes. The cost: `timePoint` is free text, so "post-test" and "Post test"
   count as two.
-- **A Context may be empty of core properties.** No rule requires one,
-  because a record coded with a domain vocabulary may state everything
-  through it.
+- **Subgroups have two homes.** [shapes.md](shapes.md) says compared
+  subgroups are Arms. A subgroup that is only described, not compared, can
+  now be an Observation's Population. The rule for coders: if a Finding
+  compares it, make it an Arm.
 
 ## What it was tested on
 
-- `examples/analysed-subset.jsonld`: the 45 analysed participants are a
-  Population of their own, in a sub-context of the study's.
-- `examples/scale-extension.jsonld`: the study Context now points to a
-  Population and a Setting; four of the five time Contexts lie within it, and
-  the fifth, a needs assessment before the study period, does not; each count
-  states its unit.
+- `examples/analysed-subset.jsonld`: the study and its single Arm share one
+  Population; the two Observations point at a sub-population of 45.
+- `examples/scale-extension.jsonld`: the study states a Population, a Setting
+  and its period; each count states its unit.
 
 ## Still open
 
-- **Where narrowing belongs.** `subContextOf` relates Contexts, and what it
-  usually means is that one Population is part of another. Now that
-  Population is a class, a `subPopulationOf` between Populations would say
-  that directly, and `subContextOf` might not be needed at all. Not added:
-  one link is enough to argue about.
-- **Population repeats what an Arm is.** An Arm is "a group of units" and a
-  Population is "who was studied". Open question 3 in
-  [observation-model.md](observation-model.md) is narrowed by this, not
-  closed.
-- **Narrowing is not checked.** Nothing verifies that a sub-context's
-  Population really is part of the broader one.
-- **One Population and one Setting per Context.** A study of teachers and
-  their pupils needs two Contexts.
-- **Per-Arm place and participant mix** in `scale-extension` are still in Arm
-  descriptions. Giving each Arm a Context would hold them; the example was
-  left as it is to keep this change small.
-- **Country** is common to every sector and has a standard code list. It is
-  left to the Setting's name, or to a domain vocabulary, for now.
-- **`informedBy`** still points an Adjustment at a Context without saying
-  which characteristic of it was adjusted for.
+- **`n` may belong on Population.** The three counts are the sizes of the
+  three Populations. Moving `n` and `unitOfAnalysis` there would make dropout
+  a comparison along `subPopulationOf` with no rule about position at all.
+  Not done: [population-and-dropout.md](population-and-dropout.md) argues for
+  keeping `n` beside the mean and standard deviation it qualifies, and an
+  Observation with no Population of its own would have nowhere to put it.
+- **An Arm and its Population say nearly the same thing.** An Arm is "a group
+  of units". Open question 3 in [observation-model.md](observation-model.md)
+  is narrowed, not closed.
+- **An Observation with no Population is read as resting on its Arm's.** That
+  is what "a measurement on an Arm" means, and it is reached by a link, but
+  it is still something a reader has to know.
+- **Narrowing is checked by link, not by meaning.** Nothing verifies that a
+  sub-population's description really describes part of the broader one.
+- **Settings are not nested.** A school within a district within a country
+  is three unrelated Settings.
+- **Per-Arm Populations and Settings in `scale-extension`** are still in Arm
+  descriptions; the example was left as it is to keep this change small.
+- **`informedBy`** still points an Adjustment at a Context. With population
+  characteristics now on Population, it probably points at the wrong class.

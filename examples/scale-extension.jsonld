@@ -12,20 +12,20 @@
     "@type": "Investigation",
     "n": 1042,
     "unitOfAnalysis": "attendance",
+    "hasPopulation": {
+      "@type": "Population",
+      "name": "Farmers, extension agents and researchers",
+      "description": "Attending capacity-strengthening workshops.",
+      "_gap": "Described in words. Participant type as a coded value needs a domain vocabulary. The Arms state no Population of their own: each round's mix of participants is still in its description."
+    },
     "hasContext": {
-      "@id": "_:c_study",
       "@type": "Context",
       "timePoint": "August 2025 to May 2026",
-      "hasPopulation": {
-        "@type": "Population",
-        "name": "Farmers, extension agents and researchers",
-        "description": "Attending capacity-strengthening workshops."
-      },
       "hasSetting": {
         "@type": "Setting",
         "name": "Nigeria and Senegal"
       },
-      "_gap": "Population and Setting are described in words. Country and participant type as coded values need a domain vocabulary."
+      "_gap": "One Setting for the study. Each round's country and place is still in its Arm's description."
     },
     "hasArm": [
       {
@@ -1952,40 +1952,28 @@
     {
       "@id": "_:c_pre",
       "@type": "Context",
-      "timePoint": "pre-training",
-      "subContextOf": {
-        "@id": "_:c_study"
-      }
+      "timePoint": "pre-training"
     },
     {
       "@id": "_:c_post",
       "@type": "Context",
-      "timePoint": "post-training",
-      "subContextOf": {
-        "@id": "_:c_study"
-      }
+      "timePoint": "post-training"
     },
     {
       "@id": "_:c_event",
       "@type": "Context",
-      "timePoint": "at workshop",
-      "subContextOf": {
-        "@id": "_:c_study"
-      }
+      "timePoint": "at workshop"
     },
     {
       "@id": "_:c_diag",
       "@type": "Context",
       "timePoint": "diagnostic needs assessment, Jan-Aug 2024",
-      "_gap": "Before the study period, so not within the study Context. Its population and setting are not stated here."
+      "_gap": "Before the study period. Who took part in the needs assessment is in the diagnostic Arms' names only."
     },
     {
       "@id": "_:c_project",
       "@type": "Context",
       "timePoint": "during project, Aug 2025-May 2026",
-      "subContextOf": {
-        "@id": "_:c_study"
-      },
       "_gap": "Each round's place and mix of participants is still Arm free text: the Arms have no Context of their own, and the five time Contexts are shared by all Arms, so they cannot carry it."
     }
   ]
