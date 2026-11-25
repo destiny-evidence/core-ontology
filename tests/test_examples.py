@@ -9,7 +9,7 @@ from conftest import NS, example_sources
 from test_ontology import core_terms, domain_classes
 
 def with_superclasses(ontology: Graph, classes: set) -> set:
-    """Version 1 records rely on subclassing (an ObservedResult is an Observation)."""
+    """An Outcome is a Variable; a typed coding annotation is a CodingAnnotation."""
     return {parent for cls in classes for parent in ontology.transitive_objects(cls, RDFS.subClassOf)}
 
 
@@ -49,7 +49,7 @@ def test_example_references_resolve(example: Graph) -> None:
 
 def test_a_finding_compares_at_least_two_things(example: Graph) -> None:
     """A Finding is a comparison. A result with nothing to compare is an
-    Observation on its own. Version 1 Findings do not use `compares`."""
+    Observation on its own."""
     compares = URIRef(NS + "compares")
     for finding in set(example.subjects(compares, None)):
         assert len(set(example.objects(finding, compares))) >= 2, finding

@@ -1,6 +1,6 @@
 {
   "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
-  "_comment": "The between-groups shape: two Arms, one Observation each on the same Outcome at the same time, and a Finding that names the control Observation as its comparator. Figures are from a two-arm trial of a music therapy reading programme; the same result is written in the version 1 shape in v1-two-arm-trial.jsonld.",
+  "_comment": "The between-groups shape: two Arms, one Observation each on the same Outcome at the same time, and a Finding that names the control Observation as its comparator. Figures are from a two-arm trial of a music therapy reading programme; the same result in the version 1 shape is in migration/v1-two-arm-trial.jsonld.",
   "@type": "LinkedDataEnhancement",
   "hasInvestigation": {
     "@type": "Investigation",
