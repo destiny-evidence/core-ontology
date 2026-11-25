@@ -9,7 +9,9 @@ patch only changes labels, comments or documentation.
 See `docs/context.md`. Adds terms; withdraws a reading rule that was never
 released.
 
-- Added `population` and `setting` on `Context`, in free text.
+- Added the classes `Population` and `Setting`, each with a `name` and a
+  `description`, and `hasPopulation` and `hasSetting` to point a `Context` at
+  them. Domain vocabularies attach coded characteristics to these.
 - Added `subContextOf`, the only way one Context draws on another. The rule
   that a Context "adds to or replaces" the one above it in the record is
   withdrawn.

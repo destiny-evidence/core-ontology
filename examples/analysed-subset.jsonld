@@ -1,12 +1,13 @@
 {
   "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
-  "_comment": "Counts at two levels, and a Context within a Context. The study sample is 87; the correlation was computed on 45 of them. The Arm states the first and the Observations the second, so the 42 units not analysed are visible without a separate attrition field. The Observations' Context says who the 45 are and names the study Context it lies within; nothing is taken from the study Context by position alone. From the Cooperation Databank export of Bruntsch & Wagner (2015), 'Personality, character strengths, and behavior in economic games'. The export does not name the trait, so the predictor is left unnamed.",
+  "_comment": "Counts at two levels, and a Context within a Context. The study sample is 87; the correlation was computed on 45 of them. The Arm states the first and the Observations the second, so the 42 units not analysed are visible without a separate attrition field. The Observations' Context points to a Population of its own for the 45 and names the study Context it lies within; nothing is taken from the study Context by position alone. From the Cooperation Databank export of Bruntsch & Wagner (2015), 'Personality, character strengths, and behavior in economic games'. The export does not name the trait, so the predictor is left unnamed.",
   "@type": "LinkedDataEnhancement",
   "hasInvestigation": {
     "@type": "Investigation",
     "n": 87,
     "unitOfAnalysis": "participant",
-    "hasContext": { "@id": "_:study", "@type": "Context", "population": "Participants in a study of personality, character strengths and behaviour in economic games" },
+    "hasContext": { "@id": "_:study", "@type": "Context",
+      "hasPopulation": { "@type": "Population", "name": "Study participants", "description": "Participants in a study of personality, character strengths and behaviour in economic games." } },
     "hasArm": {
       "@type": "Arm",
       "name": "Study sample",
@@ -15,7 +16,8 @@
       "hasContext": { "@id": "_:study" },
       "hasObservation": [
         { "@id": "_:trait", "@type": "Observation", "n": 45, "unitOfAnalysis": "participant",
-          "hasContext": { "@id": "_:analysed", "@type": "Context", "population": "The 45 participants the correlation was computed on", "subContextOf": { "@id": "_:study" } },
+          "hasContext": { "@id": "_:analysed", "@type": "Context", "subContextOf": { "@id": "_:study" },
+            "hasPopulation": { "@type": "Population", "name": "Analysed participants", "description": "The 45 participants the correlation was computed on." } },
           "measures": { "@type": "Variable", "name": "Personality trait (not named in the source export)" } },
         { "@id": "_:cooperation", "@type": "Observation", "n": 45, "unitOfAnalysis": "participant",
           "hasContext": { "@id": "_:analysed" },

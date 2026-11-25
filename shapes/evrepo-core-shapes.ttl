@@ -202,18 +202,18 @@ evsh:ContextShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         sh:order 1
     ] , [
-        sh:path evrepo:population ;
+        sh:path evrepo:hasPopulation ;
         sh:name "Population"@en ;
-        sh:description "Who or what was studied, in your own words."@en ;
-        sh:datatype xsd:string ; sh:maxCount 1 ;
-        dash:editor dash:TextAreaEditor ;
+        sh:description "Who or what was studied. Pick the same Population for every Context it applies to."@en ;
+        sh:class evrepo:Population ; sh:maxCount 1 ;
+        dash:editor dash:InstancesSelectEditor ;
         sh:order 2
     ] , [
-        sh:path evrepo:setting ;
+        sh:path evrepo:hasSetting ;
         sh:name "Setting"@en ;
-        sh:description "Where: country, region, type of institution."@en ;
-        sh:datatype xsd:string ; sh:maxCount 1 ;
-        dash:editor dash:TextAreaEditor ;
+        sh:description "Where. Pick the same Setting for every Context it applies to."@en ;
+        sh:class evrepo:Setting ; sh:maxCount 1 ;
+        dash:editor dash:InstancesSelectEditor ;
         sh:order 3
     ] , [
         sh:path evrepo:subContextOf ;
@@ -222,6 +222,41 @@ evsh:ContextShape a sh:NodeShape ;
         sh:class evrepo:Context ;
         dash:editor dash:InstancesSelectEditor ;
         sh:order 4
+    ] .
+
+evsh:PopulationShape a sh:NodeShape ;
+    sh:targetClass evrepo:Population ;
+    rdfs:label "Population"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "Who or what was studied, briefly: grade 1 pupils, smallholder farmers."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:order 1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:description "Eligibility, how they were recruited, anything else the paper says about who they are."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 2
+    ] .
+
+evsh:SettingShape a sh:NodeShape ;
+    sh:targetClass evrepo:Setting ;
+    rdfs:label "Setting"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "Where, briefly: rural primary schools, Kenya."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:order 1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 2
     ] .
 
 evsh:ObservationShape a sh:NodeShape ;

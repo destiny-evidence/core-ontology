@@ -476,7 +476,7 @@ function draw () {
       <input type="text" id="reference" value="${esc(reference)}" placeholder="DOI or citation of the paper being coded">
       <p class="hint">Kept beside the record, not in it: the core has no term that links an enhancement to its reference, so the repository has to carry it.</p></div></div>
     <div class="section"><header><h2>Described once, picked wherever they apply</h2></header>
-      <p class="hint">Two Observations are comparable because they point at the same Variable and Context, so these are defined here and picked from each Observation.</p></div>
+      <p class="hint">Two Observations are comparable because they point at the same Variable and Context, and two Contexts describe the same people because they point at the same Population. So these are defined here and picked where they apply.</p></div>
     ${poolHtml}
     <div class="section"><header><h2>The record</h2></header>${root ? drawNode(root, null) : ''}</div>`
   if (active && $(active)) $(active).focus()
@@ -554,13 +554,17 @@ const EXT_SAMPLE = `# Illustrative only: not a real vocabulary.
 @prefix evrepo: <https://vocab.evidence-repository.org/> .
 @prefix edu:    <https://example.org/education/> .
 
-edu:ContextShape a sh:NodeShape ;
-    sh:targetClass evrepo:Context ;
+edu:SettingShape a sh:NodeShape ;
+    sh:targetClass evrepo:Setting ;
     sh:property [
         sh:path edu:country ;
         sh:name "Country" ;
-        sh:datatype xsd:string ; sh:maxCount 1 ; sh:order 2
-    ] , [
+        sh:datatype xsd:string ; sh:maxCount 1 ; sh:order 3
+    ] .
+
+edu:PopulationShape a sh:NodeShape ;
+    sh:targetClass evrepo:Population ;
+    sh:property [
         sh:path edu:educationLevel ;
         sh:name "Education level" ;
         sh:description "The stage of schooling the units were in." ;

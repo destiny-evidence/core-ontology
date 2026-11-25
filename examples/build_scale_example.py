@@ -180,9 +180,10 @@ doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "_outcomes": "
        "@type": "LinkedDataEnhancement",
        "hasInvestigation": {"@type": "Investigation", "n": 1042, "unitOfAnalysis": "attendance",
            "hasContext": {"@id": "_:c_study", "@type": "Context", "timePoint": "August 2025 to May 2026",
-                          "population": "Farmers, extension agents and researchers attending capacity-strengthening workshops",
-                          "setting": "Nigeria and Senegal",
-                          "_gap": "Population and setting are free text. Country and participant type as coded values need a domain vocabulary."},
+                          "hasPopulation": {"@type": "Population", "name": "Farmers, extension agents and researchers",
+                                            "description": "Attending capacity-strengthening workshops."},
+                          "hasSetting": {"@type": "Setting", "name": "Nigeria and Senegal"},
+                          "_gap": "Population and Setting are described in words. Country and participant type as coded values need a domain vocabulary."},
            "hasArm": arms, "hasFinding": findings},
        "@included": outcomes + contexts}
 from pathlib import Path

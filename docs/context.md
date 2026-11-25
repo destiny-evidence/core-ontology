@@ -20,15 +20,24 @@ Building a form from the shapes made two things plain.
 
 **A Context states who, where and when.**
 
-| Property | Holds |
-|----------|-------|
-| `population` | Who or what was studied, in the coder's words |
-| `setting` | Where: country, region, type of institution |
-| `timePoint` | When, relative to the study (unchanged) |
+| Property | Points to |
+|----------|-----------|
+| `hasPopulation` | A `Population`: who or what was studied |
+| `hasSetting` | A `Setting`: country, region, type of institution |
+| `timePoint` | When, relative to the study (free text, unchanged) |
 
-All are optional free text. Coded characteristics, such as an age band or a
-country code, belong to a domain vocabulary, which attaches its own
-properties to the same Context.
+All are optional. `Population` and `Setting` are classes of their own, each
+with a `name` and a `description`. A first draft held them as strings on the
+Context; they became classes for three reasons:
+
+- **They are described once and reused.** The pre-test and post-test Contexts
+  of one Arm point at the same Population. As strings the text would be
+  typed twice, and two spellings would read as two populations.
+- **Domain vocabularies have somewhere to attach.** An age band belongs to a
+  Population and a country to a Setting. On a Context they would sit beside
+  the time point, with nothing to say which they describe.
+- **Records can be joined on them.** Two Arms with the same Setting node are
+  in the same place by statement, not by matching text.
 
 **A Context says only what it states.** Where it sits in a record implies
 nothing. To learn who an Observation rests on, follow the record: the
@@ -43,10 +52,10 @@ the link means, not because of a reading rule. A sub-context may narrow and
 may not contradict, so there is never a question of which value wins.
 
 ```
-study   population: participants in the study
+study     hasPopulation -> Study participants
   ^
   | subContextOf
-analysed  population: the 45 participants the correlation was computed on
+analysed  hasPopulation -> Analysed participants (the 45 the correlation rests on)
 ```
 
 A Context may lie within more than one other, and the chain must not loop
@@ -62,38 +71,50 @@ two counts state the same unit, or neither states one.
 
 ## What follows from it
 
-- **Time Contexts stay shareable.** `post-test` is one node used by every
-  Arm. It can be a sub-context of the study Context. It cannot be a
-  sub-context of one Arm's Context, because it is shared by the others.
+- **Two ways to say who an Observation rests on, and a rule for choosing.**
+  Where every Arm is measured at the same times and the paper describes the
+  population once, share one Context per time point across the Arms, as
+  `two-arm-trial` does. Where Arms differ in population or setting, give each
+  Arm's Observations Contexts of their own that point at that Arm's
+  Population, and reuse the Population node across time points. A shared
+  time Context cannot also name one Arm's Population.
 - **The catalogue counts time points.** A change-over-time Finding needs two
   distinct `timePoint` values, where it used to need two distinct Context
-  nodes. Two Contexts that differ only in population no longer pass as two
-  times.
-- **A Context may carry only domain properties.** No rule requires one of the
-  core properties, because a record coded with a domain vocabulary may state
-  everything through it.
+  nodes. Two Contexts that differ only in Population no longer pass as two
+  times. The cost: `timePoint` is free text, so "post-test" and "Post test"
+  count as two.
+- **A Context may be empty of core properties.** No rule requires one,
+  because a record coded with a domain vocabulary may state everything
+  through it.
 
 ## What it was tested on
 
 - `examples/analysed-subset.jsonld`: the 45 analysed participants are a
-  sub-context of the study's 87.
-- `examples/scale-extension.jsonld`: the study Context now states its
-  population and setting; four of the five time Contexts lie within it, and
+  Population of their own, in a sub-context of the study's.
+- `examples/scale-extension.jsonld`: the study Context now points to a
+  Population and a Setting; four of the five time Contexts lie within it, and
   the fifth, a needs assessment before the study period, does not; each count
   states its unit.
 
 ## Still open
 
-- **An Observation has one Context.** One that needs both a shared time and a
-  narrower population needs a Context of its own that lies within both. That
-  works, and is clumsy. Separate Population and Setting nodes would remove
-  the clumsiness at the cost of two more classes.
+- **Where narrowing belongs.** `subContextOf` relates Contexts, and what it
+  usually means is that one Population is part of another. Now that
+  Population is a class, a `subPopulationOf` between Populations would say
+  that directly, and `subContextOf` might not be needed at all. Not added:
+  one link is enough to argue about.
+- **Population repeats what an Arm is.** An Arm is "a group of units" and a
+  Population is "who was studied". Open question 3 in
+  [observation-model.md](observation-model.md) is narrowed by this, not
+  closed.
 - **Narrowing is not checked.** Nothing verifies that a sub-context's
-  free-text population really is part of the broader one.
+  Population really is part of the broader one.
+- **One Population and one Setting per Context.** A study of teachers and
+  their pupils needs two Contexts.
 - **Per-Arm place and participant mix** in `scale-extension` are still in Arm
   descriptions. Giving each Arm a Context would hold them; the example was
   left as it is to keep this change small.
 - **Country** is common to every sector and has a standard code list. It is
-  left to free-text `setting` for now.
+  left to the Setting's name, or to a domain vocabulary, for now.
 - **`informedBy`** still points an Adjustment at a Context without saying
   which characteristic of it was adjusted for.
