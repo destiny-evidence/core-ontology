@@ -215,6 +215,10 @@ def _observation_on_another_arms_population_when_its_own_states_none(inv: dict) 
     inv["hasArm"][0]["hasObservation"]["hasPopulation"] = {"@id": "_:others"}
 
 
+def _outcome_that_is_also_a_characteristic(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["measures"]["@type"] = ["Outcome", "Characteristic"]
+
+
 def _negative_sd(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"]["sd"] = -1
 
@@ -284,6 +288,7 @@ MISTAKES = {
     _arm_population_not_part_of_the_study: "the study's Population or part of it",
     _observation_on_another_arms_population: "belongs to a different Arm",
     _observation_on_another_arms_population_when_its_own_states_none: "belongs to a different Arm",
+    _outcome_that_is_also_a_characteristic: "an Outcome or a Characteristic, not both",
     _negative_sd: "MinInclusiveConstraintComponent",
     _text_for_a_number: "OrConstraintComponent",
     _time_point_that_follows_two: "follows at most one other",
