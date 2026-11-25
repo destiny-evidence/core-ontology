@@ -118,6 +118,14 @@ def test_populations_are_linked_not_implied_by_position(example: Graph) -> None:
                 assert inside & stated(arm) or not inside & (others - stated(study)), observation
 
 
+def test_no_variable_is_both_an_outcome_and_a_characteristic(example: Graph) -> None:
+    """A Characteristic describes who was studied and is not an outcome. A
+    baseline score is an Observation of the Outcome, taken earlier."""
+    ev = lambda name: URIRef(NS + name)  # noqa: E731
+    both = set(example.subjects(RDF.type, ev("Outcome"))) & set(example.subjects(RDF.type, ev("Characteristic")))
+    assert both == set()
+
+
 # --- Shapes: one checked way to write each kind of comparison (docs/shapes.md) ---
 
 EV = lambda name: URIRef(NS + name)  # noqa: E731

@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: Characteristics
+
+See `docs/characteristics.md`. Adds one term.
+
+- Added `Characteristic`, a kind of `Variable` for what describes who was
+  studied and is not an outcome of the study. It is disjoint with `Outcome`.
+
 ## Proposed: Population
 
 See `docs/population.md`. Adds terms. The design is not settled.
