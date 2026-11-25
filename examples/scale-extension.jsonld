@@ -1880,28 +1880,45 @@
     {
       "@id": "_:c_pre",
       "@type": "Context",
-      "timePoint": "pre-training"
+      "timePoint": "pre-training",
+      "hasSetting": {
+        "@id": "_:s_study",
+        "@type": "Setting",
+        "name": "Nigeria and Senegal",
+        "_gap": "The study as a whole. Each round was in one country, but the Contexts are shared across rounds, so a round's own country is still only in its Arm's description. Country as a coded value needs a domain vocabulary."
+      }
     },
     {
       "@id": "_:c_post",
       "@type": "Context",
-      "timePoint": "post-training"
+      "timePoint": "post-training",
+      "hasSetting": {
+        "@id": "_:s_study"
+      }
     },
     {
       "@id": "_:c_event",
       "@type": "Context",
-      "timePoint": "at workshop"
+      "timePoint": "at workshop",
+      "hasSetting": {
+        "@id": "_:s_study"
+      }
     },
     {
       "@id": "_:c_diag",
       "@type": "Context",
-      "timePoint": "diagnostic needs assessment, Jan-Aug 2024"
+      "timePoint": "diagnostic needs assessment, Jan-Aug 2024",
+      "hasSetting": {
+        "@id": "_:s_study"
+      }
     },
     {
       "@id": "_:c_project",
       "@type": "Context",
       "timePoint": "during project, Aug 2025-May 2026",
-      "_gap": "Core Context holds only timePoint. Country, place and population have no core property, so they sit in Arm free text and five Contexts serve all 40 Observations."
+      "hasSetting": {
+        "@id": "_:s_study"
+      }
     }
   ]
 }

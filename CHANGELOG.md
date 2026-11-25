@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: Setting
+
+See `docs/setting.md`. Adds only.
+
+- Added the class `Setting`, with a `name` and a `description`, and
+  `hasSetting` to point a `Context` at one. Domain vocabularies attach coded
+  characteristics, such as country, to it.
+
 ## Proposed: unit of analysis
 
 See `docs/unit-of-analysis.md`. Adds one term.

@@ -55,7 +55,7 @@ evrepo:Finding a owl:Class ;
 
 evrepo:Context a owl:Class ;
     rdfs:label "Context"@en ;
-    rdfs:comment "The population, setting and time in which evidence was observed. Stated for an Observation; Observations made in the same circumstances share one."@en .
+    rdfs:comment "The population, setting and time in which evidence was observed. Stated for an Observation; Observations made in the same circumstances share one. Where is given by pointing at a Setting."@en .
 
 evrepo:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
@@ -71,7 +71,7 @@ evrepo:Outcome a owl:Class ;
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Setting evrepo:Benchmark )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
@@ -79,7 +79,7 @@ evrepo:name a owl:DatatypeProperty ;
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Benchmark )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Setting evrepo:Benchmark )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Free-text description in the coder's own words. For a qualitative Observation this carries the observation itself; for a Finding, what the comparison found. The verbatim source passage belongs in supportingText, not here."@en .
@@ -105,6 +105,16 @@ evrepo:timePoint a owl:DatatypeProperty ;
     rdfs:domain evrepo:Context ;
     rdfs:range xsd:string ;
     rdfs:comment "When the evidence was observed, relative to the study (e.g. pre-test, post-test, 6-week follow-up, pre-policy period)."@en .
+
+evrepo:Setting a owl:Class ;
+    rdfs:label "Setting"@en ;
+    rdfs:comment "Where evidence was observed: a country, region, institution or type of place (e.g. rural primary schools, Kenya). Described once and pointed to by every Context it applies to. Domain vocabularies attach coded characteristics, such as country, to it."@en .
+
+evrepo:hasSetting a owl:ObjectProperty ;
+    rdfs:label "has setting"@en ;
+    rdfs:domain evrepo:Context ;
+    rdfs:range evrepo:Setting ;
+    rdfs:comment "The Setting this Context is in."@en .
 
 # =============================================================================
 # Structural Relationships

@@ -51,12 +51,13 @@ outcomes += [{"@id": f"_:o_{c}", "@type": "Outcome", "name": f"Knowledge: {n}"} 
 outcomes += [{"@id": "_:o_other", "@type": "Outcome", "name": "Other reported results",
               "_gap": "Catch-all. measures is the only way to say what an Observation measured, so one-off results each need an Outcome node."}]
 
-contexts = [{"@id": "_:c_pre", "@type": "Context", "timePoint": "pre-training"},
-            {"@id": "_:c_post", "@type": "Context", "timePoint": "post-training"},
-            {"@id": "_:c_event", "@type": "Context", "timePoint": "at workshop"},
-            {"@id": "_:c_diag", "@type": "Context", "timePoint": "diagnostic needs assessment, Jan-Aug 2024"},
-            {"@id": "_:c_project", "@type": "Context", "timePoint": "during project, Aug 2025-May 2026",
-             "_gap": "Core Context holds only timePoint. Country, place and population have no core property, so they sit in Arm free text and five Contexts serve all 40 Observations."}]
+SETTING = {"@id": "_:s_study", "@type": "Setting", "name": "Nigeria and Senegal",
+           "_gap": "The study as a whole. Each round was in one country, but the Contexts are shared across rounds, so a round's own country is still only in its Arm's description. Country as a coded value needs a domain vocabulary."}
+contexts = [{"@id": "_:c_pre", "@type": "Context", "timePoint": "pre-training", "hasSetting": SETTING},
+            {"@id": "_:c_post", "@type": "Context", "timePoint": "post-training", "hasSetting": ref("_:s_study")},
+            {"@id": "_:c_event", "@type": "Context", "timePoint": "at workshop", "hasSetting": ref("_:s_study")},
+            {"@id": "_:c_diag", "@type": "Context", "timePoint": "diagnostic needs assessment, Jan-Aug 2024", "hasSetting": ref("_:s_study")},
+            {"@id": "_:c_project", "@type": "Context", "timePoint": "during project, Aug 2025-May 2026", "hasSetting": ref("_:s_study")}]
 
 ROUNDS = [  # id, label, description, attendances, women, pre, post, gain, lo, hi, norm
     ("ng1", "Nigeria Phase 1", "Aug 2025. 156 farmers, 91 extension agents, 60 researchers.", 307, 184, 26.4, 78.0, 51.6, 48.2, 55.0, 0.701),

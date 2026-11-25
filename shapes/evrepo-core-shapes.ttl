@@ -187,6 +187,30 @@ evsh:ContextShape a sh:NodeShape ;
         sh:description "When, relative to the study: baseline, post-test, 6-week follow-up."@en ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         sh:order 1
+    ] , [
+        sh:path evrepo:hasSetting ;
+        sh:name "Setting"@en ;
+        sh:description "Where. Pick the same Setting for every Context it applies to."@en ;
+        sh:class evrepo:Setting ; sh:maxCount 1 ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:order 3
+    ] .
+
+evsh:SettingShape a sh:NodeShape ;
+    sh:targetClass evrepo:Setting ;
+    rdfs:label "Setting"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "Where, briefly: rural primary schools, Kenya."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:order 1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 2
     ] .
 
 evsh:ObservationShape a sh:NodeShape ;
@@ -221,7 +245,7 @@ evsh:ObservationShape a sh:NodeShape ;
     ] , [
         sh:path evrepo:hasContext ;
         sh:name "Context"@en ;
-        sh:description "What is specific to this measurement, usually its time point. Pick the same Context for Observations taken at the same time."@en ;
+        sh:description "When and where this measurement was taken. Pick the same Context for Observations taken at the same time."@en ;
         sh:class evrepo:Context ; sh:maxCount 1 ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 5
