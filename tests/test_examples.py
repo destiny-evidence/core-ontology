@@ -7,7 +7,7 @@ from conftest import NS, ROOT
 from test_ontology import core_terms, domain_classes
 
 def with_superclasses(ontology: Graph, classes: set) -> set:
-    """Version 1 records rely on subclassing (an ObservedResult is an Observation)."""
+    """An Outcome is a Variable; a typed coding annotation is a CodingAnnotation."""
     return {parent for cls in classes for parent in ontology.transitive_objects(cls, RDFS.subClassOf)}
 
 
@@ -47,7 +47,7 @@ def test_example_references_resolve(example: Graph) -> None:
 
 def test_a_finding_compares_at_least_two_observations(example: Graph) -> None:
     """A Finding is a comparison. A result with nothing to compare is an
-    Observation on its own. Version 1 Findings do not use `compares`.
+    Observation on its own.
 
     The one exception is a one-sample test: a single Observation compared with
     a fixed value, which the TestResult must state as its referenceValue."""
@@ -85,16 +85,6 @@ def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
         for arm_n in example.objects(arm, n):
             for obs_n in example.objects(obs, n):
                 assert float(obs_n) <= float(arm_n), (arm, obs)
-
-
-def test_a_version_2_finding_states_no_context(example: Graph) -> None:
-    """Finding stays in the domain of hasContext only so that version 1
-    records remain valid. A Finding that compares Observations takes its
-    Context from them; stating one on the Finding as well could contradict
-    them, and a comparison often spans more than one Context."""
-    compares, has_context = URIRef(NS + "compares"), URIRef(NS + "hasContext")
-    for finding in set(example.subjects(compares, None)):
-        assert (finding, has_context, None) not in example, finding
 
 
 # --- Shapes: one checked way to write each kind of comparison (docs/shapes.md) ---

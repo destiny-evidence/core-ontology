@@ -25,6 +25,7 @@ released as numbered versions; consumers pin a version.
 | `ontology/evrepo-core.ttl` | The ontology (OWL, Turtle) |
 | `docs/` | The model explained, with open questions |
 | `examples/` | Worked records, checked against the ontology by the tests |
+| `migration/` | Version 1 fixtures and a script that rewrites them as version 2 |
 | `tests/` | Checks run on every change |
 | `CHANGELOG.md` | What changed in each version |
 
@@ -40,29 +41,31 @@ Not here yet:
 
 ## The model
 
-This branch carries the version 2 pre-release, which adds the
-Observation-centred model alongside version 1. An `Investigation` has `Arm`s;
-each Arm holds `Observation`s, each in a `Context`; a `Finding` compares
-Observations and carries `EffectEstimate`s, which may record `Adjustment`s.
-Coded values are wrapped in a `CodingAnnotation` that records supporting text,
-coder and status.
+This branch carries the version 2 pre-release, the Observation-centred model.
+An `Investigation` has `Arm`s; each Arm holds `Observation`s; a `Finding`
+compares Observations and carries `EffectEstimate`s, which may record
+`Adjustment`s. Coded values are wrapped in a `CodingAnnotation` that records
+supporting text, coder and status.
 
-See [docs/observation-model.md](docs/observation-model.md) for the model, how
-it relates to version 1, and the questions still open. Version 1 is on `main`.
+See [docs/observation-model.md](docs/observation-model.md) for the model, what
+changed from version 1, and the questions still open. Version 2 is a clean
+break; version 1 is on `main` and stays published for the records written
+against it.
 
 ## Rules for changes
 
-1. **Never remove or redefine a released term.** Records already in the
-   repository must stay readable. Mark the term `owl:deprecated` and say what
-   replaces it. `tests/released-terms.txt` lists every released term and the
-   tests fail if one disappears.
-2. **Prefer widening to moving.** Add a class to a property's domain; do not
-   take one away.
-3. **Every term needs a label**, and every term the ontology uses must be
+1. **Within a major version, never remove or redefine a term.** Add a term, or
+   widen what an existing one applies to.
+2. **A major version may remove terms, on the record.** Each removed term goes
+   in `tests/removed-terms.txt` with what replaces it, and the earlier version
+   stays published so records written for it keep their meaning.
+3. **An IRI never changes meaning.** A removed term is never defined again. If
+   the meaning has to change, use a new name. The tests enforce this.
+4. **Every term needs a label**, and every term the ontology uses must be
    defined in it.
-4. **Add a changelog entry** and, for a new term, add it to
-   `tests/released-terms.txt` when the version is released.
-5. **Show it on a real record.** A structural change should come with an
+5. **Add a changelog entry.** A breaking change also needs a migration note
+   and, where records exist, a way to convert them.
+6. **Show it on a real record.** A structural change should come with an
    example in `examples/`.
 
 ## Running the checks

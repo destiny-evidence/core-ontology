@@ -52,30 +52,47 @@ found, read its Observations as well as its Findings.
 | Arm data duplicated under each Finding | Findings refer to shared Observations |
 | Qualitative data had nowhere to live | Representable as Observations |
 
-## Compatibility with version 1
+## Changes from version 1
 
-Version 2 adds to version 1 and removes nothing. A version 1 record is a valid
-version 2 record; `examples/v1-two-arm-trial.jsonld` is checked on every change
-to keep that true.
+Version 2 is a clean break. The terms it replaces are removed, not
+deprecated, and a version 1 record is not a valid version 2 record.
 
-| Version 1 term | In version 2 |
-|----------------|--------------|
-| `ObservedResult` | Deprecated. Now a subclass of `Observation`, so the statistics properties still apply. |
-| `hasArmData`, `forCondition` | Deprecated. Use `hasArm`, `hasObservation` and `compares`. |
-| `Condition`, `ControlCondition` | Deprecated. The group is an `Arm`. |
-| `TemporalCondition` | Deprecated. Use `timePoint` on the Context. |
-| `Intervention` | Kept, still a subclass of `Condition`. Attached to an Arm with `hasIntervention`. |
-| `evaluates` | Deprecated. Use `compares`. |
-| `comparedTo` | Deprecated, meaning unchanged. Use `referenceObservation`. |
-| `hasContext` | Domain widened from Finding to Finding or Observation. |
-| `hasOutcome` | Deprecated, domain unchanged. An Observation says what it measured with `measures`. |
-| `preMean`, `preSd` | Deprecated. A baseline is its own Observation. |
-| `n`, `mean`, `sd` and the other statistics | Domain is now `Observation`. |
-| `derivedFrom` | Range is now `Observation`. |
+Version 1 remains published. A record written for version 1 keeps its meaning
+by being read against the version 1 release, which its context already names.
+A removed term's IRI is never defined again, so it cannot come to mean
+something else; `tests/removed-terms.txt` is the list and the tests enforce it.
 
-Validators that do not apply subclass reasoning will not see that an
-`ObservedResult` is an `Observation`. The SHACL shapes will need to allow for
-that when they move here.
+| Version 1 | Version 2 |
+|-----------|-----------|
+| `ObservedResult` | `Observation`, held by an Arm |
+| `hasArmData`, `forCondition` | `hasArm`, `hasObservation`; a Finding refers to Observations with `compares` |
+| `Condition`, `ControlCondition` | `Arm`. A control is an Arm with no Intervention, or with the comparator as its Intervention. |
+| `TemporalCondition` | `timePoint` on the Observation's Context; one Arm observed more than once |
+| `evaluates`, `comparedTo` | `compares`, `referenceObservation` |
+| `hasOutcome` on a Finding | `measures` on each Observation |
+| `hasContext` on a Finding | `hasContext` on the Investigation, an Arm or an Observation |
+| `preMean`, `preSd` | A baseline Observation of its own |
+| `Intervention`, a kind of Condition | `Intervention`, on its own, attached to an Arm with `hasIntervention` |
+
+Unchanged: `LinkedDataEnhancement`, `Investigation`, `hasInvestigation`,
+`hasFinding`, `Finding`, `Context`, `Outcome`, `EffectEstimate` and its
+properties, the summary statistics, the CodingAnnotation pattern, and the
+effect-size-metric and estimate-source schemes.
+
+### Migrating records
+
+`migration/v1_to_v2.py` rewrites a version 1 record in the version 2 shape. It
+is a starting point for re-mapping existing records, not a finished tool:
+
+- Each condition becomes an Arm, and each result an Observation on it.
+- Two time points compared become one Arm observed twice.
+- A baseline carried as `preMean` becomes an Observation of its own.
+- A Context shared by every Finding moves up to the Investigation.
+- Domain properties that version 1 put on a Finding are passed through
+  unchanged. Re-homing them is for the domain vocabulary.
+
+The tests convert the version 1 fixtures in `migration/` and run every example
+check on the result.
 
 ## Additions beyond the hackathon notes
 
@@ -88,10 +105,8 @@ write a record. These were added and need confirming:
   used, not the shared concept: two studies with different literacy tests
   have two Variables, and a domain vocabulary links each to the same concept.
   That link is where results are joined across studies. `Outcome` is kept as a kind of
-  Variable, so version 1 records and domain vocabularies built on it remain
-  valid. `hasOutcome` was not reused: "an Observation has an outcome" reads
-  wrongly, and stretching a version 1 property over a second class left it
-  unclear whether a version 2 Finding should carry one.
+  Variable, for domain vocabularies that code outcomes. `hasOutcome` was not
+  reused: "an Observation has an outcome" reads wrongly.
 - **`concerns`.** The general link from an Observation or a Finding to a
   Variable. `measures` is a sub-property of it, for measurements; a
   qualitative Observation uses `concerns` directly. A Finding may use it to
@@ -158,8 +173,8 @@ with a `_gap` note):
     Finding may compare a single Observation when its TestResult states the
     `referenceValue` it was tested against.
 17. **The name `Finding`.** It invites recording one for every result.
-    `Comparison` would be clearer, but `Finding` is a released term, so a
-    rename means deprecating it along with `hasFinding`. Kept for now.
+    `Comparison` would be clearer. With a clean break a rename is possible,
+    at the cost of also renaming `hasFinding`. Kept for now.
 
 18. **More than one valid encoding.** The same design can still be written
     in more than one way. Contained by [docs/shapes.md](shapes.md), which

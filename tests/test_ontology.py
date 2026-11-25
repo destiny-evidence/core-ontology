@@ -30,16 +30,28 @@ def test_every_term_has_a_label(ontology: Graph) -> None:
     assert unlabelled == set()
 
 
-def test_no_released_term_has_been_removed(ontology: Graph) -> None:
-    """Terms are deprecated, never deleted: existing records must stay readable."""
+def removed_terms() -> set[str]:
+    lines = (ROOT / "tests" / "removed-terms.txt").read_text().splitlines()
+    return {line.split("\t")[0] for line in lines if line and not line.startswith("#")}
+
+
+def test_no_released_term_disappears_unrecorded(ontology: Graph) -> None:
+    """A major version may remove terms, but only on the record: every term
+    version 1 released is either still defined or listed as removed."""
     released = set((ROOT / "tests" / "released-terms.txt").read_text().split())
-    assert released - core_terms(ontology) == set()
+    assert released - core_terms(ontology) - removed_terms() == set()
 
 
-def test_deprecated_terms_say_so_in_their_comment(ontology: Graph) -> None:
-    for term in ontology.subjects(OWL.deprecated, None):
-        comments = " ".join(str(c) for c in ontology.objects(term, RDFS.comment))
-        assert "Deprecated" in comments, term
+def test_a_removed_term_is_never_defined_again(ontology: Graph) -> None:
+    """An IRI keeps the meaning it was released with. Old records stay
+    readable against the version they were written for, and a removed name
+    cannot come back meaning something else."""
+    assert removed_terms() & core_terms(ontology) == set()
+
+
+def test_nothing_is_deprecated(ontology: Graph) -> None:
+    """Version 2 is a clean break: terms are removed, not left deprecated."""
+    assert set(ontology.subjects(OWL.deprecated, None)) == set()
 
 
 def test_version_is_declared(ontology: Graph) -> None:
@@ -69,21 +81,6 @@ def test_observation_model_classes_exist(ontology: Graph) -> None:
         assert (EVREPO(name), RDF.type, OWL.Class) in ontology, name
 
 
-def test_version_1_results_are_still_observations(ontology: Graph) -> None:
-    """ObservedResult is kept as a deprecated kind of Observation, so the
-    statistics properties (now on Observation) still apply to old records."""
-    assert (EVREPO("ObservedResult"), RDFS.subClassOf, EVREPO("Observation")) in ontology
-    assert (EVREPO("ObservedResult"), OWL.deprecated, None) in ontology
-    assert domain_classes(ontology, EVREPO("mean")) == {EVREPO("Observation")}
-
-
-def test_has_outcome_is_left_as_version_1_had_it(ontology: Graph) -> None:
-    """hasOutcome is not stretched to cover Observations. It keeps its
-    version 1 domain and is deprecated in favour of measures."""
-    assert domain_classes(ontology, EVREPO("hasOutcome")) == {EVREPO("Finding")}
-    assert (EVREPO("hasOutcome"), OWL.deprecated, None) in ontology
-
-
 def test_an_observation_says_what_it_measures(ontology: Graph) -> None:
     assert domain_classes(ontology, EVREPO("measures")) == {EVREPO("Observation")}
     assert (EVREPO("measures"), RDFS.range, EVREPO("Variable")) in ontology
@@ -91,8 +88,7 @@ def test_an_observation_says_what_it_measures(ontology: Graph) -> None:
 
 def test_an_outcome_is_a_variable(ontology: Graph) -> None:
     """Variable is the neutral class for anything measured. Outcome stays, as
-    a kind of Variable, so version 1 records and domain vocabularies that
-    build on Outcome remain valid."""
+    a kind of Variable, for domain vocabularies that code outcomes."""
     assert (EVREPO("Outcome"), RDFS.subClassOf, EVREPO("Variable")) in ontology
     assert (EVREPO("Outcome"), OWL.deprecated, None) not in ontology
     for prop in ("name", "description"):
@@ -106,11 +102,6 @@ def test_reference_observation_is_one_of_the_compared(ontology: Graph) -> None:
     assert (EVREPO("referenceObservation"), RDFS.subPropertyOf, EVREPO("compares")) in ontology
 
 
-def test_compared_to_keeps_its_version_1_meaning(ontology: Graph) -> None:
-    assert (EVREPO("comparedTo"), RDFS.range, EVREPO("Condition")) in ontology
-    assert (EVREPO("comparedTo"), OWL.deprecated, None) in ontology
-
-
 def test_measures_is_one_way_of_concerning_a_variable(ontology: Graph) -> None:
     """concerns is the general link to a Variable. measures is the specific
     case of a measurement; a qualitative Observation, or a Finding, uses
@@ -118,7 +109,6 @@ def test_measures_is_one_way_of_concerning_a_variable(ontology: Graph) -> None:
     assert domain_classes(ontology, EVREPO("concerns")) == {EVREPO("Observation"), EVREPO("Finding")}
     assert (EVREPO("concerns"), RDFS.range, EVREPO("Variable")) in ontology
     assert (EVREPO("measures"), RDFS.subPropertyOf, EVREPO("concerns")) in ontology
-    assert (EVREPO("hasOutcome"), RDFS.subPropertyOf, EVREPO("concerns")) in ontology
 
 
 # --- Populations at every level, and the units lost between them ---
@@ -126,7 +116,7 @@ def test_measures_is_one_way_of_concerning_a_variable(ontology: Graph) -> None:
 
 def test_context_can_describe_a_study_an_arm_or_an_observation(ontology: Graph) -> None:
     assert domain_classes(ontology, EVREPO("hasContext")) == {
-        EVREPO("Investigation"), EVREPO("Arm"), EVREPO("Observation"), EVREPO("Finding")}
+        EVREPO("Investigation"), EVREPO("Arm"), EVREPO("Observation")}
 
 
 def test_a_count_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Graph) -> None:
@@ -192,3 +182,13 @@ def test_every_statistical_test_maps_to_an_obo_term(ontology: Graph) -> None:
 def test_provenance_applies_to_test_results(ontology: Graph) -> None:
     for prop in ("supportingText", "codedBy", "sourceLocation", "name"):
         assert EVREPO("TestResult") in domain_classes(ontology, EVREPO(prop)), prop
+
+
+def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
+    for prop in ("n", "mean", "sd", "events"):
+        assert EVREPO("Observation") in domain_classes(ontology, EVREPO(prop)), prop
+
+
+def test_an_intervention_is_not_a_kind_of_anything(ontology: Graph) -> None:
+    assert list(ontology.objects(EVREPO("Intervention"), RDFS.subClassOf)) == []
+    assert EVREPO("Intervention") in domain_classes(ontology, EVREPO("name"))

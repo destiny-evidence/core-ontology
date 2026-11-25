@@ -4,6 +4,27 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: a clean break from version 1
+
+Version 2 stops carrying version 1 terms. The only version 1 data is a set of
+records that can be re-mapped, nothing else depends on them, and version 1
+stays published to give those records their meaning. Keeping the old terms
+alive was the source of most of the ontology's awkwardness: deprecated classes,
+domains widened only for old records, and subclasses that existed only for
+compatibility.
+
+- Removed `Condition`, `ControlCondition`, `TemporalCondition`,
+  `ObservedResult`, `evaluates`, `comparedTo`, `hasArmData`, `forCondition`,
+  `hasOutcome`, `preMean` and `preSd`. `tests/removed-terms.txt` records each
+  with its replacement.
+- `Intervention` is no longer a kind of `Condition`.
+- `hasContext` no longer applies to a `Finding`.
+- Nothing is deprecated: a term is either current or removed.
+- Added `migration/v1_to_v2.py` and version 1 fixtures; converted records are
+  checked against every example rule.
+- Replaced the rule "never remove a released term" with "a major version may
+  remove terms on the record, and an IRI never changes meaning".
+
 ## Proposed: test results
 
 See `docs/test-results.md`. Adds only; nothing existing changes meaning.

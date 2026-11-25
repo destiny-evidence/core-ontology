@@ -29,12 +29,8 @@ A Context lower down adds to or replaces what is stated above it. An
 Observation's Context need only say what differs, and an Observation with
 nothing specific to say needs none.
 
-**Not on a version 2 Finding.** `Finding` remains in the domain of
-`hasContext`, but only so that version 1 records, which state the Context
-once on the Finding, stay valid. Removing it would make every such record
-wrong. A Finding that compares Observations takes its Context from them, and
-often spans more than one. The tests reject an example that states a Context
-on a Finding using `compares`.
+**Not on a Finding.** A Finding takes its Context from what it compares, and
+often spans more than one, so `Finding` is not in the domain of `hasContext`.
 
 **A count can be stated at any level.**
 
@@ -51,8 +47,8 @@ than its Arm.
 
 ### Why `n` stays on the Observation and not its Context
 
-The count belongs with the mean and standard deviation it qualifies, and it
-is where version 1 records already have it. Moving it to the Context would
+The count belongs with the mean and standard deviation it qualifies. Moving
+it to the Context would
 also make every Context unique to one Observation, when the point of this
 proposal is to let Contexts be shared and short.
 
