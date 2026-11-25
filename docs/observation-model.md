@@ -161,8 +161,10 @@ with a `_gap` note):
 10. **Observation has no generic value or unit.** A percentage reported
     without a denominator fits neither `mean` nor `events`/`n`.
 11. **No unit of analysis.** `n` may count people, clusters or something else.
-12. **Core Context holds only `timePoint`.** Without a domain vocabulary,
-    country, population and subgroup fall into free text.
+    Addressed by the proposal in [docs/context.md](context.md).
+12. **Core Context holds only `timePoint`.** Addressed by the same proposal:
+    `population` and `setting` in free text, with coded values left to domain
+    vocabularies.
 13. **Arms cannot be composed**, so pooled results need an unrelated Arm.
 14. **`EffectSizeMetricScheme` is short**: no normalized gain or
     variance-explained measures. Candidate source and mapping target: STATO.

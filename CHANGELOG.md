@@ -4,6 +4,21 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: a fuller Context, linked explicitly
+
+See `docs/context.md`. Adds terms; withdraws a reading rule that was never
+released.
+
+- Added `population` and `setting` on `Context`, in free text.
+- Added `subContextOf`, the only way one Context draws on another. The rule
+  that a Context "adds to or replaces" the one above it in the record is
+  withdrawn.
+- Added `unitOfAnalysis` beside `n` on Investigation, Arm and Observation. The
+  check that an Observation counts no more units than its Arm now applies only
+  when both count the same unit.
+- Change-over-time and difference-in-differences Findings are checked on
+  distinct time points, not on distinct Context nodes.
+
 ## Proposed: core shapes and a record builder
 
 See `docs/record-builder.md`. Changes no term.

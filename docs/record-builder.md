@@ -78,6 +78,8 @@ the option to revisit if maintaining a renderer becomes a burden.
   has the ontology; shacl-engine, used in the browser, does not, so the form
   adds each node's superclasses before validating. shacl-engine also reads
   only one `sh:sparql` per shape, so each SPARQL rule has a shape to itself.
+  It also returns nothing for `$this p+ $this`, so the loop check on
+  `subContextOf` is written as one step followed by `p*`.
 - **`referenceObservation` is not limited to what is compared** by anything in
   SHACL Core. It needs SHACL-SPARQL, as do the two other cross-node rules.
 

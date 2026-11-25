@@ -264,7 +264,7 @@ function nodeLabel (n, depth = 0) {
     for (const p of model.fields(n.type)) {
       const v = vals(n, p.path)[0]; if (!v) continue
       if (p.kind === 'ref' && p.max === 1 && nodes.has(v.ref) && depth < 2) parts.push(nodeLabel(nodes.get(v.ref), depth + 1))
-      else if ((p.kind === 'string') && v.lit) parts.push(v.lit)
+      else if ((p.kind === 'string' || p.kind === 'text') && v.lit) parts.push(v.lit.length > 48 ? v.lit.slice(0, 46) + '…' : v.lit)
       else if (p.kind === 'enum' && v.iri) parts.push(labelOf(v.iri))
     }
     own = parts.slice(0, 3).join(' · ')

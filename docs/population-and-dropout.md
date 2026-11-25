@@ -25,9 +25,12 @@ an Observation. So:
 | Arm | The units allocated to that Arm |
 | Observation | What was specific to that measurement, such as its time point |
 
-A Context lower down adds to or replaces what is stated above it. An
-Observation's Context need only say what differs, and an Observation with
-nothing specific to say needs none.
+Each Context stands on its own. An earlier draft said that a Context lower
+down "adds to or replaces" what is stated above it. Review found that rule
+hard to enforce and open to two readings (most specific Context wins, or most
+specific value wins), so it is withdrawn: where a Context sits implies
+nothing. One Context draws on another only through an explicit `subContextOf`
+link. See [context.md](context.md).
 
 **Not on a Finding.** A Finding takes its Context from what it compares, and
 often spans more than one, so `Finding` is not in the domain of `hasContext`.
@@ -72,11 +75,8 @@ From the open questions in [observation-model.md](observation-model.md):
 
 - **Why units were lost** (withdrew, excluded, missing data) and the stages of
   a participant flow diagram. Only the counts are recorded.
-- **What a unit is.** In the SCALE paper an Arm counts attendances and its
-  score Observations count knowledge areas. The check compares them anyway.
-- **Inheritance is a reading rule, not logic.** A reader has to apply "the
-  most specific Context wins"; nothing in the ontology enforces it. The SHACL
-  shapes will need the same rule.
+- **What a unit is.** Addressed in [context.md](context.md): `unitOfAnalysis`
+  sits beside each count, and counts of different units are not compared.
 - **Domain properties on Finding** such as ESEA's `sampleSize` and
   `attrition`. These become redundant with the counts and are for the ESEA
   owners to retire.

@@ -29,6 +29,16 @@ def problems(record: Graph, shapes: Graph, ontology: Graph) -> str:
     return "" if conforms else text
 
 
+def test_counts_of_different_units_are_not_compared(shapes: Graph, ontology: Graph) -> None:
+    """Seven knowledge areas are not more than five people."""
+
+    def edit(inv: dict) -> None:
+        inv["hasArm"][0].update(n=10, unitOfAnalysis="pupil")
+        inv["hasArm"][0]["hasObservation"]["unitOfAnalysis"] = "test item"
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
 @pytest.mark.parametrize("path", EXAMPLES, ids=lambda p: p.name)
 def test_example_conforms(path, shapes: Graph, ontology: Graph) -> None:
     record = Graph().parse(path, format="json-ld")
@@ -74,6 +84,10 @@ def _observation_larger_than_arm(inv: dict) -> None:
     inv["hasArm"][0]["n"] = 10
 
 
+def _context_within_itself(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["hasContext"]["subContextOf"] = {"@id": "_:post"}
+
+
 def _negative_sd(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"]["sd"] = -1
 
@@ -97,6 +111,7 @@ MISTAKES = {
     _reference_not_compared: "reference must be one of the things",
     _concerns_something_unmeasured: "may only concern a Variable",
     _observation_larger_than_arm: "cannot count more units than its Arm",
+    _context_within_itself: "cannot lie within itself",
     _negative_sd: "MinInclusiveConstraintComponent",
     _text_for_a_number: "OrConstraintComponent",
     _unknown_metric: "ClassConstraintComponent",

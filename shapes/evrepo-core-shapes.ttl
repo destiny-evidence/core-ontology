@@ -77,6 +77,12 @@ evsh:InvestigationShape a sh:NodeShape ;
         sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
         sh:group evsh:AboutGroup ; sh:order 1
     ] , [
+        sh:path evrepo:unitOfAnalysis ;
+        sh:name "Unit"@en ;
+        sh:description "What the count counts: pupils, schools, attendances."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:group evsh:AboutGroup ; sh:order 1.5
+    ] , [
         sh:path evrepo:hasContext ;
         sh:name "Study context"@en ;
         sh:description "The whole study population, setting and period."@en ;
@@ -125,9 +131,15 @@ evsh:ArmShape a sh:NodeShape ;
         sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
         sh:group evsh:AboutGroup ; sh:order 3
     ] , [
+        sh:path evrepo:unitOfAnalysis ;
+        sh:name "Unit"@en ;
+        sh:description "What the count counts: pupils, schools, attendances."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:group evsh:AboutGroup ; sh:order 3.5
+    ] , [
         sh:path evrepo:hasContext ;
         sh:name "Context"@en ;
-        sh:description "What is specific to the units in this Arm. Leave empty when the study context says it all."@en ;
+        sh:description "The population and setting of the units in this Arm, where the paper describes them for the Arm."@en ;
         sh:class evrepo:Context ; sh:maxCount 1 ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 4
@@ -189,6 +201,27 @@ evsh:ContextShape a sh:NodeShape ;
         sh:description "When, relative to the study: baseline, post-test, 6-week follow-up."@en ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         sh:order 1
+    ] , [
+        sh:path evrepo:population ;
+        sh:name "Population"@en ;
+        sh:description "Who or what was studied, in your own words."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 2
+    ] , [
+        sh:path evrepo:setting ;
+        sh:name "Setting"@en ;
+        sh:description "Where: country, region, type of institution."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 3
+    ] , [
+        sh:path evrepo:subContextOf ;
+        sh:name "Within"@en ;
+        sh:description "A broader Context this one lies within, such as the study context. Everything stated there holds here. Leave empty and this Context says only what is written on it."@en ;
+        sh:class evrepo:Context ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:order 4
     ] .
 
 evsh:ObservationShape a sh:NodeShape ;
@@ -223,7 +256,7 @@ evsh:ObservationShape a sh:NodeShape ;
     ] , [
         sh:path evrepo:hasContext ;
         sh:name "Context"@en ;
-        sh:description "What is specific to this measurement, usually its time point. Pick the same Context for Observations taken at the same time."@en ;
+        sh:description "When this measurement was taken, and who it rests on if that is narrower than the Arm. Pick the same Context for Observations taken at the same time."@en ;
         sh:class evrepo:Context ; sh:maxCount 1 ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 5
@@ -233,6 +266,12 @@ evsh:ObservationShape a sh:NodeShape ;
         sh:description "Units that contributed to this measurement."@en ;
         sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
         sh:group evsh:StatisticsGroup ; sh:order 10
+    ] , [
+        sh:path evrepo:unitOfAnalysis ;
+        sh:name "Unit"@en ;
+        sh:description "What the count counts: pupils, schools, attendances."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 10.5
     ] , [
         sh:path evrepo:mean ; sh:name "Mean"@en ;
         sh:or evsh:Number ; sh:maxCount 1 ;
@@ -581,7 +620,7 @@ evsh:ChangeOverTimeShape a sh:NodeShape ;
     rdfs:label "Change over time"@en ;
     evsh:forComparisonType evrepo:changeOverTime ;
     sh:or ( [ sh:not evsh:IsChangeOverTime ] evsh:ChangeOverTimeForm ) ;
-    sh:message "A change-over-time Finding compares Observations of one Arm in at least two Contexts, and names the earlier one as its reference observation."@en .
+    sh:message "A change-over-time Finding compares Observations of one Arm at two or more time points, and names the earlier one as its reference observation."@en .
 
 evsh:IsChangeOverTime a sh:NodeShape ;
     sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:changeOverTime ] .
@@ -589,7 +628,7 @@ evsh:IsChangeOverTime a sh:NodeShape ;
 evsh:ChangeOverTimeForm a sh:NodeShape ;
     sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] ;
     sh:property [ sh:path ( evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
-    sh:property [ sh:path ( evrepo:compares evrepo:hasContext ) ; sh:minCount 2 ] ;
+    sh:property [ sh:path ( evrepo:compares evrepo:hasContext evrepo:timePoint ) ; sh:minCount 2 ] ;
     sh:property [ sh:path evrepo:referenceObservation ; sh:minCount 1 ] .
 
 evsh:DifferenceInDifferencesShape a sh:NodeShape ;
@@ -612,7 +651,7 @@ evsh:DifferenceInDifferencesNestedForm a sh:NodeShape ;
 evsh:DifferenceInDifferencesFlatForm a sh:NodeShape ;
     sh:property [ sh:path evrepo:compares ; sh:minCount 4 ; sh:maxCount 4 ; sh:class evrepo:Observation ] ;
     sh:property [ sh:path ( evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 2 ; sh:maxCount 2 ] ;
-    sh:property [ sh:path ( evrepo:compares evrepo:hasContext ) ; sh:minCount 2 ; sh:maxCount 2 ] ;
+    sh:property [ sh:path ( evrepo:compares evrepo:hasContext evrepo:timePoint ) ; sh:minCount 2 ; sh:maxCount 2 ] ;
     sh:property [ sh:path evrepo:referenceObservation ; sh:minCount 1 ] .
 
 evsh:AssociationShape a sh:NodeShape ;
@@ -672,14 +711,26 @@ evsh:ArmCountRule a sh:NodeShape ;
     sh:targetClass evrepo:Arm ;
     rdfs:label "Arm counts"@en ;
     sh:sparql [
-        sh:message "An Observation cannot count more units than its Arm."@en ;
+        sh:message "An Observation cannot count more units than its Arm, when both count the same unit."@en ;
         sh:prefixes evsh: ;
         sh:select """
             SELECT $this ?value WHERE {
                 $this evrepo:n ?armN ; evrepo:hasObservation ?value .
                 ?value evrepo:n ?obsN .
-                FILTER (?obsN > ?armN)
+                OPTIONAL { $this evrepo:unitOfAnalysis ?armUnit }
+                OPTIONAL { ?value evrepo:unitOfAnalysis ?obsUnit }
+                FILTER (?obsN > ?armN && COALESCE(?armUnit, "") = COALESCE(?obsUnit, ""))
             }"""
+    ] .
+
+evsh:ContextNestingRule a sh:NodeShape ;
+    sh:targetClass evrepo:Context ;
+    rdfs:label "Context nesting"@en ;
+    sh:sparql [
+        sh:message "A Context cannot lie within itself, directly or through other Contexts."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this WHERE { $this evrepo:subContextOf ?value . ?value evrepo:subContextOf* $this }"""
     ] .
 
 evsh: sh:declare [ sh:prefix "evrepo" ; sh:namespace "https://vocab.evidence-repository.org/"^^xsd:anyURI ] .

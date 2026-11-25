@@ -55,7 +55,7 @@ evrepo:Finding a owl:Class ;
 
 evrepo:Context a owl:Class ;
     rdfs:label "Context"@en ;
-    rdfs:comment "The population, setting and time in which evidence was observed. Stated for an Investigation, an Arm or an Observation."@en .
+    rdfs:comment "Who was studied, where and when: a population, a setting and a time, any of which may be left unstated. Stated for an Investigation, an Arm or an Observation. A Context says only what it states. Nothing is taken from another Context unless subContextOf links them."@en .
 
 evrepo:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
@@ -106,6 +106,25 @@ evrepo:timePoint a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:comment "When the evidence was observed, relative to the study (e.g. pre-test, post-test, 6-week follow-up, pre-policy period)."@en .
 
+evrepo:population a owl:DatatypeProperty ;
+    rdfs:label "population"@en ;
+    rdfs:domain evrepo:Context ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Who or what was studied, in the coder's words (e.g. grade 1 pupils in public schools; smallholder farmers). Coded characteristics such as age band or sex belong to a domain vocabulary and are attached to the same Context."@en .
+
+evrepo:setting a owl:DatatypeProperty ;
+    rdfs:label "setting"@en ;
+    rdfs:domain evrepo:Context ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Where the evidence was observed, in the coder's words: country, region, type of institution (e.g. rural primary schools, Kenya)."@en .
+
+evrepo:subContextOf a owl:ObjectProperty ;
+    rdfs:label "sub-context of"@en ;
+    rdfs:domain evrepo:Context ;
+    rdfs:range evrepo:Context ;
+    rdfs:comment "This Context lies within the other: its population is that population or part of it, its setting is within that setting, its time within that time. Whatever the broader Context states therefore holds here too. A sub-context may narrow what the broader one states and may not contradict it. This is the only way one Context takes anything from another; where a Context sits in a record implies nothing."@en ;
+    evrepo:allowMultiple true .
+
 # =============================================================================
 # Structural Relationships
 # =============================================================================
@@ -146,7 +165,7 @@ evrepo:hasContext a owl:ObjectProperty ;
         owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
     ] ;
     rdfs:range evrepo:Context ;
-    rdfs:comment "The population, setting and time that apply. On an Investigation: the whole study population and setting. On an Arm: the units allocated to that Arm. On an Observation: what was specific to that measurement, such as its time point. A Context lower down adds to or replaces what is stated above it, so an Observation's Context need only say what differs. A Finding states no Context of its own: it takes them from what it compares."@en .
+    rdfs:comment "The population, setting and time that apply. On an Investigation: the whole study population and setting. On an Arm: the units allocated to that Arm. On an Observation: what was specific to that measurement, such as its time point. Each stands on its own: an Observation's Context does not take anything from its Arm's or its Investigation's unless subContextOf says so. A Finding states no Context of its own: it takes them from what it compares."@en .
 
 evrepo:concerns a owl:ObjectProperty ;
     rdfs:label "concerns"@en ;
@@ -325,7 +344,15 @@ evrepo:n a owl:DatatypeProperty ;
         owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
     ] ;
     rdfs:range xsd:integer ;
-    rdfs:comment "A count of units. On an Investigation: units enrolled in the study. On an Arm: units allocated to that Arm. On an Observation: units that contributed to that measurement. The difference between an Arm's count and an Observation's is the dropout or exclusion for that measurement."@en .
+    rdfs:comment "A count of units. On an Investigation: units enrolled in the study. On an Arm: units allocated to that Arm. On an Observation: units that contributed to that measurement. The difference between an Arm's count and an Observation's is the dropout or exclusion for that measurement, provided both count the same unit: see unitOfAnalysis."@en .
+
+evrepo:unitOfAnalysis a owl:DatatypeProperty ;
+    rdfs:label "unit of analysis"@en ;
+    rdfs:domain [ a owl:Class ;
+        owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
+    ] ;
+    rdfs:range xsd:string ;
+    rdfs:comment "What n counts here: pupils, schools, households, attendances. Stated beside the count it qualifies, because one study often counts different things in different places. Two counts are comparable only when they count the same unit."@en .
 
 evrepo:mean a owl:DatatypeProperty ;
     rdfs:label "mean"@en ;
