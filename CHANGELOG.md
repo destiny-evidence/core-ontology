@@ -4,6 +4,20 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: core shapes
+
+See `docs/core-shapes.md`. Changes no term.
+
+- Added `shapes/evrepo-core-shapes.ttl`: SHACL shapes for every version 2
+  class, the comparison-type catalogue from `docs/shapes.md`, and the
+  cross-record rules the example tests check. Each property shape also carries
+  what a form needs: label, help text, order, group and an editor hint.
+- Added `tests/test_shapes.py`: every example conforms, and ten deliberate
+  mistakes are rejected.
+- Change-over-time and difference-in-differences Findings are checked on
+  distinct time points, not on distinct Context nodes, in the shapes and in
+  `tests/test_examples.py`.
+
 ## Proposed: a clean break from version 1
 
 Version 2 stops carrying version 1 terms. The only version 1 data is a set of
