@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: a record builder
+
+See `docs/record-builder.md`. Changes no term and no shape.
+
+- Added `form/`, a browser-only prototype that builds its form from the core
+  shapes, validates as you type and writes JSON-LD.
+
 ## Proposed: core shapes
 
 See `docs/core-shapes.md`. Changes no term.

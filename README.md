@@ -24,6 +24,7 @@ released as numbered versions; consumers pin a version.
 |------|------------|
 | `ontology/evrepo-core.ttl` | The ontology (OWL, Turtle) |
 | `shapes/evrepo-core-shapes.ttl` | SHACL shapes for version 2: validation, and what a form needs |
+| `form/` | Prototype record builder that runs in the browser, driven by the shapes |
 | `docs/` | The model explained, with open questions |
 | `examples/` | Worked records, checked against the ontology by the tests |
 | `migration/` | Version 1 fixtures and a script that rewrites them as version 2 |

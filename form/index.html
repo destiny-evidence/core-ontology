@@ -1,0 +1,638 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Evidence Record Builder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a coding desk. The record being built on the left, in the order a
+   paper is read (shared things, arms, findings); checks and output pinned right. */
+:root {
+  --bg: #f2f4f3; --surface: #ffffff; --sunk: #e8ecea; --line: #cfd6d3;
+  --ink: #16211f; --muted: #5a6a66; --accent: #0d5c69; --accent-ink: #ffffff; --accent-soft: #dcecee;
+  --bad: #a3271f; --bad-soft: #f8e4e1; --good: #1f6b3f; --good-soft: #e0f0e6; --warn: #8a5a00;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121817; --surface: #1a2221; --sunk: #222c2a; --line: #34413e;
+  --ink: #e6ecea; --muted: #9aaaa6; --accent: #6cc3d1; --accent-ink: #0b1b1e; --accent-soft: #1d3a40;
+  --bad: #f0958c; --bad-soft: #3d1f1c; --good: #86d3a4; --good-soft: #193425; --warn: #e2b660; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121817; --surface: #1a2221; --sunk: #222c2a; --line: #34413e;
+  --ink: #e6ecea; --muted: #9aaaa6; --accent: #6cc3d1; --accent-ink: #0b1b1e; --accent-soft: #1d3a40;
+  --bad: #f0958c; --bad-soft: #3d1f1c; --good: #86d3a4; --good-soft: #193425; --warn: #e2b660; color-scheme: dark }
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--sans) }
+.wrap { max-width: 1320px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance }
+h2 { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 0 }
+.lede { color: var(--muted); margin: 4px 0 0; max-width: 68ch }
+.top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 16px }
+.start { display: flex; flex-wrap: wrap; gap: 8px }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 20px; align-items: start }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr) } }
+.main { display: flex; flex-direction: column; gap: 20px; min-width: 0 }
+.side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); min-width: 0; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; max-height: calc(100vh - 24px) }
+@media (max-width: 900px) { .side { position: static; max-height: none } }
+
+button, select, input, textarea { font: inherit; color: inherit }
+button { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; cursor: pointer }
+button:hover { border-color: var(--accent) }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+button.quiet { border-color: transparent; background: none; color: var(--muted); padding: 2px 6px }
+button.quiet:hover { color: var(--bad) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+input[type=text], input[type=number], select, textarea { width: 100%; min-width: 0; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 4px; padding: 5px 7px }
+input[type=number] { font-family: var(--mono); font-variant-numeric: tabular-nums }
+textarea { resize: vertical; min-height: 2.6em }
+
+.section { display: flex; flex-direction: column; gap: 10px }
+.section > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.hint { color: var(--muted); font-size: 12.5px; margin: 0 }
+.ref { display: flex; flex-direction: column; gap: 4px }
+.pool { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px }
+
+.node { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; min-width: 0 }
+.node.has-issue { border-color: var(--bad) }
+.node > .head { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-bottom: 1px solid var(--line) }
+.node > .head .kind { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent) }
+.node > .head .label { font-weight: 500; flex: 1; min-width: 0; overflow-wrap: anywhere }
+.node > .body { padding: 10px; display: flex; flex-direction: column; gap: 10px }
+.node .node { background: var(--bg) }
+.node .node .node { background: var(--surface) }
+.issues { margin: 0; padding: 6px 10px; list-style: none; background: var(--bad-soft); color: var(--bad); font-size: 12.5px;
+  border-bottom: 1px solid var(--line) }
+.badge { font: 500 11px var(--mono); border-radius: 999px; padding: 1px 7px; background: var(--bad-soft); color: var(--bad) }
+
+details.group > summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--muted); padding: 2px 0 }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px 10px; padding-top: 6px }
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0 }
+.field.wide { grid-column: 1 / -1 }
+.field > label, .field > .flabel { font-size: 12px; font-weight: 500; display: flex; gap: 4px; align-items: baseline }
+.field .req { color: var(--bad) }
+.field .help { font-size: 11.5px; color: var(--muted); margin: 0 }
+.field.bad input, .field.bad select, .field.bad textarea { border-color: var(--bad) }
+.field .ext { font: 10px var(--mono); color: var(--warn); border: 1px solid currentColor; border-radius: 3px; padding: 0 3px }
+.children { display: flex; flex-direction: column; gap: 8px }
+.picks { display: flex; flex-wrap: wrap; gap: 6px }
+.pick { display: inline-flex; gap: 5px; align-items: center; border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px;
+  background: var(--surface); cursor: pointer; max-width: 100% }
+.pick:has(input:checked) { background: var(--accent-soft); border-color: var(--accent) }
+.pick span { overflow-wrap: anywhere }
+.empty { color: var(--muted); font-size: 12.5px }
+
+.tabs { display: flex; border-bottom: 1px solid var(--line) }
+.tabs button { border: 0; border-radius: 0; background: none; padding: 9px 12px; border-bottom: 2px solid transparent; color: var(--muted) }
+.tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 500 }
+.panel { padding: 12px; overflow: auto; min-height: 0; display: flex; flex-direction: column; gap: 10px }
+.verdict { padding: 8px 10px; border-radius: 4px; font-weight: 500 }
+.verdict.ok { background: var(--good-soft); color: var(--good) }
+.verdict.no { background: var(--bad-soft); color: var(--bad) }
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px }
+.checks button { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 1px }
+.checks .where { font-size: 11.5px; color: var(--muted) }
+pre, .code { font: 12px/1.5 var(--mono); margin: 0; white-space: pre; overflow-x: auto; background: var(--sunk); padding: 10px; border-radius: 4px }
+textarea.code { white-space: pre; min-height: 240px; border: 1px solid var(--line); width: 100% }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+.note { font-size: 12.5px; color: var(--muted); margin: 0 }
+.err { color: var(--bad); font-size: 12.5px; margin: 0; overflow-wrap: anywhere }
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Evidence Record Builder</h1>
+      <p class="lede">Code what a paper reports as linked data. Every field, list and check on this page is read from the SHACL shapes, so changing the shapes changes the form.</p>
+    </div>
+    <div class="start">
+      <select id="start" aria-label="Start a record" style="width:auto"></select>
+      <button id="go" class="primary">Start</button>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="main" id="main"><p class="empty">Loading shapes…</p></div>
+    <aside class="side">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="checks" aria-selected="true">Checks <span id="count"></span></button>
+        <button role="tab" data-tab="json" aria-selected="false">JSON-LD</button>
+        <button role="tab" data-tab="extend" aria-selected="false">Extend the form</button>
+      </div>
+      <div class="panel" id="panel-checks"></div>
+      <div class="panel" id="panel-json" hidden>
+        <div class="row"><button id="copy">Copy</button><span class="note" id="copied"></span></div>
+        <pre id="out"></pre>
+        <p class="note" id="unused"></p>
+      </div>
+      <div class="panel" id="panel-extend" hidden>
+        <p class="note">Shapes written here are added to the core shapes. A property shape that targets a core class appears as a field on that class and is checked like any other. This is how a domain vocabulary would add its own coding.</p>
+        <div class="row"><button id="ext-sample">Load an illustrative extension</button><button id="ext-apply" class="primary">Apply</button><button id="ext-clear">Remove</button></div>
+        <textarea id="ext" class="code" spellcheck="false" aria-label="Extension shapes in Turtle"></textarea>
+        <p class="err" id="ext-err"></p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="vendor.js"></script>
+<script>
+(() => {
+const { Parser, Store, rdf, Validator, sparqlValidations } = EVV
+const NS = 'https://vocab.evidence-repository.org/'
+const SH = 'http://www.w3.org/ns/shacl#', DASH = 'http://datashapes.org/dash#', XSD = 'http://www.w3.org/2001/XMLSchema#'
+const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#', RDFS = 'http://www.w3.org/2000/01/rdf-schema#', SKOS = 'http://www.w3.org/2004/02/skos/core#'
+const nn = rdf.namedNode, $ = id => document.getElementById(id)
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+const local = iri => iri.startsWith(NS) ? iri.slice(NS.length) : iri
+
+// ---------------------------------------------------------------------------
+// Loading. Files sit beside the page when published, one level up in the repo.
+// ---------------------------------------------------------------------------
+async function load (path) {
+  for (const base of ['', '../']) {
+    try { const r = await fetch(base + path); if (r.ok) return await r.text() } catch (e) { /* try the next base */ }
+  }
+  throw new Error('Could not load ' + path)
+}
+const parse = text => new Store(new Parser().parse(text))
+
+let ontology, coreShapesText, shapes, validator, model
+const SAMPLES = [
+  ['examples/two-arm-trial.jsonld', 'Example: two-arm trial'],
+  ['examples/did-cluster-trial.jsonld', 'Example: difference in differences'],
+  ['examples/one-sample-test.jsonld', 'Example: one-sample test'],
+  ['examples/analysed-subset.jsonld', 'Example: correlation on an analysed subset']
+]
+
+// ---------------------------------------------------------------------------
+// Reading the shapes into a form model
+// ---------------------------------------------------------------------------
+const objs = (g, s, p) => g.getObjects(s, nn(p), null)
+const one = (g, s, p) => objs(g, s, p)[0]
+function list (g, head) {
+  const out = []
+  while (head && head.value !== RDF + 'nil') { const f = one(g, head, RDF + 'first'); if (!f) break; out.push(f); head = one(g, head, RDF + 'rest') }
+  return out
+}
+function supers (cls) {
+  const seen = new Set([cls]), todo = [cls]
+  while (todo.length) for (const o of objs(ontology, nn(todo.pop()), RDFS + 'subClassOf')) if (o.termType === 'NamedNode' && !seen.has(o.value)) { seen.add(o.value); todo.push(o.value) }
+  return [...seen]
+}
+const subs = cls => [...new Set(ontology.getSubjects(nn(RDF + 'type'), null, null).map(s => s.value))].filter(c => c.startsWith(NS) && supers(c).includes(cls))
+function labelOf (iri) {
+  for (const g of [ontology, shapes]) for (const p of [SKOS + 'prefLabel', RDFS + 'label']) { const l = one(g, nn(iri), p); if (l) return l.value }
+  return local(iri)
+}
+const NUMERIC = [XSD + 'decimal', XSD + 'double', XSD + 'float', XSD + 'integer']
+
+function readProperty (ps) {
+  const g = shapes, path = one(g, ps, SH + 'path'), name = one(g, ps, SH + 'name')
+  if (!path || path.termType !== 'NamedNode' || !name) return null // paths and unnamed shapes are checks, not fields
+  const num = p => { const v = one(g, ps, SH + p); return v ? Number(v.value) : undefined }
+  const group = one(g, ps, SH + 'group'), editor = one(g, ps, DASH + 'editor')?.value
+  const def = { path: path.value, name: name.value, help: one(g, ps, SH + 'description')?.value, order: num('order') ?? 99,
+    group: group?.value, min: num('minCount') ?? 0, max: num('maxCount'), core: path.value.startsWith(NS) && coreShapes.has(ps.value) }
+  const alts = list(g, one(g, ps, SH + 'or'))
+  const classes = [one(g, ps, SH + 'class'), ...alts.map(a => one(g, a, SH + 'class'))].filter(Boolean).map(t => t.value)
+  const datatypes = [one(g, ps, SH + 'datatype'), ...alts.map(a => one(g, a, SH + 'datatype'))].filter(Boolean).map(t => t.value)
+  const choices = list(g, one(g, ps, SH + 'in'))
+  if (choices.length) return { ...def, kind: 'enum', options: choices.map(t => ({ term: t, label: t.termType === 'NamedNode' ? labelOf(t.value) : t.value })) }
+  if (classes.length && editor === DASH + 'DetailsEditor') return { ...def, kind: 'owned', classes }
+  if (classes.length && editor === DASH + 'EnumSelectEditor') {
+    const options = classes.flatMap(c => ontology.getSubjects(nn(RDF + 'type'), nn(c), null)).map(t => ({ term: t, label: labelOf(t.value) }))
+    return { ...def, kind: 'enum', options }
+  }
+  if (classes.length) return { ...def, kind: 'ref', classes }
+  if (datatypes.includes(XSD + 'boolean')) return { ...def, kind: 'boolean' }
+  if (datatypes.length && datatypes.every(d => NUMERIC.includes(d))) return { ...def, kind: 'number', integer: datatypes.every(d => d === XSD + 'integer') }
+  return { ...def, kind: editor === DASH + 'TextAreaEditor' ? 'text' : 'string' }
+}
+
+let coreShapes = new Set()
+function buildModel () {
+  const g = shapes, byClass = new Map(), groups = new Map()
+  for (const q of g.getQuads(null, nn(SH + 'targetClass'), null)) {
+    const props = objs(g, q.subject, SH + 'property').map(readProperty).filter(Boolean)
+    if (!byClass.has(q.object.value)) byClass.set(q.object.value, [])
+    byClass.get(q.object.value).push(...props)
+  }
+  for (const s of g.getSubjects(nn(RDF + 'type'), nn(SH + 'PropertyGroup'), null)) groups.set(s.value, { label: labelOf(s.value), order: Number(one(g, s, SH + 'order')?.value ?? 99) })
+  const fields = cls => {
+    const seen = new Map()
+    for (const c of supers(cls).reverse()) for (const p of byClass.get(c) ?? []) seen.set(p.path, p)
+    return [...seen.values()].sort((a, b) => a.order - b.order)
+  }
+  const all = [...byClass.keys()].flatMap(fields)
+  const owned = new Set(all.filter(p => p.kind === 'owned').flatMap(p => p.classes))
+  // Shared things: classes a field picks from that no field owns. Defined once, used many times.
+  const pool = [...new Set(all.filter(p => p.kind === 'ref').flatMap(p => p.classes))].filter(c => !owned.has(c) && byClass.has(c))
+  return { fields, groups, pool, has: cls => supers(cls).some(c => byClass.has(c)) }
+}
+
+function compile (extText) {
+  const core = parse(coreShapesText)
+  coreShapes = new Set(core.getObjects(null, nn(SH + 'property'), null).map(t => t.value))
+  if (extText && extText.trim()) core.addQuads(new Parser({ blankNodePrefix: '_:ext' }).parse(extText))
+  shapes = core
+  validator = new Validator(shapes, { factory: rdf, validations: sparqlValidations })
+  model = buildModel()
+}
+
+// ---------------------------------------------------------------------------
+// The record: nodes with values that are literals, picks (ref) or concepts (iri)
+// ---------------------------------------------------------------------------
+let nodes = new Map(), rootId = null, seq = 0, reference = '', openGroups = new Map(), issues = new Map()
+const newNode = (type, id) => { const n = { id: id ?? 'n' + (++seq), type, props: {} }; nodes.set(n.id, n); return n }
+const vals = (n, path) => n.props[path] ?? []
+const isA = (n, cls) => supers(n.type).includes(cls)
+
+function ownerOf (id) {
+  for (const n of nodes.values()) for (const p of model.fields(n.type)) if (p.kind === 'owned' && vals(n, p.path).some(v => v.ref === id)) return n
+}
+function nodeLabel (n, depth = 0) {
+  const name = vals(n, NS + 'name')[0]?.lit
+  const owner = depth < 1 && ownerOf(n.id), ownerName = owner && vals(owner, NS + 'name')[0]?.lit
+  let own = name
+  if (!own) {
+    const parts = []
+    for (const p of model.fields(n.type)) {
+      const v = vals(n, p.path)[0]; if (!v) continue
+      if (p.kind === 'ref' && p.max === 1 && nodes.has(v.ref) && depth < 2) parts.push(nodeLabel(nodes.get(v.ref), depth + 1))
+      else if ((p.kind === 'string' || p.kind === 'text') && v.lit) parts.push(v.lit.length > 48 ? v.lit.slice(0, 46) + '…' : v.lit)
+      else if (p.kind === 'enum' && v.iri) parts.push(labelOf(v.iri))
+    }
+    own = parts.slice(0, 3).join(' · ')
+  }
+  return [ownerName, own].filter(Boolean).join(' · ') || 'Unnamed ' + labelOf(n.type).toLowerCase()
+}
+
+function removeNode (id) {
+  const n = nodes.get(id); if (!n) return
+  for (const p of model.fields(n.type)) if (p.kind === 'owned') for (const v of vals(n, p.path)) removeNode(v.ref)
+  nodes.delete(id)
+  for (const m of nodes.values()) for (const k in m.props) m.props[k] = m.props[k].filter(v => v.ref !== id)
+}
+
+// Reads the JSON-LD the examples use: one @vocab, nested nodes, {"@id"} references.
+function importJsonLd (doc) {
+  nodes = new Map(); seq = 0; openGroups = new Map()
+  const ctx = doc['@context'] ?? {}, vocab = ctx['@vocab'] ?? NS, pending = []
+  const expand = k => /^https?:/.test(k) ? k : vocab + k
+  const read = o => {
+    const id = o['@id'] ? String(o['@id']).replace(/^_:/, '') : undefined
+    if (Object.keys(o).every(k => k === '@id')) return id
+    const n = nodes.get(id) ?? newNode(expand([].concat(o['@type'] ?? 'Thing')[0]), id)
+    for (const [k, raw] of Object.entries(o)) {
+      if (k.startsWith('@') || ctx[k] === null) continue
+      n.props[expand(k)] = [].concat(raw).map(v => {
+        if (v === null || typeof v !== 'object') return { lit: String(v) }
+        if (v['@id'] && /^https?:/.test(v['@id']) && Object.keys(v).length === 1) return { iri: v['@id'] }
+        return { ref: read(v) }
+      })
+    }
+    return n.id
+  }
+  rootId = read(doc)
+}
+
+function exportJsonLd () {
+  const refs = new Map(), ids = new Map(), used = new Set(), done = new Set()
+  for (const n of nodes.values()) for (const p of model.fields(n.type)) if (p.kind === 'ref') for (const v of vals(n, p.path)) refs.set(v.ref, (refs.get(v.ref) ?? 0) + 1)
+  const idFor = n => {
+    if (!ids.has(n.id)) {
+      const base = nodeLabel(n).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'node'
+      let slug = base, i = 2; while (used.has(slug)) slug = base + '_' + i++
+      used.add(slug); ids.set(n.id, '_:' + slug)
+    }
+    return ids.get(n.id)
+  }
+  const emit = n => {
+    done.add(n.id)
+    const o = {}, poolNode = model.pool.some(c => isA(n, c))
+    if ((refs.get(n.id) ?? 0) > (poolNode ? 1 : 0)) o['@id'] = idFor(n)
+    o['@type'] = local(n.type)
+    const known = new Map(model.fields(n.type).map(p => [p.path, p]))
+    for (const path of [...known.keys(), ...Object.keys(n.props).filter(k => !known.has(k))]) {
+      const p = known.get(path), out = []
+      for (const v of vals(n, path)) {
+        if (v.iri) out.push({ '@id': v.iri })
+        else if (v.ref !== undefined) {
+          const t = nodes.get(v.ref); if (!t) continue
+          const embed = !done.has(t.id) && (p?.kind === 'owned' || model.pool.some(c => isA(t, c)))
+          out.push(embed ? emit(t) : { '@id': idFor(t) })
+        } else if (v.lit !== '' && v.lit !== undefined) {
+          out.push(p?.kind === 'number' && v.lit.trim() !== '' && !isNaN(v.lit) ? Number(v.lit) : p?.kind === 'boolean' ? v.lit === 'true' : v.lit)
+        }
+      }
+      if (out.length) o[local(path)] = out.length === 1 ? out[0] : out
+    }
+    return o
+  }
+  const body = emit(nodes.get(rootId))
+  const unused = [...nodes.values()].filter(n => !done.has(n.id)).map(n => nodeLabel(n))
+  return { doc: { '@context': { '@vocab': NS }, ...body }, unused }
+}
+
+// What a JSON-LD processor would make of the record, plus the ontology, so
+// sh:class can see the concept schemes and the class hierarchy.
+function toDataset () {
+  const d = new Store(ontology.getQuads(null, null, null, null))
+  const lit = (v, p) => {
+    if (p?.kind === 'boolean') return rdf.literal(v.lit, nn(XSD + 'boolean'))
+    if (p?.kind === 'number' || (!p && v.lit !== '' && !isNaN(v.lit))) return rdf.literal(v.lit, nn(XSD + (/^-?\d+$/.test(v.lit.trim()) ? 'integer' : isNaN(v.lit) ? 'string' : 'double')))
+    return rdf.literal(v.lit)
+  }
+  for (const n of nodes.values()) {
+    const s = rdf.blankNode(n.id)
+    for (const c of supers(n.type)) d.addQuad(s, nn(RDF + 'type'), nn(c)) // shacl-engine does not walk rdfs:subClassOf
+    const known = new Map(model.fields(n.type).map(p => [p.path, p]))
+    for (const [path, vs] of Object.entries(n.props)) for (const v of vs) {
+      if (v.iri) d.addQuad(s, nn(path), nn(v.iri))
+      else if (v.ref !== undefined) { if (nodes.has(v.ref)) d.addQuad(s, nn(path), rdf.blankNode(v.ref)) }
+      else if (v.lit !== '' && v.lit !== undefined) d.addQuad(s, nn(path), lit(v, known.get(path)))
+    }
+  }
+  return d
+}
+
+const PLAIN = {
+  MinCountConstraintComponent: 'is required', MaxCountConstraintComponent: 'has too many values',
+  ClassConstraintComponent: 'points at the wrong kind of thing', DatatypeConstraintComponent: 'is not the right kind of value',
+  OrConstraintComponent: 'is not the right kind of value', InConstraintComponent: 'is not one of the allowed values',
+  MinInclusiveConstraintComponent: 'is too small', MinExclusiveConstraintComponent: 'is too small',
+  MaxInclusiveConstraintComponent: 'is too large', MaxExclusiveConstraintComponent: 'is too large',
+  LessThanOrEqualsConstraintComponent: 'is larger than the value it must not exceed'
+}
+let run = 0
+async function validate () {
+  const mine = ++run
+  let report
+  try { report = await validator.validate({ dataset: toDataset() }) } catch (e) { report = { results: [], error: e } }
+  if (mine !== run) return
+  issues = new Map()
+  const seen = new Set()
+  for (const r of report.results ?? []) {
+    const id = r.focusNode?.term?.value, n = nodes.get(id); if (!n) continue
+    const path = r.path?.length === 1 && r.path[0].predicates?.length === 1 ? r.path[0].predicates[0].value : undefined
+    const field = path && model.fields(n.type).find(p => p.path === path)
+    const kind = (r.constraintComponent?.value ?? '').split('#')[1]
+    const text = r.message?.[0]?.value && !/^(Value|More than|Less than|Missing)/.test(r.message[0].value) ? r.message[0].value
+      : field ? `${field.name} ${PLAIN[kind] ?? 'is not valid'}` : (r.message?.[0]?.value ?? 'Does not match the shape')
+    const key = id + '|' + text; if (seen.has(key)) continue; seen.add(key)
+    if (!issues.has(id)) issues.set(id, [])
+    issues.get(id).push({ text, path })
+  }
+  paintIssues(report.error)
+}
+
+// ---------------------------------------------------------------------------
+// Drawing
+// ---------------------------------------------------------------------------
+const cid = (n, p, i = 0) => `f-${n.id}-${local(p.path).replace(/\W+/g, '_')}-${i}`
+const data = (n, p, i = 0) => `data-n="${esc(n.id)}" data-p="${esc(p.path)}" data-i="${i}"`
+
+function candidates (n, p) {
+  return [...nodes.values()].filter(m => m.id !== n.id && p.classes.some(c => isA(m, c)))
+}
+function creatable (p) { // concrete classes a "new" pick can make: only shared things
+  return p.classes.filter(c => model.pool.includes(c)).flatMap(c => [c, ...subs(c).filter(s => s !== c)])
+}
+
+function drawField (n, p) {
+  const vs = vals(n, p.path), id = cid(n, p)
+  const req = p.min > 0 ? '<span class="req" title="Required">*</span>' : ''
+  const ext = p.core ? '' : '<span class="ext" title="Added by an extension shape">ext</span>'
+  const help = p.help ? `<p class="help">${esc(p.help)}</p>` : ''
+  const wrap = (cls, inner, labelled = true) => `<div class="field ${cls}" data-field="${esc(n.id)}|${esc(p.path)}">${
+    labelled ? `<label for="${id}">${esc(p.name)} ${req}${ext}</label>` : `<span class="flabel">${esc(p.name)} ${req}${ext}</span>`}${inner}${help}</div>`
+
+  if (p.kind === 'owned') {
+    const kids = vs.map(v => nodes.get(v.ref)).filter(Boolean).map(k => drawNode(k, p.min > 0 && vs.length <= p.min ? null : n)).join('')
+    const add = p.max === 1 && vs.length ? '' : p.classes.map(c => `<button data-act="add" data-n="${esc(n.id)}" data-p="${esc(p.path)}" data-class="${esc(c)}">Add ${esc(labelOf(c).toLowerCase())}</button>`).join(' ')
+    return wrap('wide', `<div class="children">${kids}</div><div class="row">${add}</div>`, false)
+  }
+  if (p.kind === 'ref') {
+    const cands = candidates(n, p), make = creatable(p)
+    if (p.max === 1) {
+      const cur = vs[0]?.ref ?? ''
+      return wrap('wide', `<select id="${id}" ${data(n, p)} data-kind="ref"><option value="">—</option>${
+        cands.map(c => `<option value="${esc(c.id)}" ${c.id === cur ? 'selected' : ''}>${esc(nodeLabel(c))}</option>`).join('')}${
+        make.map(c => `<option value="new:${esc(c)}">＋ New ${esc(labelOf(c).toLowerCase())}…</option>`).join('')}</select>`)
+    }
+    const picked = new Set(vs.map(v => v.ref))
+    const picks = cands.map((c, i) => `<label class="pick"><input type="checkbox" id="${cid(n, p, i)}" ${data(n, p)} data-kind="pick" value="${esc(c.id)}" ${picked.has(c.id) ? 'checked' : ''}><span>${esc(nodeLabel(c))}</span></label>`).join('')
+    const add = make.map(c => `<button data-act="new-pick" data-n="${esc(n.id)}" data-p="${esc(p.path)}" data-class="${esc(c)}">New ${esc(labelOf(c).toLowerCase())}</button>`).join(' ')
+    return wrap('wide', `<div class="picks">${picks || `<span class="empty">Nothing to pick yet.</span>`}</div>${add ? `<div class="row">${add}</div>` : ''}`, false)
+  }
+  if (p.kind === 'enum') {
+    const cur = vs[0]?.iri ?? vs[0]?.lit ?? ''
+    return wrap(p.options.some(o => o.label.length > 14) ? 'wide' : '', `<select id="${id}" ${data(n, p)} data-kind="enum"><option value="">—</option>${
+      p.options.map(o => `<option value="${esc(o.term.value)}" ${o.term.value === cur ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`)
+  }
+  if (p.kind === 'boolean') {
+    const cur = vs[0]?.lit ?? ''
+    return wrap('', `<select id="${id}" ${data(n, p)} data-kind="lit"><option value="">—</option><option value="true" ${cur === 'true' ? 'selected' : ''}>Yes</option><option value="false" ${cur === 'false' ? 'selected' : ''}>No</option></select>`)
+  }
+  const multi = p.max !== 1 ? [...vs, { lit: '' }].filter((v, i, a) => v.lit !== '' || i === a.length - 1) : [vs[0] ?? { lit: '' }]
+  return wrap(p.kind === 'number' ? '' : 'wide', multi.map((v, i) =>
+    p.kind === 'text' ? `<textarea id="${cid(n, p, i)}" ${data(n, p, i)} data-kind="lit" rows="2">${esc(v.lit)}</textarea>`
+      : `<input id="${cid(n, p, i)}" ${data(n, p, i)} data-kind="lit" type="${p.kind === 'number' ? 'number' : 'text'}" ${p.kind === 'number' ? `step="${p.integer ? 1 : 'any'}"` : ''} value="${esc(v.lit)}">`).join(''))
+}
+
+function drawBody (n) {
+  const fields = model.fields(n.type), byGroup = new Map()
+  for (const p of fields) { const k = p.group ?? ''; if (!byGroup.has(k)) byGroup.set(k, []); byGroup.get(k).push(p) }
+  const order = [...byGroup.keys()].sort((a, b) => (model.groups.get(a)?.order ?? 0) - (model.groups.get(b)?.order ?? 0))
+  return order.map(k => {
+    const ps = byGroup.get(k), grid = `<div class="fields">${ps.map(p => drawField(n, p)).join('')}</div>`
+    if (!k || byGroup.size === 1) return grid
+    const g = model.groups.get(k) ?? { label: local(k), order: 99 }, key = n.id + '|' + k
+    const filled = ps.some(p => vals(n, p.path).length || p.min > 0)
+    const open = openGroups.has(key) ? openGroups.get(key) : filled || g.order <= 3
+    return `<details class="group" data-group="${esc(key)}" ${open ? 'open' : ''}><summary>${esc(g.label)}</summary>${grid}</details>`
+  }).join('')
+}
+
+function drawNode (n, removableFrom) {
+  return `<div class="node" id="card-${esc(n.id)}" data-card="${esc(n.id)}"><div class="head"><span class="kind">${esc(labelOf(n.type))}</span><span class="label">${esc(nodeLabel(n))}</span><span class="badge" hidden></span>${
+    removableFrom === null ? '' : `<button class="quiet" data-act="remove" data-n="${esc(n.id)}" aria-label="Remove ${esc(nodeLabel(n))}">Remove</button>`}</div><ul class="issues" hidden></ul><div class="body">${drawBody(n)}</div></div>`
+}
+
+function draw () {
+  const active = document.activeElement?.id, root = nodes.get(rootId)
+  const poolHtml = model.pool.map(c => {
+    const items = [...nodes.values()].filter(n => isA(n, c))
+    const add = [c, ...subs(c).filter(s => s !== c)].map(k => `<button data-act="add-pool" data-class="${esc(k)}">Add ${esc(labelOf(k).toLowerCase())}</button>`).join(' ')
+    return `<div class="section"><header><h2>${esc(labelOf(c))}s</h2><div class="row">${add}</div></header><div class="pool">${items.map(n => drawNode(n)).join('') || '<p class="empty">None yet.</p>'}</div></div>`
+  }).join('')
+  $('main').innerHTML = `
+    <div class="section"><div class="ref"><label for="reference"><h2>Reference</h2></label>
+      <input type="text" id="reference" value="${esc(reference)}" placeholder="DOI or citation of the paper being coded">
+      <p class="hint">Kept beside the record, not in it: the core has no term that links an enhancement to its reference, so the repository has to carry it.</p></div></div>
+    <div class="section"><header><h2>Described once, picked wherever they apply</h2></header>
+      <p class="hint">Two Observations are comparable because they point at the same Variable and Context, so these are defined here and picked from each Observation.</p></div>
+    ${poolHtml}
+    <div class="section"><header><h2>The record</h2></header>${root ? drawNode(root, null) : ''}</div>`
+  if (active && $(active)) $(active).focus()
+  refresh()
+}
+
+let timer
+function refresh () {
+  const { doc, unused } = exportJsonLd()
+  $('out').textContent = JSON.stringify(doc, null, 2)
+  $('unused').textContent = unused.length ? `Not in the record because nothing points at them: ${unused.join('; ')}.` : ''
+  clearTimeout(timer); timer = setTimeout(validate, 250)
+}
+
+function paintIssues (error) {
+  let total = 0
+  document.querySelectorAll('.field.bad').forEach(f => f.classList.remove('bad'))
+  for (const card of document.querySelectorAll('[data-card]')) {
+    const list = issues.get(card.dataset.card) ?? [], ul = card.querySelector(':scope > .issues'), badge = card.querySelector(':scope > .head > .badge')
+    card.classList.toggle('has-issue', list.length > 0)
+    ul.hidden = badge.hidden = !list.length
+    ul.innerHTML = list.map(i => `<li>${esc(i.text)}</li>`).join(''); badge.textContent = list.length
+    for (const i of list) if (i.path) document.querySelector(`[data-field="${CSS.escape(card.dataset.card + '|' + i.path)}"]`)?.classList.add('bad')
+  }
+  const rows = []
+  for (const [id, list] of issues) for (const i of list) { total++; rows.push(`<li><button data-act="goto" data-n="${esc(id)}"><span>${esc(i.text)}</span><span class="where">${esc(labelOf(nodes.get(id).type))}: ${esc(nodeLabel(nodes.get(id)))}</span></button></li>`) }
+  $('count').textContent = total ? `(${total})` : ''
+  $('panel-checks').innerHTML = error ? `<p class="err">The validator stopped: ${esc(error.message)}</p>`
+    : total ? `<div class="verdict no">${total} thing${total === 1 ? '' : 's'} to fix before this record conforms</div><ul class="checks">${rows.join('')}</ul>`
+      : `<div class="verdict ok">Conforms to the shapes</div><p class="note">Checked in your browser against the core shapes${$('ext').dataset.applied ? ' and your extension' : ''}: field rules, the comparison-type catalogue, and the cross-record rules.</p>`
+}
+
+// ---------------------------------------------------------------------------
+// Starting points. Each is a JSON-LD skeleton in the prescribed shape for a
+// kind of result (docs/shapes.md), read by the same importer as the examples.
+// ---------------------------------------------------------------------------
+const T = name => ({ '@id': NS + name })
+const obs = (id, v, c) => ({ '@id': '_:' + id, '@type': 'Observation', measures: v, hasContext: c })
+const RECIPES = {
+  'New: result with no comparison': () => ({ hasArm: { '@type': 'Arm', name: 'Sample',
+    hasObservation: obs('o1', { '@id': '_:v', '@type': 'Outcome', name: 'Outcome measure' }, { '@id': '_:c', '@type': 'Context', timePoint: '' }) } }),
+  'New: between groups': () => ({ hasArm: [
+    { '@type': 'Arm', name: 'Intervention', hasIntervention: { '@type': 'Intervention', name: 'Intervention' },
+      hasObservation: obs('o1', { '@id': '_:v', '@type': 'Outcome', name: 'Outcome measure' }, { '@id': '_:c', '@type': 'Context', timePoint: 'post-test' }) },
+    { '@type': 'Arm', name: 'Control', hasObservation: obs('o2', { '@id': '_:v' }, { '@id': '_:c' }) }],
+  hasFinding: { '@type': 'Finding', comparisonType: T('betweenGroups'), compares: [{ '@id': '_:o1' }, { '@id': '_:o2' }], referenceObservation: { '@id': '_:o2' },
+    hasEffectEstimate: { '@type': 'EffectEstimate' } } }),
+  'New: change over time': () => ({ hasArm: { '@type': 'Arm', name: 'Participants', hasObservation: [
+    obs('o1', { '@id': '_:v', '@type': 'Outcome', name: 'Outcome measure' }, { '@id': '_:c1', '@type': 'Context', timePoint: 'baseline' }),
+    obs('o2', { '@id': '_:v' }, { '@id': '_:c2', '@type': 'Context', timePoint: 'follow-up' })] },
+  hasFinding: { '@type': 'Finding', comparisonType: T('changeOverTime'), compares: [{ '@id': '_:o2' }, { '@id': '_:o1' }], referenceObservation: { '@id': '_:o1' },
+    hasEffectEstimate: { '@type': 'EffectEstimate' } } }),
+  'New: difference in differences, estimate only': () => ({ hasArm: [
+    { '@type': 'Arm', name: 'Intervention', hasObservation: [
+      obs('o1', { '@id': '_:v', '@type': 'Outcome', name: 'Outcome measure' }, { '@id': '_:c1', '@type': 'Context', timePoint: 'baseline' }),
+      obs('o2', { '@id': '_:v' }, { '@id': '_:c2', '@type': 'Context', timePoint: 'endline' })] },
+    { '@type': 'Arm', name: 'Control', hasObservation: [obs('o3', { '@id': '_:v' }, { '@id': '_:c1' }), obs('o4', { '@id': '_:v' }, { '@id': '_:c2' })] }],
+  hasFinding: { '@type': 'Finding', comparisonType: T('differenceInDifferences'), compares: ['o2', 'o1', 'o4', 'o3'].map(i => ({ '@id': '_:' + i })),
+    referenceObservation: { '@id': '_:o3' }, hasEffectEstimate: { '@type': 'EffectEstimate' } } }),
+  'New: blank record': () => ({})
+}
+const fromRecipe = body => ({ '@context': { '@vocab': NS }, '@type': 'LinkedDataEnhancement', hasInvestigation: { '@type': 'Investigation', ...body } })
+
+async function start (value) {
+  if (RECIPES[value]) { importJsonLd(fromRecipe(RECIPES[value]())); reference = '' } else {
+    const doc = JSON.parse(await load(value)); importJsonLd(doc)
+    reference = (String(doc._comment ?? '').match(/doi:\S+?(?=[:,]?(\s|$))/) ?? [''])[0]
+  }
+  draw()
+}
+
+const EXT_SAMPLE = `# Illustrative only: not a real vocabulary.
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix evrepo: <https://vocab.evidence-repository.org/> .
+@prefix edu:    <https://example.org/education/> .
+
+edu:ContextShape a sh:NodeShape ;
+    sh:targetClass evrepo:Context ;
+    sh:property [
+        sh:path edu:country ;
+        sh:name "Country" ;
+        sh:datatype xsd:string ; sh:maxCount 1 ; sh:order 2
+    ] , [
+        sh:path edu:educationLevel ;
+        sh:name "Education level" ;
+        sh:description "The stage of schooling the units were in." ;
+        sh:in ( "Pre-primary" "Primary" "Secondary" "Tertiary" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:order 3
+    ] .
+`
+
+// ---------------------------------------------------------------------------
+// Events
+// ---------------------------------------------------------------------------
+const main = $('main')
+const fieldOf = el => { const n = nodes.get(el.dataset.n); return n && [n, model.fields(n.type).find(p => p.path === el.dataset.p)] }
+main.addEventListener('input', e => {
+  const el = e.target
+  if (el.id === 'reference') { reference = el.value; return }
+  if (el.dataset.kind !== 'lit' || el.tagName === 'SELECT') return
+  const [n, p] = fieldOf(el), vs = vals(n, p.path).slice(); vs[Number(el.dataset.i)] = { lit: el.value }
+  n.props[p.path] = vs.filter(v => v.lit !== '')
+  refresh()
+})
+main.addEventListener('change', e => {
+  const el = e.target, kind = el.dataset.kind; if (!kind) return
+  const [n, p] = fieldOf(el)
+  if (kind === 'ref') {
+    if (el.value.startsWith('new:')) n.props[p.path] = [{ ref: newNode(el.value.slice(4)).id }]
+    else n.props[p.path] = el.value ? [{ ref: el.value }] : []
+  } else if (kind === 'pick') {
+    const rest = vals(n, p.path).filter(v => v.ref !== el.value); n.props[p.path] = el.checked ? [...rest, { ref: el.value }] : rest
+  } else if (kind === 'enum') {
+    const o = p.options.find(o => o.term.value === el.value)
+    n.props[p.path] = !o ? [] : o.term.termType === 'NamedNode' ? [{ iri: o.term.value }] : [{ lit: o.term.value }]
+  } else if (el.tagName === 'SELECT') n.props[p.path] = el.value ? [{ lit: el.value }] : []
+  setTimeout(draw) // after focus has moved on, so it can be put back
+})
+main.addEventListener('toggle', e => { if (e.target.dataset?.group) openGroups.set(e.target.dataset.group, e.target.open) }, true)
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return
+  const act = b.dataset.act, n = nodes.get(b.dataset.n)
+  if (act === 'goto') { $('card-' + b.dataset.n)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return }
+  if (act === 'add' || act === 'new-pick') n.props[b.dataset.p] = [...vals(n, b.dataset.p), { ref: newNode(b.dataset.class).id }]
+  if (act === 'add-pool') newNode(b.dataset.class)
+  if (act === 'remove') removeNode(b.dataset.n)
+  draw()
+})
+document.querySelector('.tabs').addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]'); if (!t) return
+  for (const b of document.querySelectorAll('[data-tab]')) { b.setAttribute('aria-selected', b === t); $('panel-' + b.dataset.tab).hidden = b !== t }
+})
+$('go').addEventListener('click', () => start($('start').value))
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('out').textContent); $('copied').textContent = 'Copied' } catch (e) {
+    const r = document.createRange(); r.selectNodeContents($('out')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copied').textContent = 'Selected: press copy'
+  }
+  setTimeout(() => { $('copied').textContent = '' }, 2000)
+})
+const applyExt = text => {
+  try { compile(text); $('ext').dataset.applied = text.trim() ? '1' : ''; $('ext-err').textContent = ''; draw() } catch (e) { $('ext-err').textContent = 'Could not read these shapes: ' + e.message; compile(''); draw() }
+}
+$('ext-sample').addEventListener('click', () => { $('ext').value = EXT_SAMPLE; applyExt(EXT_SAMPLE) })
+$('ext-apply').addEventListener('click', () => applyExt($('ext').value))
+$('ext-clear').addEventListener('click', () => { $('ext').value = ''; applyExt('') })
+
+;(async () => {
+  try {
+    ontology = parse(await load('ontology/evrepo-core.ttl'))
+    coreShapesText = await load('shapes/evrepo-core-shapes.ttl')
+    compile('')
+    $('start').innerHTML = [...Object.keys(RECIPES).map(k => [k, k]), ...SAMPLES].map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')
+    $('start').value = SAMPLES[0][0]
+    await start(SAMPLES[0][0])
+  } catch (e) { $('main').innerHTML = `<p class="err">${esc(e.message)}. Serve the repository root over HTTP and open /form/.</p>` }
+})()
+})()
+</script>
