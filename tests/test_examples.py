@@ -88,10 +88,12 @@ def test_a_finding_concerns_only_what_its_observations_do(example: Graph) -> Non
 def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
     """An Arm's n is the most units it had; an Observation's n is the units
     that measurement rests on. A record where the second exceeds the first
-    has mis-stated one of them. This is a sanity check on the counts, not a
-    measure of attrition."""
-    has_obs, n = URIRef(NS + "hasObservation"), URIRef(NS + "n")
+    has mis-stated one of them, provided both count the same unit of analysis.
+    This is a sanity check on the counts, not a measure of attrition."""
+    has_obs, n, unit = URIRef(NS + "hasObservation"), URIRef(NS + "n"), URIRef(NS + "unitOfAnalysis")
     for arm, obs in example.subject_objects(has_obs):
+        if example.value(arm, unit) != example.value(obs, unit):
+            continue
         for arm_n in example.objects(arm, n):
             for obs_n in example.objects(obs, n):
                 assert float(obs_n) <= float(arm_n), (arm, obs)

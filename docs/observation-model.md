@@ -160,6 +160,7 @@ with a `_gap` note):
 10. **Observation has no generic value or unit.** A percentage reported
     without a denominator fits neither `mean` nor `events`/`n`.
 11. **No unit of analysis.** `n` may count people, clusters or something else.
+    Addressed by the proposal in [docs/unit-of-analysis.md](unit-of-analysis.md).
 12. **Core Context holds only `timePoint`.** Without a domain vocabulary,
     country, population and subgroup fall into free text.
 13. **Arms cannot be composed**, so pooled results need an unrelated Arm.

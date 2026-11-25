@@ -5,14 +5,16 @@
   "hasInvestigation": {
     "@type": "Investigation",
     "n": 87,
+    "unitOfAnalysis": "participant",
     "hasArm": {
       "@type": "Arm",
       "name": "Study sample",
       "n": 87,
+      "unitOfAnalysis": "participant",
       "hasObservation": [
-        { "@id": "_:trait", "@type": "Observation", "n": 45,
+        { "@id": "_:trait", "@type": "Observation", "n": 45, "unitOfAnalysis": "participant",
           "measures": { "@type": "Variable", "name": "Personality trait (not named in the source export)" } },
-        { "@id": "_:cooperation", "@type": "Observation", "n": 45,
+        { "@id": "_:cooperation", "@type": "Observation", "n": 45, "unitOfAnalysis": "participant",
           "measures": { "@type": "Outcome", "name": "Cooperation", "description": "Choice in a one-shot prisoner's dilemma." } }
       ]
     },

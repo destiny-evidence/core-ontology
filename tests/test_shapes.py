@@ -29,6 +29,16 @@ def problems(record: Graph, shapes: Graph, ontology: Graph) -> str:
     return "" if conforms else text
 
 
+def test_counts_of_different_units_are_not_compared(shapes: Graph, ontology: Graph) -> None:
+    """Seven test items are not more than ten pupils."""
+
+    def edit(inv: dict) -> None:
+        inv["hasArm"][0].update(n=10, unitOfAnalysis="pupil")
+        inv["hasArm"][0]["hasObservation"]["unitOfAnalysis"] = "test item"
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
 @pytest.mark.parametrize("source", EXAMPLES, ids=lambda source: source[0])
 def test_example_conforms(source, shapes: Graph, ontology: Graph) -> None:
     record = Graph().parse(data=source[1], format="json-ld")

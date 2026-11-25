@@ -318,7 +318,15 @@ evrepo:n a owl:DatatypeProperty ;
         owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
     ] ;
     rdfs:range xsd:integer ;
-    rdfs:comment "A count of units, recorded at the level the paper reports it. On an Investigation: the units in the study. On an Arm: the most units that Arm had, normally those allocated to it or enrolled in it. On an Observation: the units that measurement rests on. The counts are recorded as reported and are not reconciled with one another."@en .
+    rdfs:comment "A count of units, recorded at the level the paper reports it. On an Investigation: the units in the study. On an Arm: the most units that Arm had, normally those allocated to it or enrolled in it. On an Observation: the units that measurement rests on. The counts are recorded as reported and are not reconciled with one another. Two counts are comparable only when they count the same unit; unitOfAnalysis says what a count counts."@en .
+
+evrepo:unitOfAnalysis a owl:DatatypeProperty ;
+    rdfs:label "unit of analysis"@en ;
+    rdfs:domain [ a owl:Class ;
+        owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
+    ] ;
+    rdfs:range xsd:string ;
+    rdfs:comment "What n counts here: pupils, schools, households, attendances. Stated beside the count it qualifies, because one study often counts different things in different places. Two counts are comparable only when they count the same unit."@en .
 
 evrepo:mean a owl:DatatypeProperty ;
     rdfs:label "mean"@en ;
