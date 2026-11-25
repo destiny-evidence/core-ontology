@@ -110,6 +110,9 @@ write a record. These were added and need confirming:
   That link is where results are joined across studies. `Outcome` is kept as a kind of
   Variable, for domain vocabularies that code outcomes. `hasOutcome` was not
   reused: "an Observation has an outcome" reads wrongly.
+- **`Characteristic`.** A second kind of Variable, for what describes who
+  was studied and is not an outcome. See
+  [characteristics.md](characteristics.md).
 - **`concerns`.** The general link from an Observation or a Finding to a
   Variable. `measures` is a sub-property of it, for measurements; a
   qualitative Observation uses `concerns` directly. A Finding may use it to

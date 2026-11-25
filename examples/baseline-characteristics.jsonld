@@ -1,0 +1,70 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
+  "_comment": "Illustrative only, not from a study. Shows a paper's baseline table. Age and sex are Characteristics: they describe who was studied and are not outcomes. The reading score at baseline is not a Characteristic: it is an Observation of the Outcome, taken earlier. The first Finding is a result. The second is a baseline balance test, which compares Observations of a Characteristic without making age an outcome.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "n": 120,
+    "unitOfAnalysis": "pupil",
+    "hasPopulation": { "@id": "_:pupils", "@type": "Population", "name": "Year 2 pupils", "description": "Pupils in year 2 of four primary schools." },
+    "hasArm": [
+      { "@type": "Arm", "name": "Reading programme", "n": 60, "unitOfAnalysis": "pupil",
+        "hasPopulation": { "@type": "Population", "name": "Year 2 pupils allocated to the reading programme", "subPopulationOf": { "@id": "_:pupils" } },
+        "hasIntervention": { "@type": "Intervention", "name": "Small-group reading programme" },
+        "hasObservation": [
+          { "@id": "_:prog_age", "@type": "Observation", "sourceLocation": "Table 1",
+            "measures": { "@id": "_:age", "@type": "Characteristic", "name": "Age in years" },
+            "hasTimePoint": { "@id": "_:baseline", "@type": "TimePoint", "name": "baseline" },
+            "n": 60, "mean": 6.8, "sd": 0.4 },
+          { "@type": "Observation", "sourceLocation": "Table 1",
+            "measures": { "@id": "_:girls", "@type": "Characteristic", "name": "Girls" },
+            "hasTimePoint": { "@id": "_:baseline" },
+            "n": 60, "events": 31 },
+          { "@id": "_:prog_pre", "@type": "Observation", "sourceLocation": "Table 1",
+            "measures": { "@id": "_:reading", "@type": "Outcome", "name": "Reading score" },
+            "hasTimePoint": { "@id": "_:baseline" },
+            "n": 60, "mean": 41.2, "sd": 9.6 },
+          { "@id": "_:prog_post", "@type": "Observation", "sourceLocation": "Table 2",
+            "measures": { "@id": "_:reading" },
+            "hasTimePoint": { "@id": "_:post", "@type": "TimePoint", "name": "post-test" },
+            "n": 57, "mean": 52.9, "sd": 10.1 }
+        ] },
+      { "@type": "Arm", "name": "Control", "n": 60, "unitOfAnalysis": "pupil",
+        "hasPopulation": { "@type": "Population", "name": "Year 2 pupils allocated to control", "subPopulationOf": { "@id": "_:pupils" } },
+        "hasObservation": [
+          { "@id": "_:ctrl_age", "@type": "Observation", "sourceLocation": "Table 1",
+            "measures": { "@id": "_:age" }, "hasTimePoint": { "@id": "_:baseline" },
+            "n": 60, "mean": 6.9, "sd": 0.4 },
+          { "@type": "Observation", "sourceLocation": "Table 1",
+            "measures": { "@id": "_:girls" }, "hasTimePoint": { "@id": "_:baseline" },
+            "n": 60, "events": 28 },
+          { "@id": "_:ctrl_pre", "@type": "Observation", "sourceLocation": "Table 1",
+            "measures": { "@id": "_:reading" }, "hasTimePoint": { "@id": "_:baseline" },
+            "n": 60, "mean": 40.7, "sd": 9.9 },
+          { "@id": "_:ctrl_post", "@type": "Observation", "sourceLocation": "Table 2",
+            "measures": { "@id": "_:reading" }, "hasTimePoint": { "@id": "_:post" },
+            "n": 58, "mean": 46.3, "sd": 10.4 }
+        ] }
+    ],
+    "hasFinding": [
+      { "@type": "Finding",
+        "name": "Reading programme vs control: reading score at post-test",
+        "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+        "compares": [ { "@id": "_:prog_post" }, { "@id": "_:ctrl_post" } ],
+        "comparator": { "@id": "_:ctrl_post" },
+        "hasEffectEstimate": {
+          "@type": "EffectEstimate", "pointEstimate": 6.6,
+          "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" },
+          "derivedFrom": [ { "@id": "_:prog_post" }, { "@id": "_:ctrl_post" } ] } },
+      { "@type": "Finding",
+        "name": "Baseline balance: age",
+        "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+        "compares": [ { "@id": "_:prog_age" }, { "@id": "_:ctrl_age" } ],
+        "comparator": { "@id": "_:ctrl_age" },
+        "hasTestResult": {
+          "@type": "TestResult",
+          "testType": { "@id": "https://vocab.evidence-repository.org/twoSampleTTest" },
+          "pValue": 0.17 } }
+    ]
+  }
+}
