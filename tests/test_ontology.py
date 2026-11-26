@@ -77,9 +77,33 @@ def test_version_1_results_are_still_observations(ontology: Graph) -> None:
     assert domain_classes(ontology, EVREPO("mean")) == {EVREPO("Observation")}
 
 
-def test_context_and_outcome_attach_to_findings_and_observations(ontology: Graph) -> None:
-    for prop in ("hasContext", "hasOutcome"):
-        assert domain_classes(ontology, EVREPO(prop)) == {EVREPO("Finding"), EVREPO("Observation")}
+def test_context_attaches_to_findings_and_observations(ontology: Graph) -> None:
+    assert domain_classes(ontology, EVREPO("hasContext")) == {EVREPO("Finding"), EVREPO("Observation")}
+
+
+def test_has_outcome_is_left_as_version_1_had_it(ontology: Graph) -> None:
+    """hasOutcome is not stretched to cover Observations. It keeps its
+    version 1 domain and is deprecated in favour of measures."""
+    assert domain_classes(ontology, EVREPO("hasOutcome")) == {EVREPO("Finding")}
+    assert (EVREPO("hasOutcome"), OWL.deprecated, None) in ontology
+
+
+def test_an_observation_says_what_it_measures(ontology: Graph) -> None:
+    assert domain_classes(ontology, EVREPO("measures")) == {EVREPO("Observation")}
+    assert (EVREPO("measures"), RDFS.range, EVREPO("Variable")) in ontology
+
+
+def test_an_outcome_is_a_variable(ontology: Graph) -> None:
+    """Variable is the neutral class for anything measured. Outcome stays, as
+    a kind of Variable, so version 1 records and domain vocabularies that
+    build on Outcome remain valid."""
+    assert (EVREPO("Outcome"), RDFS.subClassOf, EVREPO("Variable")) in ontology
+    assert (EVREPO("Outcome"), OWL.deprecated, None) not in ontology
+    for prop in ("name", "description"):
+        domain = domain_classes(ontology, EVREPO(prop))
+        assert EVREPO("Variable") in domain
+        # Listing Outcome as well would be redundant: every Outcome is a Variable.
+        assert EVREPO("Outcome") not in domain
 
 
 def test_reference_observation_is_one_of_the_compared(ontology: Graph) -> None:
@@ -89,3 +113,13 @@ def test_reference_observation_is_one_of_the_compared(ontology: Graph) -> None:
 def test_compared_to_keeps_its_version_1_meaning(ontology: Graph) -> None:
     assert (EVREPO("comparedTo"), RDFS.range, EVREPO("Condition")) in ontology
     assert (EVREPO("comparedTo"), OWL.deprecated, None) in ontology
+
+
+def test_measures_is_one_way_of_concerning_a_variable(ontology: Graph) -> None:
+    """concerns is the general link to a Variable. measures is the specific
+    case of a measurement; a qualitative Observation, or a Finding, uses
+    concerns directly."""
+    assert domain_classes(ontology, EVREPO("concerns")) == {EVREPO("Observation"), EVREPO("Finding")}
+    assert (EVREPO("concerns"), RDFS.range, EVREPO("Variable")) in ontology
+    assert (EVREPO("measures"), RDFS.subPropertyOf, EVREPO("concerns")) in ontology
+    assert (EVREPO("hasOutcome"), RDFS.subPropertyOf, EVREPO("concerns")) in ontology

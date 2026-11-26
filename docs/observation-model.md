@@ -15,7 +15,7 @@ erDiagram
     ARM ||--o{ INTERVENTION : "hasIntervention"
     ARM ||--|{ OBSERVATION : "hasObservation"
     OBSERVATION ||--|| CONTEXT : "hasContext"
-    OBSERVATION }o--o| OUTCOME : "hasOutcome"
+    OBSERVATION }o--o| VARIABLE : "measures"
     FINDING }o--|{ OBSERVATION : "compares"
     FINDING ||--o{ EFFECT_ESTIMATE : "hasEffectEstimate"
     EFFECT_ESTIMATE ||--o{ ADJUSTMENT : "hasAdjustment"
@@ -67,7 +67,8 @@ to keep that true.
 | `Intervention` | Kept, still a subclass of `Condition`. Attached to an Arm with `hasIntervention`. |
 | `evaluates` | Deprecated. Use `compares`. |
 | `comparedTo` | Deprecated, meaning unchanged. Use `referenceObservation`. |
-| `hasContext`, `hasOutcome` | Domain widened from Finding to Finding or Observation. |
+| `hasContext` | Domain widened from Finding to Finding or Observation. |
+| `hasOutcome` | Deprecated, domain unchanged. An Observation says what it measured with `measures`. |
 | `preMean`, `preSd` | Deprecated. A baseline is its own Observation. |
 | `n`, `mean`, `sd` and the other statistics | Domain is now `Observation`. |
 | `derivedFrom` | Range is now `Observation`. |
@@ -81,8 +82,22 @@ that when they move here.
 The notes define the entities and relationships but not everything needed to
 write a record. These were added and need confirming:
 
-- **`Outcome` and `hasOutcome` on Observation.** The hackathon diagram has no
-  Outcome, but an Observation has to say what it measured.
+- **`Variable`, and `measures` on Observation.** The hackathon diagram has no
+  entity for what an Observation measured. `Variable` is the neutral class:
+  an outcome, an exposure, a predictor. It is the specific measure a study
+  used, not the shared concept: two studies with different literacy tests
+  have two Variables, and a domain vocabulary links each to the same concept.
+  That link is where results are joined across studies. `Outcome` is kept as a kind of
+  Variable, so version 1 records and domain vocabularies built on it remain
+  valid. `hasOutcome` was not reused: "an Observation has an outcome" reads
+  wrongly, and stretching a version 1 property over a second class left it
+  unclear whether a version 2 Finding should carry one.
+- **`concerns`.** The general link from an Observation or a Finding to a
+  Variable. `measures` is a sub-property of it, for measurements; a
+  qualitative Observation uses `concerns` directly. A Finding may use it to
+  say which Variables it is about, limited to those its Observations measure
+  or concern. A reader that does not apply sub-property reasoning has to ask
+  for both properties.
 - **`Intervention` and `hasIntervention` on Arm.** The worked examples label
   arms by intervention; the diagram has no entity for it.
 - **`referenceObservation`.** "Compares two or more observations" loses the
