@@ -10,12 +10,14 @@
   "@type": "LinkedDataEnhancement",
   "hasInvestigation": {
     "@type": "Investigation",
+    "n": 1042,
     "hasArm": [
       {
         "@id": "_:arm_ng1",
         "@type": "Arm",
         "name": "Nigeria Phase 1",
         "description": "Aug 2025. 156 farmers, 91 extension agents, 60 researchers. Attendances, not unique individuals.",
+        "n": 307,
         "hasIntervention": {
           "@id": "_:int_workshop",
           "@type": "Intervention",
@@ -74,6 +76,7 @@
         "@type": "Arm",
         "name": "Senegal Phase 1",
         "description": "Podor, Oct 2025. 100 farmers, 44 extension agents, 34 researchers. Attendances, not unique individuals.",
+        "n": 178,
         "hasIntervention": {
           "@id": "_:int_workshop"
         },
@@ -128,6 +131,7 @@
         "@type": "Arm",
         "name": "Nigeria Phase II",
         "description": "Ebonyi and Enugu, Mar 2026. 175 farmers, 113 extension agents, 84 researchers. Attendances, not unique individuals.",
+        "n": 372,
         "hasIntervention": {
           "@id": "_:int_workshop"
         },
@@ -182,6 +186,7 @@
         "@type": "Arm",
         "name": "Senegal Phase 2",
         "description": "Podor, May 2026. 115 farmers, 46 extension agents, 24 researchers (online). Attendances, not unique individuals.",
+        "n": 185,
         "hasIntervention": {
           "@id": "_:int_workshop"
         },
@@ -250,6 +255,7 @@
         "@type": "Arm",
         "name": "All rounds pooled",
         "description": "1042 attendances across the four rounds.",
+        "n": 1042,
         "_gap": "A union of the four round arms. Core cannot say an Arm is made of other Arms, so the pooled results look like a fifth independent group.",
         "hasObservation": [
           {

@@ -67,3 +67,15 @@ def test_a_finding_concerns_only_what_its_observations_do(example: Graph) -> Non
             for v in example.objects(obs, ev(prop))
         }
         assert stated <= observed, finding
+
+
+def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
+    """An Arm's n is the most units it had; an Observation's n is the units
+    that measurement rests on. A record where the second exceeds the first
+    has mis-stated one of them. This is a sanity check on the counts, not a
+    measure of attrition."""
+    has_obs, n = URIRef(NS + "hasObservation"), URIRef(NS + "n")
+    for arm, obs in example.subject_objects(has_obs):
+        for arm_n in example.objects(arm, n):
+            for obs_n in example.objects(obs, n):
+                assert float(obs_n) <= float(arm_n), (arm, obs)

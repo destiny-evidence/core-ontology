@@ -77,10 +77,6 @@ def test_version_1_results_are_still_observations(ontology: Graph) -> None:
     assert domain_classes(ontology, EVREPO("mean")) == {EVREPO("Observation")}
 
 
-def test_context_attaches_to_findings_and_observations(ontology: Graph) -> None:
-    assert domain_classes(ontology, EVREPO("hasContext")) == {EVREPO("Finding"), EVREPO("Observation")}
-
-
 def test_has_outcome_is_left_as_version_1_had_it(ontology: Graph) -> None:
     """hasOutcome is not stretched to cover Observations. It keeps its
     version 1 domain and is deprecated in favour of measures."""
@@ -123,3 +119,16 @@ def test_measures_is_one_way_of_concerning_a_variable(ontology: Graph) -> None:
     assert (EVREPO("concerns"), RDFS.range, EVREPO("Variable")) in ontology
     assert (EVREPO("measures"), RDFS.subPropertyOf, EVREPO("concerns")) in ontology
     assert (EVREPO("hasOutcome"), RDFS.subPropertyOf, EVREPO("concerns")) in ontology
+
+
+# --- Counts at study, Arm and Observation level ---
+
+
+def test_context_is_left_as_it_was(ontology: Graph) -> None:
+    """This change is about counts only. Where a Context can be stated is not touched."""
+    assert domain_classes(ontology, EVREPO("hasContext")) == {EVREPO("Finding"), EVREPO("Observation")}
+
+
+def test_a_count_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Graph) -> None:
+    """A paper's counts are recorded at the level it reports them."""
+    assert domain_classes(ontology, EVREPO("n")) == {EVREPO("Investigation"), EVREPO("Arm"), EVREPO("Observation")}

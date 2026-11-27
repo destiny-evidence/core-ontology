@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: counts at study, Arm and Observation level
+
+See `docs/counts.md`. Adds only.
+
+- Widened `n` to Investigation and Arm, so a paper's counts can be recorded at
+  the level it reports them.
+
 ## 2.0.0-alpha.1 (pre-release)
 
 Adds the Observation-centred model. See `docs/observation-model.md`.

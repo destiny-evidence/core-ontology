@@ -391,8 +391,11 @@ evrepo:NumericCodingAnnotation a owl:Class ;
 
 evrepo:n a owl:DatatypeProperty ;
     rdfs:label "sample size"@en ;
-    rdfs:domain evrepo:Observation ;
-    rdfs:range xsd:integer .
+    rdfs:domain [ a owl:Class ;
+        owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
+    ] ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "A count of units, recorded at the level the paper reports it. On an Investigation: the units in the study. On an Arm: the most units that Arm had, normally those allocated to it or enrolled in it. On an Observation: the units that measurement rests on. The counts are recorded as reported and are not reconciled with one another."@en .
 
 evrepo:mean a owl:DatatypeProperty ;
     rdfs:label "mean"@en ;
