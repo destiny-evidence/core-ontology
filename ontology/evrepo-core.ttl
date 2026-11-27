@@ -178,10 +178,10 @@ evrepo:hasFinding a owl:ObjectProperty ;
 evrepo:hasContext a owl:ObjectProperty ;
     rdfs:label "has context"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation evrepo:Finding )
+        owl:unionOf ( evrepo:Finding evrepo:Observation )
     ] ;
     rdfs:range evrepo:Context ;
-    rdfs:comment "The population, setting and time that apply. On an Investigation: the whole study population and setting. On an Arm: the units allocated to that Arm. On an Observation: what was specific to that measurement, such as its time point. A Context lower down adds to or replaces what is stated above it, so an Observation's Context need only say what differs. Finding is in the domain only for records made before version 2, which state the Context once on the Finding. A Finding that compares Observations states no Context of its own: it takes them from its Observations."@en .
+    rdfs:comment "The population, setting and time in which this Observation was made. Records made before version 2 state it once on the Finding."@en .
 
 evrepo:hasOutcome a owl:ObjectProperty ;
     rdfs:label "has outcome"@en ;
@@ -395,7 +395,7 @@ evrepo:n a owl:DatatypeProperty ;
         owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
     ] ;
     rdfs:range xsd:integer ;
-    rdfs:comment "A count of units. On an Investigation: units enrolled in the study. On an Arm: units allocated to that Arm. On an Observation: units that contributed to that measurement. The difference between an Arm's count and an Observation's is the dropout or exclusion for that measurement."@en .
+    rdfs:comment "A count of units, recorded at the level the paper reports it. On an Investigation: the units in the study. On an Arm: the most units that Arm had, normally those allocated to it or enrolled in it. On an Observation: the units that measurement rests on. The counts are recorded as reported and are not reconciled with one another."@en .
 
 evrepo:mean a owl:DatatypeProperty ;
     rdfs:label "mean"@en ;

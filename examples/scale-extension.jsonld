@@ -11,11 +11,6 @@
   "hasInvestigation": {
     "@type": "Investigation",
     "n": 1042,
-    "hasContext": {
-      "@type": "Context",
-      "timePoint": "August 2025 to May 2026",
-      "_gap": "The whole-study Context: farmers, extension agents and researchers in Nigeria and Senegal. Core Context still holds only timePoint, so the population itself needs a domain vocabulary."
-    },
     "hasArm": [
       {
         "@id": "_:arm_ng1",

@@ -1,11 +1,10 @@
 {
   "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
-  "_comment": "Counts at two levels. The study sample is 87; the correlation was computed on 45 of them. The Arm states the first and the Observations the second, so the 42 units not analysed are visible without a separate attrition field. From the Cooperation Databank export of Bruntsch & Wagner (2015), 'Personality, character strengths, and behavior in economic games'. The export does not name the trait, so the predictor is left unnamed.",
+  "_comment": "Counts at more than one level. The source gives a study sample of 87 and a correlation computed on 45 of them. The Arm states the first and the Observations the second, each as reported. The record does not say why the two differ, or at what point the 87 were counted. From the Cooperation Databank export of Bruntsch & Wagner (2015), 'Personality, character strengths, and behavior in economic games'. The export does not name the trait, so the predictor is left unnamed.",
   "@type": "LinkedDataEnhancement",
   "hasInvestigation": {
     "@type": "Investigation",
     "n": 87,
-    "hasContext": { "@id": "_:study", "@type": "Context" },
     "hasArm": {
       "@type": "Arm",
       "name": "Study sample",

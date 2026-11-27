@@ -121,14 +121,14 @@ def test_measures_is_one_way_of_concerning_a_variable(ontology: Graph) -> None:
     assert (EVREPO("hasOutcome"), RDFS.subPropertyOf, EVREPO("concerns")) in ontology
 
 
-# --- Populations at every level, and the units lost between them ---
+# --- Counts at study, Arm and Observation level ---
 
 
-def test_context_can_describe_a_study_an_arm_or_an_observation(ontology: Graph) -> None:
-    assert domain_classes(ontology, EVREPO("hasContext")) == {
-        EVREPO("Investigation"), EVREPO("Arm"), EVREPO("Observation"), EVREPO("Finding")}
+def test_context_is_left_as_it_was(ontology: Graph) -> None:
+    """This change is about counts only. Where a Context can be stated is not touched."""
+    assert domain_classes(ontology, EVREPO("hasContext")) == {EVREPO("Finding"), EVREPO("Observation")}
 
 
 def test_a_count_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Graph) -> None:
-    """Dropout is the difference between an Arm's count and an Observation's."""
+    """A paper's counts are recorded at the level it reports them."""
     assert domain_classes(ontology, EVREPO("n")) == {EVREPO("Investigation"), EVREPO("Arm"), EVREPO("Observation")}

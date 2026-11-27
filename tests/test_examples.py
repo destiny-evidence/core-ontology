@@ -70,20 +70,12 @@ def test_a_finding_concerns_only_what_its_observations_do(example: Graph) -> Non
 
 
 def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
-    """An Arm's n is the units allocated to it; an Observation's n is the units
-    that contributed to that measurement. The second cannot exceed the first."""
+    """An Arm's n is the most units it had; an Observation's n is the units
+    that measurement rests on. A record where the second exceeds the first
+    has mis-stated one of them. This is a sanity check on the counts, not a
+    measure of attrition."""
     has_obs, n = URIRef(NS + "hasObservation"), URIRef(NS + "n")
     for arm, obs in example.subject_objects(has_obs):
         for arm_n in example.objects(arm, n):
             for obs_n in example.objects(obs, n):
                 assert float(obs_n) <= float(arm_n), (arm, obs)
-
-
-def test_a_version_2_finding_states_no_context(example: Graph) -> None:
-    """Finding stays in the domain of hasContext only so that version 1
-    records remain valid. A Finding that compares Observations takes its
-    Context from them; stating one on the Finding as well could contradict
-    them, and a comparison often spans more than one Context."""
-    compares, has_context = URIRef(NS + "compares"), URIRef(NS + "hasContext")
-    for finding in set(example.subjects(compares, None)):
-        assert (finding, has_context, None) not in example, finding

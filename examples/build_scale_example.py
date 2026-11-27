@@ -140,8 +140,6 @@ doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "_outcomes": "
        "_comment": "Hand mapping of Ozor et al. (2026), Sustainability 18, 8996, doi:10.3390/su18178996, onto the version 2 core model, core terms only. _gap keys mark where the model could not hold what the paper reports.",
        "@type": "LinkedDataEnhancement",
        "hasInvestigation": {"@type": "Investigation", "n": 1042,
-           "hasContext": {"@type": "Context", "timePoint": "August 2025 to May 2026",
-                          "_gap": "The whole-study Context: farmers, extension agents and researchers in Nigeria and Senegal. Core Context still holds only timePoint, so the population itself needs a domain vocabulary."},
            "hasArm": arms, "hasFinding": findings},
        "@included": outcomes + contexts}
 from pathlib import Path

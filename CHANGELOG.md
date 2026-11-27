@@ -4,14 +4,12 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
-## Proposed: populations and dropout
+## Proposed: counts at study, Arm and Observation level
 
-See `docs/population-and-dropout.md`. Adds only.
+See `docs/counts.md`. Adds only.
 
-- Widened `hasContext` to Investigation and Arm, so a population and setting
-  can be stated once and refined lower down.
-- Widened `n` to Investigation and Arm. Dropout is the difference between an
-  Arm's count and an Observation's.
+- Widened `n` to Investigation and Arm, so a paper's counts can be recorded at
+  the level it reports them.
 
 ## 2.0.0-alpha.1 (pre-release)
 
