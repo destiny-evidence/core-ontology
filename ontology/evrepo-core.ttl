@@ -4,6 +4,7 @@
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 
 # =============================================================================
 # Evidence Repository Core Vocabulary
@@ -72,6 +73,7 @@ evrepo:Characteristic a owl:Class ;
 
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
+    rdfs:subPropertyOf rdfs:label ;
     rdfs:domain [ a owl:Class ;
         owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
     ];
@@ -80,6 +82,7 @@ evrepo:name a owl:DatatypeProperty ;
 
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
+    rdfs:subPropertyOf dcterms:description ;
     rdfs:domain [ a owl:Class ;
         owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
     ];

@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: aligning name and description with standard terms
+
+See `docs/standard-terms.md`. Adds two links; changes no term.
+
+- `name` is declared a sub-property of `rdfs:label`.
+- `description` is declared a sub-property of `dcterms:description`.
+
 ## Proposed: Characteristics
 
 See `docs/characteristics.md`. Adds one term.

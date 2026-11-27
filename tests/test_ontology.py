@@ -267,3 +267,14 @@ def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
 def test_an_intervention_is_not_a_kind_of_anything(ontology: Graph) -> None:
     assert list(ontology.objects(EVREPO("Intervention"), RDFS.subClassOf)) == []
     assert EVREPO("Intervention") in domain_classes(ontology, EVREPO("name"))
+
+
+# --- Aligning our own terms with standard ones ---
+
+
+def test_name_and_description_align_with_standard_properties(ontology: Graph) -> None:
+    """We keep our own name and description, defined in our own words, and
+    say which widely used property each is a kind of."""
+    dcterms_description = URIRef("http://purl.org/dc/terms/description")
+    assert (EVREPO("name"), RDFS.subPropertyOf, RDFS.label) in ontology
+    assert (EVREPO("description"), RDFS.subPropertyOf, dcterms_description) in ontology
