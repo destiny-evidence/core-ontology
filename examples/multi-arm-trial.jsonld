@@ -1,0 +1,371 @@
+{
+  "@context": {
+    "@vocab": "https://vocab.evidence-repository.org/",
+    "_comment": null
+  },
+  "_comment": "A trial with more than two arms: Piper et al. (2018), World Development 106, 324-336, doi:10.1016/j.worlddev.2018.01.018, grade 2 English letter fluency. A control and three treatment arms that add one ingredient at a time, so the Interventions are shared between arms. Shows three things. A between-groups Finding across all four arms at baseline, with the control as comparator. One Finding per treatment arm against control, all sharing the same comparator, which is how a multi-arm trial's contrasts are written (here each is a difference in differences, and the paper reports no endline means, so the endline Observations carry no statistics). And a Finding that compares the three effects with each other, with no comparator and no comparison type, because the paper states it in words.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "hasArm": [
+      {
+        "@id": "_:arm_control",
+        "@type": "Arm",
+        "name": "Control, grade 2",
+        "hasObservation": [
+          {
+            "@id": "_:control_baseline",
+            "@type": "Observation",
+            "measures": {
+              "@id": "_:letter_fluency",
+              "@type": "Outcome",
+              "name": "English letter fluency",
+              "description": "Letters read correctly per minute."
+            },
+            "hasContext": {
+              "@id": "_:baseline",
+              "@type": "Context",
+              "timePoint": "baseline, March 2013"
+            },
+            "mean": 3.2,
+            "se": 0.4,
+            "sourceLocation": "Table 2"
+          },
+          {
+            "@id": "_:control_endline",
+            "@type": "Observation",
+            "measures": {
+              "@id": "_:letter_fluency"
+            },
+            "hasContext": {
+              "@id": "_:endline",
+              "@type": "Context",
+              "timePoint": "endline, October 2014"
+            }
+          }
+        ]
+      },
+      {
+        "@id": "_:arm_pd",
+        "@type": "Arm",
+        "name": "PD and coaching, grade 2",
+        "hasIntervention": [
+          {
+            "@id": "_:int_pd",
+            "@type": "Intervention",
+            "name": "Teacher professional development and instructional coaching"
+          }
+        ],
+        "hasObservation": [
+          {
+            "@id": "_:pd_baseline",
+            "@type": "Observation",
+            "measures": {
+              "@id": "_:letter_fluency"
+            },
+            "hasContext": {
+              "@id": "_:baseline"
+            },
+            "mean": 10.5,
+            "se": 2.9,
+            "sourceLocation": "Table 2"
+          },
+          {
+            "@id": "_:pd_endline",
+            "@type": "Observation",
+            "measures": {
+              "@id": "_:letter_fluency"
+            },
+            "hasContext": {
+              "@id": "_:endline"
+            }
+          }
+        ]
+      },
+      {
+        "@id": "_:arm_books",
+        "@type": "Arm",
+        "name": "PD, coaching and books, grade 2",
+        "hasIntervention": [
+          {
+            "@id": "_:int_pd"
+          },
+          {
+            "@id": "_:int_books",
+            "@type": "Intervention",
+            "name": "Revised pupil books at a 1:1 ratio"
+          }
+        ],
+        "hasObservation": [
+          {
+            "@id": "_:books_baseline",
+            "@type": "Observation",
+            "measures": {
+              "@id": "_:letter_fluency"
+            },
+            "hasContext": {
+              "@id": "_:baseline"
+            },
+            "mean": 3.1,
+            "se": 0.9,
+            "sourceLocation": "Table 2"
+          },
+          {
+            "@id": "_:books_endline",
+            "@type": "Observation",
+            "measures": {
+              "@id": "_:letter_fluency"
+            },
+            "hasContext": {
+              "@id": "_:endline"
+            }
+          }
+        ]
+      },
+      {
+        "@id": "_:arm_guides",
+        "@type": "Arm",
+        "name": "PD, coaching, books and teachers' guides, grade 2",
+        "hasIntervention": [
+          {
+            "@id": "_:int_pd"
+          },
+          {
+            "@id": "_:int_books"
+          },
+          {
+            "@id": "_:int_guides",
+            "@type": "Intervention",
+            "name": "Structured teachers' guides"
+          }
+        ],
+        "hasObservation": [
+          {
+            "@id": "_:guides_baseline",
+            "@type": "Observation",
+            "measures": {
+              "@id": "_:letter_fluency"
+            },
+            "hasContext": {
+              "@id": "_:baseline"
+            },
+            "mean": 3.5,
+            "se": 0.9,
+            "sourceLocation": "Table 2"
+          },
+          {
+            "@id": "_:guides_endline",
+            "@type": "Observation",
+            "measures": {
+              "@id": "_:letter_fluency"
+            },
+            "hasContext": {
+              "@id": "_:endline"
+            }
+          }
+        ]
+      }
+    ],
+    "hasFinding": [
+      {
+        "@id": "_:baseline_balance",
+        "@type": "Finding",
+        "name": "Baseline letter fluency across the four arms",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/betweenGroups"
+        },
+        "compares": [
+          {
+            "@id": "_:control_baseline"
+          },
+          {
+            "@id": "_:pd_baseline"
+          },
+          {
+            "@id": "_:books_baseline"
+          },
+          {
+            "@id": "_:guides_baseline"
+          }
+        ],
+        "comparator": {
+          "@id": "_:control_baseline"
+        },
+        "description": "At baseline the PD and coaching arm scored higher than control. The other two treatment arms did not differ from control.",
+        "supportingText": "For grade 2, the PD and coaching group outperformed the control group in English letter fluency (p < .05)",
+        "sourceLocation": "Section 3.4 and Table 2"
+      },
+      {
+        "@id": "_:effect_pd",
+        "@type": "Finding",
+        "name": "PD and coaching vs control",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/differenceInDifferences"
+        },
+        "compares": [
+          {
+            "@id": "_:pd_endline"
+          },
+          {
+            "@id": "_:pd_baseline"
+          },
+          {
+            "@id": "_:control_endline"
+          },
+          {
+            "@id": "_:control_baseline"
+          }
+        ],
+        "comparator": {
+          "@id": "_:control_baseline"
+        },
+        "hasEffectEstimate": [
+          {
+            "@type": "EffectEstimate",
+            "pointEstimate": 13.9,
+            "standardError": 4.8,
+            "effectSizeMetric": {
+              "@id": "https://vocab.evidence-repository.org/meanDifference"
+            },
+            "estimateSource": {
+              "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
+            },
+            "clusteringAdjusted": "yes",
+            "sourceLocation": "Table 4"
+          },
+          {
+            "@type": "EffectEstimate",
+            "pointEstimate": 0.87,
+            "effectSizeMetric": {
+              "@id": "https://vocab.evidence-repository.org/cohensD"
+            },
+            "estimateSource": {
+              "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
+            },
+            "sourceLocation": "Table 4"
+          }
+        ]
+      },
+      {
+        "@id": "_:effect_books",
+        "@type": "Finding",
+        "name": "PD, coaching and books vs control",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/differenceInDifferences"
+        },
+        "compares": [
+          {
+            "@id": "_:books_endline"
+          },
+          {
+            "@id": "_:books_baseline"
+          },
+          {
+            "@id": "_:control_endline"
+          },
+          {
+            "@id": "_:control_baseline"
+          }
+        ],
+        "comparator": {
+          "@id": "_:control_baseline"
+        },
+        "hasEffectEstimate": [
+          {
+            "@type": "EffectEstimate",
+            "pointEstimate": 20.5,
+            "standardError": 8.5,
+            "effectSizeMetric": {
+              "@id": "https://vocab.evidence-repository.org/meanDifference"
+            },
+            "estimateSource": {
+              "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
+            },
+            "clusteringAdjusted": "yes",
+            "sourceLocation": "Table 4"
+          },
+          {
+            "@type": "EffectEstimate",
+            "pointEstimate": 1.37,
+            "effectSizeMetric": {
+              "@id": "https://vocab.evidence-repository.org/cohensD"
+            },
+            "estimateSource": {
+              "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
+            },
+            "sourceLocation": "Table 4"
+          }
+        ]
+      },
+      {
+        "@id": "_:effect_guides",
+        "@type": "Finding",
+        "name": "PD, coaching, books and teachers' guides vs control",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/differenceInDifferences"
+        },
+        "compares": [
+          {
+            "@id": "_:guides_endline"
+          },
+          {
+            "@id": "_:guides_baseline"
+          },
+          {
+            "@id": "_:control_endline"
+          },
+          {
+            "@id": "_:control_baseline"
+          }
+        ],
+        "comparator": {
+          "@id": "_:control_baseline"
+        },
+        "hasEffectEstimate": [
+          {
+            "@type": "EffectEstimate",
+            "pointEstimate": 30.2,
+            "standardError": 5.1,
+            "effectSizeMetric": {
+              "@id": "https://vocab.evidence-repository.org/meanDifference"
+            },
+            "estimateSource": {
+              "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
+            },
+            "clusteringAdjusted": "yes",
+            "sourceLocation": "Table 4"
+          },
+          {
+            "@type": "EffectEstimate",
+            "pointEstimate": 2.15,
+            "effectSizeMetric": {
+              "@id": "https://vocab.evidence-repository.org/cohensD"
+            },
+            "estimateSource": {
+              "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
+            },
+            "sourceLocation": "Table 4"
+          }
+        ]
+      },
+      {
+        "@type": "Finding",
+        "name": "Which combination of ingredients had most effect",
+        "compares": [
+          {
+            "@id": "_:effect_pd"
+          },
+          {
+            "@id": "_:effect_books"
+          },
+          {
+            "@id": "_:effect_guides"
+          }
+        ],
+        "description": "The arm with all three ingredients had the largest effect, and the arm with professional development and coaching alone the smallest.",
+        "supportingText": "The results showed that the third combination—PD, teacher instructional support and coaching, 1:1 student books, and structured teacher lesson plans—was most effective.",
+        "sourceLocation": "Abstract"
+      }
+    ]
+  }
+}

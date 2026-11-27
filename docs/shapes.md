@@ -45,6 +45,12 @@ the same time.
   no group is the comparator, as in a test across several arms.
 - **Subgroups are Arms.** Women against men within one sample is two Arms,
   not two Observations on one Arm.
+- **More than two arms.** Write one Finding for each contrast the paper
+  reports, usually each treatment against control. They share the control's
+  Observation as their `comparator`, which also shows that the estimates are
+  not independent. Write a single Finding across all the arms only where the
+  paper reports one, such as a check of baseline balance or an overall test.
+  See `examples/multi-arm-trial.jsonld`.
 
 ## 3. Change over time
 
