@@ -66,6 +66,16 @@ def _comparator_not_compared(inv: dict) -> None:
     inv["hasFinding"]["comparator"] = {"@id": "_:control_other"}
 
 
+def _comparator_among_three(inv: dict) -> None:
+    extra = {"@id": "_:third", "@type": "Observation", "measures": {"@id": "_:isf"}}
+    inv["hasArm"].append({"@type": "Arm", "name": "A third group", "hasObservation": extra})
+    inv["hasFinding"]["compares"] = list(inv["hasFinding"]["compares"]) + [{"@id": "_:third"}]
+
+
+def _difference_in_differences_over_observations(inv: dict) -> None:
+    inv["hasFinding"]["comparisonType"] = {"@id": NS + "differenceInDifferences"}
+
+
 def _concerns_something_unmeasured(inv: dict) -> None:
     inv["hasFinding"]["concerns"] = {"@type": "Outcome", "name": "Something else"}
 
@@ -95,6 +105,8 @@ MISTAKES = {
     _same_arm_for_between_groups: "from at least two Arms",
     _change_over_time_without_comparator: "change-over-time Finding",
     _comparator_not_compared: "comparator must be one of the things",
+    _comparator_among_three: "names a comparator compares exactly two things",
+    _difference_in_differences_over_observations: "compares two change-over-time Findings",
     _concerns_something_unmeasured: "may only concern a Variable",
     _observation_larger_than_arm: "cannot count more units than its Arm",
     _negative_sd: "MinInclusiveConstraintComponent",

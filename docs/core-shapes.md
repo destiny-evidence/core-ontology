@@ -46,8 +46,7 @@ whose node shapes target core classes.
 ## One change to an existing check
 
 A change-over-time Finding used to need Observations in two distinct Context
-nodes, and a flat difference in differences exactly two. Both now count
-distinct `timePoint` values. Every example passes either way. Counting nodes
+nodes. It now needs two distinct `timePoint` values. Every example passes either way. Counting nodes
 stops working as soon as a Context holds anything besides a time, because two
 Contexts that differ in something else would pass as two times. The cost:
 `timePoint` is free text, so "post-test" and "Post test" count as two.
