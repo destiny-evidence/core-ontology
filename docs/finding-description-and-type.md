@@ -51,35 +51,44 @@ change in another.
 ### Shapes
 
 [docs/shapes.md](shapes.md) is a catalogue of the kinds of result we expect,
-with one prescribed way to write each. A difference in differences has two:
-nested where the paper reports each Arm's change, flat where it reports only
-the estimate.
+with one prescribed way to write each.
+
+Two rules keep the direction of every comparison in the record instead of in
+a convention:
+
+- A Finding that names a `comparator` compares exactly two things, and reads
+  as "the other minus the comparator".
+- A difference in differences is always nested: a change-over-time Finding
+  for each Arm, and a Finding that compares the two changes.
 
 Considered and not adopted for a difference in differences:
 
-- **Nesting always.** When a paper reports no within-arm changes every inner
-  Finding is empty. On Piper et al. (2018) that would be 136 empty Findings.
-- **Flat always.** Discards the within-arm changes when a paper does report
-  them, and cannot express anything deeper than two by two.
+- **One Finding over four Observations.** Fewer Findings, but which pairs are
+  subtracted is not stated. A reader has to infer the Arms from the
+  comparator and the order in time from free-text time points, and
+  `comparator` would mark an Arm and a time at once.
+- **One Finding over the two endline Observations.** How a contrast-level
+  format such as Cochrane's holds it. The estimate can no longer be followed
+  back to the baselines it depends on. A source that gives no more than this
+  is written as between groups.
 - **Change-score Observations.** Hides that the estimate is a difference of
   changes, and detaches the reported baseline values from it.
 - **An endline comparison with a baseline Adjustment.** Apt for a randomised
   trial, wrong for a policy evaluation where the design is the identification
   strategy.
 
-## Living with more than one encoding
-
-Other encodings are still valid records; the ontology cannot forbid them. They
-are contained in two ways. The comparison type is the same however the
-Observations are arranged, so a reader can find every difference in
-differences. And the shapes catalogue prescribes how each kind of result is
-written, with a check for every typed Finding.
+The cost of nesting is Findings with nothing in them. When a paper reports
+only the estimates, as Piper et al. (2018) does, every change Finding is
+empty: coding all of that paper's results would produce 136 of them. That is accepted for the same reason as
+Observations without statistics: the structure is the information.
 
 ## What it was tested on
 
 - `examples/did-cluster-trial.jsonld` — one result from Piper et al. (2018),
   a cluster-randomised trial that reports baseline means and estimates but no
   endline means.
+- `examples/multi-arm-trial.jsonld` — four arms from the same paper. The
+  control's change is written once and shared by the three contrasts.
 - `examples/scale-extension.jsonld` — the gain in each round is a
   change-over-time Finding, and the six comparisons between rounds are nested
   differences in differences over them, so their sign is recoverable. The

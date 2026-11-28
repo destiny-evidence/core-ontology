@@ -14,6 +14,8 @@ See `docs/finding-description-and-type.md`. Adds only.
   `betweenGroups`, `changeOverTime`, `differenceInDifferences`, `association`.
 - Widened the range of `compares` to Observation or Finding, and added
   `comparator`, so a Finding can compare Findings.
+- A Finding that names a `comparator` compares exactly two things. A
+  difference in differences always compares two change-over-time Findings.
 - Added `docs/shapes.md`, a catalogue of prescribed shapes, checked by the
   tests for every typed Finding.
 

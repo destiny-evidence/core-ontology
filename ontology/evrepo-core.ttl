@@ -243,7 +243,7 @@ evrepo:comparator a owl:ObjectProperty ;
     rdfs:range [ a owl:Class ;
         owl:unionOf ( evrepo:Observation evrepo:Finding )
     ] ;
-    rdfs:comment "The one a directional comparison is made against: the control, the pre-test, the unexposed group, or the change in the control Arm where a Finding compares Findings. It is one of the things the Finding compares. A positive effect size means the others exceeded it. Omitted for comparisons with no direction, such as correlations."@en .
+    rdfs:comment "The one a directional comparison is made against: the control, the pre-test, the unexposed group, or the change in the control Arm where a Finding compares Findings. It is one of the things the Finding compares, and a Finding that names one compares exactly two: the comparator and one other. A positive effect size means the other exceeded it. Omitted for comparisons with no direction or over more than two things, such as correlations and overall tests."@en .
 
 # --- Quantitative data ---
 
@@ -653,19 +653,19 @@ evrepo:betweenGroups a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;
     skos:topConceptOf evrepo:ComparisonTypeScheme ;
     skos:prefLabel "Between groups"@en ;
-    skos:definition "Compares Observations of different Arms at the same time. The comparator is the Observation of the Arm compared against (e.g. control)."@en .
+    skos:definition "Compares Observations of different Arms at the same time. Where one Arm is compared against another, the Finding compares two Observations and the comparator is that of the Arm compared against (e.g. control)."@en .
 
 evrepo:changeOverTime a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;
     skos:topConceptOf evrepo:ComparisonTypeScheme ;
     skos:prefLabel "Change over time"@en ;
-    skos:definition "Compares Observations of the same Arm at different times. The comparator is the earlier one (e.g. baseline)."@en .
+    skos:definition "Compares two Observations of the same Arm at different times. The comparator is the earlier one (e.g. baseline)."@en .
 
 evrepo:differenceInDifferences a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;
     skos:topConceptOf evrepo:ComparisonTypeScheme ;
     skos:prefLabel "Difference in differences"@en ;
-    skos:definition "Compares the change over time in one Arm with the change in another. Written in one of two ways. Where the paper reports each Arm's change, the Finding compares those two change-over-time Findings and names the comparator Arm's change with comparator. Where it reports only the estimate, the Finding compares four Observations, two Arms at two times, and names the comparator Arm's earlier Observation with comparator; Observations the paper does not report are included without statistics. Either way the estimate is (other Arm: later minus earlier) minus (comparator Arm: later minus earlier)."@en .
+    skos:definition "Compares the change over time in one Arm with the change in another. The Finding compares two change-over-time Findings, one for each Arm, and names the comparator Arm's change with comparator. It never compares Observations directly. Where the paper reports only the estimate, the two change Findings are still written and carry no figures. The estimate is (other Arm: later minus earlier) minus (comparator Arm: later minus earlier)."@en .
 
 evrepo:association a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;

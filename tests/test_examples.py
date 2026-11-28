@@ -1,5 +1,7 @@
 """Every example must be expressible with the ontology as it stands."""
 
+import json
+
 import pytest
 from rdflib import RDF, RDFS, Graph, URIRef
 
@@ -96,36 +98,32 @@ def _parts(g: Graph, finding) -> dict:
         "arms": {a for o in observations for a in g.subjects(EV("hasObservation"), o)},
         "contexts": {c for o in observations for c in g.objects(o, EV("hasContext"))},
         "outcomes": {c for o in observations for p in ("measures", "concerns") for c in g.objects(o, EV(p))},
-        "comparator_observations": {c for c in g.objects(finding, EV("comparator")) if (c, RDF.type, EV("Finding")) not in g},
-        "comparator_findings": {c for c in g.objects(finding, EV("comparator")) if (c, RDF.type, EV("Finding")) in g},
+        "comparators": set(g.objects(finding, EV("comparator"))),
     }
 
 
 def _between_groups(g: Graph, f, p: dict) -> None:
     assert not p["findings"] and len(p["arms"]) >= 2, "compares Observations of different Arms"
-    assert len(p["comparator_observations"]) <= 1
 
 
 def _change_over_time(g: Graph, f, p: dict) -> None:
     assert not p["findings"] and len(p["arms"]) == 1, "compares Observations of one Arm"
     assert len(p["contexts"]) >= 2, "at different times"
-    assert len(p["comparator_observations"]) == 1, "names the earlier Observation"
+    assert len(p["comparators"]) == 1, "names the earlier Observation"
 
 
 def _difference_in_differences(g: Graph, f, p: dict) -> None:
-    if p["findings"]:  # nested: the two changes are reported results in their own right
-        assert len(p["findings"]) == 2 and not p["observations"]
-        for inner in p["findings"]:
-            assert (inner, EV("comparisonType"), EV("changeOverTime")) in g
-        assert len(p["comparator_findings"]) == 1 and p["comparator_findings"] <= p["findings"]
-    else:  # flat: only the estimate is reported
-        assert (len(p["observations"]), len(p["arms"]), len(p["contexts"])) == (4, 2, 2)
-        assert len(p["comparator_observations"]) == 1
+    assert len(p["findings"]) == 2 and not p["observations"], "compares two changes, never Observations directly"
+    for inner in p["findings"]:
+        assert (inner, EV("comparisonType"), EV("changeOverTime")) in g
+    arms = [frozenset(_parts(g, inner)["arms"]) for inner in p["findings"]]
+    assert arms[0] != arms[1], "the two changes are in different Arms"
+    assert len(p["comparators"]) == 1, "names the comparator Arm's change"
 
 
 def _association(g: Graph, f, p: dict) -> None:
     assert not p["findings"] and len(p["arms"]) == 1, "relates measures on one Arm"
-    assert len(p["outcomes"]) >= 2 and not p["comparator_observations"]
+    assert len(p["outcomes"]) >= 2 and not p["comparators"]
 
 
 SHAPES = {
@@ -136,8 +134,31 @@ SHAPES = {
 }
 
 
+def test_a_comparator_makes_a_finding_a_comparison_of_two(example: Graph) -> None:
+    """With a comparator a Finding reads as 'the other minus the comparator', so there is exactly one other."""
+    for finding in set(example.subjects(EV("comparator"), None)):
+        parts = _parts(example, finding)
+        assert len(parts["comparators"]) == 1 and parts["comparators"] <= parts["compared"]
+        assert len(parts["compared"]) == 2, f"{example.value(finding, EV('name'))} has a comparator and compares more than two"
+
+
 def test_typed_findings_follow_the_shape_for_their_type(example: Graph) -> None:
     for finding, kind in example.subject_objects(EV("comparisonType")):
-        parts = _parts(example, finding)
-        assert parts["comparator_observations"] <= parts["observations"]
-        SHAPES[str(kind)[len(NS):]](example, finding, parts)
+        SHAPES[str(kind)[len(NS):]](example, finding, _parts(example, finding))
+
+
+def test_a_difference_in_differences_over_observations_is_rejected() -> None:
+    g = Graph()
+    g.parse(data=json.dumps({
+        "@context": {"@vocab": NS},
+        "@type": "Investigation",
+        "hasArm": [
+            {"@type": "Arm", "hasObservation": [{"@id": "_:a1", "@type": "Observation"}, {"@id": "_:a2", "@type": "Observation"}]},
+            {"@type": "Arm", "hasObservation": [{"@id": "_:b1", "@type": "Observation"}, {"@id": "_:b2", "@type": "Observation"}]},
+        ],
+        "hasFinding": {"@id": "_:f", "@type": "Finding", "comparator": {"@id": "_:b1"},
+                       "compares": [{"@id": "_:a1"}, {"@id": "_:a2"}, {"@id": "_:b1"}, {"@id": "_:b2"}]},
+    }), format="json-ld")
+    finding = next(g.subjects(RDF.type, EV("Finding")))
+    with pytest.raises(AssertionError):
+        _difference_in_differences(g, finding, _parts(g, finding))

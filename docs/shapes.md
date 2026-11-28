@@ -19,13 +19,17 @@ core shapes move into this repository.
 | 1 | Result with no comparison | none: no Finding | by the base rule | `scale-extension` (women attending) |
 | 2 | Between groups | `betweenGroups` | yes | `two-arm-trial` |
 | 3 | Change over time | `changeOverTime` | yes | `scale-extension` (gain per round) |
-| 4 | Difference in differences, changes reported | `differenceInDifferences` | yes | `scale-extension` (round vs round) |
-| 5 | Difference in differences, estimate only | `differenceInDifferences` | yes | `did-cluster-trial` |
-| 6 | Association | `association` | yes | none yet |
-| 7 | Comparison reported without figures | any | by its type | `scale-extension` (heard, by gender) |
-| 8 | Comparison against a fixed value | none yet | by the base rule | `one-sample-test`, in the test-results proposal |
+| 4 | Difference in differences | `differenceInDifferences` | yes | `did-cluster-trial`, `scale-extension` (round vs round) |
+| 5 | Association | `association` | yes | none yet |
+| 6 | Comparison reported without figures | any | by its type | `scale-extension` (heard, by gender) |
+| 7 | Comparison against a fixed value | none yet | by the base rule | `one-sample-test`, in the test-results proposal |
 
-The base rule applies to every Finding: it compares at least two things.
+Two base rules apply to every Finding, typed or not:
+
+- It compares at least two things.
+- **If it names a `comparator`, it compares exactly two**: the comparator and
+  one other. It then reads as "the other minus the comparator", with nothing
+  left to convention. A Finding over more than two things has no comparator.
 
 ## 1. Result with no comparison
 
@@ -41,15 +45,16 @@ the same time.
 
 - One Arm per group, each with an Observation of the same Variable.
 - The Finding compares Observations from at least two Arms.
-- `comparator` names the Observation of the group compared against. Omit it when
-  no group is the comparator, as in a test across several arms.
+- `comparator` names the Observation of the group compared against, and the
+  Finding then compares exactly two Observations. Omit it for a test across
+  several arms, which has no single comparator.
 - **Subgroups are Arms.** Women against men within one sample is two Arms,
   not two Observations on one Arm.
 - **More than two arms.** Write one Finding for each contrast the paper
   reports, usually each treatment against control. They share the control's
   Observation as their `comparator`, which also shows that the estimates are
-  not independent. Write a single Finding across all the arms only where the
-  paper reports one, such as a check of baseline balance or an overall test.
+  not independent. Write a single Finding across all the arms, with no
+  comparator, only where the paper reports one, such as an overall test.
   See `examples/multi-arm-trial.jsonld`.
 
 ## 3. Change over time
@@ -58,33 +63,36 @@ Pre against post, with or without a control.
 
 - **One Arm observed more than once**, with the time in each Observation's
   Context. Not one Arm per time point.
-- The Finding compares Observations of that one Arm.
+- The Finding compares two Observations of that one Arm.
 - `comparator` names the earlier one.
 
-## 4 and 5. Difference in differences
+## 4. Difference in differences
 
-The change in one Arm compared with the change in another. Two shapes, and a
-rule for choosing between them:
+The change in one Arm compared with the change in another.
 
-**If the paper reports each Arm's change, nest (shape 4).** Write each change
-as a change-over-time Finding (shape 3). The difference in differences is a
-Finding that compares those two Findings and names the comparator Arm's
-change with `comparator`.
+- Write each Arm's change as a change-over-time Finding (shape 3).
+- The difference in differences is a Finding that compares those two
+  Findings and names the comparator Arm's change with `comparator`.
+- It never compares Observations directly.
 
-**If the paper reports only the estimate, write it flat (shape 5).** One
-Finding compares four Observations, two Arms at two times, and names the
-comparator Arm's earlier Observation with `comparator`. Observations
-the paper does not report are included without statistics.
-
-Either way the estimate reads as
+The estimate then reads, with every step stated in the record, as
 
     (other Arm: later − earlier) − (comparator Arm: later − earlier)
 
-The rule exists because nesting a paper that reports no within-arm changes
-produces inner Findings with nothing in them, while flattening a paper that
-does report them throws those results away.
+**If the paper reports only the estimate**, the two change Findings carry no
+figures. They are still written, because they are what says which
+measurement is subtracted from which. The same goes for Observations the
+paper does not report: they are included without statistics.
 
-## 6. Association
+**More than two arms.** The comparator Arm's change is written once and
+shared by every contrast against it. See `examples/multi-arm-trial.jsonld`.
+
+**A contrast with no time structure is not this shape.** A source that gives
+only one arm against another and an estimate, as a Cochrane data package
+does, is written as between groups (shape 2), whatever method produced the
+estimate.
+
+## 5. Association
 
 Correlation, or a regression of one measure on another, within one group.
 
@@ -94,7 +102,7 @@ Correlation, or a regression of one measure on another, within one group.
 
 Not yet settled: how to say which measure is the exposure.
 
-## 7. Comparison reported without figures
+## 6. Comparison reported without figures
 
 A paper gives a comparison ("significantly higher in women") and none of the
 underlying numbers.
@@ -105,7 +113,7 @@ underlying numbers.
 - The result goes in the Finding's `description`, with the source sentence in
   `supportingText`. Numbers are never inferred from prose.
 
-## 8. Comparison against a fixed value
+## 7. Comparison against a fixed value
 
 A prevalence against a benchmark; a mean change against zero.
 

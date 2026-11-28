@@ -3,7 +3,7 @@
     "@vocab": "https://vocab.evidence-repository.org/",
     "_comment": null
   },
-  "_comment": "A trial with more than two arms: Piper et al. (2018), World Development 106, 324-336, doi:10.1016/j.worlddev.2018.01.018, grade 2 English letter fluency. A control and three treatment arms that add one ingredient at a time, so the Interventions are shared between arms. Shows three things. A between-groups Finding across all four arms at baseline, with the control as comparator. One Finding per treatment arm against control, all sharing the same comparator, which is how a multi-arm trial's contrasts are written (here each is a difference in differences, and the paper reports no endline means, so the endline Observations carry no statistics). And a Finding that compares the three effects with each other, with no comparator and no comparison type, because the paper states it in words.",
+  "_comment": "A trial with more than two arms: Piper et al. (2018), World Development 106, 324-336, doi:10.1016/j.worlddev.2018.01.018, grade 2 English letter fluency. A control and three treatment arms that add one ingredient at a time, so the Interventions are shared between arms. Every Finding with a comparator compares exactly two things. Shows four things. A between-groups Finding at baseline for the one difference the paper reports. A change-over-time Finding for each arm; the paper reports no endline means and no change per arm, so these carry no figures and exist to say what is subtracted from what. One difference-in-differences Finding per treatment arm, each comparing that arm's change with the control's, so all three share the control's change as comparator. And a Finding that compares the three effects with each other, with no comparator and no comparison type, because the paper states it in words.",
   "@type": "LinkedDataEnhancement",
   "hasInvestigation": {
     "@type": "Investigation",
@@ -170,30 +170,100 @@
       {
         "@id": "_:baseline_balance",
         "@type": "Finding",
-        "name": "Baseline letter fluency across the four arms",
+        "name": "PD and coaching vs control at baseline",
         "comparisonType": {
           "@id": "https://vocab.evidence-repository.org/betweenGroups"
         },
         "compares": [
           {
-            "@id": "_:control_baseline"
-          },
-          {
             "@id": "_:pd_baseline"
           },
           {
+            "@id": "_:control_baseline"
+          }
+        ],
+        "comparator": {
+          "@id": "_:control_baseline"
+        },
+        "description": "At baseline the PD and coaching arm scored higher than control.",
+        "supportingText": "For grade 2, the PD and coaching group outperformed the control group in English letter fluency (p < .05)",
+        "sourceLocation": "Section 3.4 and Table 2"
+      },
+      {
+        "@id": "_:change_control",
+        "@type": "Finding",
+        "name": "Change from baseline to endline: control",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
+        "compares": [
+          {
+            "@id": "_:control_endline"
+          },
+          {
+            "@id": "_:control_baseline"
+          }
+        ],
+        "comparator": {
+          "@id": "_:control_baseline"
+        }
+      },
+      {
+        "@id": "_:change_pd",
+        "@type": "Finding",
+        "name": "Change from baseline to endline: PD and coaching",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
+        "compares": [
+          {
+            "@id": "_:pd_endline"
+          },
+          {
+            "@id": "_:pd_baseline"
+          }
+        ],
+        "comparator": {
+          "@id": "_:pd_baseline"
+        }
+      },
+      {
+        "@id": "_:change_books",
+        "@type": "Finding",
+        "name": "Change from baseline to endline: PD, coaching and books",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
+        "compares": [
+          {
+            "@id": "_:books_endline"
+          },
+          {
             "@id": "_:books_baseline"
+          }
+        ],
+        "comparator": {
+          "@id": "_:books_baseline"
+        }
+      },
+      {
+        "@id": "_:change_guides",
+        "@type": "Finding",
+        "name": "Change from baseline to endline: PD, coaching, books and teachers' guides",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
+        "compares": [
+          {
+            "@id": "_:guides_endline"
           },
           {
             "@id": "_:guides_baseline"
           }
         ],
         "comparator": {
-          "@id": "_:control_baseline"
-        },
-        "description": "At baseline the PD and coaching arm scored higher than control. The other two treatment arms did not differ from control.",
-        "supportingText": "For grade 2, the PD and coaching group outperformed the control group in English letter fluency (p < .05)",
-        "sourceLocation": "Section 3.4 and Table 2"
+          "@id": "_:guides_baseline"
+        }
       },
       {
         "@id": "_:effect_pd",
@@ -204,20 +274,14 @@
         },
         "compares": [
           {
-            "@id": "_:pd_endline"
+            "@id": "_:change_pd"
           },
           {
-            "@id": "_:pd_baseline"
-          },
-          {
-            "@id": "_:control_endline"
-          },
-          {
-            "@id": "_:control_baseline"
+            "@id": "_:change_control"
           }
         ],
         "comparator": {
-          "@id": "_:control_baseline"
+          "@id": "_:change_control"
         },
         "hasEffectEstimate": [
           {
@@ -255,20 +319,14 @@
         },
         "compares": [
           {
-            "@id": "_:books_endline"
+            "@id": "_:change_books"
           },
           {
-            "@id": "_:books_baseline"
-          },
-          {
-            "@id": "_:control_endline"
-          },
-          {
-            "@id": "_:control_baseline"
+            "@id": "_:change_control"
           }
         ],
         "comparator": {
-          "@id": "_:control_baseline"
+          "@id": "_:change_control"
         },
         "hasEffectEstimate": [
           {
@@ -306,20 +364,14 @@
         },
         "compares": [
           {
-            "@id": "_:guides_endline"
+            "@id": "_:change_guides"
           },
           {
-            "@id": "_:guides_baseline"
-          },
-          {
-            "@id": "_:control_endline"
-          },
-          {
-            "@id": "_:control_baseline"
+            "@id": "_:change_control"
           }
         ],
         "comparator": {
-          "@id": "_:control_baseline"
+          "@id": "_:change_control"
         },
         "hasEffectEstimate": [
           {
