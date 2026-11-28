@@ -11,7 +11,10 @@ import test_examples
 from conftest import NS, ROOT
 
 V1_RECORDS = sorted((ROOT / "migration").glob("v1-*.jsonld"))
-CHECKS = [fn for name, fn in inspect.getmembers(test_examples, inspect.isfunction) if name.startswith("test_")]
+CHECKS = [
+    fn for name, fn in inspect.getmembers(test_examples, inspect.isfunction)
+    if name.startswith("test_") and "example" in inspect.signature(fn).parameters
+]
 
 
 def load_converter():
