@@ -51,7 +51,7 @@ evrepo:Observation a owl:Class ;
 
 evrepo:Finding a owl:Class ;
     rdfs:label "Finding"@en ;
-    rdfs:comment "A comparison, not any result of a study. A Finding compares two or more Observations, which may come from different Arms (treatment vs control) or the same Arm (pre vs post). A result with nothing to compare, such as a prevalence or a qualitative observation, is an Observation on its own and has no Finding. Where a paper reports a comparison without the underlying figures, the Finding compares Observations that carry no statistics."@en .
+    rdfs:comment "A comparison, not any result of a study. Every Finding is derived from Observations: it compares them with each other or with a Benchmark, or compares other Findings that are themselves derived from Observations (see compares). An Observation that is not compared with anything, such as a prevalence or a qualitative observation reported on its own, has no Finding; the same prevalence set against a target or a null value is a Finding with a Benchmark as its comparator. Where a paper reports a comparison without the underlying figures, the Finding still compares Observations, and they carry no statistics."@en .
 
 evrepo:Context a owl:Class ;
     rdfs:label "Context"@en ;
