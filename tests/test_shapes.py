@@ -76,6 +76,20 @@ def _difference_in_differences_over_observations(inv: dict) -> None:
     inv["hasFinding"]["comparisonType"] = {"@id": NS + "differenceInDifferences"}
 
 
+def _second_degrees_of_freedom_on_a_t_test(inv: dict) -> None:
+    inv["hasFinding"]["hasEffectEstimate"]["hasHypothesisTest"] = {
+        "@type": "PairedTTest", "testStatistic": 2.1, "degreesOfFreedom": 40, "denominatorDegreesOfFreedom": 3}
+
+
+def _degrees_of_freedom_on_a_z_test(inv: dict) -> None:
+    inv["hasFinding"]["hasEffectEstimate"]["hasHypothesisTest"] = {
+        "@type": "ZTest", "testStatistic": 2.1, "degreesOfFreedom": 40}
+
+
+def _p_value_above_one(inv: dict) -> None:
+    inv["hasFinding"]["hasEffectEstimate"]["hasHypothesisTest"] = {"@type": "Anova", "pValue": 1.2}
+
+
 def _concerns_something_unmeasured(inv: dict) -> None:
     inv["hasFinding"]["concerns"] = {"@type": "Outcome", "name": "Something else"}
 
@@ -107,6 +121,9 @@ MISTAKES = {
     _comparator_not_compared: "comparator must be one of the things",
     _comparator_among_three: "names a comparator compares exactly two things",
     _difference_in_differences_over_observations: "compares two change-over-time Findings",
+    _second_degrees_of_freedom_on_a_t_test: "Only an F-test has denominator degrees of freedom",
+    _degrees_of_freedom_on_a_z_test: "A z-test has no degrees of freedom",
+    _p_value_above_one: "MaxInclusiveConstraintComponent",
     _concerns_something_unmeasured: "may only concern a Variable",
     _observation_larger_than_arm: "cannot count more units than its Arm",
     _negative_sd: "MinInclusiveConstraintComponent",

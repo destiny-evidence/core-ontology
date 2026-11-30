@@ -285,7 +285,7 @@ evsh:Number
     rdf:first [ sh:datatype xsd:decimal ] ;
     rdf:rest ( [ sh:datatype xsd:double ] [ sh:datatype xsd:integer ] ) .
 
-# --- Provenance, shared by Observation, Finding, EffectEstimate, TestResult ---
+# --- Provenance, shared by Observation, Finding, EffectEstimate, HypothesisTest ---
 
 evsh:supportingText a sh:PropertyShape ;
     sh:path evrepo:supportingText ;
@@ -364,10 +364,10 @@ evsh:FindingShape a sh:NodeShape ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StatisticsGroup ; sh:order 10
     ] , [
-        sh:path evrepo:hasTestResult ;
-        sh:name "Test results"@en ;
+        sh:path evrepo:hasHypothesisTest ;
+        sh:name "Hypothesis tests"@en ;
         sh:description "A hypothesis test the paper reports for this comparison without an estimate."@en ;
-        sh:class evrepo:TestResult ;
+        sh:class evrepo:HypothesisTest ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StatisticsGroup ; sh:order 11
     ] ;
@@ -376,9 +376,9 @@ evsh:FindingShape a sh:NodeShape ;
     sh:or (
         [ sh:property [ sh:path evrepo:compares ; sh:minCount 2 ] ]
         [ sh:property [ sh:path evrepo:compares ; sh:minCount 1 ] ;
-          sh:property [ sh:path ( evrepo:hasTestResult evrepo:comparatorValue ) ; sh:minCount 1 ] ]
+          sh:property [ sh:path ( evrepo:hasHypothesisTest evrepo:comparatorValue ) ; sh:minCount 1 ] ]
     ) ;
-    sh:message "A Finding compares at least two things, or one Observation against a comparator value stated on its test result."@en .
+    sh:message "A Finding compares at least two things, or one Observation against a comparator value stated on its hypothesis test."@en .
 
 evsh:EffectEstimateShape a sh:NodeShape ;
     sh:targetClass evrepo:EffectEstimate ;
@@ -444,9 +444,9 @@ evsh:EffectEstimateShape a sh:NodeShape ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StructureGroup ; sh:order 22
     ] , [
-        sh:path evrepo:hasTestResult ;
-        sh:name "Test results"@en ;
-        sh:class evrepo:TestResult ;
+        sh:path evrepo:hasHypothesisTest ;
+        sh:name "Hypothesis tests"@en ;
+        sh:class evrepo:HypothesisTest ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StructureGroup ; sh:order 23
     ] ;
@@ -476,19 +476,32 @@ evsh:AdjustmentShape a sh:NodeShape ;
         sh:order 3
     ] .
 
-evsh:TestResultShape a sh:NodeShape ;
-    sh:targetClass evrepo:TestResult ;
-    rdfs:label "Test result"@en ;
+# Which test was used is the node's type, so there is no field for it. Every
+# kind of test is named as a target, for validators that do not follow
+# rdfs:subClassOf.
+evsh:HypothesisTestShape a sh:NodeShape ;
+    sh:targetClass evrepo:HypothesisTest ,
+        evrepo:TTest ,
+        evrepo:OneSampleTTest ,
+        evrepo:PairedTTest ,
+        evrepo:TwoSampleTTest ,
+        evrepo:WelchTTest ,
+        evrepo:FTest ,
+        evrepo:Anova ,
+        evrepo:ChiSquaredTest ,
+        evrepo:McNemarTest ,
+        evrepo:KruskalWallisTest ,
+        evrepo:LogRankTest ,
+        evrepo:ZTest ,
+        evrepo:FisherExactTest ,
+        evrepo:MannWhitneyUTest ,
+        evrepo:WilcoxonSignedRankTest ,
+        evrepo:WaldTest ;
+    rdfs:label "Hypothesis test"@en ;
     sh:property [
-        sh:path evrepo:testType ;
-        sh:name "Test"@en ;
-        sh:class evrepo:StatisticalTestConcept ; sh:maxCount 1 ;
-        dash:editor dash:EnumSelectEditor ;
-        sh:order 1
-    ] , [
         sh:path evrepo:name ;
-        sh:name "Other test"@en ;
-        sh:description "Name the test here when it is not in the list."@en ;
+        sh:name "Name of the test"@en ;
+        sh:description "Name the test here when it has no type of its own."@en ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         sh:order 2
     ] , [
@@ -500,11 +513,6 @@ evsh:TestResultShape a sh:NodeShape ;
         sh:path evrepo:degreesOfFreedom ; sh:name "Degrees of freedom"@en ;
         sh:or evsh:Number ; sh:minInclusive 0 ; sh:maxCount 1 ;
         sh:order 4
-    ] , [
-        sh:path evrepo:denominatorDegreesOfFreedom ; sh:name "Denominator df"@en ;
-        sh:description "For an F-test."@en ;
-        sh:or evsh:Number ; sh:minInclusive 0 ; sh:maxCount 1 ;
-        sh:order 5
     ] , [
         sh:path evrepo:pValueComparator ;
         sh:name "p is"@en ;
@@ -528,7 +536,25 @@ evsh:TestResultShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         sh:order 9
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy ;
+    sh:or ( [ sh:class evrepo:FTest ] [ sh:class evrepo:Anova ]
+            [ sh:property [ sh:path evrepo:denominatorDegreesOfFreedom ; sh:maxCount 0 ] ] ) ;
+    sh:message "Only an F-test has denominator degrees of freedom."@en .
+
+evsh:FTestShape a sh:NodeShape ;
+    sh:targetClass evrepo:FTest , evrepo:Anova ;
+    rdfs:label "F-test"@en ;
+    sh:property [
+        sh:path evrepo:denominatorDegreesOfFreedom ; sh:name "Denominator df"@en ;
+        sh:or evsh:Number ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:order 5
+    ] .
+
+evsh:ZTestShape a sh:NodeShape ;
+    sh:targetClass evrepo:ZTest ;
+    rdfs:label "Z-test"@en ;
+    sh:property [ sh:path evrepo:degreesOfFreedom ; sh:maxCount 0 ;
+                  sh:message "A z-test has no degrees of freedom."@en ] .
 
 # =============================================================================
 # The catalogue (docs/shapes.md): one checked way to write each kind of
