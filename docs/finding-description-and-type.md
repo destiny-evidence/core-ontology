@@ -38,7 +38,7 @@ supporting text is visibly unsupported.
 |---------|----------|-----------|
 | `betweenGroups` | Different Arms at the same time | The comparator Arm's Observation |
 | `changeOverTime` | The same Arm at different times | The earlier Observation |
-| `differenceInDifferences` | The change in one Arm against the change in another | The comparator Arm at the earlier time |
+| `differenceInDifferences` | The change in one Arm against the change in another | The comparator Arm's change-over-time Finding |
 | `association` | Measures taken on the same Arm | None |
 
 ### Findings that compare Findings
