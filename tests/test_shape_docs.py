@@ -1,24 +1,13 @@
-"""The figures and snippets in docs/shapes.md are generated from examples/shapes/.
+"""The figures in docs/shapes.md are drawn from the JSON-LD shown beside them.
 
-These fail when a snippet has changed and docs/build_shape_figures.py has not
-been run since."""
+This fails when a snippet in the catalogue has changed and
+docs/build_shape_figures.py has not been run since."""
 
-import importlib.util
-
-from conftest import ROOT
-
-spec = importlib.util.spec_from_file_location("build_shape_figures", ROOT / "docs" / "build_shape_figures.py")
-figures = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(figures)
+from conftest import shape_figures
 
 
-def test_every_snippet_has_an_up_to_date_figure() -> None:
-    on_disk = {path.name: path.read_text() for path in figures.FIGURES.glob("*.svg")}
-    assert on_disk == figures.build()
-
-
-def test_the_catalogue_shows_every_snippet_as_it_stands() -> None:
-    text = figures.CATALOGUE.read_text()
-    assert text == figures.catalogue(text)
-    shown = {name for _, name, _, _ in figures.MARKER.findall(text)}
-    assert shown == {path.stem for path in figures.SNIPPETS.glob("*.jsonld")}
+def test_every_shape_has_a_snippet_and_an_up_to_date_figure() -> None:
+    text = shape_figures.CATALOGUE.read_text()
+    assert text.count("<!-- shape:") == len(shape_figures.snippets()), "a shape marker has no JSON-LD block"
+    on_disk = {path.name: path.read_text() for path in shape_figures.FIGURES.glob("*.svg")}
+    assert on_disk == shape_figures.build()

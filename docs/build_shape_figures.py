@@ -1,17 +1,18 @@
-"""Draw a figure for each snippet in examples/shapes/, for docs/shapes.md.
+"""Draw a figure for each shape in docs/shapes.md, from the JSON-LD shown there.
 
-Each figure is drawn from the record itself, so a picture cannot show
-something its example does not say. Arms are rows; times (or, where there is
-only one time, Variables) are columns; Findings sit to the right of what they
-compare.
-
-Also copies each snippet into docs/shapes.md, between the markers
+Each shape in the catalogue sits between two markers and holds a JSON-LD
+block:
 
     <!-- shape: NAME | text describing the figure -->
+    ![text describing the figure](img/shapes/NAME.svg)
+    ...a json code block...
     <!-- /shape -->
 
-Run this after changing a snippet. The tests fail if a figure or the
-catalogue is out of date.
+The figure is drawn from that block, so a picture cannot show something its
+example does not say. Arms are rows; times (or, where there is only one time,
+Variables) are columns; Findings sit to the right of what they compare.
+
+Run this after changing a snippet. The tests fail if a figure is out of date.
 
     python docs/build_shape_figures.py
 """
@@ -22,10 +23,9 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-SNIPPETS = ROOT / "examples" / "shapes"
 FIGURES = ROOT / "docs" / "img" / "shapes"
 CATALOGUE = ROOT / "docs" / "shapes.md"
-MARKER = re.compile(r"(<!-- shape: (\S+) \| (.*?) -->\n).*?(<!-- /shape -->)", re.S)
+MARKER = re.compile(r"<!-- shape: (\S+) \|.*?```json\n(.*?)```.*?<!-- /shape -->", re.S)
 NS = "https://vocab.evidence-repository.org/"
 
 BOX_W, BOX_H, COL_GAP, ROW_GAP = 172, 54, 46, 44
@@ -197,23 +197,18 @@ def figures_for(doc: dict) -> str:
             f'<rect class="bg" width="{width:g}" height="{height:g}"/>\n{body}\n</svg>\n')
 
 
+def snippets() -> dict:
+    """The JSON-LD shown for each shape in docs/shapes.md, by the shape's name."""
+    return {name: json_ld for name, json_ld in MARKER.findall(CATALOGUE.read_text())}
+
+
 def build() -> dict:
-    return {path.stem + ".svg": figures_for(json.loads(path.read_text())) for path in sorted(SNIPPETS.glob("*.jsonld"))}
-
-
-def catalogue(text: str) -> str:
-    """docs/shapes.md with the figure and snippet filled in at each marker."""
-    def fill(match: re.Match) -> str:
-        opening, name, alt, closing = match.groups()
-        snippet = (SNIPPETS / f"{name}.jsonld").read_text()
-        return (f"{opening}![{alt}](img/shapes/{name}.svg)\n\n"
-                f"<details>\n<summary>The same thing as JSON-LD (<code>examples/shapes/{name}.jsonld</code>)</summary>\n\n"
-                f"```json\n{snippet}```\n\n</details>\n{closing}")
-    return MARKER.sub(fill, text)
+    return {f"{name}.svg": figures_for(json.loads(text)) for name, text in snippets().items()}
 
 
 if __name__ == "__main__":
     FIGURES.mkdir(parents=True, exist_ok=True)
+    for stale in FIGURES.glob("*.svg"):
+        stale.unlink()
     for name, svg in build().items():
         (FIGURES / name).write_text(svg)
-    CATALOGUE.write_text(catalogue(CATALOGUE.read_text()))

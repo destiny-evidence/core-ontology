@@ -15,9 +15,8 @@ core shapes move into this repository.
 ## Reading the figures
 
 Each shape below has a figure and the same thing as JSON-LD. The figures are
-drawn from the snippets in `examples/shapes/` by
-`docs/build_shape_figures.py`, and the snippets are checked like every other
-example. Their values are made up for illustration.
+drawn from that JSON-LD by `docs/build_shape_figures.py`, and the snippets
+are checked like every other example. Their values are made up for illustration.
 
 Arms are rows. Times are columns, or Variables where there is only one time.
 A Finding sits to the right of what it compares, and the heavier arrow marks
@@ -53,7 +52,7 @@ Prevalence, a descriptive statistic, a qualitative observation.
 ![One Arm with one Observation and no Finding.](img/shapes/1-no-comparison.svg)
 
 <details>
-<summary>The same thing as JSON-LD (<code>examples/shapes/1-no-comparison.jsonld</code>)</summary>
+<summary>The same thing as JSON-LD</summary>
 
 ```json
 {
@@ -101,7 +100,7 @@ the same time.
 ![Two Arms with one Observation each. A Finding compares the two, and its comparator is the control Arm's Observation.](img/shapes/2-between-groups.svg)
 
 <details>
-<summary>The same thing as JSON-LD (<code>examples/shapes/2-between-groups.jsonld</code>)</summary>
+<summary>The same thing as JSON-LD</summary>
 
 ```json
 {
@@ -158,7 +157,7 @@ A test across several groups has no comparator:
 ![Three Arms with one Observation each. A Finding compares all three and names no comparator.](img/shapes/2-between-several-groups.svg)
 
 <details>
-<summary>The same thing as JSON-LD (<code>examples/shapes/2-between-several-groups.jsonld</code>)</summary>
+<summary>The same thing as JSON-LD</summary>
 
 ```json
 {
@@ -231,7 +230,7 @@ Pre against post, with or without a control.
 ![One Arm observed at baseline and endline. A Finding compares the two Observations, and its comparator is the baseline.](img/shapes/3-change-over-time.svg)
 
 <details>
-<summary>The same thing as JSON-LD (<code>examples/shapes/3-change-over-time.jsonld</code>)</summary>
+<summary>The same thing as JSON-LD</summary>
 
 ```json
 {
@@ -282,7 +281,7 @@ A test across more than two times has no comparator:
 ![One Arm observed in three terms. A Finding compares all three Observations and names no comparator.](img/shapes/3-change-over-several-times.svg)
 
 <details>
-<summary>The same thing as JSON-LD (<code>examples/shapes/3-change-over-several-times.jsonld</code>)</summary>
+<summary>The same thing as JSON-LD</summary>
 
 ```json
 {
@@ -349,7 +348,7 @@ The estimate then reads, with every step stated in the record, as
 ![Two Arms observed at baseline and endline. Each Arm has a change-over-time Finding whose comparator is its baseline. A third Finding compares the two changes, and its comparator is the control Arm's change.](img/shapes/4-difference-in-differences.svg)
 
 <details>
-<summary>The same thing as JSON-LD (<code>examples/shapes/4-difference-in-differences.jsonld</code>)</summary>
+<summary>The same thing as JSON-LD</summary>
 
 ```json
 {
@@ -453,7 +452,7 @@ Correlation, or a regression of one measure on another, within one group.
 ![One Arm with an Observation of each of two Variables. A Finding compares the two and names no comparator.](img/shapes/5-association.svg)
 
 <details>
-<summary>The same thing as JSON-LD (<code>examples/shapes/5-association.jsonld</code>)</summary>
+<summary>The same thing as JSON-LD</summary>
 
 ```json
 {
@@ -508,7 +507,7 @@ underlying numbers.
 ![Two Arms whose Observations carry no figures. A between-groups Finding compares them and holds the result in words.](img/shapes/6-without-figures.svg)
 
 <details>
-<summary>The same thing as JSON-LD (<code>examples/shapes/6-without-figures.jsonld</code>)</summary>
+<summary>The same thing as JSON-LD</summary>
 
 ```json
 {

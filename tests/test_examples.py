@@ -5,7 +5,7 @@ import json
 import pytest
 from rdflib import RDF, RDFS, Graph, URIRef
 
-from conftest import NS, ROOT
+from conftest import NS, example_sources
 from test_ontology import core_terms, domain_classes
 
 def with_superclasses(ontology: Graph, classes: set) -> set:
@@ -13,12 +13,12 @@ def with_superclasses(ontology: Graph, classes: set) -> set:
     return {parent for cls in classes for parent in ontology.transitive_objects(cls, RDFS.subClassOf)}
 
 
-EXAMPLES = sorted((ROOT / "examples").rglob("*.jsonld"))
+EXAMPLES = example_sources()
 
 
-@pytest.fixture(params=EXAMPLES, ids=lambda p: p.name)
+@pytest.fixture(params=EXAMPLES, ids=lambda source: source[0])
 def example(request: pytest.FixtureRequest) -> Graph:
-    return Graph().parse(request.param, format="json-ld")
+    return Graph().parse(data=request.param[1], format="json-ld")
 
 
 def test_example_uses_only_defined_terms(example: Graph, ontology: Graph) -> None:
