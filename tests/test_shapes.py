@@ -10,9 +10,9 @@ import pytest
 from pyshacl import validate
 from rdflib import Graph
 
-from conftest import NS, ROOT
+from conftest import NS, ROOT, example_sources
 
-EXAMPLES = sorted((ROOT / "examples").rglob("*.jsonld"))
+EXAMPLES = example_sources()
 
 
 @pytest.fixture(scope="session")
@@ -29,9 +29,9 @@ def problems(record: Graph, shapes: Graph, ontology: Graph) -> str:
     return "" if conforms else text
 
 
-@pytest.mark.parametrize("path", EXAMPLES, ids=lambda p: p.name)
-def test_example_conforms(path, shapes: Graph, ontology: Graph) -> None:
-    record = Graph().parse(path, format="json-ld")
+@pytest.mark.parametrize("source", EXAMPLES, ids=lambda source: source[0])
+def test_example_conforms(source, shapes: Graph, ontology: Graph) -> None:
+    record = Graph().parse(data=source[1], format="json-ld")
     assert problems(record, shapes, ontology) == ""
 
 
