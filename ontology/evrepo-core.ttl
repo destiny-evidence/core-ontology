@@ -14,7 +14,7 @@
 # sector vocabularies (education, health, climate, etc.).
 #
 # Version 2 is the Observation-centred model: Arms are first-class and own
-# their Observations, and a Finding compares Observations. It is a clean break
+# their Observations, and a Finding is a comparison made from them. It is a clean break
 # from version 1: the terms it replaces are removed, not deprecated. Records
 # written for version 1 are read against the version 1 release.
 # See docs/observation-model.md.
