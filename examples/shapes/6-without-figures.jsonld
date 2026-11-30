@@ -4,9 +4,9 @@
   "hasArm": [
     {
       "@type": "Arm",
-      "name": "Girls",
+      "name": "Programme",
       "hasObservation": {
-        "@id": "_:girls",
+        "@id": "_:programme",
         "@type": "Observation",
         "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
         "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" }
@@ -14,9 +14,9 @@
     },
     {
       "@type": "Arm",
-      "name": "Boys",
+      "name": "Control",
       "hasObservation": {
-        "@id": "_:boys",
+        "@id": "_:control",
         "@type": "Observation",
         "measures": { "@id": "_:fluency" },
         "hasContext": { "@id": "_:endline" }
@@ -26,9 +26,9 @@
   "hasFinding": {
     "@type": "Finding",
     "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
-    "compares": [ { "@id": "_:girls" }, { "@id": "_:boys" } ],
-    "comparator": { "@id": "_:boys" },
-    "description": "Girls read more fluently than boys at endline.",
-    "supportingText": "Reading fluency was significantly higher among girls."
+    "compares": [ { "@id": "_:programme" }, { "@id": "_:control" } ],
+    "comparator": { "@id": "_:control" },
+    "description": "Pupils in the programme read more fluently than the control group at endline.",
+    "supportingText": "Reading fluency was significantly higher in the programme group."
   }
 }

@@ -14,10 +14,10 @@
 <rect class="bg" width="446" height="272"/>
 <text class="hd" x="102" y="18" text-anchor="middle">READING FLUENCY · ENDLINE</text>
 <rect class="obs empty" x="16" y="58" width="172" height="54" rx="4"/>
-<text class="t" x="102" y="81" text-anchor="middle">Girls</text>
+<text class="t" x="102" y="81" text-anchor="middle">Programme</text>
 <text class="m" x="102" y="98" text-anchor="middle">no figures</text>
 <rect class="obs empty" x="16" y="156" width="172" height="54" rx="4"/>
-<text class="t" x="102" y="179" text-anchor="middle">Boys</text>
+<text class="t" x="102" y="179" text-anchor="middle">Control</text>
 <text class="m" x="102" y="196" text-anchor="middle">no figures</text>
 <rect class="find" x="258" y="107" width="170" height="54" rx="4"/>
 <text class="t" x="343" y="130" text-anchor="middle">between groups</text>

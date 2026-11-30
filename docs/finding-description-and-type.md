@@ -96,9 +96,10 @@ Observations without statistics: the structure is the information.
   source sentence.
 - `examples/two-arm-trial.jsonld` — the between-groups shape.
 
-The shape check found an error in the SCALE example on its first run: a
-comparison of women's and men's priorities had been written as two
-Observations on one Arm.
+The shape check rejected one comparison in the SCALE example on its first
+run: women's and men's priorities written as two Observations on one Arm.
+They are two Arms here only because nothing else can yet say that two
+Observations rest on different people; the population proposal revisits it.
 
 ## Not covered
 

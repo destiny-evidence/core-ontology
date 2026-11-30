@@ -86,8 +86,10 @@ the same time.
   Finding then compares exactly two Observations. Omit it for a test across
   several arms, such as a one-way ANOVA or a chi-squared test, which has no
   single comparator.
-- **Subgroups are Arms.** Women against men within one sample is two Arms,
-  not two Observations on one Arm.
+- **Subgroups are written as Arms for now.** Women against men within one
+  sample is two Arms, because nothing else can yet say that two Observations
+  rest on different people. This is provisional: the population proposal
+  settles how subgroups are written.
 - **More than two arms.** Write one Finding for each contrast the paper
   reports, usually each treatment against control. They share the control's
   Observation as their `comparator`, which also shows that the estimates are
@@ -515,9 +517,9 @@ underlying numbers.
   "hasArm": [
     {
       "@type": "Arm",
-      "name": "Girls",
+      "name": "Programme",
       "hasObservation": {
-        "@id": "_:girls",
+        "@id": "_:programme",
         "@type": "Observation",
         "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
         "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" }
@@ -525,9 +527,9 @@ underlying numbers.
     },
     {
       "@type": "Arm",
-      "name": "Boys",
+      "name": "Control",
       "hasObservation": {
-        "@id": "_:boys",
+        "@id": "_:control",
         "@type": "Observation",
         "measures": { "@id": "_:fluency" },
         "hasContext": { "@id": "_:endline" }
@@ -537,10 +539,10 @@ underlying numbers.
   "hasFinding": {
     "@type": "Finding",
     "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
-    "compares": [ { "@id": "_:girls" }, { "@id": "_:boys" } ],
-    "comparator": { "@id": "_:boys" },
-    "description": "Girls read more fluently than boys at endline.",
-    "supportingText": "Reading fluency was significantly higher among girls."
+    "compares": [ { "@id": "_:programme" }, { "@id": "_:control" } ],
+    "comparator": { "@id": "_:control" },
+    "description": "Pupils in the programme read more fluently than the control group at endline.",
+    "supportingText": "Reading fluency was significantly higher in the programme group."
   }
 }
 ```
