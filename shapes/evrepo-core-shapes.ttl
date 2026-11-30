@@ -338,15 +338,15 @@ evsh:FindingShape a sh:NodeShape ;
     ] , [
         sh:path evrepo:compares ;
         sh:name "Compares"@en ;
-        sh:description "The Observations compared, or, for a comparison of changes, the Findings."@en ;
-        sh:or ( [ sh:class evrepo:Observation ] [ sh:class evrepo:Finding ] ) ;
+        sh:description "The Observations compared; for a comparison of changes, the Findings; or one Observation and the Benchmark it is set against."@en ;
+        sh:or ( [ sh:class evrepo:Observation ] [ sh:class evrepo:Finding ] [ sh:class evrepo:Benchmark ] ) ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:StructureGroup ; sh:order 4
     ] , [
         sh:path evrepo:comparator ;
         sh:name "Comparator"@en ;
         sh:description "The one the comparison is made against: control, baseline, unexposed, or the change in the control Arm when Findings are compared. A positive effect means the others exceeded it."@en ;
-        sh:or ( [ sh:class evrepo:Observation ] [ sh:class evrepo:Finding ] ) ; sh:maxCount 1 ;
+        sh:or ( [ sh:class evrepo:Observation ] [ sh:class evrepo:Finding ] [ sh:class evrepo:Benchmark ] ) ; sh:maxCount 1 ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:StructureGroup ; sh:order 5
     ] , [
@@ -373,12 +373,8 @@ evsh:FindingShape a sh:NodeShape ;
     ] ;
     sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy ;
     # The base rule: a Finding is a comparison.
-    sh:or (
-        [ sh:property [ sh:path evrepo:compares ; sh:minCount 2 ] ]
-        [ sh:property [ sh:path evrepo:compares ; sh:minCount 1 ] ;
-          sh:property [ sh:path ( evrepo:hasHypothesisTest evrepo:comparatorValue ) ; sh:minCount 1 ] ]
-    ) ;
-    sh:message "A Finding compares at least two things, or one Observation against a comparator value stated on its hypothesis test."@en .
+    sh:property [ sh:path evrepo:compares ; sh:minCount 2 ;
+                  sh:message "A Finding compares at least two things."@en ] .
 
 evsh:EffectEstimateShape a sh:NodeShape ;
     sh:targetClass evrepo:EffectEstimate ;
@@ -526,11 +522,6 @@ evsh:HypothesisTestShape a sh:NodeShape ;
         sh:or evsh:Number ; sh:minInclusive 0 ; sh:maxInclusive 1 ; sh:maxCount 1 ;
         sh:order 7
     ] , [
-        sh:path evrepo:comparatorValue ; sh:name "Comparator value"@en ;
-        sh:description "For a one-sample test: the fixed value tested against."@en ;
-        sh:or evsh:Number ; sh:maxCount 1 ;
-        sh:order 8
-    ] , [
         sh:path evrepo:multiplicityAdjustment ; sh:name "Multiplicity adjustment"@en ;
         sh:description "Holm, Bonferroni, Tukey HSD."@en ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
@@ -652,6 +643,41 @@ evsh:forComparisonType a owl:AnnotationProperty ;
 
 # One sh:sparql per shape: shacl-engine, which the form uses in the browser,
 # reads only one constraint from a shape that carries several.
+
+evsh:BenchmarkShape a sh:NodeShape ;
+    sh:targetClass evrepo:Benchmark ;
+    rdfs:label "Benchmark"@en ;
+    sh:property [
+        sh:path evrepo:name ; sh:name "Name"@en ;
+        sh:description "What the value is: a national rate, a pass mark, no change."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:order 1
+    ] , [
+        sh:path evrepo:comparatorValue ; sh:name "Value"@en ;
+        sh:description "The number, on the same scale as the Observation it is compared with."@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:order 2
+    ] , [
+        sh:path evrepo:description ; sh:name "Description"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 3
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+
+evsh:BenchmarkIsComparatorRule a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Finding benchmark"@en ;
+    sh:sparql [
+        sh:message "A Benchmark is the comparator of the Finding that compares it, and that Finding has no comparison type."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this evrepo:compares ?value .
+                ?value a evrepo:Benchmark .
+                FILTER (NOT EXISTS { $this evrepo:comparator ?value } || EXISTS { $this evrepo:comparisonType ?type })
+            }"""
+    ] .
 
 evsh:ComparatorIsComparedRule a sh:NodeShape ;
     sh:targetClass evrepo:Finding ;

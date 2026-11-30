@@ -90,6 +90,17 @@ def _p_value_above_one(inv: dict) -> None:
     inv["hasFinding"]["hasEffectEstimate"]["hasHypothesisTest"] = {"@type": "Anova", "pValue": 1.2}
 
 
+def _benchmark_that_is_not_the_comparator(inv: dict) -> None:
+    benchmark = {"@id": "_:target", "@type": "Benchmark", "name": "Target score", "comparatorValue": 12}
+    inv["hasFinding"]["compares"] = [{"@id": "_:music_post"}, benchmark]
+    inv["hasFinding"]["comparator"] = {"@id": "_:music_post"}
+
+
+def _benchmark_with_no_name(inv: dict) -> None:
+    inv["hasFinding"]["compares"] = [{"@id": "_:music_post"}, {"@id": "_:target"}]
+    inv["hasFinding"]["comparator"] = {"@id": "_:target", "@type": "Benchmark", "comparatorValue": 12}
+
+
 def _concerns_something_unmeasured(inv: dict) -> None:
     inv["hasFinding"]["concerns"] = {"@type": "Outcome", "name": "Something else"}
 
@@ -124,6 +135,8 @@ MISTAKES = {
     _second_degrees_of_freedom_on_a_t_test: "Only an F-test has denominator degrees of freedom",
     _degrees_of_freedom_on_a_z_test: "A z-test has no degrees of freedom",
     _p_value_above_one: "MaxInclusiveConstraintComponent",
+    _benchmark_that_is_not_the_comparator: "A Benchmark is the comparator",
+    _benchmark_with_no_name: "MinCountConstraintComponent",
     _concerns_something_unmeasured: "may only concern a Variable",
     _observation_larger_than_arm: "cannot count more units than its Arm",
     _negative_sd: "MinInclusiveConstraintComponent",
