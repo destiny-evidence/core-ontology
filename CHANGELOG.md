@@ -16,6 +16,8 @@ See `docs/finding-description-and-type.md`. Adds only.
   `comparator`, so a Finding can compare Findings.
 - A Finding that names a `comparator` compares exactly two things. A
   difference in differences always compares two change-over-time Findings.
+- Added a figure and a JSON-LD snippet for each shape, in `examples/shapes/`
+  and `docs/shapes.md`.
 - Added `docs/shapes.md`, a catalogue of prescribed shapes, checked by the
   tests for every typed Finding.
 

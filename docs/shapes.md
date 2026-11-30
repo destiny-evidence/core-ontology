@@ -2,7 +2,7 @@
 
 The model allows the same study to be written down in more than one way.
 This catalogue fixes one way for each kind of result we expect to see. Each
-shape has a rule, an example, and, where it has a comparison type, a check
+shape has a rule, a figure, an example, and, where it has a comparison type, a check
 that runs on every example (`tests/test_examples.py`).
 
 A record that does not match a shape is still a valid record. The catalogue
@@ -11,6 +11,17 @@ says what coders should produce and what readers can rely on.
 Status: part of the proposal on `proposal/finding-description-and-type`. The
 shapes are checked by tests today; they should become SHACL shapes when the
 core shapes move into this repository.
+
+## Reading the figures
+
+Each shape below has a figure and the same thing as JSON-LD. The figures are
+drawn from the snippets in `examples/shapes/` by
+`docs/build_shape_figures.py`, and the snippets are checked like every other
+example. Their values are made up for illustration.
+
+Arms are rows. Times are columns, or Variables where there is only one time.
+A Finding sits to the right of what it compares, and the heavier arrow marks
+its comparator. A dashed box is something the paper gives no figures for.
 
 ## Catalogue
 
@@ -38,6 +49,32 @@ Prevalence, a descriptive statistic, a qualitative observation.
 - One Arm, one Observation with its Context and the Variable it measures.
 - **No Finding.** A Finding is a comparison.
 
+<!-- shape: 1-no-comparison | One Arm with one Observation and no Finding. -->
+![One Arm with one Observation and no Finding.](img/shapes/1-no-comparison.svg)
+
+<details>
+<summary>The same thing as JSON-LD (<code>examples/shapes/1-no-comparison.jsonld</code>)</summary>
+
+```json
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": {
+    "@type": "Arm",
+    "name": "Year 3 pupils",
+    "hasObservation": {
+      "@type": "Observation",
+      "measures": { "@type": "Outcome", "name": "Reading at benchmark" },
+      "events": 54,
+      "n": 120
+    }
+  }
+}
+```
+
+</details>
+<!-- /shape -->
+
 ## 2. Between groups
 
 Treatment against control; exposed against unexposed; any groups compared at
@@ -47,7 +84,8 @@ the same time.
 - The Finding compares Observations from at least two Arms.
 - `comparator` names the Observation of the group compared against, and the
   Finding then compares exactly two Observations. Omit it for a test across
-  several arms, which has no single comparator.
+  several arms, such as a one-way ANOVA or a chi-squared test, which has no
+  single comparator.
 - **Subgroups are Arms.** Women against men within one sample is two Arms,
   not two Observations on one Arm.
 - **More than two arms.** Write one Finding for each contrast the paper
@@ -57,20 +95,246 @@ the same time.
   comparator, only where the paper reports one, such as an overall test.
   See `examples/multi-arm-trial.jsonld`.
 
+<!-- shape: 2-between-groups | Two Arms with one Observation each. A Finding compares the two, and its comparator is the control Arm's Observation. -->
+![Two Arms with one Observation each. A Finding compares the two, and its comparator is the control Arm's Observation.](img/shapes/2-between-groups.svg)
+
+<details>
+<summary>The same thing as JSON-LD (<code>examples/shapes/2-between-groups.jsonld</code>)</summary>
+
+```json
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": [
+    {
+      "@type": "Arm",
+      "name": "Programme",
+      "hasObservation": {
+        "@id": "_:programme",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
+        "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" },
+        "n": 60,
+        "mean": 42.0,
+        "sd": 9.5
+      }
+    },
+    {
+      "@type": "Arm",
+      "name": "Control",
+      "hasObservation": {
+        "@id": "_:control",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasContext": { "@id": "_:endline" },
+        "n": 58,
+        "mean": 38.0,
+        "sd": 9.1
+      }
+    }
+  ],
+  "hasFinding": {
+    "@type": "Finding",
+    "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+    "compares": [ { "@id": "_:programme" }, { "@id": "_:control" } ],
+    "comparator": { "@id": "_:control" },
+    "hasEffectEstimate": {
+      "@type": "EffectEstimate",
+      "pointEstimate": 4.0,
+      "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" }
+    }
+  }
+}
+```
+
+</details>
+<!-- /shape -->
+
+A test across several groups has no comparator:
+
+<!-- shape: 2-between-several-groups | Three Arms with one Observation each. A Finding compares all three and names no comparator. -->
+![Three Arms with one Observation each. A Finding compares all three and names no comparator.](img/shapes/2-between-several-groups.svg)
+
+<details>
+<summary>The same thing as JSON-LD (<code>examples/shapes/2-between-several-groups.jsonld</code>)</summary>
+
+```json
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": [
+    {
+      "@type": "Arm",
+      "name": "Programme",
+      "hasObservation": {
+        "@id": "_:programme",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
+        "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" },
+        "mean": 42.0,
+        "sd": 9.5
+      }
+    },
+    {
+      "@type": "Arm",
+      "name": "Programme with coaching",
+      "hasObservation": {
+        "@id": "_:coaching",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasContext": { "@id": "_:endline" },
+        "mean": 45.5,
+        "sd": 9.8
+      }
+    },
+    {
+      "@type": "Arm",
+      "name": "Control",
+      "hasObservation": {
+        "@id": "_:control",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasContext": { "@id": "_:endline" },
+        "mean": 38.0,
+        "sd": 9.1
+      }
+    }
+  ],
+  "hasFinding": {
+    "@type": "Finding",
+    "name": "Overall test across the three groups",
+    "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+    "compares": [ { "@id": "_:programme" }, { "@id": "_:coaching" }, { "@id": "_:control" } ],
+    "description": "Reading fluency at endline differed between the three groups."
+  }
+}
+```
+
+</details>
+<!-- /shape -->
+
 ## 3. Change over time
 
 Pre against post, with or without a control.
 
 - **One Arm observed more than once**, with the time in each Observation's
   Context. Not one Arm per time point.
-- The Finding compares two Observations of that one Arm.
-- `comparator` names the earlier one.
+- The Finding compares Observations of that one Arm.
+- A change between two times compares two Observations, and `comparator`
+  names the earlier one.
+- A test across more than two times, such as a repeated-measures ANOVA, has
+  no comparator.
+
+<!-- shape: 3-change-over-time | One Arm observed at baseline and endline. A Finding compares the two Observations, and its comparator is the baseline. -->
+![One Arm observed at baseline and endline. A Finding compares the two Observations, and its comparator is the baseline.](img/shapes/3-change-over-time.svg)
+
+<details>
+<summary>The same thing as JSON-LD (<code>examples/shapes/3-change-over-time.jsonld</code>)</summary>
+
+```json
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": {
+    "@type": "Arm",
+    "name": "Programme",
+    "hasObservation": [
+      {
+        "@id": "_:baseline_score",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
+        "hasContext": { "@id": "_:baseline", "@type": "Context", "timePoint": "baseline" },
+        "mean": 30.0,
+        "sd": 8.8
+      },
+      {
+        "@id": "_:endline_score",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" },
+        "mean": 42.0,
+        "sd": 9.5
+      }
+    ]
+  },
+  "hasFinding": {
+    "@type": "Finding",
+    "comparisonType": { "@id": "https://vocab.evidence-repository.org/changeOverTime" },
+    "compares": [ { "@id": "_:endline_score" }, { "@id": "_:baseline_score" } ],
+    "comparator": { "@id": "_:baseline_score" },
+    "hasEffectEstimate": {
+      "@type": "EffectEstimate",
+      "pointEstimate": 12.0,
+      "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" }
+    }
+  }
+}
+```
+
+</details>
+<!-- /shape -->
+
+A test across more than two times has no comparator:
+
+<!-- shape: 3-change-over-several-times | One Arm observed in three terms. A Finding compares all three Observations and names no comparator. -->
+![One Arm observed in three terms. A Finding compares all three Observations and names no comparator.](img/shapes/3-change-over-several-times.svg)
+
+<details>
+<summary>The same thing as JSON-LD (<code>examples/shapes/3-change-over-several-times.jsonld</code>)</summary>
+
+```json
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": {
+    "@type": "Arm",
+    "name": "Programme",
+    "hasObservation": [
+      {
+        "@id": "_:score_1",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
+        "hasContext": { "@id": "_:term 1", "@type": "Context", "timePoint": "term 1" },
+        "mean": 30.0,
+        "sd": 8.8
+      },
+      {
+        "@id": "_:score_2",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasContext": { "@id": "_:term 2", "@type": "Context", "timePoint": "term 2" },
+        "mean": 36.5,
+        "sd": 9.0
+      },
+      {
+        "@id": "_:score_3",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasContext": { "@id": "_:term 3", "@type": "Context", "timePoint": "term 3" },
+        "mean": 42.0,
+        "sd": 9.5
+      }
+    ]
+  },
+  "hasFinding": {
+    "@type": "Finding",
+    "name": "Overall test across the three terms",
+    "comparisonType": { "@id": "https://vocab.evidence-repository.org/changeOverTime" },
+    "compares": [ { "@id": "_:score_1" }, { "@id": "_:score_2" }, { "@id": "_:score_3" } ],
+    "description": "Reading fluency differed between the three terms."
+  }
+}
+```
+
+</details>
+<!-- /shape -->
 
 ## 4. Difference in differences
 
 The change in one Arm compared with the change in another.
 
-- Write each Arm's change as a change-over-time Finding (shape 3).
+- Write each Arm's change as a change-over-time Finding between two times
+  (shape 3).
 - The difference in differences is a Finding that compares those two
   Findings and names the comparator Arm's change with `comparator`.
 - It never compares Observations directly.
@@ -78,6 +342,89 @@ The change in one Arm compared with the change in another.
 The estimate then reads, with every step stated in the record, as
 
     (other Arm: later − earlier) − (comparator Arm: later − earlier)
+
+<!-- shape: 4-difference-in-differences | Two Arms observed at baseline and endline. Each Arm has a change-over-time Finding whose comparator is its baseline. A third Finding compares the two changes, and its comparator is the control Arm's change. -->
+![Two Arms observed at baseline and endline. Each Arm has a change-over-time Finding whose comparator is its baseline. A third Finding compares the two changes, and its comparator is the control Arm's change.](img/shapes/4-difference-in-differences.svg)
+
+<details>
+<summary>The same thing as JSON-LD (<code>examples/shapes/4-difference-in-differences.jsonld</code>)</summary>
+
+```json
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": [
+    {
+      "@type": "Arm",
+      "name": "Programme",
+      "hasObservation": [
+        {
+          "@id": "_:programme_baseline",
+          "@type": "Observation",
+          "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
+          "hasContext": { "@id": "_:baseline", "@type": "Context", "timePoint": "baseline" },
+          "mean": 30.0
+        },
+        {
+          "@id": "_:programme_endline",
+          "@type": "Observation",
+          "measures": { "@id": "_:fluency" },
+          "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" }
+        }
+      ]
+    },
+    {
+      "@type": "Arm",
+      "name": "Control",
+      "hasObservation": [
+        {
+          "@id": "_:control_baseline",
+          "@type": "Observation",
+          "measures": { "@id": "_:fluency" },
+          "hasContext": { "@id": "_:baseline" },
+          "mean": 29.0
+        },
+        {
+          "@id": "_:control_endline",
+          "@type": "Observation",
+          "measures": { "@id": "_:fluency" },
+          "hasContext": { "@id": "_:endline" }
+        }
+      ]
+    }
+  ],
+  "hasFinding": [
+    {
+      "@id": "_:programme_change",
+      "@type": "Finding",
+      "comparisonType": { "@id": "https://vocab.evidence-repository.org/changeOverTime" },
+      "compares": [ { "@id": "_:programme_endline" }, { "@id": "_:programme_baseline" } ],
+      "comparator": { "@id": "_:programme_baseline" }
+    },
+    {
+      "@id": "_:control_change",
+      "@type": "Finding",
+      "comparisonType": { "@id": "https://vocab.evidence-repository.org/changeOverTime" },
+      "compares": [ { "@id": "_:control_endline" }, { "@id": "_:control_baseline" } ],
+      "comparator": { "@id": "_:control_baseline" }
+    },
+    {
+      "@type": "Finding",
+      "comparisonType": { "@id": "https://vocab.evidence-repository.org/differenceInDifferences" },
+      "compares": [ { "@id": "_:programme_change" }, { "@id": "_:control_change" } ],
+      "comparator": { "@id": "_:control_change" },
+      "hasEffectEstimate": {
+        "@type": "EffectEstimate",
+        "pointEstimate": 7.1,
+        "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" }
+      }
+    }
+  ]
+}
+```
+
+</details>
+<!-- /shape -->
 
 **If the paper reports only the estimate**, the two change Findings carry no
 figures. They are still written, because they are what says which
@@ -100,6 +447,48 @@ Correlation, or a regression of one measure on another, within one group.
 - The Finding compares Observations of at least two Variables.
 - No comparator.
 
+<!-- shape: 5-association | One Arm with an Observation of each of two Variables. A Finding compares the two and names no comparator. -->
+![One Arm with an Observation of each of two Variables. A Finding compares the two and names no comparator.](img/shapes/5-association.svg)
+
+<details>
+<summary>The same thing as JSON-LD (<code>examples/shapes/5-association.jsonld</code>)</summary>
+
+```json
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": {
+    "@type": "Arm",
+    "name": "Year 3 pupils",
+    "hasObservation": [
+      {
+        "@id": "_:attendance",
+        "@type": "Observation",
+        "measures": { "@type": "Outcome", "name": "Attendance" }
+      },
+      {
+        "@id": "_:fluency_score",
+        "@type": "Observation",
+        "measures": { "@type": "Outcome", "name": "Reading fluency" }
+      }
+    ]
+  },
+  "hasFinding": {
+    "@type": "Finding",
+    "comparisonType": { "@id": "https://vocab.evidence-repository.org/association" },
+    "compares": [ { "@id": "_:attendance" }, { "@id": "_:fluency_score" } ],
+    "hasEffectEstimate": {
+      "@type": "EffectEstimate",
+      "pointEstimate": 0.42,
+      "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/correlationR" }
+    }
+  }
+}
+```
+
+</details>
+<!-- /shape -->
+
 Not yet settled: how to say which measure is the exposure.
 
 ## 6. Comparison reported without figures
@@ -112,6 +501,52 @@ underlying numbers.
   statistics**.
 - The result goes in the Finding's `description`, with the source sentence in
   `supportingText`. Numbers are never inferred from prose.
+
+<!-- shape: 6-without-figures | Two Arms whose Observations carry no figures. A between-groups Finding compares them and holds the result in words. -->
+![Two Arms whose Observations carry no figures. A between-groups Finding compares them and holds the result in words.](img/shapes/6-without-figures.svg)
+
+<details>
+<summary>The same thing as JSON-LD (<code>examples/shapes/6-without-figures.jsonld</code>)</summary>
+
+```json
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": [
+    {
+      "@type": "Arm",
+      "name": "Girls",
+      "hasObservation": {
+        "@id": "_:girls",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
+        "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" }
+      }
+    },
+    {
+      "@type": "Arm",
+      "name": "Boys",
+      "hasObservation": {
+        "@id": "_:boys",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasContext": { "@id": "_:endline" }
+      }
+    }
+  ],
+  "hasFinding": {
+    "@type": "Finding",
+    "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+    "compares": [ { "@id": "_:girls" }, { "@id": "_:boys" } ],
+    "comparator": { "@id": "_:boys" },
+    "description": "Girls read more fluently than boys at endline.",
+    "supportingText": "Reading fluency was significantly higher among girls."
+  }
+}
+```
+
+</details>
+<!-- /shape -->
 
 ## 7. Comparison against a fixed value
 
