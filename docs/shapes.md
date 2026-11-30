@@ -32,7 +32,7 @@ its comparator. A dashed box is something the paper gives no figures for.
 | 4 | Difference in differences | `differenceInDifferences` | yes | `did-cluster-trial`, `scale-extension` (round vs round) |
 | 5 | Association | `association` | yes | none yet |
 | 6 | Comparison reported without figures | any | by its type | `scale-extension` (heard, by gender) |
-| 7 | Comparison against a fixed value | none yet | by the base rule | `one-sample-test`, in the test-results proposal |
+| 7 | Comparison against a fixed value | none yet | by the base rule | `one-sample-test` |
 
 Two base rules apply to every Finding, typed or not:
 
@@ -206,7 +206,16 @@ A test across several groups has no comparator:
     "name": "Overall test across the three groups",
     "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
     "compares": [ { "@id": "_:programme" }, { "@id": "_:coaching" }, { "@id": "_:control" } ],
-    "description": "Reading fluency at endline differed between the three groups."
+    "description": "Reading fluency at endline differed between the three groups.",
+    "hasTestResult": {
+      "@type": "TestResult",
+      "testType": { "@id": "https://vocab.evidence-repository.org/anova" },
+      "testStatistic": 8.4,
+      "degreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 177,
+      "pValue": 0.001,
+      "pValueComparator": { "@id": "https://vocab.evidence-repository.org/lessThan" }
+    }
   }
 }
 ```
@@ -322,7 +331,16 @@ A test across more than two times has no comparator:
     "name": "Overall test across the three terms",
     "comparisonType": { "@id": "https://vocab.evidence-repository.org/changeOverTime" },
     "compares": [ { "@id": "_:score_1" }, { "@id": "_:score_2" }, { "@id": "_:score_3" } ],
-    "description": "Reading fluency differed between the three terms."
+    "description": "Reading fluency differed between the three terms.",
+    "hasTestResult": {
+      "@type": "TestResult",
+      "testType": { "@id": "https://vocab.evidence-repository.org/anova" },
+      "testStatistic": 21.3,
+      "degreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 118,
+      "pValue": 0.001,
+      "pValueComparator": { "@id": "https://vocab.evidence-repository.org/lessThan" }
+    }
   }
 }
 ```
@@ -556,6 +574,45 @@ A prevalence against a benchmark; a mean change against zero.
 - One Observation.
 - The Finding's TestResult states the `comparatorValue`.
 - The only case where a Finding compares a single thing.
+
+<!-- shape: 7-against-fixed-value | One Arm with one Observation. A Finding compares that single Observation, and its test result states the value it was tested against. -->
+![One Arm with one Observation. A Finding compares that single Observation, and its test result states the value it was tested against.](img/shapes/7-against-fixed-value.svg)
+
+<details>
+<summary>The same thing as JSON-LD</summary>
+
+```json
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": {
+    "@type": "Arm",
+    "name": "Survey sample",
+    "hasObservation": {
+      "@id": "_:prevalence",
+      "@type": "Observation",
+      "measures": { "@type": "Outcome", "name": "Condition present" },
+      "n": 400,
+      "events": 60
+    }
+  },
+  "hasFinding": {
+    "@type": "Finding",
+    "compares": { "@id": "_:prevalence" },
+    "hasTestResult": {
+      "@type": "TestResult",
+      "testType": { "@id": "https://vocab.evidence-repository.org/zTest" },
+      "comparatorValue": 0.1,
+      "testStatistic": 3.33,
+      "pValue": 0.001,
+      "pValueComparator": { "@id": "https://vocab.evidence-repository.org/lessThan" }
+    }
+  }
+}
+```
+
+</details>
+<!-- /shape -->
 
 ## Not yet in the catalogue
 

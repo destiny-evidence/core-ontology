@@ -26,7 +26,7 @@
 <text class="m" x="538" y="98" text-anchor="middle">mean 42</text>
 <rect class="find" x="694" y="58" width="170" height="54" rx="4"/>
 <text class="t" x="779" y="81" text-anchor="middle">change over time</text>
-<text class="m" x="779" y="98" text-anchor="middle">described in words</text>
+<text class="m" x="779" y="98" text-anchor="middle">test statistic 21.3</text>
 <path class="e" d="M779 58V41H102V58" marker-end="url(#he)"/>
 <path class="e" d="M767 58V32H320V58" marker-end="url(#he)"/>
 <path class="e" d="M694 85L624 85" marker-end="url(#he)"/>
