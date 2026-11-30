@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 662 174" width="662" height="174">
+<style>
+  .bg { fill: #ffffff; }
+  .obs { fill: #eef2f6; stroke: #b9c2cc; }
+  .find { fill: #e6eef9; stroke: #1d2530; }
+  .empty { stroke-dasharray: 4 3; }
+  .e { fill: none; stroke: #1d2530; stroke-width: 1.3; }
+  .c { fill: none; stroke: #b4470f; stroke-width: 2.2; }
+  text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1d2530; }
+  .t { font-weight: 600; } .m { fill: #5d6877; } .lc { fill: #b4470f; font-weight: 600; }
+  .hd { fill: #5d6877; font-size: 11px; letter-spacing: 0.06em; }
+</style>
+<defs><marker id="he" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2530"/></marker><marker id="hc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b4470f"/></marker></defs>
+<rect class="bg" width="662" height="174"/>
+<text class="hd" x="102" y="18" text-anchor="middle">ATTENDANCE</text>
+<text class="hd" x="320" y="18" text-anchor="middle">READING FLUENCY</text>
+<rect class="obs empty" x="16" y="58" width="172" height="54" rx="4"/>
+<text class="t" x="102" y="81" text-anchor="middle">Year 3 pupils</text>
+<text class="m" x="102" y="98" text-anchor="middle">no figures</text>
+<rect class="obs empty" x="234" y="58" width="172" height="54" rx="4"/>
+<text class="t" x="320" y="81" text-anchor="middle">Year 3 pupils</text>
+<text class="m" x="320" y="98" text-anchor="middle">no figures</text>
+<rect class="find" x="476" y="58" width="170" height="54" rx="4"/>
+<text class="t" x="561" y="81" text-anchor="middle">association</text>
+<text class="m" x="561" y="98" text-anchor="middle">estimate 0.42</text>
+<path class="e" d="M561 58V41H102V58" marker-end="url(#he)"/>
+<path class="e" d="M476 85L406 85" marker-end="url(#he)"/>
+<rect class="obs" x="16" y="148" width="16" height="11" rx="2"/>
+<text class="m" x="38" y="158">Observation</text>
+<rect class="find" x="120" y="148" width="16" height="11" rx="2"/>
+<text class="m" x="142" y="158">Finding</text>
+<path class="e" d="M200 154h24" marker-end="url(#he)"/>
+<text class="m" x="232" y="158">compares</text>
+<rect class="obs empty" x="306" y="148" width="16" height="11" rx="2"/>
+<text class="m" x="328" y="158">nothing reported</text>
+</svg>

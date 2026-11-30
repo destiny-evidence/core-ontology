@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 272" width="446" height="272">
+<style>
+  .bg { fill: #ffffff; }
+  .obs { fill: #eef2f6; stroke: #b9c2cc; }
+  .find { fill: #e6eef9; stroke: #1d2530; }
+  .empty { stroke-dasharray: 4 3; }
+  .e { fill: none; stroke: #1d2530; stroke-width: 1.3; }
+  .c { fill: none; stroke: #b4470f; stroke-width: 2.2; }
+  text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1d2530; }
+  .t { font-weight: 600; } .m { fill: #5d6877; } .lc { fill: #b4470f; font-weight: 600; }
+  .hd { fill: #5d6877; font-size: 11px; letter-spacing: 0.06em; }
+</style>
+<defs><marker id="he" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2530"/></marker><marker id="hc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b4470f"/></marker></defs>
+<rect class="bg" width="446" height="272"/>
+<text class="hd" x="102" y="18" text-anchor="middle">READING FLUENCY · ENDLINE</text>
+<rect class="obs empty" x="16" y="58" width="172" height="54" rx="4"/>
+<text class="t" x="102" y="81" text-anchor="middle">Programme</text>
+<text class="m" x="102" y="98" text-anchor="middle">no figures</text>
+<rect class="obs empty" x="16" y="156" width="172" height="54" rx="4"/>
+<text class="t" x="102" y="179" text-anchor="middle">Control</text>
+<text class="m" x="102" y="196" text-anchor="middle">no figures</text>
+<rect class="find" x="258" y="107" width="170" height="54" rx="4"/>
+<text class="t" x="343" y="130" text-anchor="middle">between groups</text>
+<text class="m" x="343" y="147" text-anchor="middle">described in words</text>
+<path class="e" d="M258 119.3L188 85" marker-end="url(#he)"/>
+<path class="c" d="M258 148.7L188 183" marker-end="url(#hc)"/>
+<text class="lc" x="200" y="203" text-anchor="start">comparator</text>
+<rect class="obs" x="16" y="246" width="16" height="11" rx="2"/>
+<text class="m" x="38" y="256">Observation</text>
+<rect class="find" x="120" y="246" width="16" height="11" rx="2"/>
+<text class="m" x="142" y="256">Finding</text>
+<path class="e" d="M200 252h24" marker-end="url(#he)"/>
+<text class="m" x="232" y="256">compares</text>
+<rect class="obs empty" x="306" y="246" width="16" height="11" rx="2"/>
+<text class="m" x="328" y="256">nothing reported</text>
+</svg>

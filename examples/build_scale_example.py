@@ -47,6 +47,7 @@ ROUNDS = [  # id, label, description, attendances, women, pre, post, gain, lo, h
     ("sn1", "Senegal Phase 1", "Podor, Oct 2025. 100 farmers, 44 extension agents, 34 researchers.", 178, 88, 23.0, 85.0, 62.0, 59.2, 64.8, 0.806),
     ("ng2", "Nigeria Phase II", "Ebonyi and Enugu, Mar 2026. 175 farmers, 113 extension agents, 84 researchers.", 372, 224, 29.0, 80.0, 51.0, 46.9, 55.0, 0.718),
     ("sn2", "Senegal Phase 2", "Podor, May 2026. 115 farmers, 46 extension agents, 24 researchers (online).", 185, 72, 27.6, 78.4, 50.8, 45.3, 56.3, 0.700)]
+LABEL = {r[0]: r[1] for r in ROUNDS}
 N_GAP = "n is the 7 knowledge areas (the paper's unit of analysis), not people. The arm had {} attendances. Core has no way to state the unit of analysis, or the unit of the score (%)."
 
 arms, findings = [], []
@@ -64,7 +65,8 @@ for i, (rid, label, desc, att, women, pre, post, gain, lo, hi, norm) in enumerat
         arm["hasObservation"].append(obs("_:sn2_gesi", "Reported better understanding of gender equality and social inclusion", "_:o_other", "_:c_post",
             "Section 4.3", description="97% of participants.", _gap="A bare percentage with no denominator. No core property holds it: mean and events/n both misstate it."))
     arms.append(arm)
-    findings.append({"@type": "Finding", "compares": [ref(f"_:{rid}_post"), ref(f"_:{rid}_pre")], "referenceObservation": ref(f"_:{rid}_pre"),
+    findings.append({"@id": f"_:gain_{rid}", "@type": "Finding", "name": f"Gain in {label}", "comparisonType": ref(NS + "changeOverTime"),
+        "compares": [ref(f"_:{rid}_post"), ref(f"_:{rid}_pre")], "comparator": ref(f"_:{rid}_pre"),
         "hasEffectEstimate": [
             est(gain, lo, hi, loc="Table 3", derived=[f"_:{rid}_post", f"_:{rid}_pre"],
                 gap="Paired t(6) and p < 0.001 have no home: core has no test statistic, degrees of freedom or p-value. Nothing marks the comparison as paired."),
@@ -78,27 +80,29 @@ pooled = {"@id": "_:arm_pooled", "@type": "Arm", "name": "All rounds pooled", "d
 for c, n, pre, post in AREAS:
     pooled["hasObservation"] += [obs(f"_:{c}_pre", f"{c} pre-training", f"_:o_{c}", "_:c_pre", "Table 6", n=4, mean=pre),
                                  obs(f"_:{c}_post", f"{c} post-training", f"_:o_{c}", "_:c_post", "Table 6", n=4, mean=post)]
-    findings.append({"@type": "Finding", "compares": [ref(f"_:{c}_post"), ref(f"_:{c}_pre")], "referenceObservation": ref(f"_:{c}_pre"),
+    findings.append({"@type": "Finding", "compares": [ref(f"_:{c}_post"), ref(f"_:{c}_pre")], "comparator": ref(f"_:{c}_pre"),
                      "hasEffectEstimate": [est(round(post - pre, 1), loc="Table 6", derived=[f"_:{c}_post", f"_:{c}_pre"])]})
-findings.append({"@type": "Finding", "compares": [ref("_:all_post"), ref("_:all_pre")], "referenceObservation": ref("_:all_pre"),
+findings.append({"@type": "Finding", "compares": [ref("_:all_post"), ref("_:all_pre")], "comparator": ref("_:all_pre"),
                  "hasEffectEstimate": [est(53.8, 51.4, 56.3, loc="Table 3", derived=["_:all_post", "_:all_pre"])]})
 arms.append(pooled)
 
-PAIR_GAP = ("A difference between two gains. compares lists four Observations but one referenceObservation cannot say which arm is the reference "
-            "or that pre is subtracted from post, so the sign of the estimate is not recoverable from the graph.")
 for a, b, d, lo, hi in [("sn1", "ng1", 10.44, 7.26, 13.62), ("ng2", "sn1", -11.06, -14.69, -7.42), ("sn2", "sn1", -11.26, -16.18, -6.34),
                         ("ng2", "ng1", -0.61, -6.41, 5.18), ("sn2", "ng1", -0.81, -6.24, 4.61), ("sn2", "ng2", -0.20, -5.40, 5.00)]:
-    findings.append({"@type": "Finding", "compares": [ref(f"_:{a}_post"), ref(f"_:{a}_pre"), ref(f"_:{b}_post"), ref(f"_:{b}_pre")],
-                     "hasEffectEstimate": [est(d, lo, hi, loc="Table 5")], "_gap": PAIR_GAP})
-all8 = [ref(f"_:{r[0]}_{t}") for r in ROUNDS for t in ("post", "pre")]
-findings.append({"@type": "Finding", "compares": all8, "hasEffectEstimate": [est(0.72, metric=None, loc="Table 4",
+    findings.append({"@type": "Finding", "name": f"Gain in {LABEL[a]} vs gain in {LABEL[b]}",
+                     "comparisonType": ref(NS + "differenceInDifferences"),
+                     "compares": [ref(f"_:gain_{a}"), ref(f"_:gain_{b}")],
+                     "comparator": ref(f"_:gain_{b}"),
+                     "hasEffectEstimate": [est(d, lo, hi, loc="Table 5")]})
+all8 = [ref(f"_:gain_{r[0]}") for r in ROUNDS]
+findings.append({"@type": "Finding", "name": "Difference in gain between the four rounds",
+    "compares": all8, "hasEffectEstimate": [est(0.72, metric=None, loc="Table 4",
     gap="Partial eta-squared for the round effect, F(3,18) = 15.63, p < 0.001. Metric not in the scheme; F and p have no home.")],
-    "_gap": "Omnibus ANOVA across four arms. The n-ary compares fits this."})
+    "sourceLocation": "Table 4"})
 for label, d, lo, hi in [("country (Senegal - Nigeria)", 5.12, 2.21, 8.03), ("phase (Phase 2 - Phase 1)", -5.94, -8.84, -3.03),
                          ("country x phase interaction", -5.32, -8.23, -2.41)]:
-    findings.append({"@type": "Finding", "compares": all8, "hasEffectEstimate": [est(d, lo, hi, loc="Section 4.3.1")],
-        "_gap": f"Orthogonal contrast: {label}. Identical in the graph to the omnibus Finding and the other two contrasts: "
-                "Finding has no name or description and compares carries no weights or roles. This note is the only thing telling them apart."})
+    findings.append({"@type": "Finding", "name": f"Contrast: {label}", "compares": all8,
+        "hasEffectEstimate": [est(d, lo, hi, loc="Section 4.3.1")],
+        "_gap": "A contrast between groups of arms. No comparison type covers it, so the name is the only thing that says which arms are set against which."})
 
 arms.append({"@id": "_:arm_sn_diag", "@type": "Arm", "name": "Senegal diagnostic sample",
     "description": "Podor needs assessment: key informant interviews with farmers, extension agents and researchers.",
@@ -117,16 +121,23 @@ for sex in ("women", "men"):
         "hasObservation": [{"@id": f"_:sn_heard_{sex}", "@type": "Observation", "measures": ref("_:o_heard"),
                             "hasContext": ref("_:c_diag"), "sourceLocation": "Section 4.6", "_comment": SPARSE}]})
 findings.append({"@type": "Finding", "compares": [ref("_:sn_heard_women"), ref("_:sn_heard_men")],
-    "_gap": "The paper reports that gender significantly influenced whether a farmer was heard. The sparse Observations say what was compared, but the result itself (a significant dependency test, direction not stated) still has nowhere to go: no test result, and no description on Finding."})
+    "comparisonType": ref(NS + "betweenGroups"),
+    "description": "Whether a farmer reported being listened to by advisers differed significantly by gender. The direction is not reported.",
+    "supportingText": "a dependency test found that gender significantly influenced whether a farmer was heard",
+    "sourceLocation": "Section 4.6"})
 arms.append({"@id": "_:arm_ng_diag", "@type": "Arm", "name": "Nigeria diagnostic sample", "description": "Enugu and Ebonyi needs assessment and validation workshops.",
     "hasObservation": [
-        obs("_:ng_fin_barrier", "Farmers citing poor awareness of climate finance as primary barrier", "_:o_other", "_:c_diag", "Section 4.2", description="65.1%"),
-        obs("_:ng_prio_women", "Training priorities of female farmers", "_:o_other", "_:c_diag", "Section 4.2",
-            description="Financial literacy and organic, chemical-free pest and disease management to reduce input costs."),
-        obs("_:ng_prio_men", "Training priorities of male farmers", "_:o_other", "_:c_diag", "Section 4.2",
-            description="Advanced agro-technologies such as push-pull systems, and ICT tools for real-time weather forecasts.")]})
+        obs("_:ng_fin_barrier", "Farmers citing poor awareness of climate finance as primary barrier", "_:o_other", "_:c_diag", "Section 4.2", description="65.1%")]})
+outcomes.append({"@id": "_:o_priorities", "@type": "Outcome", "name": "Training priorities"})
+for sex, text in (("women", "Financial literacy and organic, chemical-free pest and disease management to reduce input costs."),
+                  ("men", "Advanced agro-technologies such as push-pull systems, and ICT tools for real-time weather forecasts.")):
+    arms.append({"@id": f"_:arm_ng_{sex}", "@type": "Arm", "name": f"Nigeria diagnostic sample: {sex} farmers",
+        "_gap": "A subgroup of the Nigeria diagnostic sample. Core cannot say so: Arms cannot be composed.",
+        "hasObservation": [obs(f"_:ng_prio_{sex}", "Training priorities", "_:o_priorities", "_:c_diag", "Section 4.2", description=text)]})
 findings.append({"@type": "Finding", "compares": [ref("_:ng_prio_women"), ref("_:ng_prio_men")],
-    "_gap": "A qualitative comparison with no effect estimate. This fits the model well."})
+    "comparisonType": ref(NS + "betweenGroups"),
+    "description": "Female farmers prioritised financial literacy and low-input pest management; male farmers prioritised advanced agro-technologies and ICT tools.",
+    "sourceLocation": "Section 4.2"})
 arms.append({"@id": "_:arm_ng_adopt", "@type": "Arm", "name": "Nigeria participants and partner bodies",
     "_gap": "Overlaps the two Nigeria round arms to an unknown degree. The MoU is a result about an institution, not a measurement on a group of units; it is here because an Observation must belong to an Arm.",
     "hasObservation": [

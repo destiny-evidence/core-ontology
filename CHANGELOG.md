@@ -4,6 +4,22 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: describing a Finding
+
+See `docs/finding-description-and-type.md`. Adds only.
+
+- Widened `name`, `description`, `supportingText`, `codedBy` and
+  `sourceLocation` to `Finding`.
+- Added `comparisonType` and a `ComparisonTypeScheme` of four concepts:
+  `betweenGroups`, `changeOverTime`, `differenceInDifferences`, `association`.
+- Widened the range of `compares` to Observation or Finding, and added
+  `comparator`, so a Finding can compare Findings.
+- A Finding that names a `comparator` compares exactly two things. A
+  difference in differences always compares two change-over-time Findings.
+- Added a figure and a JSON-LD snippet for each shape, in `docs/shapes.md`.
+- Added `docs/shapes.md`, a catalogue of prescribed shapes, checked by the
+  tests for every typed Finding.
+
 ## Proposed: counts at study, Arm and Observation level
 
 See `docs/counts.md`. Adds only.
@@ -16,7 +32,7 @@ See `docs/counts.md`. Adds only.
 Adds the Observation-centred model. See `docs/observation-model.md`.
 
 - Added `Arm`, `Observation`, `Adjustment`, `hasArm`, `hasObservation`,
-  `hasIntervention`, `compares`, `referenceObservation`, `hasAdjustment`,
+  `hasIntervention`, `compares`, `comparator`, `hasAdjustment`,
   `informedBy` and `timePoint`.
 - Deprecated `ObservedResult`, `Condition`, `ControlCondition`,
   `TemporalCondition`, `evaluates`, `comparedTo`, `hasArmData`, `forCondition`,

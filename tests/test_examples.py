@@ -1,9 +1,11 @@
 """Every example must be expressible with the ontology as it stands."""
 
+import json
+
 import pytest
 from rdflib import RDF, RDFS, Graph, URIRef
 
-from conftest import NS, ROOT
+from conftest import NS, example_sources
 from test_ontology import core_terms, domain_classes
 
 def with_superclasses(ontology: Graph, classes: set) -> set:
@@ -11,12 +13,12 @@ def with_superclasses(ontology: Graph, classes: set) -> set:
     return {parent for cls in classes for parent in ontology.transitive_objects(cls, RDFS.subClassOf)}
 
 
-EXAMPLES = sorted((ROOT / "examples").glob("*.jsonld"))
+EXAMPLES = example_sources()
 
 
-@pytest.fixture(params=EXAMPLES, ids=lambda p: p.name)
+@pytest.fixture(params=EXAMPLES, ids=lambda source: source[0])
 def example(request: pytest.FixtureRequest) -> Graph:
-    return Graph().parse(request.param, format="json-ld")
+    return Graph().parse(data=request.param[1], format="json-ld")
 
 
 def test_example_uses_only_defined_terms(example: Graph, ontology: Graph) -> None:
@@ -79,3 +81,86 @@ def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
         for arm_n in example.objects(arm, n):
             for obs_n in example.objects(obs, n):
                 assert float(obs_n) <= float(arm_n), (arm, obs)
+
+
+# --- Shapes: one checked way to write each kind of comparison (docs/shapes.md) ---
+
+EV = lambda name: URIRef(NS + name)  # noqa: E731
+
+
+def _parts(g: Graph, finding) -> dict:
+    compared = set(g.objects(finding, EV("compares")))
+    observations = {c for c in compared if (c, RDF.type, EV("Observation")) in g}
+    return {
+        "compared": compared,
+        "observations": observations,
+        "findings": {c for c in compared if (c, RDF.type, EV("Finding")) in g},
+        "arms": {a for o in observations for a in g.subjects(EV("hasObservation"), o)},
+        "contexts": {c for o in observations for c in g.objects(o, EV("hasContext"))},
+        "outcomes": {c for o in observations for p in ("measures", "concerns") for c in g.objects(o, EV(p))},
+        "comparators": set(g.objects(finding, EV("comparator"))),
+    }
+
+
+def _between_groups(g: Graph, f, p: dict) -> None:
+    assert not p["findings"] and len(p["arms"]) >= 2, "compares Observations of different Arms"
+
+
+def _change_over_time(g: Graph, f, p: dict) -> None:
+    assert not p["findings"] and len(p["arms"]) == 1, "compares Observations of one Arm"
+    assert len(p["contexts"]) >= 2, "at different times"
+    if len(p["observations"]) == 2:
+        assert len(p["comparators"]) == 1, "a change between two times names the earlier Observation"
+
+
+def _difference_in_differences(g: Graph, f, p: dict) -> None:
+    assert len(p["findings"]) == 2 and not p["observations"], "compares two changes, never Observations directly"
+    for inner in p["findings"]:
+        assert (inner, EV("comparisonType"), EV("changeOverTime")) in g
+        assert len(_parts(g, inner)["observations"]) == 2, "each change is between two times"
+    arms = [frozenset(_parts(g, inner)["arms"]) for inner in p["findings"]]
+    assert arms[0] != arms[1], "the two changes are in different Arms"
+    assert len(p["comparators"]) == 1, "names the comparator Arm's change"
+
+
+def _association(g: Graph, f, p: dict) -> None:
+    assert not p["findings"] and len(p["arms"]) == 1, "relates measures on one Arm"
+    assert len(p["outcomes"]) >= 2 and not p["comparators"]
+
+
+SHAPES = {
+    "betweenGroups": _between_groups,
+    "changeOverTime": _change_over_time,
+    "differenceInDifferences": _difference_in_differences,
+    "association": _association,
+}
+
+
+def test_a_comparator_makes_a_finding_a_comparison_of_two(example: Graph) -> None:
+    """With a comparator a Finding reads as 'the other minus the comparator', so there is exactly one other."""
+    for finding in set(example.subjects(EV("comparator"), None)):
+        parts = _parts(example, finding)
+        assert len(parts["comparators"]) == 1 and parts["comparators"] <= parts["compared"]
+        assert len(parts["compared"]) == 2, f"{example.value(finding, EV('name'))} has a comparator and compares more than two"
+
+
+def test_typed_findings_follow_the_shape_for_their_type(example: Graph) -> None:
+    for finding, kind in example.subject_objects(EV("comparisonType")):
+        SHAPES[str(kind)[len(NS):]](example, finding, _parts(example, finding))
+
+
+def test_a_difference_in_differences_over_observations_is_rejected() -> None:
+    g = Graph()
+    g.parse(data=json.dumps({
+        "@context": {"@vocab": NS},
+        "@type": "Investigation",
+        "hasArm": [
+            {"@type": "Arm", "hasObservation": [{"@id": "_:a1", "@type": "Observation"}, {"@id": "_:a2", "@type": "Observation"}]},
+            {"@type": "Arm", "hasObservation": [{"@id": "_:b1", "@type": "Observation"}, {"@id": "_:b2", "@type": "Observation"}]},
+        ],
+        "hasFinding": {"@id": "_:f", "@type": "Finding", "comparator": {"@id": "_:b1"},
+                       "compares": [{"@id": "_:a1"}, {"@id": "_:a2"}, {"@id": "_:b1"}, {"@id": "_:b2"}]},
+    }), format="json-ld")
+    finding = next(g.subjects(RDF.type, EV("Finding")))
+    with pytest.raises(AssertionError):
+        _difference_in_differences(g, finding, _parts(g, finding))
