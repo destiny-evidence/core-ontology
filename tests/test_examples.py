@@ -47,20 +47,26 @@ def test_example_references_resolve(example: Graph) -> None:
     assert dangling == set()
 
 
-def test_a_finding_compares_at_least_two_observations(example: Graph) -> None:
+def test_a_finding_compares_at_least_two_things(example: Graph) -> None:
     """A Finding is a comparison. A result with nothing to compare is an
-    Observation on its own. Version 1 Findings do not use `compares`.
-
-    The one exception is a one-sample test: a single Observation compared with
-    a fixed value, which the HypothesisTest must state as its comparatorValue."""
+    Observation on its own. Version 1 Findings do not use `compares`."""
     compares = URIRef(NS + "compares")
     for finding in set(example.subjects(compares, None)):
-        compared = set(example.objects(finding, compares))
-        against_fixed_value = any(
-            (test, URIRef(NS + "comparatorValue"), None) in example
-            for test in example.objects(finding, URIRef(NS + "hasHypothesisTest"))
-        )
-        assert len(compared) >= 2 or (len(compared) == 1 and against_fixed_value), finding
+        assert len(set(example.objects(finding, compares))) >= 2, finding
+
+
+def test_a_benchmark_is_what_one_observation_is_compared_against(example: Graph) -> None:
+    """A Benchmark is a fixed value the study did not measure. A Finding sets
+    one Observation against it, and it is the Finding's comparator."""
+    ev = lambda name: URIRef(NS + name)  # noqa: E731
+    for benchmark in set(example.subjects(RDF.type, ev("Benchmark"))):
+        findings = set(example.subjects(ev("compares"), benchmark))
+        assert findings, "a Benchmark belongs to a Finding"
+        for finding in findings:
+            assert (finding, ev("comparator"), benchmark) in example
+            others = set(example.objects(finding, ev("compares"))) - {benchmark}
+            assert len(others) == 1 and (others.pop(), RDF.type, ev("Observation")) in example
+            assert (finding, ev("comparisonType"), None) not in example, "no comparison type covers a Benchmark yet"
 
 
 def test_a_finding_concerns_only_what_its_observations_do(example: Graph) -> None:

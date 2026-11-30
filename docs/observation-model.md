@@ -154,8 +154,8 @@ with a `_gap` note):
     group of units.
 
 16. **One-sample comparisons.** Addressed by the hypothesis-tests proposal: a
-    Finding may compare a single Observation when its HypothesisTest states the
-    `comparatorValue` it was tested against.
+    Finding compares the Observation with a `Benchmark` that holds the fixed
+    value and says where it came from.
 17. **The name `Finding`.** It invites recording one for every result.
     `Comparison` would be clearer, but `Finding` is a released term, so a
     rename means deprecating it along with `hasFinding`. Kept for now.

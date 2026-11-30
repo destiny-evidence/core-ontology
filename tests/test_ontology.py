@@ -160,7 +160,7 @@ def test_a_finding_can_compare_findings(ontology: Graph) -> None:
     for rng in ontology.objects(EVREPO("compares"), RDFS.range):
         for union in ontology.objects(rng, OWL.unionOf):
             ranges.update(Collection(ontology, union))
-    assert ranges == {EVREPO("Observation"), EVREPO("Finding")}
+    assert ranges == {EVREPO("Observation"), EVREPO("Finding"), EVREPO("Benchmark")}
     comparator_ranges = set()
     for rng in ontology.objects(EVREPO("comparator"), RDFS.range):
         for union in ontology.objects(rng, OWL.unionOf):
@@ -218,6 +218,13 @@ def test_the_test_used_is_not_also_a_concept(ontology: Graph) -> None:
 
 def test_only_an_f_test_has_a_second_degrees_of_freedom(ontology: Graph) -> None:
     assert domain_classes(ontology, EVREPO("denominatorDegreesOfFreedom")) == {EVREPO("FTest")}
+
+
+def test_a_benchmark_holds_the_fixed_value_and_says_where_it_came_from(ontology: Graph) -> None:
+    assert (EVREPO("Benchmark"), RDF.type, OWL.Class) in ontology
+    assert domain_classes(ontology, EVREPO("comparatorValue")) == {EVREPO("Benchmark")}
+    for prop in ("name", "description", "supportingText", "sourceLocation", "codedBy"):
+        assert EVREPO("Benchmark") in domain_classes(ontology, EVREPO(prop)), prop
 
 
 def test_provenance_applies_to_hypothesis_tests(ontology: Graph) -> None:

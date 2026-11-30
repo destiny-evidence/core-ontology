@@ -1,6 +1,6 @@
 {
   "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
-  "_comment": "Illustrative only, not from a study. Shows the one exception to 'a Finding compares at least two Observations': a single Observation tested against a fixed value, here a prevalence against a 10% benchmark.",
+  "_comment": "Illustrative only, not from a study. Shows a comparison against a Benchmark: one Observation set against a fixed value the study did not measure, here a prevalence against a national rate of 10%. The Benchmark is the Finding's comparator and says what the value is and where it came from.",
   "@type": "LinkedDataEnhancement",
   "hasInvestigation": {
     "@type": "Investigation",
@@ -18,10 +18,18 @@
     },
     "hasFinding": {
       "@type": "Finding",
-      "compares": { "@id": "_:prevalence" },
+      "compares": [ { "@id": "_:prevalence" }, { "@id": "_:national_rate" } ],
+      "comparator": {
+        "@id": "_:national_rate",
+        "@type": "Benchmark",
+        "name": "National prevalence",
+        "description": "The prevalence in the national survey the authors compare their sample with.",
+        "comparatorValue": 0.10,
+        "supportingText": "compared with the national prevalence of 10%",
+        "sourceLocation": "Methods"
+      },
       "hasHypothesisTest": {
         "@type": "ZTest",
-        "comparatorValue": 0.10,
         "testStatistic": 3.33,
         "pValue": 0.001,
         "pValueComparator": { "@id": "https://vocab.evidence-repository.org/lessThan" }

@@ -10,7 +10,10 @@ See `docs/hypothesis-tests.md`. Adds only; nothing existing changes meaning.
 
 - Added `HypothesisTest`, `hasHypothesisTest`, `testStatistic`,
   `degreesOfFreedom`, `denominatorDegreesOfFreedom`, `pValue`,
-  `pValueComparator`, `comparatorValue` and `multiplicityAdjustment`.
+  `pValueComparator` and `multiplicityAdjustment`.
+- Added `Benchmark` and `comparatorValue`: a fixed value the study did not
+  measure, which a Finding compares one Observation with. Widened `compares`,
+  `comparator`, `name`, `description` and the provenance properties to it.
 - Added the `PValueComparator` enumeration (`equalTo`, `lessThan`,
   `greaterThan`).
 - Added 16 subclasses of `HypothesisTest`, so the test used is the node's

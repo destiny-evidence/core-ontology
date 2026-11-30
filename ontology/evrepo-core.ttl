@@ -84,7 +84,7 @@ evrepo:Condition a owl:Class ;
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest )
+        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
@@ -92,7 +92,7 @@ evrepo:name a owl:DatatypeProperty ;
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding )
+        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Benchmark )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Free-text description in the coder's own words. For a qualitative Observation this carries the observation itself; for a Finding, what the comparison found. The verbatim source passage belongs in supportingText, not here."@en .
@@ -231,9 +231,9 @@ evrepo:compares a owl:ObjectProperty ;
     rdfs:label "compares"@en ;
     rdfs:domain evrepo:Finding ;
     rdfs:range [ a owl:Class ;
-        owl:unionOf ( evrepo:Observation evrepo:Finding )
+        owl:unionOf ( evrepo:Observation evrepo:Finding evrepo:Benchmark )
     ] ;
-    rdfs:comment "What this Finding compares: at least two Observations, or Findings where the things compared are themselves comparisons (the change in one Arm against the change in another)."@en ;
+    rdfs:comment "What this Finding compares: at least two Observations, or Findings where the things compared are themselves comparisons (the change in one Arm against the change in another), or one Observation and the Benchmark it is set against."@en ;
     evrepo:allowMultiple true .
 
 evrepo:comparator a owl:ObjectProperty ;
@@ -241,9 +241,9 @@ evrepo:comparator a owl:ObjectProperty ;
     rdfs:label "comparator"@en ;
     rdfs:domain evrepo:Finding ;
     rdfs:range [ a owl:Class ;
-        owl:unionOf ( evrepo:Observation evrepo:Finding )
+        owl:unionOf ( evrepo:Observation evrepo:Finding evrepo:Benchmark )
     ] ;
-    rdfs:comment "The one a directional comparison is made against: the control, the pre-test, the unexposed group, or the change in the control Arm where a Finding compares Findings. It is one of the things the Finding compares, and a Finding that names one compares exactly two: the comparator and one other. A positive effect size means the other exceeded it. Omitted for comparisons with no direction or over more than two things, such as correlations and overall tests."@en .
+    rdfs:comment "The one a directional comparison is made against: the control, the pre-test, the unexposed group, the change in the control Arm where a Finding compares Findings, or a Benchmark. It is one of the things the Finding compares, and a Finding that names one compares exactly two: the comparator and one other. A positive effect size means the other exceeded it. Omitted for comparisons with no direction or over more than two things, such as correlations and overall tests."@en .
 
 # --- Quantitative data ---
 
@@ -313,7 +313,7 @@ evrepo:codedValue a rdf:Property ;
 evrepo:supportingText a rdf:Property ;
     rdfs:label "supporting text"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest )
+        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
     ] ;
     rdfs:range xsd:string ;
     rdfs:comment "Verbatim or near-verbatim text from the source material that supports the coded value."@en .
@@ -321,14 +321,14 @@ evrepo:supportingText a rdf:Property ;
 evrepo:codedBy a rdf:Property ;
     rdfs:label "coded by"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest )
+        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
     ] ;
     rdfs:comment "The agent (human coder or LLM) who performed the coding."@en .
 
 evrepo:sourceLocation a rdf:Property ;
     rdfs:label "source location"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest )
+        owl:unionOf ( evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
     ] ;
     rdfs:range xsd:string ;
     rdfs:comment "Location in the source document where the data was found (e.g. table number, page reference)."@en .
@@ -688,6 +688,10 @@ evrepo:association a evrepo:ComparisonTypeConcept , skos:Concept ;
 # Ontology (STATO) or OBI for meaning. Neither is imported.
 # =============================================================================
 
+evrepo:Benchmark a owl:Class ;
+    rdfs:label "Benchmark"@en ;
+    rdfs:comment "A fixed value that an Observation is compared with and that this study did not measure: a target, a published norm, a threshold, or the value expected under the null hypothesis, such as zero change. It says what the value is and where it came from, with a name, a description and the source text. A Finding compares one Observation with a Benchmark and names the Benchmark as its comparator. A group that was itself measured, such as a historical control cohort with its own statistics, is an Arm with an Observation and not a Benchmark."@en .
+
 evrepo:HypothesisTest a owl:Class ;
     rdfs:label "Hypothesis Test"@en ;
     rdfs:comment "One reported statistical hypothesis test: its statistic, degrees of freedom and p-value. Which test was used is the node's type: a subclass such as PairedTTest or Anova. A test with no class here is a plain HypothesisTest with a name, or the kind of its statistic (TTest, FTest, ChiSquaredTest, ZTest) where the paper gives one. Called a hypothesis test, not a test result, because in medicine a test result is a diagnostic or laboratory result."@en .
@@ -821,9 +825,9 @@ evrepo:pValue a owl:DatatypeProperty ;
 
 evrepo:comparatorValue a owl:DatatypeProperty ;
     rdfs:label "comparator value"@en ;
-    rdfs:domain evrepo:HypothesisTest ;
+    rdfs:domain evrepo:Benchmark ;
     rdfs:range xsd:decimal ;
-    rdfs:comment "The fixed value an Observation is tested against in a one-sample test (a benchmark prevalence, zero change). Its presence is what allows a Finding to compare a single Observation."@en .
+    rdfs:comment "The number a Benchmark stands for, on the same scale as the Observation it is compared with (a prevalence of 0.10, a change of zero)."@en .
 
 evrepo:multiplicityAdjustment a owl:DatatypeProperty ;
     rdfs:label "multiplicity adjustment"@en ;

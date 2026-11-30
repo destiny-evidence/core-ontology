@@ -2,6 +2,7 @@
 <style>
   .bg { fill: #ffffff; }
   .obs { fill: #eef2f6; stroke: #b9c2cc; }
+  .bench { fill: #fdf3e4; stroke: #c9a66b; }
   .find { fill: #e6eef9; stroke: #1d2530; }
   .empty { stroke-dasharray: 4 3; }
   .e { fill: none; stroke: #1d2530; stroke-width: 1.3; }

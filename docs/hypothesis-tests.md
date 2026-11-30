@@ -26,7 +26,6 @@ estimate.
 | `denominatorDegreesOfFreedom` | For an F-test only |
 | `pValue` | The number reported |
 | `pValueComparator` | `lessThan` or `greaterThan` when the paper gives a bound; absent means exact |
-| `comparatorValue` | The fixed value tested against in a one-sample test |
 | `multiplicityAdjustment` | Holm, Bonferroni, Tukey HSD… as free text |
 
 ```json
@@ -99,12 +98,31 @@ left free for it.
 - Some results are a test with no estimate.
 - An F-test has two degrees of freedom, and p is usually a bound.
 
-### One-sample tests
+### Tests against a fixed value: Benchmark
 
-A Finding compares at least two Observations. The one exception is a test of
-a single Observation against a fixed value, such as a prevalence against a
-benchmark. The Finding then compares one Observation and its HypothesisTest must
-state the `comparatorValue`. See `examples/one-sample-test.jsonld`.
+Some results set one Observation against a value the study did not measure: a
+prevalence against a national rate, a score against a pass mark, a mean
+change against zero. That value is a `Benchmark`.
+
+| Term | Holds |
+|------|-------|
+| `Benchmark` | The fixed value: what it is and where it came from |
+| `comparatorValue` | The number, on the same scale as the Observation |
+| `name`, `description` | What the value is |
+| `supportingText`, `sourceLocation` | The source sentence and where it is |
+
+The Finding `compares` the Observation and the Benchmark, and the Benchmark
+is its `comparator`. So a Finding always compares at least two things, and
+reads as "the other minus the comparator" here as everywhere else. See
+`examples/one-sample-test.jsonld`.
+
+An earlier version put the number on the test and let a Finding compare a
+single Observation. That left the value undocumented, needed an exception to
+the rule that a Finding compares two things, and could not hold a comparison
+with a benchmark that came with no test.
+
+A group that was itself measured is not a Benchmark. A historical control
+cohort with its own count, mean and spread is an Arm with an Observation.
 
 ### Relationship to STATO and FHIR
 
@@ -150,11 +168,14 @@ paper states its alpha. The sentence goes in `supportingText`.
 
 ## Open points for review
 
-1. Where do tests sit that fit a kind only roughly? Kruskal-Wallis and
+1. A Benchmark has no comparison type, and nothing says its value is on the
+   same scale as the Observation it is compared with (60 of 400 against
+   0.10). The second is the wider gap of values and units.
+2. Where do tests sit that fit a kind only roughly? Kruskal-Wallis and
    log-rank are under `ChiSquaredTest` because their statistics are referred
    to that distribution. A Wald test may report z or chi-squared and sits
    under neither. Rank statistics (U, W) have no kind.
-2. Records state only the most specific type. Anything that needs "all
+3. Records state only the most specific type. Anything that needs "all
    t-tests" must follow `rdfs:subClassOf`, which not every validator does.
-3. Is free text right for `multiplicityAdjustment`, or should it be a small
+4. Is free text right for `multiplicityAdjustment`, or should it be a small
    scheme matched to STATO as well?
