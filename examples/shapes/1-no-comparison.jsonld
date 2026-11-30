@@ -1,0 +1,14 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": {
+    "@type": "Arm",
+    "name": "Year 3 pupils",
+    "hasObservation": {
+      "@type": "Observation",
+      "measures": { "@type": "Outcome", "name": "Reading at benchmark" },
+      "events": 54,
+      "n": 120
+    }
+  }
+}

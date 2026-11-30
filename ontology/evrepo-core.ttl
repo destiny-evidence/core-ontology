@@ -659,7 +659,7 @@ evrepo:changeOverTime a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;
     skos:topConceptOf evrepo:ComparisonTypeScheme ;
     skos:prefLabel "Change over time"@en ;
-    skos:definition "Compares two Observations of the same Arm at different times. The comparator is the earlier one (e.g. baseline)."@en .
+    skos:definition "Compares Observations of the same Arm at different times. A change between two times compares two Observations and the comparator is the earlier one (e.g. baseline). A test across more than two times has no comparator."@en .
 
 evrepo:differenceInDifferences a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;

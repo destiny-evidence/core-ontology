@@ -1,0 +1,34 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": [
+    {
+      "@type": "Arm",
+      "name": "Girls",
+      "hasObservation": {
+        "@id": "_:girls",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
+        "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" }
+      }
+    },
+    {
+      "@type": "Arm",
+      "name": "Boys",
+      "hasObservation": {
+        "@id": "_:boys",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasContext": { "@id": "_:endline" }
+      }
+    }
+  ],
+  "hasFinding": {
+    "@type": "Finding",
+    "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+    "compares": [ { "@id": "_:girls" }, { "@id": "_:boys" } ],
+    "comparator": { "@id": "_:boys" },
+    "description": "Girls read more fluently than boys at endline.",
+    "supportingText": "Reading fluency was significantly higher among girls."
+  }
+}

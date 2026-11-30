@@ -1,0 +1,37 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": {
+    "@type": "Arm",
+    "name": "Programme",
+    "hasObservation": [
+      {
+        "@id": "_:baseline_score",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
+        "hasContext": { "@id": "_:baseline", "@type": "Context", "timePoint": "baseline" },
+        "mean": 30.0,
+        "sd": 8.8
+      },
+      {
+        "@id": "_:endline_score",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" },
+        "mean": 42.0,
+        "sd": 9.5
+      }
+    ]
+  },
+  "hasFinding": {
+    "@type": "Finding",
+    "comparisonType": { "@id": "https://vocab.evidence-repository.org/changeOverTime" },
+    "compares": [ { "@id": "_:endline_score" }, { "@id": "_:baseline_score" } ],
+    "comparator": { "@id": "_:baseline_score" },
+    "hasEffectEstimate": {
+      "@type": "EffectEstimate",
+      "pointEstimate": 12.0,
+      "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" }
+    }
+  }
+}

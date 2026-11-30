@@ -1,0 +1,30 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": {
+    "@type": "Arm",
+    "name": "Year 3 pupils",
+    "hasObservation": [
+      {
+        "@id": "_:attendance",
+        "@type": "Observation",
+        "measures": { "@type": "Outcome", "name": "Attendance" }
+      },
+      {
+        "@id": "_:fluency_score",
+        "@type": "Observation",
+        "measures": { "@type": "Outcome", "name": "Reading fluency" }
+      }
+    ]
+  },
+  "hasFinding": {
+    "@type": "Finding",
+    "comparisonType": { "@id": "https://vocab.evidence-repository.org/association" },
+    "compares": [ { "@id": "_:attendance" }, { "@id": "_:fluency_score" } ],
+    "hasEffectEstimate": {
+      "@type": "EffectEstimate",
+      "pointEstimate": 0.42,
+      "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/correlationR" }
+    }
+  }
+}

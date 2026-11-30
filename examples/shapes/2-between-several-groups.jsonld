@@ -1,0 +1,49 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": [
+    {
+      "@type": "Arm",
+      "name": "Programme",
+      "hasObservation": {
+        "@id": "_:programme",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
+        "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" },
+        "mean": 42.0,
+        "sd": 9.5
+      }
+    },
+    {
+      "@type": "Arm",
+      "name": "Programme with coaching",
+      "hasObservation": {
+        "@id": "_:coaching",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasContext": { "@id": "_:endline" },
+        "mean": 45.5,
+        "sd": 9.8
+      }
+    },
+    {
+      "@type": "Arm",
+      "name": "Control",
+      "hasObservation": {
+        "@id": "_:control",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasContext": { "@id": "_:endline" },
+        "mean": 38.0,
+        "sd": 9.1
+      }
+    }
+  ],
+  "hasFinding": {
+    "@type": "Finding",
+    "name": "Overall test across the three groups",
+    "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+    "compares": [ { "@id": "_:programme" }, { "@id": "_:coaching" }, { "@id": "_:control" } ],
+    "description": "Reading fluency at endline differed between the three groups."
+  }
+}

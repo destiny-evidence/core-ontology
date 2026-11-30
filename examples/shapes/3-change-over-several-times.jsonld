@@ -1,0 +1,41 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": {
+    "@type": "Arm",
+    "name": "Programme",
+    "hasObservation": [
+      {
+        "@id": "_:score_1",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
+        "hasContext": { "@id": "_:term 1", "@type": "Context", "timePoint": "term 1" },
+        "mean": 30.0,
+        "sd": 8.8
+      },
+      {
+        "@id": "_:score_2",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasContext": { "@id": "_:term 2", "@type": "Context", "timePoint": "term 2" },
+        "mean": 36.5,
+        "sd": 9.0
+      },
+      {
+        "@id": "_:score_3",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasContext": { "@id": "_:term 3", "@type": "Context", "timePoint": "term 3" },
+        "mean": 42.0,
+        "sd": 9.5
+      }
+    ]
+  },
+  "hasFinding": {
+    "@type": "Finding",
+    "name": "Overall test across the three terms",
+    "comparisonType": { "@id": "https://vocab.evidence-repository.org/changeOverTime" },
+    "compares": [ { "@id": "_:score_1" }, { "@id": "_:score_2" }, { "@id": "_:score_3" } ],
+    "description": "Reading fluency differed between the three terms."
+  }
+}

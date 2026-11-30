@@ -13,7 +13,7 @@ def with_superclasses(ontology: Graph, classes: set) -> set:
     return {parent for cls in classes for parent in ontology.transitive_objects(cls, RDFS.subClassOf)}
 
 
-EXAMPLES = sorted((ROOT / "examples").glob("*.jsonld"))
+EXAMPLES = sorted((ROOT / "examples").rglob("*.jsonld"))
 
 
 @pytest.fixture(params=EXAMPLES, ids=lambda p: p.name)
@@ -109,13 +109,15 @@ def _between_groups(g: Graph, f, p: dict) -> None:
 def _change_over_time(g: Graph, f, p: dict) -> None:
     assert not p["findings"] and len(p["arms"]) == 1, "compares Observations of one Arm"
     assert len(p["contexts"]) >= 2, "at different times"
-    assert len(p["comparators"]) == 1, "names the earlier Observation"
+    if len(p["observations"]) == 2:
+        assert len(p["comparators"]) == 1, "a change between two times names the earlier Observation"
 
 
 def _difference_in_differences(g: Graph, f, p: dict) -> None:
     assert len(p["findings"]) == 2 and not p["observations"], "compares two changes, never Observations directly"
     for inner in p["findings"]:
         assert (inner, EV("comparisonType"), EV("changeOverTime")) in g
+        assert len(_parts(g, inner)["observations"]) == 2, "each change is between two times"
     arms = [frozenset(_parts(g, inner)["arms"]) for inner in p["findings"]]
     assert arms[0] != arms[1], "the two changes are in different Arms"
     assert len(p["comparators"]) == 1, "names the comparator Arm's change"
