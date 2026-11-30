@@ -83,6 +83,13 @@ evsh:InvestigationShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         sh:group evsh:AboutGroup ; sh:order 1.5
     ] , [
+        sh:path evrepo:hasSetting ;
+        sh:name "Setting"@en ;
+        sh:description "Where the study took place."@en ;
+        sh:class evrepo:Setting ; sh:maxCount 1 ;
+        dash:editor dash:DetailsEditor ;
+        sh:group evsh:AboutGroup ; sh:order 1.7
+    ] , [
         sh:path evrepo:hasArm ;
         sh:name "Arms"@en ;
         sh:description "The groups of units in the study. One Arm per group; subgroups that are compared are Arms too. A single-group study has one."@en ;
@@ -129,6 +136,13 @@ evsh:ArmShape a sh:NodeShape ;
         sh:description "What the count counts: pupils, schools, attendances."@en ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         sh:group evsh:AboutGroup ; sh:order 3.5
+    ] , [
+        sh:path evrepo:hasSetting ;
+        sh:name "Setting"@en ;
+        sh:description "Where this group was, only when it differs from or narrows the study's."@en ;
+        sh:class evrepo:Setting ; sh:maxCount 1 ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:AboutGroup ; sh:order 3.7
     ] , [
         sh:path evrepo:hasIntervention ;
         sh:name "Interventions"@en ;
@@ -178,22 +192,21 @@ evsh:VariableShape a sh:NodeShape ;
         sh:order 2
     ] .
 
-evsh:ContextShape a sh:NodeShape ;
-    sh:targetClass evrepo:Context ;
-    rdfs:label "Context"@en ;
+evsh:TimePointShape a sh:NodeShape ;
+    sh:targetClass evrepo:TimePoint ;
+    rdfs:label "Time point"@en ;
     sh:property [
-        sh:path evrepo:timePoint ;
-        sh:name "Time point"@en ;
-        sh:description "When, relative to the study: baseline, post-test, 6-week follow-up."@en ;
-        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "When, relative to the study: baseline, post-test, week 8, 6-week follow-up."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
         sh:order 1
     ] , [
-        sh:path evrepo:hasSetting ;
-        sh:name "Setting"@en ;
-        sh:description "Where. Pick the same Setting for every Context it applies to."@en ;
-        sh:class evrepo:Setting ; sh:maxCount 1 ;
-        dash:editor dash:InstancesSelectEditor ;
-        sh:order 3
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 2
     ] .
 
 evsh:SettingShape a sh:NodeShape ;
@@ -243,12 +256,19 @@ evsh:ObservationShape a sh:NodeShape ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 4
     ] , [
-        sh:path evrepo:hasContext ;
-        sh:name "Context"@en ;
-        sh:description "When and where this measurement was taken. Pick the same Context for Observations taken at the same time."@en ;
-        sh:class evrepo:Context ; sh:maxCount 1 ;
+        sh:path evrepo:hasTimePoint ;
+        sh:name "Time point"@en ;
+        sh:description "When this measurement was taken. Pick the same TimePoint for Observations taken at the same time, in any Arm."@en ;
+        sh:class evrepo:TimePoint ; sh:maxCount 1 ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 5
+    ] , [
+        sh:path evrepo:hasSetting ;
+        sh:name "Setting"@en ;
+        sh:description "Where this measurement was made, only when it differs from its Arm's."@en ;
+        sh:class evrepo:Setting ; sh:maxCount 1 ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:AboutGroup ; sh:order 6
     ] , [
         sh:path evrepo:n ;
         sh:name "n"@en ;
@@ -505,13 +525,6 @@ evsh:AdjustmentShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
-    ] , [
-        sh:path evrepo:informedBy ;
-        sh:name "Informed by"@en ;
-        sh:description "The Context that supplies the characteristic."@en ;
-        sh:class evrepo:Context ; sh:maxCount 1 ;
-        dash:editor dash:InstancesSelectEditor ;
-        sh:order 3
     ] .
 
 # Which test was used is the node's type, so there is no field for it. Every
@@ -635,7 +648,7 @@ evsh:IsChangeOverTime a sh:NodeShape ;
 evsh:ChangeOverTimeForm a sh:NodeShape ;
     sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] ;
     sh:property [ sh:path ( evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
-    sh:property [ sh:path ( evrepo:compares evrepo:hasContext evrepo:timePoint ) ; sh:minCount 2 ] ;
+    sh:property [ sh:path ( evrepo:compares evrepo:hasTimePoint ) ; sh:minCount 2 ] ;
     sh:or ( [ sh:property [ sh:path evrepo:comparator ; sh:minCount 1 ] ]
             [ sh:property [ sh:path evrepo:compares ; sh:minCount 3 ] ] ) .
 

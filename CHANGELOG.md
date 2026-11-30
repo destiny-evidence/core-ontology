@@ -4,13 +4,19 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
-## Proposed: Setting
+## Proposed: TimePoint and Setting, in place of Context
 
-See `docs/setting.md`. Adds only.
+See `docs/setting.md`. Removes terms.
 
+- Removed `Context` and `hasContext`, both recorded in
+  `tests/removed-terms.txt`, and the pre-release terms `timePoint` and
+  `informedBy`.
+- Added the class `TimePoint`, with a `name` and a `description`, and
+  `hasTimePoint` to point an Observation at one.
 - Added the class `Setting`, with a `name` and a `description`, and
-  `hasSetting` to point a `Context` at one. Domain vocabularies attach coded
-  characteristics, such as country, to it.
+  `hasSetting` on an Investigation, an Arm or an Observation. Domain
+  vocabularies attach coded characteristics, such as country, to it.
+- `migration/v1_to_v2.py` stops on a version 1 Context that holds anything.
 
 ## Proposed: unit of analysis
 

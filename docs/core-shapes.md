@@ -37,20 +37,18 @@ the field:
 | `sh:class` with `dash:InstancesSelectEditor` | A pick list of nodes already in the record |
 
 A record is a graph: an Arm owns its Observations, but two Observations are
-comparable only because they point at the same Variable and Context.
+comparable only because they point at the same Variable and TimePoint.
 `sh:class` cannot tell "edit this here" from "pick one that exists", so the
 shapes say which with the DASH editor hints.
 
 The shapes are open, not closed, so a domain vocabulary can add a shapes file
 whose node shapes target core classes.
 
-## One change to an existing check
+## Counting times
 
-A change-over-time Finding used to need Observations in two distinct Context
-nodes. It now needs two distinct `timePoint` values. Every example passes either way. Counting nodes
-stops working as soon as a Context holds anything besides a time, because two
-Contexts that differ in something else would pass as two times. The cost:
-`timePoint` is free text, so "post-test" and "Post test" count as two.
+A change-over-time Finding needs Observations at two distinct TimePoints. A
+TimePoint is a node, so two Observations are at the same time when they point
+at the same one, and two spellings of a name cannot pass as two times.
 
 ## Found while writing them
 

@@ -114,9 +114,29 @@ def test_measures_is_one_way_of_concerning_a_variable(ontology: Graph) -> None:
 # --- Counts at study, Arm and Observation level ---
 
 
-def test_a_context_is_stated_for_an_observation(ontology: Graph) -> None:
-    """Not for a Finding: a comparison takes its Context from what it compares."""
-    assert domain_classes(ontology, EVREPO("hasContext")) == {EVREPO("Observation")}
+def test_when_is_a_time_point_on_the_observation(ontology: Graph) -> None:
+    """A TimePoint is a node, so two Observations are at the same time when
+    they point at the same one, not when two strings happen to match."""
+    assert (EVREPO("TimePoint"), RDF.type, OWL.Class) in ontology
+    assert domain_classes(ontology, EVREPO("hasTimePoint")) == {EVREPO("Observation")}
+    assert (EVREPO("hasTimePoint"), RDFS.range, EVREPO("TimePoint")) in ontology
+    for prop in ("name", "description"):
+        assert EVREPO("TimePoint") in domain_classes(ontology, EVREPO(prop)), prop
+
+
+def test_where_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Graph) -> None:
+    assert domain_classes(ontology, EVREPO("hasSetting")) == {
+        EVREPO("Investigation"), EVREPO("Arm"), EVREPO("Observation")}
+    assert (EVREPO("hasSetting"), RDFS.range, EVREPO("Setting")) in ontology
+
+
+def test_there_is_no_context(ontology: Graph) -> None:
+    """Context had come to hold only a time and a link to a place. Both are
+    stated directly. Context and hasContext were released in version 1 with
+    another meaning, so they are recorded as removed."""
+    gone = {"Context", "hasContext", "timePoint", "informedBy"}
+    assert not gone & {term[len(NS):] for term in core_terms(ontology)}
+    assert {NS + "Context", NS + "hasContext"} <= removed_terms()
 
 
 def test_a_count_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Graph) -> None:

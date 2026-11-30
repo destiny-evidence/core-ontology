@@ -11,7 +11,7 @@
         "@id": "_:prevalence",
         "@type": "Observation",
         "measures": { "@type": "Outcome", "name": "Condition present" },
-        "hasContext": { "@type": "Context", "timePoint": "at survey" },
+        "hasTimePoint": { "@type": "TimePoint", "name": "at survey" },
         "n": 400,
         "events": 60
       }

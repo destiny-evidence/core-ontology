@@ -3,8 +3,7 @@
     "@vocab": "https://vocab.evidence-repository.org/",
     "_gap": null,
     "_comment": null,
-    "_outcomes": "@nest",
-    "_contexts": "@nest"
+    "_outcomes": "@nest"
   },
   "_comment": "Hand mapping of Ozor et al. (2026), Sustainability 18, 8996, doi:10.3390/su18178996, onto the version 2 core model, core terms only. _gap keys mark where the model could not hold what the paper reports.",
   "@type": "LinkedDataEnhancement",
@@ -12,6 +11,12 @@
     "@type": "Investigation",
     "n": 1042,
     "unitOfAnalysis": "attendance",
+    "hasSetting": {
+      "@id": "_:s_study",
+      "@type": "Setting",
+      "name": "Nigeria and Senegal",
+      "_gap": "Country as a coded value needs a domain vocabulary."
+    },
     "hasArm": [
       {
         "@id": "_:arm_ng1",
@@ -35,7 +40,7 @@
             "measures": {
               "@id": "_:o_knowledge"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_pre"
             },
             "n": 7,
@@ -51,7 +56,7 @@
             "measures": {
               "@id": "_:o_knowledge"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_post"
             },
             "n": 7,
@@ -66,7 +71,7 @@
             "measures": {
               "@id": "_:o_women"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_event"
             },
             "n": 307,
@@ -74,7 +79,12 @@
             "events": 184,
             "sourceLocation": "Table 1"
           }
-        ]
+        ],
+        "hasSetting": {
+          "@id": "_:s_ng",
+          "@type": "Setting",
+          "name": "Nigeria"
+        }
       },
       {
         "@id": "_:arm_sn1",
@@ -94,7 +104,7 @@
             "measures": {
               "@id": "_:o_knowledge"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_pre"
             },
             "n": 7,
@@ -110,7 +120,7 @@
             "measures": {
               "@id": "_:o_knowledge"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_post"
             },
             "n": 7,
@@ -125,7 +135,7 @@
             "measures": {
               "@id": "_:o_women"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_event"
             },
             "n": 178,
@@ -133,7 +143,12 @@
             "events": 88,
             "sourceLocation": "Table 1"
           }
-        ]
+        ],
+        "hasSetting": {
+          "@id": "_:s_sn",
+          "@type": "Setting",
+          "name": "Senegal"
+        }
       },
       {
         "@id": "_:arm_ng2",
@@ -153,7 +168,7 @@
             "measures": {
               "@id": "_:o_knowledge"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_pre"
             },
             "n": 7,
@@ -169,7 +184,7 @@
             "measures": {
               "@id": "_:o_knowledge"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_post"
             },
             "n": 7,
@@ -184,7 +199,7 @@
             "measures": {
               "@id": "_:o_women"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_event"
             },
             "n": 372,
@@ -192,7 +207,10 @@
             "events": 224,
             "sourceLocation": "Table 1"
           }
-        ]
+        ],
+        "hasSetting": {
+          "@id": "_:s_ng"
+        }
       },
       {
         "@id": "_:arm_sn2",
@@ -212,7 +230,7 @@
             "measures": {
               "@id": "_:o_knowledge"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_pre"
             },
             "n": 7,
@@ -228,7 +246,7 @@
             "measures": {
               "@id": "_:o_knowledge"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_post"
             },
             "n": 7,
@@ -243,7 +261,7 @@
             "measures": {
               "@id": "_:o_women"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_event"
             },
             "n": 185,
@@ -258,14 +276,17 @@
             "concerns": {
               "@id": "_:o_other"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_post"
             },
             "description": "97% of participants.",
             "_gap": "A bare percentage with no denominator. No core property holds it: mean and events/n both misstate it.",
             "sourceLocation": "Section 4.3"
           }
-        ]
+        ],
+        "hasSetting": {
+          "@id": "_:s_sn"
+        }
       },
       {
         "@id": "_:arm_pooled",
@@ -283,7 +304,7 @@
             "measures": {
               "@id": "_:o_knowledge"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_pre"
             },
             "n": 28,
@@ -297,7 +318,7 @@
             "measures": {
               "@id": "_:o_knowledge"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_post"
             },
             "n": 28,
@@ -311,7 +332,7 @@
             "measures": {
               "@id": "_:o_women"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_event"
             },
             "n": 1042,
@@ -325,7 +346,7 @@
             "measures": {
               "@id": "_:o_A1"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_pre"
             },
             "n": 4,
@@ -339,7 +360,7 @@
             "measures": {
               "@id": "_:o_A1"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_post"
             },
             "n": 4,
@@ -353,7 +374,7 @@
             "measures": {
               "@id": "_:o_A7"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_pre"
             },
             "n": 4,
@@ -367,7 +388,7 @@
             "measures": {
               "@id": "_:o_A7"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_post"
             },
             "n": 4,
@@ -381,7 +402,7 @@
             "measures": {
               "@id": "_:o_A4"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_pre"
             },
             "n": 4,
@@ -395,7 +416,7 @@
             "measures": {
               "@id": "_:o_A4"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_post"
             },
             "n": 4,
@@ -409,7 +430,7 @@
             "measures": {
               "@id": "_:o_A6"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_pre"
             },
             "n": 4,
@@ -423,7 +444,7 @@
             "measures": {
               "@id": "_:o_A6"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_post"
             },
             "n": 4,
@@ -437,7 +458,7 @@
             "measures": {
               "@id": "_:o_A3"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_pre"
             },
             "n": 4,
@@ -451,7 +472,7 @@
             "measures": {
               "@id": "_:o_A3"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_post"
             },
             "n": 4,
@@ -465,7 +486,7 @@
             "measures": {
               "@id": "_:o_A5"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_pre"
             },
             "n": 4,
@@ -479,7 +500,7 @@
             "measures": {
               "@id": "_:o_A5"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_post"
             },
             "n": 4,
@@ -493,7 +514,7 @@
             "measures": {
               "@id": "_:o_A2"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_pre"
             },
             "n": 4,
@@ -507,7 +528,7 @@
             "measures": {
               "@id": "_:o_A2"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_post"
             },
             "n": 4,
@@ -521,7 +542,7 @@
         "@type": "Arm",
         "name": "Senegal diagnostic sample",
         "description": "Podor needs assessment: key informant interviews with farmers, extension agents and researchers.",
-        "_gap": "Each Observation below is about a different subgroup (extension agents, researchers, farmers). Subgroup belongs to neither Arm nor core Context, so it is only in the Observation name.",
+        "_gap": "Each Observation below is about a different subgroup (extension agents, researchers, farmers). Subgroup belongs to neither the Arm nor anything else in the core, so it is only in the Observation name.",
         "hasObservation": [
           {
             "@id": "_:sn_fin_unaware",
@@ -530,7 +551,7 @@
             "concerns": {
               "@id": "_:o_other"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_diag"
             },
             "description": "92%",
@@ -543,7 +564,7 @@
             "concerns": {
               "@id": "_:o_other"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_diag"
             },
             "description": "16.67%",
@@ -556,7 +577,7 @@
             "concerns": {
               "@id": "_:o_other"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_diag"
             },
             "description": "8.33%",
@@ -569,13 +590,16 @@
             "concerns": {
               "@id": "_:o_other"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_diag"
             },
             "description": "70%",
             "sourceLocation": "Section 4.6"
           }
-        ]
+        ],
+        "hasSetting": {
+          "@id": "_:s_sn"
+        }
       },
       {
         "@id": "_:arm_sn_women",
@@ -589,13 +613,16 @@
             "measures": {
               "@id": "_:o_heard"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_diag"
             },
             "sourceLocation": "Section 4.6",
             "_comment": "Sparse Observation: the paper says this group was measured but reports no figures for it. It records what was compared so the Finding has something to refer to."
           }
-        ]
+        ],
+        "hasSetting": {
+          "@id": "_:s_sn"
+        }
       },
       {
         "@id": "_:arm_sn_men",
@@ -609,13 +636,16 @@
             "measures": {
               "@id": "_:o_heard"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_diag"
             },
             "sourceLocation": "Section 4.6",
             "_comment": "Sparse Observation: the paper says this group was measured but reports no figures for it. It records what was compared so the Finding has something to refer to."
           }
-        ]
+        ],
+        "hasSetting": {
+          "@id": "_:s_sn"
+        }
       },
       {
         "@id": "_:arm_ng_diag",
@@ -630,13 +660,16 @@
             "concerns": {
               "@id": "_:o_other"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_diag"
             },
             "description": "65.1%",
             "sourceLocation": "Section 4.2"
           }
-        ]
+        ],
+        "hasSetting": {
+          "@id": "_:s_ng"
+        }
       },
       {
         "@id": "_:arm_ng_women",
@@ -651,13 +684,16 @@
             "concerns": {
               "@id": "_:o_priorities"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_diag"
             },
             "description": "Financial literacy and organic, chemical-free pest and disease management to reduce input costs.",
             "sourceLocation": "Section 4.2"
           }
-        ]
+        ],
+        "hasSetting": {
+          "@id": "_:s_ng"
+        }
       },
       {
         "@id": "_:arm_ng_men",
@@ -672,13 +708,16 @@
             "concerns": {
               "@id": "_:o_priorities"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_diag"
             },
             "description": "Advanced agro-technologies such as push-pull systems, and ICT tools for real-time weather forecasts.",
             "sourceLocation": "Section 4.2"
           }
-        ]
+        ],
+        "hasSetting": {
+          "@id": "_:s_ng"
+        }
       },
       {
         "@id": "_:arm_ng_adopt",
@@ -693,7 +732,7 @@
             "concerns": {
               "@id": "_:o_other"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_project"
             },
             "description": "Deployed on 15 farms with 2000 devices; 100% crop protection reported; spontaneous adoption by neighbouring non-participants.",
@@ -706,7 +745,7 @@
             "measures": {
               "@id": "_:o_other"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_project"
             },
             "n": 207,
@@ -719,13 +758,16 @@
             "concerns": {
               "@id": "_:o_other"
             },
-            "hasContext": {
+            "hasTimePoint": {
               "@id": "_:c_project"
             },
             "description": "Institutionalizes the project's locally led adaptation strategies and sets up a Joint Technical Working Group.",
             "sourceLocation": "Section 4.5"
           }
-        ]
+        ],
+        "hasSetting": {
+          "@id": "_:s_ng"
+        }
       }
     ],
     "hasFinding": [
@@ -1879,46 +1921,28 @@
     },
     {
       "@id": "_:c_pre",
-      "@type": "Context",
-      "timePoint": "pre-training",
-      "hasSetting": {
-        "@id": "_:s_study",
-        "@type": "Setting",
-        "name": "Nigeria and Senegal",
-        "_gap": "The study as a whole. Each round was in one country, but the Contexts are shared across rounds, so a round's own country is still only in its Arm's description. Country as a coded value needs a domain vocabulary."
-      }
+      "@type": "TimePoint",
+      "name": "pre-training"
     },
     {
       "@id": "_:c_post",
-      "@type": "Context",
-      "timePoint": "post-training",
-      "hasSetting": {
-        "@id": "_:s_study"
-      }
+      "@type": "TimePoint",
+      "name": "post-training"
     },
     {
       "@id": "_:c_event",
-      "@type": "Context",
-      "timePoint": "at workshop",
-      "hasSetting": {
-        "@id": "_:s_study"
-      }
+      "@type": "TimePoint",
+      "name": "at workshop"
     },
     {
       "@id": "_:c_diag",
-      "@type": "Context",
-      "timePoint": "diagnostic needs assessment, Jan-Aug 2024",
-      "hasSetting": {
-        "@id": "_:s_study"
-      }
+      "@type": "TimePoint",
+      "name": "diagnostic needs assessment, Jan-Aug 2024"
     },
     {
       "@id": "_:c_project",
-      "@type": "Context",
-      "timePoint": "during project, Aug 2025-May 2026",
-      "hasSetting": {
-        "@id": "_:s_study"
-      }
+      "@type": "TimePoint",
+      "name": "during project, Aug 2025-May 2026"
     }
   ]
 }

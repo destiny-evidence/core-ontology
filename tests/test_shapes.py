@@ -70,6 +70,15 @@ def _change_over_time_without_comparator(inv: dict) -> None:
     inv["hasFinding"]["comparisonType"] = {"@id": NS + "changeOverTime"}
 
 
+def _change_over_time_at_one_time_point(inv: dict) -> None:
+    """Two Observations of one Arm that point at the same TimePoint are not a change over time."""
+    first = inv["hasArm"][0]["hasObservation"]
+    second = {"@id": "_:music_again", "@type": "Observation", "measures": {"@id": "_:isf"}, "hasTimePoint": {"@id": "_:post"}}
+    inv["hasArm"][0]["hasObservation"] = [first, second]
+    inv["hasFinding"].update(comparisonType={"@id": NS + "changeOverTime"},
+                             compares=[{"@id": "_:music_post"}, {"@id": "_:music_again"}], comparator={"@id": "_:music_again"})
+
+
 def _comparator_not_compared(inv: dict) -> None:
     extra = {"@id": "_:control_other", "@type": "Observation", "measures": {"@id": "_:isf"}}
     inv["hasArm"][1]["hasObservation"] = [inv["hasArm"][1]["hasObservation"], extra]
@@ -139,6 +148,7 @@ MISTAKES = {
     _one_observation: "compares at least two things",
     _same_arm_for_between_groups: "from at least two Arms",
     _change_over_time_without_comparator: "change-over-time Finding",
+    _change_over_time_at_one_time_point: "change-over-time Finding",
     _comparator_not_compared: "comparator must be one of the things",
     _comparator_among_three: "names a comparator compares exactly two things",
     _difference_in_differences_over_observations: "compares two change-over-time Findings",

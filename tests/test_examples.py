@@ -112,7 +112,7 @@ def _parts(g: Graph, finding) -> dict:
         "observations": observations,
         "findings": {c for c in compared if (c, RDF.type, EV("Finding")) in g},
         "arms": {a for o in observations for a in g.subjects(EV("hasObservation"), o)},
-        "times": {t for o in observations for c in g.objects(o, EV("hasContext")) for t in g.objects(c, EV("timePoint"))},
+        "times": {t for o in observations for t in g.objects(o, EV("hasTimePoint"))},
         "outcomes": {c for o in observations for p in ("measures", "concerns") for c in g.objects(o, EV(p))},
         "comparators": set(g.objects(finding, EV("comparator"))),
     }

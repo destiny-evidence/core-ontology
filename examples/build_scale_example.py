@@ -12,7 +12,7 @@ SCHEME = NS
 def obs(i, name, outcome, ctx, loc, **kw):
     measured = any(k in kw for k in ("n", "mean", "events"))
     return {"@id": i, "@type": "Observation", "name": name, ("measures" if measured else "concerns"): ref(outcome),
-            "hasContext": ref(ctx), **kw, "sourceLocation": loc}
+            "hasTimePoint": ref(ctx), **kw, "sourceLocation": loc}
 
 def test(kind=None, stat=None, df=None, df2=None, p=None, below=False, name=None, adjustment=None, text=None):
     t = {"@type": kind or "HypothesisTest"}
@@ -52,12 +52,14 @@ outcomes += [{"@id": "_:o_other", "@type": "Outcome", "name": "Other reported re
               "_gap": "Catch-all. measures is the only way to say what an Observation measured, so one-off results each need an Outcome node."}]
 
 SETTING = {"@id": "_:s_study", "@type": "Setting", "name": "Nigeria and Senegal",
-           "_gap": "The study as a whole. Each round was in one country, but the Contexts are shared across rounds, so a round's own country is still only in its Arm's description. Country as a coded value needs a domain vocabulary."}
-contexts = [{"@id": "_:c_pre", "@type": "Context", "timePoint": "pre-training", "hasSetting": SETTING},
-            {"@id": "_:c_post", "@type": "Context", "timePoint": "post-training", "hasSetting": ref("_:s_study")},
-            {"@id": "_:c_event", "@type": "Context", "timePoint": "at workshop", "hasSetting": ref("_:s_study")},
-            {"@id": "_:c_diag", "@type": "Context", "timePoint": "diagnostic needs assessment, Jan-Aug 2024", "hasSetting": ref("_:s_study")},
-            {"@id": "_:c_project", "@type": "Context", "timePoint": "during project, Aug 2025-May 2026", "hasSetting": ref("_:s_study")}]
+           "_gap": "Country as a coded value needs a domain vocabulary."}
+COUNTRY = {"sn": {"@id": "_:s_sn", "@type": "Setting", "name": "Senegal"},
+           "ng": {"@id": "_:s_ng", "@type": "Setting", "name": "Nigeria"}}
+times = [{"@id": "_:c_pre", "@type": "TimePoint", "name": "pre-training"},
+         {"@id": "_:c_post", "@type": "TimePoint", "name": "post-training"},
+         {"@id": "_:c_event", "@type": "TimePoint", "name": "at workshop"},
+         {"@id": "_:c_diag", "@type": "TimePoint", "name": "diagnostic needs assessment, Jan-Aug 2024"},
+         {"@id": "_:c_project", "@type": "TimePoint", "name": "during project, Aug 2025-May 2026"}]
 
 ROUNDS = [  # id, label, description, attendances, women, pre, post, gain, lo, hi, norm
     ("ng1", "Nigeria Phase 1", "Aug 2025. 156 farmers, 91 extension agents, 60 researchers.", 307, 184, 26.4, 78.0, 51.6, 48.2, 55.0, 0.701),
@@ -130,7 +132,7 @@ for label, d, lo, hi, f, pv, below in [("country (Senegal - Nigeria)", 5.12, 2.2
 
 arms.append({"@id": "_:arm_sn_diag", "@type": "Arm", "name": "Senegal diagnostic sample",
     "description": "Podor needs assessment: key informant interviews with farmers, extension agents and researchers.",
-    "_gap": "Each Observation below is about a different subgroup (extension agents, researchers, farmers). Subgroup belongs to neither Arm nor core Context, so it is only in the Observation name.",
+    "_gap": "Each Observation below is about a different subgroup (extension agents, researchers, farmers). Subgroup belongs to neither the Arm nor anything else in the core, so it is only in the Observation name.",
     "hasObservation": [
         obs("_:sn_fin_unaware", "Extension agents unaware of climate finance opportunities", "_:o_other", "_:c_diag", "Section 4.2", description="92%"),
         obs("_:sn_fin_access", "Extension agents with access to financial resources for adaptation", "_:o_other", "_:c_diag", "Section 4.2", description="16.67%"),
@@ -143,7 +145,7 @@ for sex in ("women", "men"):
     arms.append({"@id": f"_:arm_sn_{sex}", "@type": "Arm", "name": f"Senegal diagnostic sample: {sex} farmers",
         "_gap": "A subgroup of the Senegal diagnostic sample. Core cannot say so: Arms cannot be composed.",
         "hasObservation": [{"@id": f"_:sn_heard_{sex}", "@type": "Observation", "measures": ref("_:o_heard"),
-                            "hasContext": ref("_:c_diag"), "sourceLocation": "Section 4.6", "_comment": SPARSE}]})
+                            "hasTimePoint": ref("_:c_diag"), "sourceLocation": "Section 4.6", "_comment": SPARSE}]})
 findings.append({"@type": "Finding", "compares": [ref("_:sn_heard_women"), ref("_:sn_heard_men")],
     "comparisonType": ref(NS + "betweenGroups"),
     "description": "Whether a farmer reported being listened to by advisers differed significantly by gender. The direction is not reported.",
@@ -173,11 +175,19 @@ arms.append({"@id": "_:arm_ng_adopt", "@type": "Arm", "name": "Nigeria participa
         obs("_:ng_mou", "Five-year MoU with Enugu State Ministry of Agriculture", "_:o_other", "_:c_project", "Section 4.5",
             description="Institutionalizes the project's locally led adaptation strategies and sets up a Joint Technical Working Group.")]})
 
-doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "_outcomes": "@nest", "_contexts": "@nest"},
+# Each round and each diagnostic sample was in one country, so its Arm says so. The study's Setting covers both.
+seen = set()
+for arm in arms:
+    country = arm["@id"][len("_:arm_"):][:2]
+    if country in COUNTRY:
+        arm["hasSetting"] = ref(COUNTRY[country]["@id"]) if country in seen else COUNTRY[country]
+        seen.add(country)
+
+doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "_outcomes": "@nest"},
        "_comment": "Hand mapping of Ozor et al. (2026), Sustainability 18, 8996, doi:10.3390/su18178996, onto the version 2 core model, core terms only. _gap keys mark where the model could not hold what the paper reports.",
        "@type": "LinkedDataEnhancement",
        "hasInvestigation": {"@type": "Investigation", "n": 1042, "unitOfAnalysis": "attendance",
-           "hasArm": arms, "hasFinding": findings},
-       "@included": outcomes + contexts}
+           "hasSetting": SETTING, "hasArm": arms, "hasFinding": findings},
+       "@included": outcomes + times}
 from pathlib import Path
 json.dump(doc, open(Path(__file__).parent / "scale-extension.jsonld", "w"), indent=2, ensure_ascii=False)

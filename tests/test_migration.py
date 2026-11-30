@@ -51,3 +51,13 @@ def test_migration_keeps_the_numbers_and_the_direction(migrated: Graph) -> None:
     estimate = next(migrated.objects(finding, ev("hasEffectEstimate")))
     difference = float(next(migrated.objects(other, ev("mean")))) - float(next(migrated.objects(comparator, ev("mean"))))
     assert difference == pytest.approx(float(next(migrated.objects(estimate, ev("pointEstimate")))), abs=0.01)
+
+
+def test_a_version_1_context_with_content_is_not_dropped_silently() -> None:
+    """Version 2 has no Context. An empty one goes; one that holds anything
+    stops the conversion, because only the vocabulary that defined those
+    properties can say whether they describe a Population or a Setting."""
+    record = json.loads((ROOT / "migration" / "v1-two-arm-trial.jsonld").read_text())
+    record["hasInvestigation"]["hasFinding"]["hasContext"] = {"@type": "Context", "name": "Year 3, urban schools"}
+    with pytest.raises(ValueError, match="Context"):
+        load_converter()(record)

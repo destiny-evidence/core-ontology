@@ -14,12 +14,12 @@ erDiagram
     INVESTIGATION ||--o{ FINDING : "hasFinding"
     ARM ||--o{ INTERVENTION : "hasIntervention"
     ARM ||--|{ OBSERVATION : "hasObservation"
-    OBSERVATION ||--|| CONTEXT : "hasContext"
+    OBSERVATION }o--o| TIME_POINT : "hasTimePoint"
+    OBSERVATION }o--o| SETTING : "hasSetting"
     OBSERVATION }o--o| VARIABLE : "measures"
     FINDING }o--|{ OBSERVATION : "compares"
     FINDING ||--o{ EFFECT_ESTIMATE : "hasEffectEstimate"
     EFFECT_ESTIMATE ||--o{ ADJUSTMENT : "hasAdjustment"
-    ADJUSTMENT }o--o| CONTEXT : "informedBy"
 ```
 
 | Class | Definition | Example |
@@ -27,7 +27,8 @@ erDiagram
 | Investigation | Research reported in a reference | A journal article |
 | Arm | A group of units (people, places…) in a study | Control, intervention |
 | Observation | A single measurement on an arm | Blood pressure |
-| Context | Population, setting and time of an observation | 400 adults, UK, post-test at 6 weeks |
+| TimePoint | When an observation was made | Post-test at 6 weeks |
+| Setting | Where: stated for the study, an arm or an observation | Rural primary schools, Kenya |
 | Finding | A comparison of two or more observations | Drug vs placebo |
 | EffectEstimate | The quantified comparison | Risk ratio 0.8 |
 | Adjustment | A characteristic an effect estimate was adjusted for | Age |
@@ -44,7 +45,7 @@ found, read its Observations as well as its Findings.
 
 | Weakness in version 1 | Version 2 |
 |-----------------------|-----------|
-| Time was squeezed in as a kind of Condition | Time is part of an Observation's Context |
+| Time was squeezed in as a kind of Condition | Time is a TimePoint on the Observation |
 | Everything had to be "A against B" | Observations stand alone; a Finding is only needed for a comparison |
 | Nowhere to say what an estimate was adjusted for | Adjustment is explicit |
 | Arm results were per finding, so the same arm could be described inconsistently | Arms are described once |
@@ -67,15 +68,15 @@ something else; `tests/removed-terms.txt` is the list and the tests enforce it.
 | `ObservedResult` | `Observation`, held by an Arm |
 | `hasArmData`, `forCondition` | `hasArm`, `hasObservation`; a Finding refers to Observations with `compares` |
 | `Condition`, `ControlCondition` | `Arm`. A control is an Arm with no Intervention, or with the comparator as its Intervention. |
-| `TemporalCondition` | `timePoint` on the Observation's Context; one Arm observed more than once |
+| `TemporalCondition` | A `TimePoint` on the Observation; one Arm observed more than once |
 | `evaluates`, `comparedTo` | `compares`, `comparator` |
 | `hasOutcome` on a Finding | `measures` on each Observation |
-| `hasContext` on a Finding | `hasContext` on each Observation; Observations in the same circumstances share one Context |
+| `Context`, `hasContext` on a Finding | Removed. When is `hasTimePoint` on each Observation; where is `hasSetting` on the study, Arm or Observation |
 | `preMean`, `preSd` | A baseline Observation of its own |
 | `Intervention`, a kind of Condition | `Intervention`, on its own, attached to an Arm with `hasIntervention` |
 
 Unchanged: `LinkedDataEnhancement`, `Investigation`, `hasInvestigation`,
-`hasFinding`, `Finding`, `Context`, `Outcome`, `EffectEstimate` and its
+`hasFinding`, `Finding`, `Outcome`, `EffectEstimate` and its
 properties, the summary statistics, the CodingAnnotation pattern, and the
 effect-size-metric and estimate-source schemes.
 
@@ -87,7 +88,9 @@ is a starting point for re-mapping existing records, not a finished tool:
 - Each condition becomes an Arm, and each result an Observation on it.
 - Two time points compared become one Arm observed twice.
 - A baseline carried as `preMean` becomes an Observation of its own.
-- A Finding's Context moves to its Observations, which share it by reference.
+- A Finding's Context is dropped if it is empty. If it holds anything the
+  conversion stops: whether those properties describe a Population or a
+  Setting is for the vocabulary that defined them.
 - Domain properties that version 1 put on a Finding are passed through
   unchanged. Re-homing them is for the domain vocabulary.
 
@@ -119,8 +122,8 @@ write a record. These were added and need confirming:
   direction version 1 had, and without it the sign of an effect is undefined.
 - **`hasFinding` stays on Investigation.** Otherwise a Finding has no home in a
   nested document.
-- **`timePoint` on Context.** A free-text placeholder for what
-  `TemporalCondition` held.
+- **A time point for each Observation,** for what `TemporalCondition` held.
+  First a free-text `timePoint` on a Context, now a `TimePoint` class.
 - **`name` and `description`** on Arm, Observation and Adjustment.
 
 ## Open questions
@@ -130,12 +133,13 @@ From the hackathon model itself:
 1. **Pre/post has two allowed shapes** (two Arms, or one Arm observed twice).
    Two encodings of one design will not be comparable.
 2. **Context is one per Observation and includes time**, so population and
-   setting repeat for every time point.
+   setting repeat for every time point. Addressed by removing Context: see
+   [docs/setting.md](setting.md).
 3. **Population appears twice**: in the Arm ("a group of units") and in the
    Context.
 4. **`baselineAdjusted` and `clusteringAdjusted` overlap with `Adjustment`.**
 5. **Adjustment → Context** says where a characteristic comes from, not its
-   value.
+   value. `informedBy` is removed with Context.
 
 Found by mapping real records (`examples/scale-extension.jsonld` marks each
 with a `_gap` note):
@@ -143,7 +147,7 @@ with a `_gap` note):
 6. **Findings reported without group-level data.** Papers often give only
    the comparison (a test result, an odds ratio). Handled with *sparse
    Observations*: an Observation that says which Arm and Outcome were
-   measured, in which Context, and carries no statistics. Every statistic is
+   measured, at which TimePoint, and carries no statistics. Every statistic is
    already optional, so this needs no new terms. Still to decide: how a reader
    tells "not reported by the paper" from "not extracted". Proposed: allow
    `status` (`notReported`) on an Observation.
@@ -163,7 +167,8 @@ with a `_gap` note):
     Addressed by the proposal in [docs/unit-of-analysis.md](unit-of-analysis.md).
 12. **Core Context holds only `timePoint`.** Without a domain vocabulary,
     country, population and subgroup fall into free text. Addressed for the
-    setting by the proposal in [docs/setting.md](setting.md).
+    setting by the proposal in [docs/setting.md](setting.md), which also removes
+    Context.
 13. **Arms cannot be composed**, so pooled results need an unrelated Arm.
 14. **`EffectSizeMetricScheme` is short**: no normalized gain or
     variance-explained measures. Candidate source and mapping target: STATO.

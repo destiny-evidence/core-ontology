@@ -12,11 +12,11 @@
         "hasObservation": [
           { "@id": "_:pd_baseline", "@type": "Observation",
             "measures": { "@id": "_:letter_fluency", "@type": "Outcome", "name": "English letter fluency", "description": "Letters read correctly per minute." },
-            "hasContext": { "@id": "_:baseline", "@type": "Context", "timePoint": "baseline, March 2013" },
+            "hasTimePoint": { "@id": "_:baseline", "@type": "TimePoint", "name": "baseline, March 2013" },
             "mean": 5.2, "se": 2.1, "sourceLocation": "Table 2" },
           { "@id": "_:pd_endline", "@type": "Observation",
             "measures": { "@id": "_:letter_fluency" },
-            "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline, October 2014" } }
+            "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline, October 2014" } }
         ]
       },
       {
@@ -24,10 +24,10 @@
         "name": "Control, grade 1",
         "hasObservation": [
           { "@id": "_:control_baseline", "@type": "Observation",
-            "measures": { "@id": "_:letter_fluency" }, "hasContext": { "@id": "_:baseline" },
+            "measures": { "@id": "_:letter_fluency" }, "hasTimePoint": { "@id": "_:baseline" },
             "mean": 2.0, "se": 0.7, "sourceLocation": "Table 2" },
           { "@id": "_:control_endline", "@type": "Observation",
-            "measures": { "@id": "_:letter_fluency" }, "hasContext": { "@id": "_:endline" } }
+            "measures": { "@id": "_:letter_fluency" }, "hasTimePoint": { "@id": "_:endline" } }
         ]
       }
     ],
