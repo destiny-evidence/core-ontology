@@ -588,6 +588,13 @@ evsh:AdjustmentShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
+    ] , [
+        sh:path evrepo:informedBy ;
+        sh:name "Informed by"@en ;
+        sh:description "The Population whose make-up this adjustment accounts for, when the paper says only that it adjusted for the population."@en ;
+        sh:class evrepo:Population ; sh:maxCount 1 ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:order 3
     ] .
 
 # Which test was used is the node's type, so there is no field for it. Every

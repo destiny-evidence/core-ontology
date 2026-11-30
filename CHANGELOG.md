@@ -17,6 +17,8 @@ See `docs/population.md`. Adds terms. The design is not settled.
   Arm.
   Where two neighbouring levels state a Population, the lower must be the
   same one or part of it.
+- Added `informedBy`, pointing an Adjustment at the Population whose make-up
+  it accounts for.
 
 ## Proposed: TimePoint and Setting, in place of Context
 

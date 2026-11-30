@@ -59,21 +59,27 @@ is its own Population where it states one, otherwise its Arm. A
 between-groups Finding compares Observations of different groups; a change
 over time or an association stays within one.
 
-**A Context no longer says who.** It states where and when: a Setting and a
-time point.
+**An Adjustment can point at a Population** with `informedBy`. Papers often
+say only that an estimate was "adjusted for population" or for differences
+between groups. That is opaque, but it is what is reported, and pointing at
+the Population records whose make-up was accounted for without guessing
+which characteristics were used. `informedBy` used to point at a Context,
+which the setting proposal removed.
 
-## Why Population is not on Context
+## Why Population is not tied to time
 
-An earlier draft put `hasPopulation` on Context and linked Contexts with a
-`subContextOf`. Two things were wrong with it.
+An earlier draft put `hasPopulation` on Context, which then held the time of
+an Observation, and linked Contexts with a `subContextOf`. Two things were
+wrong with it, and they are why a Population is stated on the Arm and not
+alongside the time.
 
 - **Time is shared across Arms and population is not.** `post-test` is one
-  Context used by every Arm in a trial. It could not also name one Arm's
+  time point used by every Arm in a trial. It could not also name one Arm's
   Population, so a coder had to choose between sharing the time and stating
-  who. With Population on the Arm, the time Context stays shared.
-- **There would be two ways to say the same thing.** With `hasPopulation` on
-  both an Arm and a Context, an Arm's population could be written directly or
-  through its Context. [shapes.md](shapes.md) exists to stop that.
+  who.
+- **There would be two ways to say the same thing.** An Arm's population
+  could be written directly or through the time its Observations share.
+  [shapes.md](shapes.md) exists to stop that.
 
 What `subContextOf` was used for was always a statement about people: these
 45 are among those 87. `subPopulationOf` says that directly.
@@ -136,5 +142,6 @@ What `subContextOf` was used for was always a statement about people: these
   `subPopulationOf` can point the parts at the whole; nothing says the whole
   is exactly those parts.
 - **Narrowing is checked by link, not by meaning.**
-- **`informedBy`** points an Adjustment at a Context. With who was studied
-  now on Population, it probably points at the wrong class.
+- **An Adjustment for a named characteristic** such as age would be better
+  pointed at the Variable for it. `informedBy` says whose make-up, not which
+  characteristic.

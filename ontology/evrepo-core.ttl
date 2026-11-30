@@ -94,7 +94,7 @@ evrepo:EffectEstimate a owl:Class ;
 
 evrepo:Adjustment a owl:Class ;
     rdfs:label "Adjustment"@en ;
-    rdfs:comment "A characteristic an EffectEstimate was adjusted for (e.g. age, baseline score, population difference)."@en .
+    rdfs:comment "A characteristic an EffectEstimate was adjusted for (e.g. age, baseline score, population difference). May point with informedBy to the Population whose make-up it accounts for."@en .
 
 evrepo:TimePoint a owl:Class ;
     rdfs:label "Time Point"@en ;
@@ -236,6 +236,12 @@ evrepo:hasAdjustment a owl:ObjectProperty ;
     rdfs:range evrepo:Adjustment ;
     rdfs:comment "A characteristic this EffectEstimate was adjusted for."@en ;
     evrepo:allowMultiple true .
+
+evrepo:informedBy a owl:ObjectProperty ;
+    rdfs:label "informed by"@en ;
+    rdfs:domain evrepo:Adjustment ;
+    rdfs:range evrepo:Population ;
+    rdfs:comment "The Population whose make-up this Adjustment accounts for. For a paper that says only that an estimate was adjusted for the population, or for differences between groups, this records which population without claiming to know which of its characteristics were used."@en .
 
 # =============================================================================
 # CodingAnnotation Pattern — Base Class and Properties

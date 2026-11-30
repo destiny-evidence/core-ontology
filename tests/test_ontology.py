@@ -141,11 +141,17 @@ def test_a_time_point_may_say_which_one_it_follows(ontology: Graph) -> None:
     assert not ontology.value(EVREPO("follows"), EVREPO("allowMultiple")), "one predecessor only"
 
 
+def test_an_adjustment_can_say_whose_make_up_it_adjusts_for(ontology: Graph) -> None:
+    """Papers often say only that an estimate was adjusted for the population."""
+    assert domain_classes(ontology, EVREPO("informedBy")) == {EVREPO("Adjustment")}
+    assert (EVREPO("informedBy"), RDFS.range, EVREPO("Population")) in ontology
+
+
 def test_there_is_no_context(ontology: Graph) -> None:
     """Context had come to hold only a time and a link to a place. Both are
     stated directly. Context and hasContext were released in version 1 with
     another meaning, so they are recorded as removed."""
-    gone = {"Context", "hasContext", "timePoint", "informedBy"}
+    gone = {"Context", "hasContext", "timePoint"}
     assert not gone & {term[len(NS):] for term in core_terms(ontology)}
     assert {NS + "Context", NS + "hasContext"} <= removed_terms()
 
