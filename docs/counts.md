@@ -57,8 +57,7 @@ were lost or why.
 
 ## Why `n` stays on the Observation
 
-The count belongs with the mean and standard deviation it qualifies, and it
-is where version 1 records already have it.
+The count belongs with the mean and standard deviation it qualifies.
 
 ## What it was tested on
 

@@ -1,0 +1,20 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
+  "_comment": "Illustrative only, not from a study. A version 1 pre/post record: the two things compared are time points, written as TemporalConditions, and the baseline of each is also carried as preMean on the result.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "hasFinding": {
+      "@type": "Finding",
+      "evaluates": { "@id": "_:post", "@type": "TemporalCondition", "name": "post-test" },
+      "comparedTo": { "@id": "_:pre", "@type": "TemporalCondition", "name": "pre-test" },
+      "hasContext": { "@type": "Context" },
+      "hasOutcome": { "@type": "Outcome", "name": "Reading score" },
+      "hasArmData": [
+        { "@id": "_:r_post", "@type": "ObservedResult", "forCondition": { "@id": "_:post" }, "n": 40, "mean": 61.0, "sd": 9.0 },
+        { "@id": "_:r_pre", "@type": "ObservedResult", "forCondition": { "@id": "_:pre" }, "n": 40, "mean": 52.0, "sd": 10.0 }
+      ],
+      "hasEffectEstimate": { "@type": "EffectEstimate", "derivedFrom": [ { "@id": "_:r_post" }, { "@id": "_:r_pre" } ], "pointEstimate": 9.0 }
+    }
+  }
+}

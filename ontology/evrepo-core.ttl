@@ -4,7 +4,6 @@
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
 
 # =============================================================================
 # Evidence Repository Core Vocabulary
@@ -14,14 +13,15 @@
 # the CodingAnnotation pattern, and structural relationships shared across
 # sector vocabularies (education, health, climate, etc.).
 #
-# Version 2 adds the Observation-centred model: Arms are first-class and own
-# their Observations, and a Finding compares Observations. Version 1 terms are
-# kept, and those the new model replaces are marked owl:deprecated, so records
-# made under version 1 remain valid. See docs/observation-model.md.
+# Version 2 is the Observation-centred model: Arms are first-class and own
+# their Observations, and a Finding is a comparison made from them. It is a clean break
+# from version 1: the terms it replaces are removed, not deprecated. Records
+# written for version 1 are read against the version 1 release.
+# See docs/observation-model.md.
 # =============================================================================
 
 evrepo: a owl:Ontology ;
-    owl:versionInfo "2.0.0-alpha.1" ;
+    owl:versionInfo "2.0.0-alpha.2" ;
     rdfs:label "Evidence Repository Core Vocabulary"@en ;
     rdfs:comment "Foundational infrastructure for evidence repositories. Defines the evidence graph structure (Investigation, Arm, Observation, Context, Finding, EffectEstimate, Adjustment) and the CodingAnnotation provenance pattern."@en .
 
@@ -51,11 +51,11 @@ evrepo:Observation a owl:Class ;
 
 evrepo:Finding a owl:Class ;
     rdfs:label "Finding"@en ;
-    rdfs:comment "A comparison, not any result of a study. A Finding compares two or more Observations, which may come from different Arms (treatment vs control) or the same Arm (pre vs post). A result with nothing to compare, such as a prevalence or a qualitative observation, is an Observation on its own and has no Finding. Where a paper reports a comparison without the underlying figures, the Finding compares Observations that carry no statistics. Records made before version 2 describe a Finding as one Condition evaluated against another, carrying its own Context, Outcome and ObservedResults."@en .
+    rdfs:comment "A comparison, not any result of a study. Every Finding is derived from Observations: it compares them with each other or with a Benchmark, or compares other Findings that are themselves derived from Observations (see compares). An Observation that is not compared with anything, such as a prevalence or a qualitative observation reported on its own, has no Finding; the same prevalence set against a target or a null value is a Finding with a Benchmark as its comparator. Where a paper reports a comparison without the underlying figures, the Finding still compares Observations, and they carry no statistics."@en .
 
 evrepo:Context a owl:Class ;
     rdfs:label "Context"@en ;
-    rdfs:comment "The population, setting and time in which evidence was observed. Attached to an Observation; records made before version 2 attach it to a Finding."@en .
+    rdfs:comment "The population, setting and time in which evidence was observed. Stated for an Observation; Observations made in the same circumstances share one."@en .
 
 evrepo:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
@@ -64,27 +64,14 @@ evrepo:Variable a owl:Class ;
 evrepo:Outcome a owl:Class ;
     rdfs:subClassOf evrepo:Variable ;
     rdfs:label "Outcome"@en ;
-    rdfs:comment "A Variable recorded as an outcome. Version 1 records attach it to a Finding with hasOutcome, and domain vocabularies build their outcome coding on it. In version 2 an Observation points to it, or to any other Variable, with measures."@en .
+    rdfs:comment "A Variable recorded as an outcome. Domain vocabularies build their outcome coding on it. An Observation points to it, or to any other Variable, with measures."@en .
 
-# =============================================================================
-# Condition Hierarchy (version 1)
-#
-# Version 1 unified intervention arms, control conditions and measurement
-# occasions under Condition so that evaluates/comparedTo worked across designs.
-# Version 2 replaces this with Arm (the group), Intervention (what was done to
-# it) and Context.timePoint (when). Only Intervention carries forward.
-# =============================================================================
-
-evrepo:Condition a owl:Class ;
-    rdfs:label "Condition"@en ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy evrepo:Arm ;
-    rdfs:comment "Deprecated in version 2: describe the group as an Arm, what was done to it as an Intervention, and the time as Context.timePoint. A state or context in which measurements were taken."@en .
+# --- Shared descriptive properties ---
 
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
@@ -92,40 +79,18 @@ evrepo:name a owl:DatatypeProperty ;
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Benchmark )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Benchmark )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Free-text description in the coder's own words. For a qualitative Observation this carries the observation itself; for a Finding, what the comparison found. The verbatim source passage belongs in supportingText, not here."@en .
 
 evrepo:Intervention a owl:Class ;
-    rdfs:subClassOf evrepo:Condition ;
     rdfs:label "Intervention"@en ;
-    rdfs:comment "An active treatment, programme, policy or exposure, applied to an Arm with hasIntervention. Carries coded properties describing its characteristics (theme, duration, fidelity, funder, etc.). Remains a subclass of Condition so that version 1 records stay valid."@en .
-
-evrepo:ControlCondition a owl:Class ;
-    rdfs:subClassOf evrepo:Condition ;
-    rdfs:label "Control Condition"@en ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy evrepo:Arm ;
-    rdfs:comment "Deprecated in version 2: use an Arm with no Intervention, or with the comparator as its Intervention. A comparison state without the intervention of interest (e.g. business-as-usual, waitlist, active control, placebo)."@en .
-
-evrepo:TemporalCondition a owl:Class ;
-    rdfs:subClassOf evrepo:Condition ;
-    rdfs:label "Temporal Condition"@en ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy evrepo:timePoint ;
-    rdfs:comment "Deprecated in version 2: record time with timePoint on the Observation's Context. A time-defined measurement occasion (e.g. pre-test, post-test, follow-up, pre-policy period)."@en .
+    rdfs:comment "An active treatment, programme, policy or exposure, applied to an Arm with hasIntervention. Carries coded properties describing its characteristics (theme, duration, fidelity, funder, etc.)."@en .
 
 # =============================================================================
-# ObservedResult and EffectEstimate
+# EffectEstimate and Adjustment
 # =============================================================================
-
-evrepo:ObservedResult a owl:Class ;
-    rdfs:subClassOf evrepo:Observation ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy evrepo:Observation ;
-    rdfs:label "Observed Result"@en ;
-    rdfs:comment "Deprecated in version 2: use Observation, held by an Arm. Raw summary statistics for a single arm/condition as reported in the study. Each ObservedResult is linked to its Condition via forCondition, making it self-describing. Provenance (codedBy, supportingText) is at the class level, not per-field."@en .
 
 evrepo:EffectEstimate a owl:Class ;
     rdfs:label "Effect Estimate"@en ;
@@ -177,20 +142,9 @@ evrepo:hasFinding a owl:ObjectProperty ;
 
 evrepo:hasContext a owl:ObjectProperty ;
     rdfs:label "has context"@en ;
-    rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Finding evrepo:Observation )
-    ] ;
+    rdfs:domain evrepo:Observation ;
     rdfs:range evrepo:Context ;
-    rdfs:comment "The population, setting and time in which this Observation was made. Records made before version 2 state it once on the Finding."@en .
-
-evrepo:hasOutcome a owl:ObjectProperty ;
-    rdfs:label "has outcome"@en ;
-    rdfs:domain evrepo:Finding ;
-    rdfs:range evrepo:Outcome ;
-    rdfs:subPropertyOf evrepo:concerns ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy evrepo:measures ;
-    rdfs:comment "Deprecated in version 2: each Observation says what it measured with measures. The outcome a version 1 Finding is about."@en .
+    rdfs:comment "The population, setting and time in which this Observation was made. Observations made in the same circumstances point to the same Context."@en .
 
 evrepo:concerns a owl:ObjectProperty ;
     rdfs:label "concerns"@en ;
@@ -208,24 +162,7 @@ evrepo:measures a owl:ObjectProperty ;
     rdfs:range evrepo:Variable ;
     rdfs:comment "What this Observation measured. Whether that is an outcome, an exposure or a predictor depends on the Finding it takes part in, not on the Observation."@en .
 
-
 # --- Comparison structure ---
-
-evrepo:evaluates a owl:ObjectProperty ;
-    rdfs:label "evaluates"@en ;
-    rdfs:domain evrepo:Finding ;
-    rdfs:range evrepo:Condition ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy evrepo:compares ;
-    rdfs:comment "Deprecated in version 2: use compares. The condition being evaluated. A positive effect size means this condition outperformed the comparedTo condition."@en .
-
-evrepo:comparedTo a owl:ObjectProperty ;
-    rdfs:label "compared to"@en ;
-    rdfs:domain evrepo:Finding ;
-    rdfs:range evrepo:Condition ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy evrepo:comparator ;
-    rdfs:comment "Deprecated in version 2: use comparator. The condition being compared against (control, pre-test, etc.)."@en .
 
 evrepo:compares a owl:ObjectProperty ;
     rdfs:label "compares"@en ;
@@ -246,15 +183,6 @@ evrepo:comparator a owl:ObjectProperty ;
     rdfs:comment "The one a directional comparison is made against: the control, the pre-test, the unexposed group, the change in the control Arm where a Finding compares Findings, or a Benchmark. It is one of the things the Finding compares, and a Finding that names one compares exactly two: the comparator and one other. A positive effect size means the other exceeded it. Omitted for comparisons with no direction or over more than two things, such as correlations and overall tests."@en .
 
 # --- Quantitative data ---
-
-evrepo:hasArmData a owl:ObjectProperty ;
-    rdfs:label "has arm data"@en ;
-    rdfs:domain evrepo:Finding ;
-    rdfs:range evrepo:ObservedResult ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy evrepo:compares ;
-    rdfs:comment "Deprecated in version 2: Observations belong to an Arm (hasObservation) and a Finding refers to them with compares. Links a Finding to per-arm summary statistics."@en ;
-    evrepo:allowMultiple true .
 
 evrepo:hasEffectEstimate a owl:ObjectProperty ;
     rdfs:label "has effect estimate"@en ;
@@ -281,14 +209,6 @@ evrepo:informedBy a owl:ObjectProperty ;
     rdfs:domain evrepo:Adjustment ;
     rdfs:range evrepo:Context ;
     rdfs:comment "The Context that supplies the characteristic being adjusted for."@en .
-
-evrepo:forCondition a owl:ObjectProperty ;
-    rdfs:label "for condition"@en ;
-    rdfs:domain evrepo:ObservedResult ;
-    rdfs:range evrepo:Condition ;
-    owl:deprecated true ;
-    dcterms:isReplacedBy evrepo:hasObservation ;
-    rdfs:comment "Deprecated in version 2: an Observation belongs to its Arm. Which condition this arm data is for."@en .
 
 # =============================================================================
 # CodingAnnotation Pattern — Base Class and Properties
@@ -389,8 +309,7 @@ evrepo:NumericCodingAnnotation a owl:Class ;
 # Observation Properties — Summary Statistics
 #
 # Each Observation holds one measurement on one Arm. Generic property names
-# (n, mean, sd) because the Arm is given by hasObservation. They apply to
-# version 1 ObservedResults too, since ObservedResult is a kind of Observation.
+# (n, mean, sd) because the Arm is given by hasObservation.
 # =============================================================================
 
 evrepo:n a owl:DatatypeProperty ;
@@ -427,20 +346,6 @@ evrepo:icc a owl:DatatypeProperty ;
     rdfs:label "intraclass correlation coefficient"@en ;
     rdfs:domain evrepo:Observation ;
     rdfs:range xsd:decimal .
-
-evrepo:preMean a owl:DatatypeProperty ;
-    rdfs:label "pre-test mean"@en ;
-    rdfs:domain evrepo:ObservedResult ;
-    rdfs:range xsd:decimal ;
-    owl:deprecated true ;
-    rdfs:comment "Deprecated in version 2: record the baseline as its own Observation with a pre-test Context."@en .
-
-evrepo:preSd a owl:DatatypeProperty ;
-    rdfs:label "pre-test standard deviation"@en ;
-    rdfs:domain evrepo:ObservedResult ;
-    rdfs:range xsd:decimal ;
-    owl:deprecated true ;
-    rdfs:comment "Deprecated in version 2: record the baseline as its own Observation with a pre-test Context."@en .
 
 evrepo:events a owl:DatatypeProperty ;
     rdfs:label "number of events"@en ;
