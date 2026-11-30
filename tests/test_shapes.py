@@ -12,7 +12,7 @@ from rdflib import Graph
 
 from conftest import NS, ROOT
 
-EXAMPLES = sorted((ROOT / "examples").glob("*.jsonld"))
+EXAMPLES = sorted((ROOT / "examples").rglob("*.jsonld"))
 
 
 @pytest.fixture(scope="session")

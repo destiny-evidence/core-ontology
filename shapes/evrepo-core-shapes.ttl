@@ -568,7 +568,7 @@ evsh:ChangeOverTimeShape a sh:NodeShape ;
     rdfs:label "Change over time"@en ;
     evsh:forComparisonType evrepo:changeOverTime ;
     sh:or ( [ sh:not evsh:IsChangeOverTime ] evsh:ChangeOverTimeForm ) ;
-    sh:message "A change-over-time Finding compares two Observations of one Arm at different time points, and names the earlier one as its comparator."@en .
+    sh:message "A change-over-time Finding compares Observations of one Arm at different time points. A change between two times names the earlier Observation as its comparator; a test across more than two has none."@en .
 
 evsh:IsChangeOverTime a sh:NodeShape ;
     sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:changeOverTime ] .
@@ -577,7 +577,12 @@ evsh:ChangeOverTimeForm a sh:NodeShape ;
     sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] ;
     sh:property [ sh:path ( evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path ( evrepo:compares evrepo:hasContext evrepo:timePoint ) ; sh:minCount 2 ] ;
-    sh:property [ sh:path evrepo:comparator ; sh:minCount 1 ] .
+    sh:or ( [ sh:property [ sh:path evrepo:comparator ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path evrepo:compares ; sh:minCount 3 ] ] ) .
+
+evsh:IsChangeBetweenTwoTimes a sh:NodeShape ;
+    sh:node evsh:IsChangeOverTime ;
+    sh:property [ sh:path evrepo:compares ; sh:maxCount 2 ] .
 
 evsh:DifferenceInDifferencesShape a sh:NodeShape ;
     sh:targetClass evrepo:Finding ;
@@ -591,7 +596,7 @@ evsh:IsDifferenceInDifferences a sh:NodeShape ;
 
 evsh:DifferenceInDifferencesForm a sh:NodeShape ;
     sh:property [ sh:path evrepo:compares ; sh:minCount 2 ; sh:maxCount 2 ;
-                  sh:class evrepo:Finding ; sh:node evsh:IsChangeOverTime ] ;
+                  sh:class evrepo:Finding ; sh:node evsh:IsChangeBetweenTwoTimes ] ;
     sh:property [ sh:path ( evrepo:compares evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 2 ] ;
     sh:property [ sh:path evrepo:comparator ; sh:minCount 1 ] .
 
