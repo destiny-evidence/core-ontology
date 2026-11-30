@@ -99,7 +99,7 @@ evsh:InvestigationShape a sh:NodeShape ;
     ] , [
         sh:path evrepo:hasArm ;
         sh:name "Arms"@en ;
-        sh:description "The groups of units in the study. One Arm per group; subgroups that are compared are Arms too. A single-group study has one."@en ;
+        sh:description "The groups of units in the study. One Arm for each group the design creates, by allocation, exposure or separate recruitment. A subgroup is not an Arm: it is a Population on the Observations that rest on it. A single-group study has one Arm."@en ;
         sh:class evrepo:Arm ; sh:minCount 1 ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StructureGroup ; sh:order 3
@@ -328,7 +328,7 @@ evsh:ObservationShape a sh:NodeShape ;
     ] , [
         sh:path evrepo:hasPopulation ;
         sh:name "Population"@en ;
-        sh:description "Only when this measurement rests on fewer or different units than the Arm: an analysed subset, a subgroup. Make it part of the Arm's population."@en ;
+        sh:description "When this measurement rests on a subgroup or an analysed subset of the Arm. Make it part of the Arm's population."@en ;
         sh:class evrepo:Population ; sh:maxCount 1 ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 6
@@ -674,6 +674,10 @@ evsh:ZTestShape a sh:NodeShape ;
 # hasObservation backwards. The same walk feeds a form: once a coder picks a
 # comparison type these shapes say how many Arms, times and Variables to ask
 # for.
+#
+# A group is who an Observation rests on: its own Population where it states
+# one (a subgroup), otherwise its Arm. Telling two groups apart needs
+# SHACL-SPARQL, so those rules are further down.
 # =============================================================================
 
 evsh:BetweenGroupsShape a sh:NodeShape ;
@@ -681,14 +685,13 @@ evsh:BetweenGroupsShape a sh:NodeShape ;
     rdfs:label "Between groups"@en ;
     evsh:forComparisonType evrepo:betweenGroups ;
     sh:or ( [ sh:not evsh:IsBetweenGroups ] evsh:BetweenGroupsForm ) ;
-    sh:message "A between-groups Finding compares Observations, not Findings, from at least two Arms."@en .
+    sh:message "A between-groups Finding compares Observations, not Findings."@en .
 
 evsh:IsBetweenGroups a sh:NodeShape ;
     sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:betweenGroups ] .
 
 evsh:BetweenGroupsForm a sh:NodeShape ;
-    sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] ;
-    sh:property [ sh:path ( evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 2 ] .
+    sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] .
 
 evsh:ComparatorMeansTwoShape a sh:NodeShape ;
     sh:targetClass evrepo:Finding ;
@@ -703,7 +706,7 @@ evsh:ChangeOverTimeShape a sh:NodeShape ;
     rdfs:label "Change over time"@en ;
     evsh:forComparisonType evrepo:changeOverTime ;
     sh:or ( [ sh:not evsh:IsChangeOverTime ] evsh:ChangeOverTimeForm ) ;
-    sh:message "A change-over-time Finding compares Observations of one Arm at different time points. A change between two times names the earlier Observation as its comparator; a test across more than two has none."@en .
+    sh:message "A change-over-time Finding compares Observations of one group, within one Arm, at different time points. A change between two times names the earlier Observation as its comparator; a test across more than two has none."@en .
 
 evsh:IsChangeOverTime a sh:NodeShape ;
     sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:changeOverTime ] .
@@ -711,6 +714,7 @@ evsh:IsChangeOverTime a sh:NodeShape ;
 evsh:ChangeOverTimeForm a sh:NodeShape ;
     sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] ;
     sh:property [ sh:path ( evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ( evrepo:compares evrepo:hasPopulation ) ; sh:maxCount 1 ] ;
     sh:property [ sh:path ( evrepo:compares evrepo:hasTimePoint ) ; sh:minCount 2 ] ;
     sh:or ( [ sh:property [ sh:path evrepo:comparator ; sh:minCount 1 ] ]
             [ sh:property [ sh:path evrepo:compares ; sh:minCount 3 ] ] ) .
@@ -724,7 +728,7 @@ evsh:DifferenceInDifferencesShape a sh:NodeShape ;
     rdfs:label "Difference in differences"@en ;
     evsh:forComparisonType evrepo:differenceInDifferences ;
     sh:or ( [ sh:not evsh:IsDifferenceInDifferences ] evsh:DifferenceInDifferencesForm ) ;
-    sh:message "A difference in differences compares two change-over-time Findings, one for each of two Arms, and names the comparator Arm's change as its comparator. It never compares Observations directly."@en .
+    sh:message "A difference in differences compares two change-over-time Findings, and names the comparator group's change as its comparator. It never compares Observations directly."@en .
 
 evsh:IsDifferenceInDifferences a sh:NodeShape ;
     sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:differenceInDifferences ] .
@@ -732,7 +736,6 @@ evsh:IsDifferenceInDifferences a sh:NodeShape ;
 evsh:DifferenceInDifferencesForm a sh:NodeShape ;
     sh:property [ sh:path evrepo:compares ; sh:minCount 2 ; sh:maxCount 2 ;
                   sh:class evrepo:Finding ; sh:node evsh:IsChangeBetweenTwoTimes ] ;
-    sh:property [ sh:path ( evrepo:compares evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 2 ] ;
     sh:property [ sh:path evrepo:comparator ; sh:minCount 1 ] .
 
 # Times. Kept apart from the forms above so that each failure has its own
@@ -766,7 +769,7 @@ evsh:AssociationShape a sh:NodeShape ;
     rdfs:label "Association"@en ;
     evsh:forComparisonType evrepo:association ;
     sh:or ( [ sh:not evsh:IsAssociation ] evsh:AssociationForm ) ;
-    sh:message "An association relates Observations of at least two Variables on one Arm, and has no comparator."@en .
+    sh:message "An association relates Observations of at least two Variables on one group, within one Arm, and has no comparator."@en .
 
 evsh:IsAssociation a sh:NodeShape ;
     sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:association ] .
@@ -774,6 +777,7 @@ evsh:IsAssociation a sh:NodeShape ;
 evsh:AssociationForm a sh:NodeShape ;
     sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] ;
     sh:property [ sh:path ( evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ( evrepo:compares evrepo:hasPopulation ) ; sh:maxCount 1 ] ;
     sh:property [ sh:path ( evrepo:compares [ sh:alternativePath ( evrepo:measures evrepo:concerns ) ] ) ; sh:minCount 2 ] ;
     sh:property [ sh:path evrepo:comparator ; sh:maxCount 0 ] .
 
@@ -833,6 +837,46 @@ evsh:ComparatorIsComparedRule a sh:NodeShape ;
             SELECT $this ?value WHERE {
                 $this evrepo:comparator ?value .
                 FILTER NOT EXISTS { $this evrepo:compares ?value }
+            }"""
+    ] .
+
+evsh:BetweenGroupsGroupsRule a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Between groups: different groups"@en ;
+    sh:sparql [
+        sh:message "A between-groups Finding compares Observations from at least two groups: different Arms, or different Populations within an Arm."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this WHERE {
+                $this evrepo:comparisonType evrepo:betweenGroups .
+                FILTER NOT EXISTS {
+                    $this evrepo:compares ?a , ?b .
+                    ?armA evrepo:hasObservation ?a .
+                    ?armB evrepo:hasObservation ?b .
+                    OPTIONAL { ?a evrepo:hasPopulation ?populationA }
+                    OPTIONAL { ?b evrepo:hasPopulation ?populationB }
+                    FILTER (COALESCE(?populationA, ?armA) != COALESCE(?populationB, ?armB))
+                }
+            }"""
+    ] .
+
+evsh:DifferenceInDifferencesGroupsRule a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Difference in differences: different groups"@en ;
+    sh:sparql [
+        sh:message "A difference in differences compares the changes in two different groups."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this WHERE {
+                $this evrepo:comparisonType evrepo:differenceInDifferences .
+                FILTER NOT EXISTS {
+                    $this evrepo:compares/evrepo:compares ?a , ?b .
+                    ?armA evrepo:hasObservation ?a .
+                    ?armB evrepo:hasObservation ?b .
+                    OPTIONAL { ?a evrepo:hasPopulation ?populationA }
+                    OPTIONAL { ?b evrepo:hasPopulation ?populationB }
+                    FILTER (COALESCE(?populationA, ?armA) != COALESCE(?populationB, ?armB))
+                }
             }"""
     ] .
 

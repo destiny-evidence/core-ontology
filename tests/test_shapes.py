@@ -104,6 +104,12 @@ def _between_groups_at_different_times(inv: dict) -> None:
     inv["hasArm"][1]["hasObservation"]["hasTimePoint"] = {"@type": "TimePoint", "name": "six-week follow-up"}
 
 
+def _same_population_for_between_groups(inv: dict) -> None:
+    _same_arm_for_between_groups(inv)
+    for observation in inv["hasArm"][0]["hasObservation"]:
+        observation["hasPopulation"] = {"@id": "_:everyone", "@type": "Population", "name": "Everyone in the group"}
+
+
 def _change_over_time_without_comparator(inv: dict) -> None:
     inv["hasFinding"]["comparisonType"] = {"@id": NS + "changeOverTime"}
 
@@ -230,7 +236,8 @@ def _no_arms(inv: dict) -> None:
 
 MISTAKES = {
     _one_observation: "compares at least two things",
-    _same_arm_for_between_groups: "from at least two Arms",
+    _same_arm_for_between_groups: "from at least two groups",
+    _same_population_for_between_groups: "from at least two groups",
     _between_groups_at_different_times: "compares groups at the same time",
     _change_over_time_without_comparator: "change-over-time Finding",
     _change_over_time_at_one_time_point: "change-over-time Finding",

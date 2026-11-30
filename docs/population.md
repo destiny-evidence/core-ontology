@@ -45,6 +45,20 @@ two neighbouring levels both state a Population, the shapes and the example
 tests require the lower one to be the same Population or a sub-population of
 it, and reject a Population that is part of itself.
 
+**A subgroup is an Observation's Population, not an Arm.** An Arm is a group
+the design creates: by allocation, by exposure, or by recruiting it
+separately. Girls and boys within a treatment group were not allocated
+separately and receive the same Intervention, so they are two Populations
+within one Arm. [shapes.md](shapes.md) used to make any compared subgroup an
+Arm, because nothing else could say that two Observations rest on different
+people. Subgroup effects in a two-arm trial then needed four Arms, each
+repeating the Intervention, with nothing to say which were parts of which.
+
+The shapes are therefore defined by group, not by Arm. An Observation's group
+is its own Population where it states one, otherwise its Arm. A
+between-groups Finding compares Observations of different groups; a change
+over time or an association stays within one.
+
 **A Context no longer says who.** It states where and when: a Setting and a
 time point.
 
@@ -68,8 +82,14 @@ What `subContextOf` was used for was always a statement about people: these
 
 - `examples/analysed-subset.jsonld`: the study and its single Arm share one
   Population; the two Observations point at a sub-population of 45.
-- `examples/scale-extension.jsonld`: the study states a Population.
-- Three new deliberate mistakes are rejected: a Population that is part of
+- `examples/scale-extension.jsonld`: the study states a Population. Women and
+  men farmers in the two diagnostic samples, which had been Arms, are
+  Populations on Observations of one Arm each. So are the extension agents
+  and farmers that one Arm's Observations rest on.
+- The subgroups snippet in [shapes.md](shapes.md): girls against boys within
+  one Arm.
+- Four deliberate mistakes are rejected: a between-groups Finding whose
+  Observations share an Arm and a Population, a Population that is part of
   itself, an Arm's Population unconnected to the study's, and an
   Observation's unconnected to its Arm's.
 
@@ -83,9 +103,8 @@ What `subContextOf` was used for was always a statement about people: these
   fail the chain check as written, because an Arm takes one Population. The
   smallest fix: let an Arm point at several, and require an Observation's
   Population to be within one of them.
-- **When does an Observation state its own Population?** Proposed: only when
-  the paper describes that group, such as an analysed subset or a described
-  subgroup. Where units are lost between time points, the counts are all that
+- **When does an Observation state its own Population?** Proposed: when it
+  rests on a subgroup or an analysed subset of its Arm. Where units are lost between time points, the counts are all that
   records it.
 - **Should Population carry a count?** The three `n` values are the sizes of
   the three Populations. Proposed: no. `n` stays beside the mean and standard
@@ -98,6 +117,12 @@ What `subContextOf` was used for was always a statement about people: these
 
 ## Still open
 
+- **The same subgroup in two Arms is two Populations.** Girls in the treatment
+  Arm and girls in the control Arm share a name and nothing else, until a
+  domain vocabulary or the characteristics proposal codes what defines them.
+- **Arm or subgroup is a judgement at the edge.** A study whose whole purpose
+  is to compare boys with girls could be read either way. The rule here is
+  one Arm, because nothing was done differently to them.
 - **An Arm and its Population say nearly the same thing.** An Arm is "a group
   of units". The Arm holds the Intervention and the Observations; the
   Population describes who is in it. Open question 3 in
@@ -107,10 +132,6 @@ What `subContextOf` was used for was always a statement about people: these
   it is still something a reader has to know.
 - **The chain can be left half-built.** If an Observation states a Population
   and its Arm does not, nothing connects it to anything and no check fires.
-- **Subgroups have two homes.** [shapes.md](shapes.md) says compared
-  subgroups are Arms. A subgroup that is only described can now be an
-  Observation's Population. The rule for coders: if a Finding compares it,
-  make it an Arm.
 - **Pooled Arms.** A pooled Arm's Population is the union of other Arms'.
   `subPopulationOf` can point the parts at the whole; nothing says the whole
   is exactly those parts.

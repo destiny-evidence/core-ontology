@@ -12,6 +12,9 @@ See `docs/population.md`. Adds terms. The design is not settled.
   vocabularies attach coded characteristics to it.
 - Added `hasPopulation` on Investigation, Arm and Observation, and
   `subPopulationOf` to link each Population to the broader one it is part of.
+- A subgroup is a Population on its Observations, not an Arm. The shapes
+  compare groups: a Population where an Observation states one, otherwise its
+  Arm.
   Where two neighbouring levels state a Population, the lower must be the
   same one or part of it.
 

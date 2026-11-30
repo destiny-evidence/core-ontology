@@ -19,7 +19,7 @@ Each shape below has a figure and the same thing as JSON-LD. The figures are
 drawn from that JSON-LD by `docs/build_shape_figures.py`, and the snippets
 are checked like every other example. Their values are made up for illustration.
 
-Arms are rows. Times are columns, or Variables where there is only one time.
+Groups are rows: an Arm, or a subgroup within one. Times are columns, or Variables where there is only one time.
 A Finding sits to the right of what it compares, and the heavier arrow marks
 its comparator. A dashed box is something the paper gives no figures for.
 
@@ -80,7 +80,7 @@ Prevalence, a descriptive statistic, a qualitative observation.
 Treatment against control; exposed against unexposed; any groups compared at
 the same time.
 
-- One Arm per group, each with an Observation of the same Variable.
+- An Observation of the same Variable for each group.
 - The Finding compares Observations from at least two Arms.
 - The Observations are at the same time: where they state a TimePoint, it
   is the same one. Two groups at different times is not this shape.
@@ -88,10 +88,17 @@ the same time.
   Finding then compares exactly two Observations. Omit it for a test across
   several arms, such as a one-way ANOVA or a chi-squared test, which has no
   single comparator.
-- **Subgroups are written as Arms for now.** Women against men within one
-  sample is two Arms, because nothing else can yet say that two Observations
-  rest on different people. This is provisional: the population proposal
-  settles how subgroups are written.
+- **A group is an Arm, or a subgroup within one.** An Arm is a group the
+  design creates: by allocation, by exposure, or by recruiting it separately.
+  A subgroup is a split of an Arm by a characteristic of its members, such as
+  girls and boys. It is not an Arm. Its Observations sit on the Arm they are
+  part of and state their own Population, which is a sub-population of the
+  Arm's.
+- A between-groups Finding compares Observations of at least two groups:
+  different Arms, or different Populations within one Arm.
+- A study that sets one kind of person against another without doing
+  anything different to them, such as a survey comparing women and men, has
+  one Arm and two subgroups.
 - **More than two arms.** Write one Finding for each contrast the paper
   reports, usually each treatment against control. They share the control's
   Observation as their `comparator`, which also shows that the estimates are
@@ -142,6 +149,62 @@ the same time.
     "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
     "compares": [ { "@id": "_:programme" }, { "@id": "_:control" } ],
     "comparator": { "@id": "_:control" },
+    "hasEffectEstimate": {
+      "@type": "EffectEstimate",
+      "pointEstimate": 4.0,
+      "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" }
+    }
+  }
+}
+```
+
+</details>
+<!-- /shape -->
+
+Subgroups within one Arm:
+
+<!-- shape: 2-between-subgroups | One Arm with two Observations, each stating its own Population: girls and boys. A Finding compares the two, and its comparator is the boys' Observation. -->
+![One Arm with two Observations, each stating its own Population: girls and boys. A Finding compares the two, and its comparator is the boys' Observation.](img/shapes/2-between-subgroups.svg)
+
+<details>
+<summary>The same thing as JSON-LD</summary>
+
+```json
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": {
+    "@type": "Arm",
+    "name": "Year 3 pupils",
+    "hasPopulation": { "@id": "_:pupils", "@type": "Population", "name": "Year 3 pupils" },
+    "hasObservation": [
+      {
+        "@id": "_:girls_score",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
+        "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline" },
+        "hasPopulation": { "@type": "Population", "name": "Girls", "subPopulationOf": { "@id": "_:pupils" } },
+        "n": 62,
+        "mean": 44.0,
+        "sd": 9.2
+      },
+      {
+        "@id": "_:boys_score",
+        "@type": "Observation",
+        "measures": { "@id": "_:fluency" },
+        "hasTimePoint": { "@id": "_:endline" },
+        "hasPopulation": { "@type": "Population", "name": "Boys", "subPopulationOf": { "@id": "_:pupils" } },
+        "n": 58,
+        "mean": 40.0,
+        "sd": 9.6
+      }
+    ]
+  },
+  "hasFinding": {
+    "@type": "Finding",
+    "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+    "compares": [ { "@id": "_:girls_score" }, { "@id": "_:boys_score" } ],
+    "comparator": { "@id": "_:boys_score" },
     "hasEffectEstimate": {
       "@type": "EffectEstimate",
       "pointEstimate": 4.0,
@@ -229,9 +292,9 @@ A test across several groups has no comparator:
 
 Pre against post, with or without a control.
 
-- **One Arm observed more than once**, each at its own TimePoint. Not one
+- **One group observed more than once**, each at its own TimePoint. Not one
   Arm per time point.
-- The Finding compares Observations of that one Arm.
+- The Finding compares Observations of that one group.
 - A change between two times compares two Observations, and `comparator`
   names the earlier one.
 - A test across more than two times, such as a repeated-measures ANOVA, has
