@@ -19,8 +19,9 @@ One Turtle file does two jobs.
 [shapes.md](shapes.md), shapes 2 to 6; and the rules that relate one node to
 another (the comparator is one of the things compared, a Finding concerns only
 what its Observations measure, an Observation counts no more units than its
-Arm). `tests/test_shapes.py` runs them with pyshacl: every example conforms,
-and ten deliberate mistakes are rejected.
+Arm, a Benchmark is the comparator of the Finding that compares it).
+`tests/test_shapes.py` runs them with pyshacl: every example conforms, and
+seventeen deliberate mistakes are rejected.
 
 **It describes a form.** Each property shape says what a form needs to draw
 the field:

@@ -12,8 +12,8 @@ See `docs/core-shapes.md`. Changes no term.
   class, the comparison-type catalogue from `docs/shapes.md`, and the
   cross-record rules the example tests check. Each property shape also carries
   what a form needs: label, help text, order, group and an editor hint.
-- Added `tests/test_shapes.py`: every example conforms, and ten deliberate
-  mistakes are rejected.
+- Added `tests/test_shapes.py`: every example conforms, and seventeen
+  deliberate mistakes are rejected.
 - Change-over-time and difference-in-differences Findings are checked on
   distinct time points, not on distinct Context nodes, in the shapes and in
   `tests/test_examples.py`.

@@ -9,7 +9,7 @@ A record that does not match a shape is still a valid record. The catalogue
 says what coders should produce and what readers can rely on.
 
 Status: part of the proposal on `proposal/finding-description-and-type`. The
-shapes are checked by `tests/test_examples.py`, and shapes 2 to 6 are also
+shapes are checked by `tests/test_examples.py`, and shapes 2 to 7 are also
 written as SHACL in `shapes/evrepo-core-shapes.ttl`
 (see [core-shapes.md](core-shapes.md)).
 
