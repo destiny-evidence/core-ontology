@@ -751,12 +751,9 @@
               }
             ],
             "sourceLocation": "Table 3",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
-                },
+                "@type": "PairedTTest",
                 "testStatistic": 37.12,
                 "degreesOfFreedom": 6,
                 "pValue": 0.001,
@@ -765,10 +762,7 @@
                 }
               },
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/wilcoxonSignedRankTest"
-                },
+                "@type": "WilcoxonSignedRankTest",
                 "testStatistic": 0,
                 "pValue": 0.016
               }
@@ -825,12 +819,9 @@
               }
             ],
             "sourceLocation": "Table 3",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
-                },
+                "@type": "PairedTTest",
                 "testStatistic": 54.8,
                 "degreesOfFreedom": 6,
                 "pValue": 0.001,
@@ -839,10 +830,7 @@
                 }
               },
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/wilcoxonSignedRankTest"
-                },
+                "@type": "WilcoxonSignedRankTest",
                 "testStatistic": 0,
                 "pValue": 0.016
               }
@@ -899,12 +887,9 @@
               }
             ],
             "sourceLocation": "Table 3",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
-                },
+                "@type": "PairedTTest",
                 "testStatistic": 30.61,
                 "degreesOfFreedom": 6,
                 "pValue": 0.001,
@@ -913,10 +898,7 @@
                 }
               },
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/wilcoxonSignedRankTest"
-                },
+                "@type": "WilcoxonSignedRankTest",
                 "testStatistic": 0,
                 "pValue": 0.016
               }
@@ -973,12 +955,9 @@
               }
             ],
             "sourceLocation": "Table 3",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
-                },
+                "@type": "PairedTTest",
                 "testStatistic": 22.55,
                 "degreesOfFreedom": 6,
                 "pValue": 0.001,
@@ -987,10 +966,7 @@
                 }
               },
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/wilcoxonSignedRankTest"
-                },
+                "@type": "WilcoxonSignedRankTest",
                 "testStatistic": 0,
                 "pValue": 0.016
               }
@@ -1287,12 +1263,9 @@
               }
             ],
             "sourceLocation": "Table 3",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
-                },
+                "@type": "PairedTTest",
                 "testStatistic": 44.78,
                 "degreesOfFreedom": 27,
                 "pValue": 0.001,
@@ -1335,19 +1308,16 @@
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Table 5",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
-                },
+                "@type": "PairedTTest",
                 "testStatistic": 8.04,
                 "degreesOfFreedom": 6,
                 "pValue": 0.0012,
                 "multiplicityAdjustment": "Holm"
               },
               {
-                "@type": "TestResult",
+                "@type": "HypothesisTest",
                 "name": "Tukey HSD",
                 "degreesOfFreedom": 18,
                 "pValue": 0.0002,
@@ -1388,19 +1358,16 @@
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Table 5",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
-                },
+                "@type": "PairedTTest",
                 "testStatistic": -7.44,
                 "degreesOfFreedom": 6,
                 "pValue": 0.0015,
                 "multiplicityAdjustment": "Holm"
               },
               {
-                "@type": "TestResult",
+                "@type": "HypothesisTest",
                 "name": "Tukey HSD",
                 "degreesOfFreedom": 18,
                 "pValue": 0.0001,
@@ -1441,19 +1408,16 @@
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Table 5",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
-                },
+                "@type": "PairedTTest",
                 "testStatistic": -5.6,
                 "degreesOfFreedom": 6,
                 "pValue": 0.0055,
                 "multiplicityAdjustment": "Holm"
               },
               {
-                "@type": "TestResult",
+                "@type": "HypothesisTest",
                 "name": "Tukey HSD",
                 "degreesOfFreedom": 18,
                 "pValue": 0.0001,
@@ -1494,19 +1458,16 @@
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Table 5",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
-                },
+                "@type": "PairedTTest",
                 "testStatistic": -0.26,
                 "degreesOfFreedom": 6,
                 "pValue": 1.0,
                 "multiplicityAdjustment": "Holm"
               },
               {
-                "@type": "TestResult",
+                "@type": "HypothesisTest",
                 "name": "Tukey HSD",
                 "degreesOfFreedom": 18,
                 "pValue": 0.989,
@@ -1547,19 +1508,16 @@
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Table 5",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
-                },
+                "@type": "PairedTTest",
                 "testStatistic": -0.37,
                 "degreesOfFreedom": 6,
                 "pValue": 1.0,
                 "multiplicityAdjustment": "Holm"
               },
               {
-                "@type": "TestResult",
+                "@type": "HypothesisTest",
                 "name": "Tukey HSD",
                 "degreesOfFreedom": 18,
                 "pValue": 0.975,
@@ -1600,19 +1558,16 @@
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Table 5",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/pairedTTest"
-                },
+                "@type": "PairedTTest",
                 "testStatistic": -0.09,
                 "degreesOfFreedom": 6,
                 "pValue": 1.0,
                 "multiplicityAdjustment": "Holm"
               },
               {
-                "@type": "TestResult",
+                "@type": "HypothesisTest",
                 "name": "Tukey HSD",
                 "degreesOfFreedom": 18,
                 "pValue": 1.0,
@@ -1639,12 +1594,9 @@
             "@id": "_:gain_sn2"
           }
         ],
-        "hasTestResult": [
+        "hasHypothesisTest": [
           {
-            "@type": "TestResult",
-            "testType": {
-              "@id": "https://vocab.evidence-repository.org/anova"
-            },
+            "@type": "Anova",
             "testStatistic": 15.63,
             "degreesOfFreedom": 3,
             "denominatorDegreesOfFreedom": 18,
@@ -1698,12 +1650,9 @@
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Section 4.3.1",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/anova"
-                },
+                "@type": "Anova",
                 "testStatistic": 13.7,
                 "degreesOfFreedom": 1,
                 "denominatorDegreesOfFreedom": 18,
@@ -1745,12 +1694,9 @@
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Section 4.3.1",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/anova"
-                },
+                "@type": "Anova",
                 "testStatistic": 18.4,
                 "degreesOfFreedom": 1,
                 "denominatorDegreesOfFreedom": 18,
@@ -1795,12 +1741,9 @@
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Section 4.3.1",
-            "hasTestResult": [
+            "hasHypothesisTest": [
               {
-                "@type": "TestResult",
-                "testType": {
-                  "@id": "https://vocab.evidence-repository.org/anova"
-                },
+                "@type": "Anova",
                 "testStatistic": 14.79,
                 "degreesOfFreedom": 1,
                 "denominatorDegreesOfFreedom": 18,
@@ -1827,13 +1770,13 @@
         "description": "Whether a farmer reported being listened to by advisers differed significantly by gender. The direction is not reported.",
         "supportingText": "a dependency test found that gender significantly influenced whether a farmer was heard",
         "sourceLocation": "Section 4.6",
-        "hasTestResult": [
+        "hasHypothesisTest": [
           {
-            "@type": "TestResult",
+            "@type": "HypothesisTest",
             "name": "Dependency test"
           }
         ],
-        "_gap": "The paper names no test and gives no statistic or p-value, so the TestResult holds only a name: numbers are never inferred from prose."
+        "_gap": "The paper names no test and gives no statistic or p-value, so the HypothesisTest holds only a name: numbers are never inferred from prose."
       },
       {
         "@type": "Finding",

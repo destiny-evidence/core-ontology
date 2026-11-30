@@ -207,9 +207,8 @@ A test across several groups has no comparator:
     "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
     "compares": [ { "@id": "_:programme" }, { "@id": "_:coaching" }, { "@id": "_:control" } ],
     "description": "Reading fluency at endline differed between the three groups.",
-    "hasTestResult": {
-      "@type": "TestResult",
-      "testType": { "@id": "https://vocab.evidence-repository.org/anova" },
+    "hasHypothesisTest": {
+      "@type": "Anova",
       "testStatistic": 8.4,
       "degreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 177,
@@ -332,9 +331,8 @@ A test across more than two times has no comparator:
     "comparisonType": { "@id": "https://vocab.evidence-repository.org/changeOverTime" },
     "compares": [ { "@id": "_:score_1" }, { "@id": "_:score_2" }, { "@id": "_:score_3" } ],
     "description": "Reading fluency differed between the three terms.",
-    "hasTestResult": {
-      "@type": "TestResult",
-      "testType": { "@id": "https://vocab.evidence-repository.org/anova" },
+    "hasHypothesisTest": {
+      "@type": "Anova",
       "testStatistic": 21.3,
       "degreesOfFreedom": 2,
       "denominatorDegreesOfFreedom": 118,
@@ -572,11 +570,11 @@ underlying numbers.
 A prevalence against a benchmark; a mean change against zero.
 
 - One Observation.
-- The Finding's TestResult states the `comparatorValue`.
+- The Finding's HypothesisTest states the `comparatorValue`.
 - The only case where a Finding compares a single thing.
 
-<!-- shape: 7-against-fixed-value | One Arm with one Observation. A Finding compares that single Observation, and its test result states the value it was tested against. -->
-![One Arm with one Observation. A Finding compares that single Observation, and its test result states the value it was tested against.](img/shapes/7-against-fixed-value.svg)
+<!-- shape: 7-against-fixed-value | One Arm with one Observation. A Finding compares that single Observation, and its hypothesis test states the value it was tested against. -->
+![One Arm with one Observation. A Finding compares that single Observation, and its hypothesis test states the value it was tested against.](img/shapes/7-against-fixed-value.svg)
 
 <details>
 <summary>The same thing as JSON-LD</summary>
@@ -599,9 +597,8 @@ A prevalence against a benchmark; a mean change against zero.
   "hasFinding": {
     "@type": "Finding",
     "compares": { "@id": "_:prevalence" },
-    "hasTestResult": {
-      "@type": "TestResult",
-      "testType": { "@id": "https://vocab.evidence-repository.org/zTest" },
+    "hasHypothesisTest": {
+      "@type": "ZTest",
       "comparatorValue": 0.1,
       "testStatistic": 3.33,
       "pValue": 0.001,

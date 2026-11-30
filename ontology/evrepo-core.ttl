@@ -84,7 +84,7 @@ evrepo:Condition a owl:Class ;
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:TestResult )
+        owl:unionOf ( evrepo:Condition evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
@@ -313,7 +313,7 @@ evrepo:codedValue a rdf:Property ;
 evrepo:supportingText a rdf:Property ;
     rdfs:label "supporting text"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:TestResult )
+        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest )
     ] ;
     rdfs:range xsd:string ;
     rdfs:comment "Verbatim or near-verbatim text from the source material that supports the coded value."@en .
@@ -321,14 +321,14 @@ evrepo:supportingText a rdf:Property ;
 evrepo:codedBy a rdf:Property ;
     rdfs:label "coded by"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:TestResult )
+        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest )
     ] ;
     rdfs:comment "The agent (human coder or LLM) who performed the coding."@en .
 
 evrepo:sourceLocation a rdf:Property ;
     rdfs:label "source location"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:TestResult )
+        owl:unionOf ( evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest )
     ] ;
     rdfs:range xsd:string ;
     rdfs:comment "Location in the source document where the data was found (e.g. table number, page reference)."@en .
@@ -676,73 +676,158 @@ evrepo:association a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:definition "Relates two or more measures taken on the same Arm, as in a correlation or regression. There is no comparator."@en .
 
 # =============================================================================
-# Test Results — the hypothesis tests a paper reports
+# Hypothesis tests — the statistical tests a paper reports
 #
-# A TestResult records one reported test: which test, its statistic, degrees
-# of freedom and p-value. It hangs off the EffectEstimate it tests, or off the
-# Finding when the paper gives a test and no estimate. A Finding or estimate
-# may have several (a t-test and a non-parametric confirmation; p-values under
-# two multiplicity adjustments).
+# A HypothesisTest records one reported test: its statistic, degrees of
+# freedom and p-value. Which test it was is the node's type. It hangs off the
+# EffectEstimate it tests, or off the Finding when the paper gives a test and
+# no estimate. A Finding or estimate may have several (a t-test and a
+# non-parametric confirmation; p-values under two multiplicity adjustments).
 #
-# Test types are our own concepts, each matched to the Statistical Methods
+# The tests are our own classes, each pointing to the Statistical Methods
 # Ontology (STATO) or OBI for meaning. Neither is imported.
 # =============================================================================
 
-evrepo:TestResult a owl:Class ;
-    rdfs:label "Test Result"@en ;
-    rdfs:comment "One reported statistical hypothesis test: the test used, its statistic, degrees of freedom and p-value. Use name for a test that has no concept in the Statistical Test scheme."@en .
+evrepo:HypothesisTest a owl:Class ;
+    rdfs:label "Hypothesis Test"@en ;
+    rdfs:comment "One reported statistical hypothesis test: its statistic, degrees of freedom and p-value. Which test was used is the node's type: a subclass such as PairedTTest or Anova. A test with no class here is a plain HypothesisTest with a name, or the kind of its statistic (TTest, FTest, ChiSquaredTest, ZTest) where the paper gives one. Called a hypothesis test, not a test result, because in medicine a test result is a diagnostic or laboratory result."@en .
 
-evrepo:hasTestResult a owl:ObjectProperty ;
-    rdfs:label "has test result"@en ;
+# --- Kinds of hypothesis test ---
+# The four kinds group tests by the statistic they report. A domain vocabulary
+# may add its own subclasses.
+
+evrepo:TTest a owl:Class ;
+    rdfs:subClassOf evrepo:HypothesisTest ;
+    rdfs:label "t-test"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/OBI_0000739> ;
+    rdfs:comment "A test that reports a t statistic with one degrees of freedom. Use a more specific class where the paper says which t-test."@en .
+
+evrepo:OneSampleTTest a owl:Class ;
+    rdfs:subClassOf evrepo:TTest ;
+    rdfs:label "One-sample t-test"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000302> .
+
+evrepo:PairedTTest a owl:Class ;
+    rdfs:subClassOf evrepo:TTest ;
+    rdfs:label "Paired t-test"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000095> .
+
+evrepo:TwoSampleTTest a owl:Class ;
+    rdfs:subClassOf evrepo:TTest ;
+    rdfs:label "Two-sample t-test (equal variances)"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000303> .
+
+evrepo:WelchTTest a owl:Class ;
+    rdfs:subClassOf evrepo:TTest ;
+    rdfs:label "Two-sample t-test (unequal variances, Welch)"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000304> .
+
+evrepo:FTest a owl:Class ;
+    rdfs:subClassOf evrepo:HypothesisTest ;
+    rdfs:label "F-test"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000086> ;
+    rdfs:comment "A test that reports an F statistic, with numerator and denominator degrees of freedom."@en .
+
+evrepo:Anova a owl:Class ;
+    rdfs:subClassOf evrepo:FTest ;
+    rdfs:label "Analysis of variance"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/OBI_0200201> .
+
+evrepo:ChiSquaredTest a owl:Class ;
+    rdfs:subClassOf evrepo:HypothesisTest ;
+    rdfs:label "Chi-squared test"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000081> ;
+    rdfs:comment "A test that reports a chi-squared statistic, or a statistic referred to the chi-squared distribution. Used directly for a chi-squared test of independence or goodness of fit: STATO splits those by purpose and this class does not."@en .
+
+evrepo:McNemarTest a owl:Class ;
+    rdfs:subClassOf evrepo:ChiSquaredTest ;
+    rdfs:label "McNemar test"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000433> .
+
+evrepo:KruskalWallisTest a owl:Class ;
+    rdfs:subClassOf evrepo:ChiSquaredTest ;
+    rdfs:label "Kruskal-Wallis test"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000094> ;
+    rdfs:comment "Its H statistic is referred to the chi-squared distribution."@en .
+
+evrepo:LogRankTest a owl:Class ;
+    rdfs:subClassOf evrepo:ChiSquaredTest ;
+    rdfs:label "Log-rank test"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000640> .
+
+evrepo:ZTest a owl:Class ;
+    rdfs:subClassOf evrepo:HypothesisTest ;
+    rdfs:label "Z-test"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000052> ;
+    rdfs:comment "A test that reports a z statistic. It has no degrees of freedom."@en .
+
+evrepo:FisherExactTest a owl:Class ;
+    rdfs:subClassOf evrepo:HypothesisTest ;
+    rdfs:label "Fisher's exact test"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000073> ;
+    rdfs:comment "Reports a p-value and no test statistic."@en .
+
+evrepo:MannWhitneyUTest a owl:Class ;
+    rdfs:subClassOf evrepo:HypothesisTest ;
+    rdfs:label "Mann-Whitney U test"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000076> .
+
+evrepo:WilcoxonSignedRankTest a owl:Class ;
+    rdfs:subClassOf evrepo:HypothesisTest ;
+    rdfs:label "Wilcoxon signed-rank test"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000092> .
+
+evrepo:WaldTest a owl:Class ;
+    rdfs:subClassOf evrepo:HypothesisTest ;
+    rdfs:label "Wald test"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000559> ;
+    rdfs:comment "May report a z or a chi-squared statistic, so it sits under neither kind."@en .
+
+evrepo:hasHypothesisTest a owl:ObjectProperty ;
+    rdfs:label "has hypothesis test"@en ;
     rdfs:domain [ a owl:Class ;
         owl:unionOf ( evrepo:Finding evrepo:EffectEstimate )
     ] ;
-    rdfs:range evrepo:TestResult ;
+    rdfs:range evrepo:HypothesisTest ;
     rdfs:comment "A hypothesis test reported for this EffectEstimate, or for this Finding when the paper reports a test without an estimate."@en ;
     evrepo:allowMultiple true .
 
-evrepo:testType a owl:ObjectProperty ;
-    rdfs:label "test type"@en ;
-    rdfs:domain evrepo:TestResult ;
-    rdfs:range evrepo:StatisticalTestConcept ;
-    rdfs:comment "Which statistical test was used."@en .
-
 evrepo:testStatistic a owl:DatatypeProperty ;
     rdfs:label "test statistic"@en ;
-    rdfs:domain evrepo:TestResult ;
+    rdfs:domain evrepo:HypothesisTest ;
     rdfs:range xsd:decimal ;
-    rdfs:comment "The value of the test statistic (t, F, z, chi-square, W, etc.) as reported."@en .
+    rdfs:comment "The value of the test statistic (t, F, z, chi-squared, W, etc.) as reported. The kind of statistic follows from the type of the HypothesisTest."@en .
 
 evrepo:degreesOfFreedom a owl:DatatypeProperty ;
     rdfs:label "degrees of freedom"@en ;
-    rdfs:domain evrepo:TestResult ;
+    rdfs:domain evrepo:HypothesisTest ;
     rdfs:range xsd:decimal ;
     rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000498> ;
     rdfs:comment "Degrees of freedom of the test; for an F-test, the numerator degrees of freedom. Decimal because corrected tests (Welch, Greenhouse-Geisser) give non-integer values."@en .
 
 evrepo:denominatorDegreesOfFreedom a owl:DatatypeProperty ;
     rdfs:label "denominator degrees of freedom"@en ;
-    rdfs:domain evrepo:TestResult ;
+    rdfs:domain evrepo:FTest ;
     rdfs:range xsd:decimal ;
     rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000527> ;
     rdfs:comment "Denominator (error) degrees of freedom of an F-test."@en .
 
 evrepo:pValue a owl:DatatypeProperty ;
     rdfs:label "p-value"@en ;
-    rdfs:domain evrepo:TestResult ;
+    rdfs:domain evrepo:HypothesisTest ;
     rdfs:range xsd:decimal ;
     rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000700> ;
     rdfs:comment "The p-value as reported. When the paper gives a bound (p < 0.001), record the bound here and say which side with pValueComparator."@en .
 
 evrepo:comparatorValue a owl:DatatypeProperty ;
     rdfs:label "comparator value"@en ;
-    rdfs:domain evrepo:TestResult ;
+    rdfs:domain evrepo:HypothesisTest ;
     rdfs:range xsd:decimal ;
     rdfs:comment "The fixed value an Observation is tested against in a one-sample test (a benchmark prevalence, zero change). Its presence is what allows a Finding to compare a single Observation."@en .
 
 evrepo:multiplicityAdjustment a owl:DatatypeProperty ;
     rdfs:label "multiplicity adjustment"@en ;
-    rdfs:domain evrepo:TestResult ;
+    rdfs:domain evrepo:HypothesisTest ;
     rdfs:range xsd:string ;
     rdfs:comment "The multiple-comparison adjustment applied to this p-value, if any (e.g. Holm, Bonferroni, Tukey HSD)."@en .
 
@@ -767,105 +852,6 @@ evrepo:greaterThan a owl:NamedIndividual , evrepo:PValueComparator ;
 
 evrepo:pValueComparator a owl:ObjectProperty ;
     rdfs:label "p-value comparator"@en ;
-    rdfs:domain evrepo:TestResult ;
+    rdfs:domain evrepo:HypothesisTest ;
     rdfs:range evrepo:PValueComparator ;
     rdfs:comment "Whether pValue is exact or a bound. Absent means exact."@en .
-
-# --- Statistical Test ---
-
-evrepo:StatisticalTestConcept a owl:Class ;
-    rdfs:subClassOf skos:Concept ;
-    rdfs:label "Statistical Test Concept"@en .
-
-evrepo:StatisticalTestScheme a skos:ConceptScheme ;
-    rdfs:label "Statistical Test"@en ;
-    rdfs:comment "Controlled vocabulary of common statistical hypothesis tests. Deliberately short: a test not listed is recorded with name on the TestResult."@en ;
-    skos:hasTopConcept evrepo:oneSampleTTest , evrepo:pairedTTest , evrepo:twoSampleTTest ,
-        evrepo:welchTTest , evrepo:zTest , evrepo:anova ,
-        evrepo:chiSquareTest , evrepo:fisherExactTest , evrepo:mcNemarTest ,
-        evrepo:mannWhitneyUTest , evrepo:wilcoxonSignedRankTest , evrepo:kruskalWallisTest ,
-        evrepo:logRankTest , evrepo:waldTest .
-
-evrepo:oneSampleTTest a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "One-sample t-test"@en ;
-    skos:exactMatch <http://purl.obolibrary.org/obo/STATO_0000302> .
-
-evrepo:pairedTTest a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "Paired t-test"@en ;
-    skos:exactMatch <http://purl.obolibrary.org/obo/STATO_0000095> .
-
-evrepo:twoSampleTTest a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "Two-sample t-test (equal variances)"@en ;
-    skos:exactMatch <http://purl.obolibrary.org/obo/STATO_0000303> .
-
-evrepo:welchTTest a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "Two-sample t-test (unequal variances, Welch)"@en ;
-    skos:exactMatch <http://purl.obolibrary.org/obo/STATO_0000304> .
-
-evrepo:zTest a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "Z-test"@en ;
-    skos:exactMatch <http://purl.obolibrary.org/obo/STATO_0000052> .
-
-evrepo:anova a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "Analysis of variance (F-test)"@en ;
-    skos:exactMatch <http://purl.obolibrary.org/obo/OBI_0200201> .
-
-evrepo:chiSquareTest a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "Chi-square test"@en ;
-    skos:closeMatch <http://purl.obolibrary.org/obo/STATO_0000081> .
-
-evrepo:fisherExactTest a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "Fisher's exact test"@en ;
-    skos:exactMatch <http://purl.obolibrary.org/obo/STATO_0000073> .
-
-evrepo:mcNemarTest a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "McNemar test"@en ;
-    skos:exactMatch <http://purl.obolibrary.org/obo/STATO_0000433> .
-
-evrepo:mannWhitneyUTest a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "Mann-Whitney U test"@en ;
-    skos:exactMatch <http://purl.obolibrary.org/obo/STATO_0000076> .
-
-evrepo:wilcoxonSignedRankTest a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "Wilcoxon signed-rank test"@en ;
-    skos:exactMatch <http://purl.obolibrary.org/obo/STATO_0000092> .
-
-evrepo:kruskalWallisTest a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "Kruskal-Wallis test"@en ;
-    skos:exactMatch <http://purl.obolibrary.org/obo/STATO_0000094> .
-
-evrepo:logRankTest a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "Log-rank test"@en ;
-    skos:exactMatch <http://purl.obolibrary.org/obo/STATO_0000640> .
-
-evrepo:waldTest a evrepo:StatisticalTestConcept , skos:Concept ;
-    skos:inScheme evrepo:StatisticalTestScheme ;
-    skos:topConceptOf evrepo:StatisticalTestScheme ;
-    skos:prefLabel "Wald test"@en ;
-    skos:exactMatch <http://purl.obolibrary.org/obo/STATO_0000559> .

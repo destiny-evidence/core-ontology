@@ -4,18 +4,21 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
-## Proposed: test results
+## Proposed: hypothesis tests
 
-See `docs/test-results.md`. Adds only; nothing existing changes meaning.
+See `docs/hypothesis-tests.md`. Adds only; nothing existing changes meaning.
 
-- Added `TestResult`, `hasTestResult`, `testType`, `testStatistic`,
+- Added `HypothesisTest`, `hasHypothesisTest`, `testStatistic`,
   `degreesOfFreedom`, `denominatorDegreesOfFreedom`, `pValue`,
   `pValueComparator`, `comparatorValue` and `multiplicityAdjustment`.
 - Added the `PValueComparator` enumeration (`equalTo`, `lessThan`,
-  `greaterThan`) and a `StatisticalTestScheme` of 14 tests, each matched to a
+  `greaterThan`).
+- Added 16 subclasses of `HypothesisTest`, so the test used is the node's
+  type. Four group tests by the statistic they report (`TTest`, `FTest`,
+  `ChiSquaredTest`, `ZTest`); the rest are specific tests. Each points to a
   STATO or OBI term.
 - Widened `name`, `supportingText`, `codedBy` and `sourceLocation` to
-  `TestResult`.
+  `HypothesisTest`.
 
 ## Proposed: describing a Finding
 

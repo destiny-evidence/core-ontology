@@ -19,9 +19,8 @@
     "hasFinding": {
       "@type": "Finding",
       "compares": { "@id": "_:prevalence" },
-      "hasTestResult": {
-        "@type": "TestResult",
-        "testType": { "@id": "https://vocab.evidence-repository.org/zTest" },
+      "hasHypothesisTest": {
+        "@type": "ZTest",
         "comparatorValue": 0.10,
         "testStatistic": 3.33,
         "pValue": 0.001,

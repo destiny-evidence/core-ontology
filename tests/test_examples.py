@@ -52,13 +52,13 @@ def test_a_finding_compares_at_least_two_observations(example: Graph) -> None:
     Observation on its own. Version 1 Findings do not use `compares`.
 
     The one exception is a one-sample test: a single Observation compared with
-    a fixed value, which the TestResult must state as its comparatorValue."""
+    a fixed value, which the HypothesisTest must state as its comparatorValue."""
     compares = URIRef(NS + "compares")
     for finding in set(example.subjects(compares, None)):
         compared = set(example.objects(finding, compares))
         against_fixed_value = any(
             (test, URIRef(NS + "comparatorValue"), None) in example
-            for test in example.objects(finding, URIRef(NS + "hasTestResult"))
+            for test in example.objects(finding, URIRef(NS + "hasHypothesisTest"))
         )
         assert len(compared) >= 2 or (len(compared) == 1 and against_fixed_value), finding
 

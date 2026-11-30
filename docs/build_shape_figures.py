@@ -160,10 +160,10 @@ def figures_for(doc: dict) -> str:
         estimate = full(as_list(finding.get("hasEffectEstimate"))[0]) if finding.get("hasEffectEstimate") else {}
         if "pointEstimate" in estimate:
             result = f"estimate {estimate['pointEstimate']:g}"
-        elif "comparatorValue" in full(finding.get("hasTestResult", {})):
-            result = f"tested against {full(finding['hasTestResult'])['comparatorValue']:g}"
-        elif "testStatistic" in full(finding.get("hasTestResult", {})):
-            result = f"test statistic {full(finding['hasTestResult'])['testStatistic']:g}"
+        elif "comparatorValue" in full(finding.get("hasHypothesisTest", {})):
+            result = f"tested against {full(finding['hasHypothesisTest'])['comparatorValue']:g}"
+        elif "testStatistic" in full(finding.get("hasHypothesisTest", {})):
+            result = f"test statistic {full(finding['hasHypothesisTest'])['testStatistic']:g}"
         elif "description" in finding:
             result = "described in words"
         else:
