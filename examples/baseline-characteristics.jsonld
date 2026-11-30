@@ -61,9 +61,8 @@
         "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
         "compares": [ { "@id": "_:prog_age" }, { "@id": "_:ctrl_age" } ],
         "comparator": { "@id": "_:ctrl_age" },
-        "hasTestResult": {
-          "@type": "TestResult",
-          "testType": { "@id": "https://vocab.evidence-repository.org/twoSampleTTest" },
+        "hasHypothesisTest": {
+          "@type": "TwoSampleTTest",
           "pValue": 0.17 } }
     ]
   }
