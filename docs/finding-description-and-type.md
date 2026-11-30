@@ -1,7 +1,7 @@
 # Proposal: describing a Finding
 
 Status: proposed, on branch `proposal/finding-description-and-type` against
-the version 2 pre-release. Independent of the test-results proposal.
+the version 2 pre-release. Independent of the hypothesis-tests proposal.
 
 ## The problems
 

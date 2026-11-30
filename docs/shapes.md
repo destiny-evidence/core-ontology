@@ -32,7 +32,7 @@ its comparator. A dashed box is something the paper gives no figures for.
 | 4 | Difference in differences | `differenceInDifferences` | yes | `did-cluster-trial`, `scale-extension` (round vs round) |
 | 5 | Association | `association` | yes | none yet |
 | 6 | Comparison reported without figures | any | by its type | `scale-extension` (heard, by gender) |
-| 7 | Comparison against a fixed value | none yet | by the base rule | `one-sample-test`, in the test-results proposal |
+| 7 | Comparison against a benchmark | none yet | by the base rules and the Benchmark rule | `one-sample-test` |
 
 Two base rules apply to every Finding, typed or not:
 
@@ -206,7 +206,15 @@ A test across several groups has no comparator:
     "name": "Overall test across the three groups",
     "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
     "compares": [ { "@id": "_:programme" }, { "@id": "_:coaching" }, { "@id": "_:control" } ],
-    "description": "Reading fluency at endline differed between the three groups."
+    "description": "Reading fluency at endline differed between the three groups.",
+    "hasHypothesisTest": {
+      "@type": "Anova",
+      "testStatistic": 8.4,
+      "degreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 177,
+      "pValue": 0.001,
+      "pValueComparator": { "@id": "https://vocab.evidence-repository.org/lessThan" }
+    }
   }
 }
 ```
@@ -322,7 +330,15 @@ A test across more than two times has no comparator:
     "name": "Overall test across the three terms",
     "comparisonType": { "@id": "https://vocab.evidence-repository.org/changeOverTime" },
     "compares": [ { "@id": "_:score_1" }, { "@id": "_:score_2" }, { "@id": "_:score_3" } ],
-    "description": "Reading fluency differed between the three terms."
+    "description": "Reading fluency differed between the three terms.",
+    "hasHypothesisTest": {
+      "@type": "Anova",
+      "testStatistic": 21.3,
+      "degreesOfFreedom": 2,
+      "denominatorDegreesOfFreedom": 118,
+      "pValue": 0.001,
+      "pValueComparator": { "@id": "https://vocab.evidence-repository.org/lessThan" }
+    }
   }
 }
 ```
@@ -549,13 +565,66 @@ underlying numbers.
 </details>
 <!-- /shape -->
 
-## 7. Comparison against a fixed value
+## 7. Comparison against a benchmark
 
-A prevalence against a benchmark; a mean change against zero.
+A prevalence against a national rate; a score against a pass mark; a mean
+change against zero.
 
-- One Observation.
-- The Finding's TestResult states the `comparatorValue`.
-- The only case where a Finding compares a single thing.
+- One Observation and one `Benchmark`: a fixed value the study did not
+  measure.
+- The Finding compares the two, and the Benchmark is its `comparator`.
+- The Benchmark says what the value is and where it came from: a `name`, the
+  number in `comparatorValue`, and the source sentence in `supportingText`.
+- No comparison type yet.
+- **A group that was measured is not a Benchmark.** A historical control
+  cohort with its own count, mean and spread is an Arm with an Observation,
+  compared between groups. A single published figure used as a yardstick is
+  a Benchmark.
+
+<!-- shape: 7-against-benchmark | One Arm with one Observation, and a Benchmark. A Finding compares the two, and its comparator is the Benchmark. -->
+![One Arm with one Observation, and a Benchmark. A Finding compares the two, and its comparator is the Benchmark.](img/shapes/7-against-benchmark.svg)
+
+<details>
+<summary>The same thing as JSON-LD</summary>
+
+```json
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "hasArm": {
+    "@type": "Arm",
+    "name": "Survey sample",
+    "hasObservation": {
+      "@id": "_:prevalence",
+      "@type": "Observation",
+      "measures": { "@type": "Outcome", "name": "Condition present" },
+      "n": 400,
+      "events": 60
+    }
+  },
+  "hasFinding": {
+    "@type": "Finding",
+    "compares": [ { "@id": "_:prevalence" }, { "@id": "_:national_rate" } ],
+    "comparator": {
+      "@id": "_:national_rate",
+      "@type": "Benchmark",
+      "name": "National prevalence",
+      "comparatorValue": 0.1,
+      "supportingText": "compared with the national prevalence of 10%",
+      "sourceLocation": "Methods"
+    },
+    "hasHypothesisTest": {
+      "@type": "ZTest",
+      "testStatistic": 3.33,
+      "pValue": 0.001,
+      "pValueComparator": { "@id": "https://vocab.evidence-repository.org/lessThan" }
+    }
+  }
+}
+```
+
+</details>
+<!-- /shape -->
 
 ## Not yet in the catalogue
 

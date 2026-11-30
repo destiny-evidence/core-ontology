@@ -1,0 +1,39 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
+  "_comment": "Illustrative only, not from a study. Shows a comparison against a Benchmark: one Observation set against a fixed value the study did not measure, here a prevalence against a national rate of 10%. The Benchmark is the Finding's comparator and says what the value is and where it came from.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "hasArm": {
+      "@type": "Arm",
+      "name": "Survey sample",
+      "hasObservation": {
+        "@id": "_:prevalence",
+        "@type": "Observation",
+        "measures": { "@type": "Outcome", "name": "Condition present" },
+        "hasContext": { "@type": "Context", "timePoint": "at survey" },
+        "n": 400,
+        "events": 60
+      }
+    },
+    "hasFinding": {
+      "@type": "Finding",
+      "compares": [ { "@id": "_:prevalence" }, { "@id": "_:national_rate" } ],
+      "comparator": {
+        "@id": "_:national_rate",
+        "@type": "Benchmark",
+        "name": "National prevalence",
+        "description": "The prevalence in the national survey the authors compare their sample with.",
+        "comparatorValue": 0.10,
+        "supportingText": "compared with the national prevalence of 10%",
+        "sourceLocation": "Methods"
+      },
+      "hasHypothesisTest": {
+        "@type": "ZTest",
+        "testStatistic": 3.33,
+        "pValue": 0.001,
+        "pValueComparator": { "@id": "https://vocab.evidence-repository.org/lessThan" }
+      }
+    }
+  }
+}

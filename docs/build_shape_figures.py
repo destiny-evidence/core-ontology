@@ -40,6 +40,7 @@ TYPES = {
 STYLE = """
   .bg { fill: #ffffff; }
   .obs { fill: #eef2f6; stroke: #b9c2cc; }
+  .bench { fill: #fdf3e4; stroke: #c9a66b; }
   .find { fill: #e6eef9; stroke: #1d2530; }
   .empty { stroke-dasharray: 4 3; }
   .e { fill: none; stroke: #1d2530; stroke-width: 1.3; }
@@ -109,6 +110,16 @@ def figures_for(doc: dict) -> str:
         out.append(f'<text class="m" x="{x + BOX_W / 2:g}" y="{y + 40}" text-anchor="middle">{escape(stat)}</text>')
 
     findings = as_list(doc.get("hasFinding"))
+    # A Benchmark is not measured on anyone, so it gets a row of its own under the Observations.
+    for finding in findings:
+        benchmark = full(finding.get("comparator", {}))
+        if benchmark.get("@type") == "Benchmark":
+            x, y = LEFT, TOP + rows * (BOX_H + ROW_GAP)
+            rows += 1
+            boxes[benchmark["@id"]] = (x, y, BOX_W, BOX_H)
+            out.append(f'<rect class="bench" x="{x}" y="{y}" width="{BOX_W}" height="{BOX_H}" rx="4"/>')
+            out.append(f'<text class="t" x="{x + BOX_W / 2:g}" y="{y + 23}" text-anchor="middle">{escape(benchmark.get("name", "Benchmark"))}</text>')
+            out.append(f'<text class="m" x="{x + BOX_W / 2:g}" y="{y + 40}" text-anchor="middle">fixed value {benchmark.get("comparatorValue", ""):g}</text>')
     key_of = lambda f: f.get("@id", id(f))  # noqa: E731
     by_key = {key_of(f): f for f in findings}
     targets = {key_of(f): [t["@id"] for t in as_list(f.get("compares"))] for f in findings}
@@ -160,6 +171,8 @@ def figures_for(doc: dict) -> str:
         estimate = full(as_list(finding.get("hasEffectEstimate"))[0]) if finding.get("hasEffectEstimate") else {}
         if "pointEstimate" in estimate:
             result = f"estimate {estimate['pointEstimate']:g}"
+        elif "testStatistic" in full(finding.get("hasHypothesisTest", {})):
+            result = f"test statistic {full(finding['hasHypothesisTest'])['testStatistic']:g}"
         elif "description" in finding:
             result = "described in words"
         else:
@@ -186,6 +199,11 @@ def figures_for(doc: dict) -> str:
         key_items += [f'<rect class="obs empty" x="{offset}" y="{legend - 10}" width="16" height="11" rx="2"/>',
                       f'<text class="m" x="{offset + 22}" y="{legend}">nothing reported</text>']
         width = max(width, offset + 140)
+    if any('class="bench"' in line for line in out):
+        offset = LEFT + 290
+        key_items += [f'<rect class="bench" x="{offset}" y="{legend - 10}" width="16" height="11" rx="2"/>',
+                      f'<text class="m" x="{offset + 22}" y="{legend}">Benchmark</text>']
+        width = max(width, offset + 110)
     width = max(width, 330 if findings else 0)
     defs = ('<defs><marker id="he" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
             '<path d="M0 0L10 5L0 10z" fill="#1d2530"/></marker>'
