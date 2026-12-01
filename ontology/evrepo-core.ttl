@@ -73,7 +73,7 @@ evrepo:Characteristic a owl:Class ;
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint evrepo:Statistic evrepo:Interval )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
@@ -81,7 +81,7 @@ evrepo:name a owl:DatatypeProperty ;
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint evrepo:Statistic evrepo:Interval )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Free-text description in the coder's own words. For a qualitative Observation this carries the observation itself; for a Finding, what the comparison found. The verbatim source passage belongs in supportingText, not here."@en .
@@ -346,6 +346,114 @@ evrepo:NumericCodingAnnotation a owl:Class ;
         owl:onProperty evrepo:codedValue ;
         owl:allValuesFrom xsd:decimal
     ] .
+
+# =============================================================================
+# EXPERIMENT: statistics as nodes
+#
+# An Observation says what was measured, on whom and when. Each number it
+# reports is a Statistic: the kind of number is the node's type, and it has a
+# value, a unit and intervals of its own. This replaces one property per kind
+# of number (mean, sd, se, events, confidenceIntervalLower/Upper), which could
+# not hold a median, a percentage or a range, and could not say what an
+# interval was an interval of. See docs/observation-statistics.md.
+# =============================================================================
+
+evrepo:Statistic a owl:Class ;
+    rdfs:label "Statistic"@en ;
+    rdfs:comment "One number an Observation reports about its group. What kind of number it is is the node's type: a subclass such as Mean, Median or Proportion. A number with no class here is a plain Statistic with a name saying what it is. Recorded as the paper prints it, on the scale the paper prints it."@en .
+
+evrepo:Mean a owl:Class ;
+    rdfs:subClassOf evrepo:Statistic ;
+    rdfs:label "Mean"@en ;
+    rdfs:comment "The arithmetic mean."@en .
+
+evrepo:Median a owl:Class ;
+    rdfs:subClassOf evrepo:Statistic ;
+    rdfs:label "Median"@en ;
+    rdfs:comment "The median."@en .
+
+evrepo:Proportion a owl:Class ;
+    rdfs:subClassOf evrepo:Statistic ;
+    rdfs:label "Proportion"@en ;
+    rdfs:comment "The share of the group with the outcome, as printed: 31.2 with unit % or 0.312 with unit fraction. The unit is always stated. Use this for any printed percentage of the group, whether or not the paper also gives the count."@en .
+
+evrepo:Count a owl:Class ;
+    rdfs:subClassOf evrepo:Statistic ;
+    rdfs:label "Count"@en ;
+    rdfs:comment "How many had the outcome, or how many times it happened. The unit says which: participants, episodes, visits. The group it is out of is the Observation's n."@en .
+
+evrepo:StandardDeviation a owl:Class ;
+    rdfs:subClassOf evrepo:Statistic ;
+    rdfs:label "Standard deviation"@en ;
+    rdfs:comment "The standard deviation of the measure in this group."@en .
+
+evrepo:StandardError a owl:Class ;
+    rdfs:subClassOf evrepo:Statistic ;
+    rdfs:label "Standard error"@en ;
+    rdfs:comment "The standard error of the mean."@en .
+
+evrepo:Interval a owl:Class ;
+    rdfs:label "Interval"@en ;
+    rdfs:comment "Two bounds reported around one Statistic. What kind of interval it is is the node's type. One with no class here is a plain Interval with a name."@en .
+
+evrepo:ConfidenceInterval a owl:Class ;
+    rdfs:subClassOf evrepo:Interval ;
+    rdfs:label "Confidence interval"@en ;
+    rdfs:comment "A confidence interval around the Statistic it belongs to, at the stated level."@en .
+
+evrepo:InterquartileRange a owl:Class ;
+    rdfs:subClassOf evrepo:Interval ;
+    rdfs:label "Interquartile range"@en ;
+    rdfs:comment "The first and third quartiles."@en .
+
+evrepo:Range a owl:Class ;
+    rdfs:subClassOf evrepo:Interval ;
+    rdfs:label "Range"@en ;
+    rdfs:comment "The smallest and largest values."@en .
+
+evrepo:hasStatistic a owl:ObjectProperty ;
+    rdfs:label "has statistic"@en ;
+    rdfs:domain evrepo:Observation ;
+    rdfs:range evrepo:Statistic ;
+    rdfs:comment "A number this Observation reports. An Observation may report several: a mean and its standard deviation; a count and the percentage the paper prints beside it."@en ;
+    evrepo:allowMultiple true .
+
+evrepo:value a owl:DatatypeProperty ;
+    rdfs:label "value"@en ;
+    rdfs:domain evrepo:Statistic ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "The number, as printed."@en .
+
+evrepo:unit a owl:DatatypeProperty ;
+    rdfs:label "unit"@en ;
+    rdfs:domain [ a owl:Class ;
+        owl:unionOf ( evrepo:Statistic evrepo:EffectEstimate )
+    ] ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The unit or scale the number is on: %, fraction, percentage points, L/min, days, points on a scale, participants, episodes. Free text for now."@en .
+
+evrepo:hasInterval a owl:ObjectProperty ;
+    rdfs:label "has interval"@en ;
+    rdfs:domain evrepo:Statistic ;
+    rdfs:range evrepo:Interval ;
+    rdfs:comment "An interval reported around this Statistic, so that it is never unclear what the interval is an interval of."@en ;
+    evrepo:allowMultiple true .
+
+evrepo:lowerBound a owl:DatatypeProperty ;
+    rdfs:label "lower bound"@en ;
+    rdfs:domain evrepo:Interval ;
+    rdfs:range xsd:decimal .
+
+evrepo:upperBound a owl:DatatypeProperty ;
+    rdfs:label "upper bound"@en ;
+    rdfs:domain evrepo:Interval ;
+    rdfs:range xsd:decimal .
+
+evrepo:level a owl:DatatypeProperty ;
+    rdfs:label "level"@en ;
+    rdfs:domain evrepo:Interval ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "The level of a confidence interval, as a fraction (0.95)."@en .
 
 # =============================================================================
 # Observation Properties — Summary Statistics

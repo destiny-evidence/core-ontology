@@ -99,6 +99,18 @@ def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
                 assert float(obs_n) <= float(arm_n), (arm, obs)
 
 
+def test_statistics_are_well_formed(example: Graph) -> None:
+    """Experiment. Every Statistic is reported by an Observation and has a
+    value; an Interval has both bounds, in order."""
+    ev = lambda name: URIRef(NS + name)  # noqa: E731
+    for statistic in set(example.objects(None, ev("hasStatistic"))):
+        assert (statistic, ev("value"), None) in example, "a Statistic with no value"
+    for interval in set(example.objects(None, ev("hasInterval"))):
+        low, high = example.value(interval, ev("lowerBound")), example.value(interval, ev("upperBound"))
+        assert low is not None and high is not None, "an Interval needs both bounds"
+        assert float(low) <= float(high), (low, high)
+
+
 def test_a_study_with_observations_of_its_own_still_has_its_arms(example: Graph) -> None:
     """Observations on the Investigation are for results across its Arms. A
     study with one group keeps that group as an Arm, so there is one way to
