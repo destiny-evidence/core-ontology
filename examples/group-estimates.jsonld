@@ -1,0 +1,55 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
+  "_comment": "EXPERIMENT. Figures a method produced for one group, held as GroupEstimates beside the raw figures. Illustrative numbers. The first outcome is time to a first relapse: each Arm's Observation holds the count of those who relapsed and a Kaplan-Meier probability; the comparison is a log-rank test on the event times, not a difference of the two probabilities. The second is a symptom score reported only as means adjusted for age and baseline score, so the Observations hold no raw figure.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "hasArm": [
+      { "@type": "Arm", "name": "Treatment", "n": 80,
+        "hasObservation": [
+          { "@id": "_:treatment_relapse", "@type": "DichotomousObservation",
+            "measures": { "@id": "_:relapse", "@type": "Outcome", "name": "First relapse" },
+            "hasTimePoint": { "@id": "_:week52", "@type": "TimePoint", "name": "by 52 weeks" },
+            "n": 80, "events": 22,
+            "hasEstimate": { "@type": "GroupEstimate", "name": "Kaplan-Meier probability of relapse, %",
+              "pointEstimate": 31, "confidenceIntervalLower": 21, "confidenceIntervalUpper": 43, "confidenceLevel": 0.95 } },
+          { "@id": "_:treatment_score", "@type": "ContinuousObservation",
+            "measures": { "@id": "_:score", "@type": "Outcome", "name": "Symptom score" },
+            "hasTimePoint": { "@id": "_:week52" },
+            "hasEstimate": { "@type": "GroupEstimate", "name": "Adjusted mean",
+              "pointEstimate": 4.1, "standardError": 0.3,
+              "hasAdjustment": [ { "@id": "_:age", "@type": "Adjustment", "name": "Age" },
+                                 { "@id": "_:baseline", "@type": "Adjustment", "name": "Baseline symptom score" } ] } }
+        ] },
+      { "@type": "Arm", "name": "Placebo", "n": 78,
+        "hasObservation": [
+          { "@id": "_:placebo_relapse", "@type": "DichotomousObservation",
+            "measures": { "@id": "_:relapse" }, "hasTimePoint": { "@id": "_:week52" },
+            "n": 78, "events": 37,
+            "hasEstimate": { "@type": "GroupEstimate", "name": "Kaplan-Meier probability of relapse, %",
+              "pointEstimate": 49, "confidenceIntervalLower": 37, "confidenceIntervalUpper": 61, "confidenceLevel": 0.95 } },
+          { "@id": "_:placebo_score", "@type": "ContinuousObservation",
+            "measures": { "@id": "_:score" }, "hasTimePoint": { "@id": "_:week52" },
+            "hasEstimate": { "@type": "GroupEstimate", "name": "Adjusted mean",
+              "pointEstimate": 5.6, "standardError": 0.3,
+              "hasAdjustment": [ { "@id": "_:age" }, { "@id": "_:baseline" } ] } }
+        ] }
+    ],
+    "hasFinding": [
+      { "@type": "Finding", "name": "Time to first relapse, treatment against placebo",
+        "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+        "compares": [ { "@id": "_:treatment_relapse" }, { "@id": "_:placebo_relapse" } ],
+        "comparator": { "@id": "_:placebo_relapse" },
+        "hasHypothesisTest": { "@type": "LogRankTest", "pValue": 0.02 } },
+      { "@type": "Finding", "name": "Symptom score, treatment against placebo",
+        "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+        "compares": [ { "@id": "_:treatment_score" }, { "@id": "_:placebo_score" } ],
+        "comparator": { "@id": "_:placebo_score" },
+        "hasEffectEstimate": { "@type": "EffectEstimate",
+          "derivedFrom": [ { "@id": "_:treatment_score" }, { "@id": "_:placebo_score" } ],
+          "pointEstimate": -1.5, "confidenceIntervalLower": -2.3, "confidenceIntervalUpper": -0.7,
+          "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" },
+          "hasAdjustment": [ { "@id": "_:age" }, { "@id": "_:baseline" } ] } }
+    ]
+  }
+}

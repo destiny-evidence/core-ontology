@@ -73,7 +73,7 @@ evrepo:Characteristic a owl:Class ;
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint evrepo:Estimate )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
@@ -94,7 +94,24 @@ evrepo:Intervention a owl:Class ;
 # EffectEstimate and Adjustment
 # =============================================================================
 
+evrepo:Estimate a owl:Class ;
+    rdfs:label "Estimate"@en ;
+    rdfs:comment "EXPERIMENT. A figure a method produced, with its uncertainty and what it was adjusted for. It is of a comparison (EffectEstimate) or of one group (GroupEstimate); a record uses one of those, not Estimate itself. See docs/estimates.md."@en .
+
+evrepo:GroupEstimate a owl:Class ;
+    rdfs:subClassOf evrepo:Estimate ;
+    rdfs:label "Group estimate"@en ;
+    rdfs:comment "EXPERIMENT. A figure about the one group an Observation rests on that could not be got by counting or summarising its units: a Kaplan-Meier probability, an adjusted or least-squares mean, a weighted percentage, a rate per person-year. Its name says which. It is on the same measure, group and time as its Observation, and sits beside any raw figures the Observation holds. An Observation may have several, such as unadjusted and adjusted."@en .
+
+evrepo:hasEstimate a owl:ObjectProperty ;
+    rdfs:label "has estimate"@en ;
+    rdfs:domain evrepo:Observation ;
+    rdfs:range evrepo:GroupEstimate ;
+    rdfs:comment "EXPERIMENT. A figure a method produced for this Observation's group."@en ;
+    evrepo:allowMultiple true .
+
 evrepo:EffectEstimate a owl:Class ;
+    rdfs:subClassOf evrepo:Estimate ;
     rdfs:label "Effect Estimate"@en ;
     rdfs:comment "The quantified comparison made by a Finding, computed from its Observations or extracted from the paper. Multiple EffectEstimates per Finding are permitted (e.g. unadjusted, adjusted, author-reported)."@en .
 
@@ -241,9 +258,9 @@ evrepo:derivedFrom a owl:ObjectProperty ;
 
 evrepo:hasAdjustment a owl:ObjectProperty ;
     rdfs:label "has adjustment"@en ;
-    rdfs:domain evrepo:EffectEstimate ;
+    rdfs:domain evrepo:Estimate ;
     rdfs:range evrepo:Adjustment ;
-    rdfs:comment "A characteristic this EffectEstimate was adjusted for."@en ;
+    rdfs:comment "A characteristic this estimate was adjusted for."@en ;
     evrepo:allowMultiple true .
 
 evrepo:informedBy a owl:ObjectProperty ;
@@ -275,7 +292,7 @@ evrepo:codedValue a rdf:Property ;
 evrepo:supportingText a rdf:Property ;
     rdfs:label "supporting text"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
+        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:Estimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
     ] ;
     rdfs:range xsd:string ;
     rdfs:comment "Verbatim or near-verbatim text from the source material that supports the coded value."@en .
@@ -283,14 +300,14 @@ evrepo:supportingText a rdf:Property ;
 evrepo:codedBy a rdf:Property ;
     rdfs:label "coded by"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
+        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:Estimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
     ] ;
     rdfs:comment "The agent (human coder or LLM) who performed the coding."@en .
 
 evrepo:sourceLocation a rdf:Property ;
     rdfs:label "source location"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
+        owl:unionOf ( evrepo:Observation evrepo:Estimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
     ] ;
     rdfs:range xsd:string ;
     rdfs:comment "Location in the source document where the data was found (e.g. table number, page reference)."@en .
@@ -487,36 +504,36 @@ evrepo:trueNegative a owl:DatatypeProperty ;
 
 evrepo:pointEstimate a owl:DatatypeProperty ;
     rdfs:label "point estimate"@en ;
-    rdfs:domain evrepo:EffectEstimate ;
+    rdfs:domain evrepo:Estimate ;
     rdfs:range xsd:decimal .
 
 evrepo:standardError a owl:DatatypeProperty ;
     rdfs:label "standard error"@en ;
-    rdfs:domain evrepo:EffectEstimate ;
+    rdfs:domain evrepo:Estimate ;
     rdfs:range xsd:decimal .
 
 evrepo:variance a owl:DatatypeProperty ;
     rdfs:label "variance"@en ;
-    rdfs:domain evrepo:EffectEstimate ;
+    rdfs:domain evrepo:Estimate ;
     rdfs:range xsd:decimal .
 
 evrepo:confidenceLevel a owl:DatatypeProperty ;
     rdfs:label "confidence level"@en ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( evrepo:EffectEstimate evrepo:Observation ) ] ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( evrepo:Estimate evrepo:Observation ) ] ;
     rdfs:range xsd:decimal ;
     rdfs:comment "e.g. 0.95 for a 95% confidence interval."@en .
 
 evrepo:confidenceIntervalLower a owl:DatatypeProperty ;
     rdfs:label "confidence interval lower bound"@en ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( evrepo:EffectEstimate evrepo:Observation ) ] ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( evrepo:Estimate evrepo:Observation ) ] ;
     rdfs:range xsd:decimal ;
-    rdfs:comment "On an EffectEstimate, the interval around the effect. On a ContinuousObservation, around the group mean. On a DichotomousObservation, around the percentage, in percent."@en .
+    rdfs:comment "On an Estimate, the interval around the point estimate. On a ContinuousObservation, around the group mean. On a DichotomousObservation, around the percentage, in percent."@en .
 
 evrepo:confidenceIntervalUpper a owl:DatatypeProperty ;
     rdfs:label "confidence interval upper bound"@en ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( evrepo:EffectEstimate evrepo:Observation ) ] ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( evrepo:Estimate evrepo:Observation ) ] ;
     rdfs:range xsd:decimal ;
-    rdfs:comment "On an EffectEstimate, the interval around the effect. On a ContinuousObservation, around the group mean. On a DichotomousObservation, around the percentage, in percent."@en .
+    rdfs:comment "On an Estimate, the interval around the point estimate. On a ContinuousObservation, around the group mean. On a DichotomousObservation, around the percentage, in percent."@en .
 
 evrepo:baselineAdjusted a owl:DatatypeProperty ;
     rdfs:label "baseline adjusted"@en ;
@@ -539,7 +556,7 @@ evrepo:effectSizeMetric a owl:ObjectProperty ;
 
 evrepo:estimateSource a owl:ObjectProperty ;
     rdfs:label "estimate source"@en ;
-    rdfs:domain evrepo:EffectEstimate ;
+    rdfs:domain evrepo:Estimate ;
     rdfs:range evrepo:EstimateSourceConcept ;
     rdfs:comment "How this estimate was obtained: computed from summary stats, extracted from paper, etc."@en .
 

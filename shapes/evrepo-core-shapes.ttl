@@ -529,6 +529,7 @@ evsh:FindingShape a sh:NodeShape ;
         sh:name "Effect estimates"@en ;
         sh:description "The quantified comparison. More than one is fine: unadjusted, adjusted, standardised."@en ;
         sh:class evrepo:EffectEstimate ;
+        sh:message "A Finding's estimate is an EffectEstimate. A figure about one group belongs on that group's Observation."@en ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StatisticsGroup ; sh:order 10
     ] , [
@@ -1063,4 +1064,59 @@ evsh:ContinuousObservationShape a sh:NodeShape ;
         sh:path evrepo:minimum ;
         sh:lessThanOrEquals evrepo:maximum ;
         sh:message "The minimum cannot be above the maximum."@en
+    ] .
+
+
+# =============================================================================
+# EXPERIMENT: a figure a method produced for one group. See docs/estimates.md.
+# =============================================================================
+
+evsh:ObservationEstimateShape a sh:NodeShape ;
+    sh:targetClass evrepo:Observation , evrepo:DichotomousObservation , evrepo:ContinuousObservation ;
+    sh:property [
+        sh:path evrepo:hasEstimate ;
+        sh:name "Group estimates"@en ;
+        sh:description "Figures a method produced for this group: a Kaplan-Meier probability, an adjusted mean."@en ;
+        sh:class evrepo:GroupEstimate ;
+        sh:message "An Observation's estimate is a GroupEstimate. An estimate of a comparison belongs on a Finding."@en ;
+        dash:editor dash:DetailsEditor ;
+        sh:group evsh:StatisticsGroup ; sh:order 30
+    ] .
+
+evsh:GroupEstimateShape a sh:NodeShape ;
+    sh:targetClass evrepo:GroupEstimate ;
+    rdfs:label "Group estimate"@en ;
+    sh:property [
+        sh:path evrepo:name ; sh:name "What it is"@en ;
+        sh:description "Kaplan-Meier probability, adjusted mean, weighted percentage."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A GroupEstimate says what it is, in its name."@en ;
+        sh:group evsh:StatisticsGroup ; sh:order 1
+    ] , [
+        sh:path evrepo:pointEstimate ; sh:name "Point estimate"@en ;
+        sh:or evsh:Number ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A GroupEstimate has one point estimate. A group with no figure needs no estimate."@en ;
+        sh:group evsh:StatisticsGroup ; sh:order 2
+    ] , [
+        sh:path evrepo:standardError ; sh:name "Standard error"@en ;
+        sh:or evsh:Number ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 3
+    ] , [
+        sh:path evrepo:confidenceIntervalLower ; sh:name "CI lower"@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:lessThanOrEquals evrepo:confidenceIntervalUpper ;
+        sh:group evsh:StatisticsGroup ; sh:order 5
+    ] , [
+        sh:path evrepo:confidenceIntervalUpper ; sh:name "CI upper"@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 6
+    ] , [
+        sh:path evrepo:confidenceLevel ; sh:name "Confidence level"@en ;
+        sh:or evsh:Number ; sh:minExclusive 0 ; sh:maxExclusive 1 ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 7
+    ] , [
+        sh:path evrepo:hasAdjustment ; sh:name "Adjusted for"@en ;
+        sh:class evrepo:Adjustment ;
+        dash:editor dash:DetailsEditor ;
+        sh:group evsh:StatisticsGroup ; sh:order 8
     ] .

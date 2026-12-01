@@ -285,6 +285,27 @@ def test_an_observation_is_dichotomous_or_continuous(ontology: Graph) -> None:
         assert EVREPO("Observation") in domain_classes(ontology, EVREPO(prop)), prop
 
 
+def test_an_estimate_is_of_an_effect_or_of_one_group(ontology: Graph) -> None:
+    """Experiment. A figure a method produced is an Estimate. An
+    EffectEstimate quantifies a Finding's comparison; a GroupEstimate is
+    about the one group an Observation rests on, such as a Kaplan-Meier
+    probability or an adjusted mean. What any estimate has is on Estimate;
+    what only a comparison has stays on EffectEstimate."""
+    kinds = {str(c)[len(NS):] for c in ontology.subjects(RDFS.subClassOf, EVREPO("Estimate"))}
+    assert kinds == {"EffectEstimate", "GroupEstimate"}
+    for prop in ("pointEstimate", "standardError", "variance", "hasAdjustment", "estimateSource"):
+        assert domain_classes(ontology, EVREPO(prop)) == {EVREPO("Estimate")}, prop
+    for prop in ("confidenceIntervalLower", "confidenceIntervalUpper", "confidenceLevel"):
+        assert domain_classes(ontology, EVREPO(prop)) == {EVREPO("Estimate"), EVREPO("Observation")}, prop
+    for prop in ("name", "supportingText", "codedBy", "sourceLocation"):
+        assert EVREPO("Estimate") in domain_classes(ontology, EVREPO(prop)), prop
+    for prop in ("effectSizeMetric", "derivedFrom", "baselineAdjusted", "clusteringAdjusted"):
+        assert domain_classes(ontology, EVREPO(prop)) == {EVREPO("EffectEstimate")}, prop
+    assert domain_classes(ontology, EVREPO("hasEstimate")) == {EVREPO("Observation")}
+    assert (EVREPO("hasEstimate"), RDFS.range, EVREPO("GroupEstimate")) in ontology
+    assert (EVREPO("hasEffectEstimate"), RDFS.range, EVREPO("EffectEstimate")) in ontology
+
+
 def test_an_intervention_is_not_a_kind_of_anything(ontology: Graph) -> None:
     assert list(ontology.objects(EVREPO("Intervention"), RDFS.subClassOf)) == []
     assert EVREPO("Intervention") in domain_classes(ontology, EVREPO("name"))

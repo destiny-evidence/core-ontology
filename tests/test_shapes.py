@@ -295,6 +295,28 @@ def _quartiles_out_of_order(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"].update(median=14, lowerQuartile=18, upperQuartile=11)
 
 
+def _group_estimate_on_a_finding(inv: dict) -> None:
+    inv["hasFinding"]["hasEffectEstimate"] = {"@type": "GroupEstimate", "name": "Adjusted mean", "pointEstimate": 2.4}
+
+
+def _effect_estimate_on_an_observation(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["hasEstimate"] = {"@type": "EffectEstimate", "pointEstimate": 2.4}
+
+
+def _group_estimate_with_no_number(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["hasEstimate"] = {"@type": "GroupEstimate", "name": "Adjusted mean"}
+
+
+def _group_estimate_with_no_name(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["hasEstimate"] = {"@type": "GroupEstimate", "pointEstimate": 13.9}
+
+
+def _group_estimate_interval_out_of_order(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["hasEstimate"] = {
+        "@type": "GroupEstimate", "name": "Adjusted mean", "pointEstimate": 13.9,
+        "confidenceIntervalLower": 16, "confidenceIntervalUpper": 12}
+
+
 def _unknown_metric(inv: dict) -> None:
     inv["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "betweenGroups"}
 
@@ -338,6 +360,11 @@ MISTAKES = {
     _mean_of_a_dichotomous_observation: "is counted, not averaged",
     _events_of_a_continuous_observation: "is summarised, not counted",
     _quartiles_out_of_order: "lower quartile cannot be above the upper",
+    _group_estimate_on_a_finding: "A Finding's estimate is an EffectEstimate",
+    _effect_estimate_on_an_observation: "An Observation's estimate is a GroupEstimate",
+    _group_estimate_with_no_number: "A GroupEstimate has one point estimate",
+    _group_estimate_with_no_name: "A GroupEstimate says what it is",
+    _group_estimate_interval_out_of_order: "LessThanOrEqualsConstraintComponent",
     _unknown_metric: "ClassConstraintComponent",
     _no_arms: "MinCountConstraintComponent",
 }

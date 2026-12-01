@@ -52,16 +52,15 @@ from 0 to 100, as printed. It is always `events` out of `n`.
 The test for both subclasses is the same: **could you get this number by
 counting or summarising the group's own units, with no model?**
 
-These fail it, and have no home yet. Record them as gaps.
+These fail it. They are figures about one group, but a method produced them:
 
 - a Kaplan-Meier probability of survival or of an event by a given time
 - a weighted percentage from a survey
 - an adjusted or least-squares mean
 - a rate per person-year
 
-They are figures about one group, but a method produced them. They are closer
-to an estimate than to an Observation. Where they should go is the open
-question this experiment is meant to size: how often do they occur?
+They go on a GroupEstimate attached to the Observation. See
+[estimates of one group](estimates.md).
 
 ## What the classes buy
 
