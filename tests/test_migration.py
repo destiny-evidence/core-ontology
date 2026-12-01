@@ -8,7 +8,7 @@ import pytest
 from rdflib import Graph, URIRef
 
 import test_examples
-from conftest import NS, ROOT
+from conftest import NS, ROOT, with_inferred_types
 
 V1_RECORDS = sorted((ROOT / "migration").glob("v1-*.jsonld"))
 CHECKS = [
@@ -25,9 +25,9 @@ def load_converter():
 
 
 @pytest.fixture(params=V1_RECORDS, ids=lambda p: p.name)
-def migrated(request: pytest.FixtureRequest) -> Graph:
+def migrated(request: pytest.FixtureRequest, ontology: Graph) -> Graph:
     converted = load_converter()(json.loads(request.param.read_text()))
-    return Graph().parse(data=json.dumps(converted), format="json-ld")
+    return with_inferred_types(Graph().parse(data=json.dumps(converted), format="json-ld"), ontology)
 
 
 def test_version_1_fixtures_are_not_valid_version_2(ontology: Graph) -> None:

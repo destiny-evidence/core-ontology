@@ -29,6 +29,15 @@ def node_id(value):
     return value if isinstance(value, str) else value["@id"]
 
 
+def kind(observation: dict) -> str:
+    """The numbers an Observation carries say which kind it is."""
+    if "events" in observation:
+        return "DichotomousObservation"
+    if {"mean", "sd", "se"} & observation.keys():
+        return "ContinuousObservation"
+    return "Observation"
+
+
 def convert(record: dict) -> dict:
     investigations = [convert_investigation(inv) for inv in as_list(record["hasInvestigation"])]
     out = {k: v for k, v in record.items() if k != "hasInvestigation"}
@@ -105,9 +114,10 @@ def convert_investigation(inv: dict) -> dict:
             if over_time:
                 observation["hasTimePoint"] = time_point(condition)
             observation.update({k: v for k, v in result.items() if k not in ("@id", "@type", "forCondition", "preMean", "preSd")})
+            observation["@type"] = kind(observation)
             arm["hasObservation"].append(observation)
             if "preMean" in result:  # a baseline carried on the result becomes its own Observation
-                baseline = {"@type": "Observation", "hasTimePoint": time_point({"@id": "_:baseline", "name": "baseline"}), "mean": result["preMean"]}
+                baseline = {"@type": "ContinuousObservation", "hasTimePoint": time_point({"@id": "_:baseline", "name": "baseline"}), "mean": result["preMean"]}
                 if variable_ref: baseline["measures"] = variable_ref
                 if "preSd" in result: baseline["sd"] = result["preSd"]
                 if "n" in result: baseline["n"] = result["n"]

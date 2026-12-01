@@ -5,7 +5,7 @@ import json
 import pytest
 from rdflib import RDF, RDFS, Graph, URIRef
 
-from conftest import NS, example_sources
+from conftest import NS, example_sources, with_inferred_types
 from test_ontology import core_terms, domain_classes
 
 def with_superclasses(ontology: Graph, classes: set) -> set:
@@ -17,8 +17,8 @@ EXAMPLES = example_sources()
 
 
 @pytest.fixture(params=EXAMPLES, ids=lambda source: source[0])
-def example(request: pytest.FixtureRequest) -> Graph:
-    return Graph().parse(data=request.param[1], format="json-ld")
+def example(request: pytest.FixtureRequest, ontology: Graph) -> Graph:
+    return with_inferred_types(Graph().parse(data=request.param[1], format="json-ld"), ontology)
 
 
 def test_example_uses_only_defined_terms(example: Graph, ontology: Graph) -> None:
@@ -37,6 +37,26 @@ def test_example_respects_property_domains(example: Graph, ontology: Graph) -> N
         if allowed:
             types = with_superclasses(ontology, set(example.objects(subject, RDF.type)))
             assert types & allowed, f"{prop} used on {types or 'an untyped node'}"
+
+
+def test_an_observation_is_of_one_kind(example: Graph) -> None:
+    """Experiment. A measure is counted or it is averaged, not both."""
+    ev = lambda name: URIRef(NS + name)  # noqa: E731
+    both = set(example.subjects(RDF.type, ev("DichotomousObservation"))) & set(
+        example.subjects(RDF.type, ev("ContinuousObservation")))
+    assert both == set()
+
+
+def test_a_percentage_agrees_with_its_count(example: Graph) -> None:
+    """Experiment. A percentage is the share of the Observation's own units
+    that had the outcome. Where the count and n are also recorded, the three
+    agree to within one percentage point; if they do not, the percentage is
+    of some other group and n says the wrong thing."""
+    ev = lambda name: URIRef(NS + name)  # noqa: E731
+    for obs, percentage in example.subject_objects(ev("percentage")):
+        events, n = example.value(obs, ev("events")), example.value(obs, ev("n"))
+        if events is not None and n is not None and float(n) > 0:
+            assert abs(100 * float(events) / float(n) - float(percentage)) <= 1, (events, n, percentage)
 
 
 def test_example_references_resolve(example: Graph) -> None:

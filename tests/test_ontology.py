@@ -265,8 +265,23 @@ def test_provenance_applies_to_hypothesis_tests(ontology: Graph) -> None:
         assert EVREPO("HypothesisTest") in domain_classes(ontology, EVREPO(prop)), prop
 
 
-def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
-    for prop in ("n", "mean", "sd", "events"):
+DICHOTOMOUS = {"events", "percentage"}
+CONTINUOUS = {"mean", "sd", "se", "median", "lowerQuartile", "upperQuartile", "minimum", "maximum"}
+
+
+def test_an_observation_is_dichotomous_or_continuous(ontology: Graph) -> None:
+    """Experiment. What numbers an Observation may hold follows from the kind
+    of measure: a count of those with the outcome, or a summary of a quantity.
+    One that reports no number, or a number of neither kind, is a plain
+    Observation."""
+    kinds = {str(c)[len(NS):] for c in ontology.subjects(RDFS.subClassOf, EVREPO("Observation"))}
+    assert kinds == {"DichotomousObservation", "ContinuousObservation"}
+    for prop in DICHOTOMOUS:
+        assert domain_classes(ontology, EVREPO(prop)) == {EVREPO("DichotomousObservation")}, prop
+    for prop in CONTINUOUS:
+        assert domain_classes(ontology, EVREPO(prop)) == {EVREPO("ContinuousObservation")}, prop
+    assert EVREPO("Observation") in domain_classes(ontology, EVREPO("n"))
+    for prop in ("confidenceIntervalLower", "confidenceIntervalUpper", "confidenceLevel"):
         assert EVREPO("Observation") in domain_classes(ontology, EVREPO(prop)), prop
 
 

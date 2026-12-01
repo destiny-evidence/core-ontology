@@ -10,7 +10,7 @@
         "name": "PD and coaching, grade 1",
         "hasIntervention": { "@type": "Intervention", "name": "Teacher professional development and instructional coaching" },
         "hasObservation": [
-          { "@id": "_:pd_baseline", "@type": "Observation",
+          { "@id": "_:pd_baseline", "@type": "ContinuousObservation",
             "measures": { "@id": "_:letter_fluency", "@type": "Outcome", "name": "English letter fluency", "description": "Letters read correctly per minute." },
             "hasTimePoint": { "@id": "_:baseline", "@type": "TimePoint", "name": "baseline, March 2013" },
             "mean": 5.2, "se": 2.1, "sourceLocation": "Table 2" },
@@ -23,7 +23,7 @@
         "@type": "Arm",
         "name": "Control, grade 1",
         "hasObservation": [
-          { "@id": "_:control_baseline", "@type": "Observation",
+          { "@id": "_:control_baseline", "@type": "ContinuousObservation",
             "measures": { "@id": "_:letter_fluency" }, "hasTimePoint": { "@id": "_:baseline" },
             "mean": 2.0, "se": 0.7, "sourceLocation": "Table 2" },
           { "@id": "_:control_endline", "@type": "Observation",
