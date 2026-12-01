@@ -49,7 +49,7 @@ AREAS = [("A1", "ICT tools and emerging technologies", 26.2, 83.7), ("A7", "Gend
          ("A2", "Smart agriculture and value addition", 30.4, 79.5)]
 outcomes += [{"@id": f"_:o_{c}", "@type": "Outcome", "name": f"Knowledge: {n}"} for c, n, _, _ in AREAS]
 outcomes += [{"@id": "_:o_other", "@type": "Outcome", "name": "Other reported results",
-              "_gap": "Catch-all. measures is the only way to say what an Observation measured, so one-off results each need an Outcome node."}]
+              "_gap": "Catch-all. One-off results would each need a Variable of their own to be found by topic; here they share one, so it says nothing about what any of them is."}]
 
 SETTING = {"@id": "_:s_study", "@type": "Setting", "name": "Nigeria and Senegal",
            "_gap": "Country as a coded value needs a domain vocabulary."}
@@ -91,20 +91,21 @@ for i, (rid, label, desc, att, women, pre, post, gain, lo, hi, norm) in enumerat
                 tests=[test("PairedTTest", T_ROUND[rid], 6, p=0.001, below=True), WILCOXON()]),
             est(norm, metric=None, loc="Table 3", gap="Normalized (Hake) gain. Not in EffectSizeMetricScheme, and EffectEstimate has no name, so this number is unlabelled.")]})
 
-pooled = {"@id": "_:arm_pooled", "@type": "Arm", "name": "All rounds pooled", "description": "1042 attendances across the four rounds.", "n": 1042, "unitOfAnalysis": "attendance",
-          "_gap": "A union of the four round arms. Core cannot say an Arm is made of other Arms, so the pooled results look like a fifth independent group.",
-          "hasObservation": [obs("_:all_pre", "Pre-training score", "_:o_knowledge", "_:c_pre", "Table 3", n=28, mean=26.5),
-                             obs("_:all_post", "Post-training score", "_:o_knowledge", "_:c_post", "Table 3", n=28, mean=80.3),
-                             obs("_:all_women", "Women attending", "_:o_women", "_:c_event", "Table 1", n=1042, events=568)]}
-for c, n, pre, post in AREAS:
-    pooled["hasObservation"] += [obs(f"_:{c}_pre", f"{c} pre-training", f"_:o_{c}", "_:c_pre", "Table 6", n=4, mean=pre),
-                                 obs(f"_:{c}_post", f"{c} post-training", f"_:o_{c}", "_:c_post", "Table 6", n=4, mean=post)]
-    findings.append({"@type": "Finding", "compares": [ref(f"_:{c}_post"), ref(f"_:{c}_pre")], "comparator": ref(f"_:{c}_pre"),
+# Results for all four rounds together are about the study as a whole, so they belong to the Investigation, not to an Arm.
+study = [obs("_:all_pre", "Pre-training score, all rounds", "_:o_knowledge", "_:c_pre", "Table 3", n=28, unitOfAnalysis="knowledge area in a round", mean=26.5),
+         obs("_:all_post", "Post-training score, all rounds", "_:o_knowledge", "_:c_post", "Table 3", n=28, unitOfAnalysis="knowledge area in a round", mean=80.3),
+         obs("_:all_women", "Women attending, all rounds", "_:o_women", "_:c_event", "Table 1", n=1042, unitOfAnalysis="attendance", events=568)]
+for c, area, pre, post in AREAS:
+    study += [obs(f"_:{c}_pre", f"{c} pre-training, all rounds", f"_:o_{c}", "_:c_pre", "Table 6", n=4, unitOfAnalysis="workshop round", mean=pre),
+              obs(f"_:{c}_post", f"{c} post-training, all rounds", f"_:o_{c}", "_:c_post", "Table 6", n=4, unitOfAnalysis="workshop round", mean=post)]
+    findings.append({"@type": "Finding", "name": f"Gain in knowledge of {area[0].lower() + area[1:] if not area.startswith('ICT') else area}, all rounds",
+                     "comparisonType": ref(NS + "changeOverTime"),
+                     "compares": [ref(f"_:{c}_post"), ref(f"_:{c}_pre")], "comparator": ref(f"_:{c}_pre"),
                      "hasEffectEstimate": [est(round(post - pre, 1), loc="Table 6", derived=[f"_:{c}_post", f"_:{c}_pre"])]})
-findings.append({"@type": "Finding", "compares": [ref("_:all_post"), ref("_:all_pre")], "comparator": ref("_:all_pre"),
+findings.append({"@type": "Finding", "name": "Gain across all rounds", "comparisonType": ref(NS + "changeOverTime"),
+                 "compares": [ref("_:all_post"), ref("_:all_pre")], "comparator": ref("_:all_pre"),
                  "hasEffectEstimate": [est(53.8, 51.4, 56.3, loc="Table 3", derived=["_:all_post", "_:all_pre"],
                                            tests=[test("PairedTTest", 44.78, 27, p=0.001, below=True)])]})
-arms.append(pooled)
 
 for a, b, d, lo, hi, t, holm, tukey in [
         ("sn1", "ng1", 10.44, 7.26, 13.62, 8.04, 0.0012, 0.0002), ("ng2", "sn1", -11.06, -14.69, -7.42, -7.44, 0.0015, 0.0001),
@@ -171,14 +172,14 @@ findings.append({"@type": "Finding", "compares": [ref("_:ng_prio_women"), ref("_
     "comparisonType": ref(NS + "betweenGroups"),
     "description": "Female farmers prioritised financial literacy and low-input pest management; male farmers prioritised advanced agro-technologies and ICT tools.",
     "sourceLocation": "Section 4.2"})
-arms.append({"@id": "_:arm_ng_adopt", "@type": "Arm", "name": "Nigeria participants and partner bodies",
-    "_gap": "Overlaps the two Nigeria round arms to an unknown degree. The MoU is a result about an institution, not a measurement on a group of units; it is here because an Observation must belong to an Arm.",
-    "hasObservation": [
-        obs("_:ng_bottles", "Upcycled-bottle crop protection, Nwanyi Bu Ihe cooperative, Nsukka", "_:o_other", "_:c_project", "Section 4.3.2",
-            description="Deployed on 15 farms with 2000 devices; 100% crop protection reported; spontaneous adoption by neighbouring non-participants."),
-        obs("_:ng_digital", "Participants trained on and adopting digital agricultural tools", "_:o_other", "_:c_project", "Section 4.3.2", n=207),
-        obs("_:ng_mou", "Five-year MoU with Enugu State Ministry of Agriculture", "_:o_other", "_:c_project", "Section 4.5",
-            description="Institutionalizes the project's locally led adaptation strategies and sets up a Joint Technical Working Group.")]})
+# Results in Nigeria that are about no one round: an agreement with a ministry is not a measurement on a group of units.
+study += [
+    obs("_:ng_bottles", "Upcycled-bottle crop protection, Nwanyi Bu Ihe cooperative, Nsukka", "_:o_other", "_:c_project", "Section 4.3.2", hasSetting=ref("_:s_ng"),
+        description="Deployed on 15 farms with 2000 devices; 100% crop protection reported; spontaneous adoption by neighbouring non-participants."),
+    obs("_:ng_digital", "Participants trained on and adopting digital agricultural tools", "_:o_other", "_:c_project", "Section 4.3.2", hasSetting=ref("_:s_ng"), n=207,
+        _gap="207 participants in Nigeria, drawn from both Nigeria rounds to an unknown degree. Nothing says which Arms a study-level result draws on."),
+    obs("_:ng_mou", "Five-year MoU with Enugu State Ministry of Agriculture", "_:o_other", "_:c_project", "Section 4.5", hasSetting=ref("_:s_ng"),
+        description="Institutionalizes the project's locally led adaptation strategies and sets up a Joint Technical Working Group.")]
 
 # Each round and each diagnostic sample was in one country, so its Arm says so. The study's Setting covers both.
 seen = set()
@@ -195,7 +196,7 @@ doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "_outcomes": "
            "hasPopulation": {"@type": "Population", "name": "Farmers, extension agents and researchers",
                              "description": "Attending capacity-strengthening workshops.",
                              "_gap": "Described in words. Participant type as a coded value needs a domain vocabulary. The Arms state no Population of their own: each round's mix of participants is still in its description."},
-           "hasSetting": SETTING, "hasArm": arms, "hasFinding": findings},
+           "hasSetting": SETTING, "hasArm": arms, "hasObservation": study, "hasFinding": findings},
        "@included": outcomes + times + POPULATIONS}
 from pathlib import Path
 json.dump(doc, open(Path(__file__).parent / "scale-extension.jsonld", "w"), indent=2, ensure_ascii=False)

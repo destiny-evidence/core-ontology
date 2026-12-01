@@ -19,7 +19,7 @@ Each shape below has a figure and the same thing as JSON-LD. The figures are
 drawn from that JSON-LD by `docs/build_shape_figures.py`, and the snippets
 are checked like every other example. Their values are made up for illustration.
 
-Groups are rows: an Arm, or a subgroup within one. Times are columns, or Variables where there is only one time.
+Groups are rows: an Arm, a subgroup within one, or the study as a whole. Times are columns, or Variables where there is only one time.
 A Finding sits to the right of what it compares, and the heavier arrow marks
 its comparator. A dashed box is something the paper gives no figures for.
 
@@ -27,7 +27,7 @@ its comparator. A dashed box is something the paper gives no figures for.
 
 | # | Shape | Comparison type | Checked | Example |
 |---|-------|-----------------|---------|---------|
-| 1 | Result with no comparison | none: no Finding | by the base rule | `scale-extension` (women attending) |
+| 1 | Result with no comparison, for a group or for the whole study | none: no Finding | by the base rule | `scale-extension` (women attending) |
 | 2 | Between groups | `betweenGroups` | yes | `two-arm-trial` |
 | 3 | Change over time | `changeOverTime` | yes | `scale-extension` (gain per round) |
 | 4 | Difference in differences | `differenceInDifferences` | yes | `did-cluster-trial`, `scale-extension` (round vs round) |
@@ -68,6 +68,72 @@ Prevalence, a descriptive statistic, a qualitative observation.
       "events": 54,
       "n": 120
     }
+  }
+}
+```
+
+</details>
+<!-- /shape -->
+
+### A result for the whole study
+
+Figures pooled across the Arms, a whole-sample column in a baseline table, or
+a result about no group of units at all, such as an agreement signed.
+
+- The Observation belongs to the Investigation, not to an Arm.
+- A study with one group keeps that group as an Arm. Observations on the
+  Investigation sit beside the Arms, never in place of them.
+- A result pooled across some of the Arms but not all also belongs to the
+  Investigation, and states a Population that the pooled Arms' Populations
+  are part of.
+
+<!-- shape: 1-whole-study | Two Arms with one Observation each, and a third Observation that belongs to the study as a whole. No Finding. -->
+![Two Arms with one Observation each, and a third Observation that belongs to the study as a whole. No Finding.](img/shapes/1-whole-study.svg)
+
+<details>
+<summary>The same thing as JSON-LD</summary>
+
+```json
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/" },
+  "@type": "Investigation",
+  "n": 118,
+  "hasArm": [
+    {
+      "@type": "Arm",
+      "name": "Programme",
+      "n": 60,
+      "hasObservation": {
+        "@type": "Observation",
+        "measures": { "@id": "_:age", "@type": "Characteristic", "name": "Age in years" },
+        "hasTimePoint": { "@id": "_:baseline", "@type": "TimePoint", "name": "baseline" },
+        "n": 60,
+        "mean": 8.4,
+        "sd": 0.6
+      }
+    },
+    {
+      "@type": "Arm",
+      "name": "Control",
+      "n": 58,
+      "hasObservation": {
+        "@type": "Observation",
+        "measures": { "@id": "_:age" },
+        "hasTimePoint": { "@id": "_:baseline" },
+        "n": 58,
+        "mean": 8.5,
+        "sd": 0.7
+      }
+    }
+  ],
+  "hasObservation": {
+    "@type": "Observation",
+    "name": "All participants",
+    "measures": { "@id": "_:age" },
+    "hasTimePoint": { "@id": "_:baseline" },
+    "n": 118,
+    "mean": 8.45,
+    "sd": 0.65
   }
 }
 ```

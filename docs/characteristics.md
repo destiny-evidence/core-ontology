@@ -75,6 +75,8 @@ split the sample into subgroups is one such edge.
   changed here.
 - **Whole-sample figures need an owner.** Observations belong to Arms, so
   "mean age of the full sample" needs a pooled Arm (open question 13).
+  Addressed by the proposal in
+  [study-level-observations.md](study-level-observations.md).
 - **A category is hidden in a name.** The example writes sex as a
   Characteristic named "Girls", with 31 of 60. Nothing says the Variable is
   sex, that the category is female, or that there are only two, so a reader
