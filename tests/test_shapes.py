@@ -219,6 +219,11 @@ def _outcome_that_is_also_a_characteristic(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"]["measures"]["@type"] = ["Outcome", "Characteristic"]
 
 
+def _study_observation_larger_than_the_study(inv: dict) -> None:
+    inv["n"] = 42
+    inv["hasObservation"] = {"@type": "Observation", "measures": {"@id": "_:isf"}, "n": 60, "mean": 13.1}
+
+
 def _negative_sd(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"]["sd"] = -1
 
@@ -283,12 +288,13 @@ MISTAKES = {
     _benchmark_that_is_not_the_comparator: "A Benchmark is the comparator",
     _benchmark_with_no_name: "MinCountConstraintComponent",
     _concerns_something_unmeasured: "may only concern a Variable",
-    _observation_larger_than_arm: "cannot count more units than its Arm",
+    _observation_larger_than_arm: "cannot count more units than",
     _population_part_of_itself: "cannot be part of itself",
     _arm_population_not_part_of_the_study: "the study's Population or part of it",
     _observation_on_another_arms_population: "belongs to a different Arm",
     _observation_on_another_arms_population_when_its_own_states_none: "belongs to a different Arm",
     _outcome_that_is_also_a_characteristic: "an Outcome or a Characteristic, not both",
+    _study_observation_larger_than_the_study: "cannot count more units than",
     _negative_sd: "MinInclusiveConstraintComponent",
     _text_for_a_number: "OrConstraintComponent",
     _time_point_that_follows_two: "follows at most one other",

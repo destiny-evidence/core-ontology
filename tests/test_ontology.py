@@ -156,6 +156,12 @@ def test_there_is_no_context(ontology: Graph) -> None:
     assert {NS + "Context", NS + "hasContext"} <= removed_terms()
 
 
+def test_an_observation_belongs_to_an_arm_or_to_the_study(ontology: Graph) -> None:
+    """A result about everyone in the study, or about no group of units at
+    all, is an Observation on the Investigation and not on a made-up Arm."""
+    assert domain_classes(ontology, EVREPO("hasObservation")) == {EVREPO("Investigation"), EVREPO("Arm")}
+
+
 def test_a_count_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Graph) -> None:
     """A paper's counts are recorded at the level it reports them."""
     assert domain_classes(ontology, EVREPO("n")) == {EVREPO("Investigation"), EVREPO("Arm"), EVREPO("Observation")}

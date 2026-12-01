@@ -158,7 +158,9 @@ What `subContextOf` was used for was always a statement about people: these
   their own proposal, not a patch here.
 - **Pooled Arms.** A pooled Arm's Population is the union of other Arms'.
   `subPopulationOf` can point the parts at the whole; nothing says the whole
-  is exactly those parts.
+  is exactly those parts. The proposal in
+  [study-level-observations.md](study-level-observations.md) removes the
+  pooled Arm and keeps this limit.
 - **A whole compared with one of its parts passes as two groups.** A
   between-groups Finding, or a difference in differences, needs different
   groups. An Arm's Observation that states no Population and one that states
