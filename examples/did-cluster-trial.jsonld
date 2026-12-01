@@ -14,7 +14,7 @@
             "measures": { "@id": "_:letter_fluency", "@type": "Outcome", "name": "English letter fluency", "description": "Letters read correctly per minute." },
             "hasTimePoint": { "@id": "_:baseline", "@type": "TimePoint", "name": "baseline, March 2013" },
             "mean": 5.2, "se": 2.1, "sourceLocation": "Table 2" },
-          { "@id": "_:pd_endline", "@type": "Observation",
+          { "@id": "_:pd_endline", "@type": "ContinuousObservation",
             "measures": { "@id": "_:letter_fluency" },
             "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline, October 2014", "follows": { "@id": "_:baseline" } } }
         ]
@@ -26,7 +26,7 @@
           { "@id": "_:control_baseline", "@type": "ContinuousObservation",
             "measures": { "@id": "_:letter_fluency" }, "hasTimePoint": { "@id": "_:baseline" },
             "mean": 2.0, "se": 0.7, "sourceLocation": "Table 2" },
-          { "@id": "_:control_endline", "@type": "Observation",
+          { "@id": "_:control_endline", "@type": "ContinuousObservation",
             "measures": { "@id": "_:letter_fluency" }, "hasTimePoint": { "@id": "_:endline" } }
         ]
       }

@@ -519,7 +519,7 @@ The estimate then reads, with every step stated in the record, as
         },
         {
           "@id": "_:programme_endline",
-          "@type": "Observation",
+          "@type": "ContinuousObservation",
           "measures": { "@id": "_:fluency" },
           "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline", "follows": { "@id": "_:baseline" } }
         }
@@ -538,7 +538,7 @@ The estimate then reads, with every step stated in the record, as
         },
         {
           "@id": "_:control_endline",
-          "@type": "Observation",
+          "@type": "ContinuousObservation",
           "measures": { "@id": "_:fluency" },
           "hasTimePoint": { "@id": "_:endline" }
         }

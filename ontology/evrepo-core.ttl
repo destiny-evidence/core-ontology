@@ -366,12 +366,12 @@ evrepo:NumericCodingAnnotation a owl:Class ;
 evrepo:DichotomousObservation a owl:Class ;
     rdfs:subClassOf evrepo:Observation ;
     rdfs:label "Dichotomous observation"@en ;
-    rdfs:comment "An Observation of a measure each unit either has or has not: how many of the group had the outcome. It holds the count (events), the group it is out of (n) and the percentage, each as the paper prints it. Only for figures got by counting the group's own units. A figure a method produced, such as a Kaplan-Meier probability or a weighted or adjusted percentage, is not one of these."@en .
+    rdfs:comment "An Observation of a measure each unit either has or has not: how many of the group had the outcome. The class follows the measure, so it applies even where the paper prints no figure. It holds the count (events), the group it is out of (n) and the percentage, each as the paper prints it. Only for figures got by counting the group's own units. A figure a method produced, such as a Kaplan-Meier probability or a weighted or adjusted percentage, is not one of these."@en .
 
 evrepo:ContinuousObservation a owl:Class ;
     rdfs:subClassOf evrepo:Observation ;
     rdfs:label "Continuous observation"@en ;
-    rdfs:comment "An Observation of a quantity each unit has an amount of: a summary of the group's values. It holds the mean with its standard deviation or standard error, or the median with the quartiles and the smallest and largest values. Only for figures got by summarising the group's own values. A figure a model produced, such as an adjusted or least-squares mean, is not one of these."@en .
+    rdfs:comment "An Observation of a quantity each unit has an amount of: a summary of the group's values. The class follows the measure, so it applies even where the paper prints no figure. It holds the mean with its standard deviation or standard error, or the median with the quartiles and the smallest and largest values. Only for figures got by summarising the group's own values. A figure a model produced, such as an adjusted or least-squares mean, is not one of these."@en .
 
 evrepo:percentage a owl:DatatypeProperty ;
     rdfs:label "percentage"@en ;

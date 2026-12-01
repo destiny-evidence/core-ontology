@@ -33,7 +33,7 @@
           },
           {
             "@id": "_:control_endline",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "measures": {
               "@id": "_:letter_fluency"
             },
@@ -73,7 +73,7 @@
           },
           {
             "@id": "_:pd_endline",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "measures": {
               "@id": "_:letter_fluency"
             },
@@ -113,7 +113,7 @@
           },
           {
             "@id": "_:books_endline",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "measures": {
               "@id": "_:letter_fluency"
             },
@@ -156,7 +156,7 @@
           },
           {
             "@id": "_:guides_endline",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "measures": {
               "@id": "_:letter_fluency"
             },

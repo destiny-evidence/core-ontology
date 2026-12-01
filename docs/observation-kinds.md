@@ -20,11 +20,16 @@ Cochrane's study data splits its rows.
 |---|---|---|
 | `DichotomousObservation` | a measure each unit has or has not | `events`, `n`, `percentage` |
 | `ContinuousObservation` | a quantity each unit has an amount of | `n`, `mean`, `sd`, `se`, `median`, `lowerQuartile`, `upperQuartile`, `minimum`, `maximum` |
-| `Observation` | a result with no number, or a number of neither kind | `n` only |
+| `Observation` | a measure whose kind the paper does not let you tell, or that is neither | `n` only |
 
 All three take `confidenceIntervalLower`, `confidenceIntervalUpper` and
 `confidenceLevel`. The class says what the interval is around: the mean of a
 ContinuousObservation, the percentage of a DichotomousObservation.
+
+The class follows the kind of measure, not whether a number was printed. An
+Observation of smoking abstinence is a DichotomousObservation even when the
+paper gives no figure for that group, so the same outcome has the same type
+everywhere in a record and a reader can tell what could be pooled.
 
 A record states the specific class only. A reader that wants every Observation
 has to know the two subclasses are Observations.
