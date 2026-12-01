@@ -86,7 +86,7 @@ def test_a_finding_concerns_only_what_its_observations_do(example: Graph) -> Non
 
 
 def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
-    """An Arm's n is the most units it had; an Observation's n is the units
+    """An Arm's n, or a study's, is the most units it had; an Observation's n is the units
     that measurement rests on. A record where the second exceeds the first
     has mis-stated one of them, provided both count the same unit of analysis.
     This is a sanity check on the counts, not a measure of attrition."""
@@ -97,6 +97,16 @@ def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
         for arm_n in example.objects(arm, n):
             for obs_n in example.objects(obs, n):
                 assert float(obs_n) <= float(arm_n), (arm, obs)
+
+
+def test_a_study_with_observations_of_its_own_still_has_its_arms(example: Graph) -> None:
+    """Observations on the Investigation are for results across its Arms. A
+    study with one group keeps that group as an Arm, so there is one way to
+    write it."""
+    ev = lambda name: URIRef(NS + name)  # noqa: E731
+    for investigation in set(example.subjects(RDF.type, ev("Investigation"))):
+        if (investigation, ev("hasObservation"), None) in example:
+            assert (investigation, ev("hasArm"), None) in example, "no Arm beside the study's own Observations"
 
 
 def test_populations_are_linked_not_implied_by_position(example: Graph) -> None:
@@ -132,7 +142,8 @@ EV = lambda name: URIRef(NS + name)  # noqa: E731
 
 
 def _group(g: Graph, observation):
-    """Who an Observation rests on: its own Population where it states one, otherwise its Arm."""
+    """Who an Observation rests on: its own Population where it states one,
+    otherwise the Arm, or the Investigation, it belongs to."""
     return g.value(observation, EV("hasPopulation")) or g.value(None, EV("hasObservation"), observation)
 
 
@@ -143,7 +154,7 @@ def _parts(g: Graph, finding) -> dict:
         "compared": compared,
         "observations": observations,
         "findings": {c for c in compared if (c, RDF.type, EV("Finding")) in g},
-        "arms": {a for o in observations for a in g.subjects(EV("hasObservation"), o)},
+        "owners": {a for o in observations for a in g.subjects(EV("hasObservation"), o)},  # an Arm, or the study
         "populations": {p for o in observations for p in g.objects(o, EV("hasPopulation"))},
         "groups": {_group(g, o) for o in observations},
         "times": {t for o in observations for t in g.objects(o, EV("hasTimePoint"))},
@@ -158,7 +169,7 @@ def _between_groups(g: Graph, f, p: dict) -> None:
 
 
 def _change_over_time(g: Graph, f, p: dict) -> None:
-    assert not p["findings"] and len(p["arms"]) == 1, "compares Observations of one Arm"
+    assert not p["findings"] and len(p["owners"]) == 1, "compares Observations of one Arm, or of the study"
     assert len(p["populations"]) <= 1, "and of one group within it"
     assert len(p["times"]) >= 2, "at different times"
     if len(p["observations"]) == 2:
@@ -180,7 +191,7 @@ def _difference_in_differences(g: Graph, f, p: dict) -> None:
 
 
 def _association(g: Graph, f, p: dict) -> None:
-    assert not p["findings"] and len(p["arms"]) == 1, "relates measures on one Arm"
+    assert not p["findings"] and len(p["owners"]) == 1, "relates measures on one Arm, or on the study"
     assert len(p["populations"]) <= 1, "and on one group within it"
     assert len(p["outcomes"]) >= 2 and not p["comparators"]
 

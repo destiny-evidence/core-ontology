@@ -295,255 +295,6 @@
         }
       },
       {
-        "@id": "_:arm_pooled",
-        "@type": "Arm",
-        "name": "All rounds pooled",
-        "description": "1042 attendances across the four rounds.",
-        "n": 1042,
-        "unitOfAnalysis": "attendance",
-        "_gap": "A union of the four round arms. Core cannot say an Arm is made of other Arms, so the pooled results look like a fifth independent group.",
-        "hasObservation": [
-          {
-            "@id": "_:all_pre",
-            "@type": "Observation",
-            "name": "Pre-training score",
-            "measures": {
-              "@id": "_:o_knowledge"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_pre"
-            },
-            "n": 28,
-            "mean": 26.5,
-            "sourceLocation": "Table 3"
-          },
-          {
-            "@id": "_:all_post",
-            "@type": "Observation",
-            "name": "Post-training score",
-            "measures": {
-              "@id": "_:o_knowledge"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_post"
-            },
-            "n": 28,
-            "mean": 80.3,
-            "sourceLocation": "Table 3"
-          },
-          {
-            "@id": "_:all_women",
-            "@type": "Observation",
-            "name": "Women attending",
-            "measures": {
-              "@id": "_:o_women"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_event"
-            },
-            "n": 1042,
-            "events": 568,
-            "sourceLocation": "Table 1"
-          },
-          {
-            "@id": "_:A1_pre",
-            "@type": "Observation",
-            "name": "A1 pre-training",
-            "measures": {
-              "@id": "_:o_A1"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_pre"
-            },
-            "n": 4,
-            "mean": 26.2,
-            "sourceLocation": "Table 6"
-          },
-          {
-            "@id": "_:A1_post",
-            "@type": "Observation",
-            "name": "A1 post-training",
-            "measures": {
-              "@id": "_:o_A1"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_post"
-            },
-            "n": 4,
-            "mean": 83.7,
-            "sourceLocation": "Table 6"
-          },
-          {
-            "@id": "_:A7_pre",
-            "@type": "Observation",
-            "name": "A7 pre-training",
-            "measures": {
-              "@id": "_:o_A7"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_pre"
-            },
-            "n": 4,
-            "mean": 25.0,
-            "sourceLocation": "Table 6"
-          },
-          {
-            "@id": "_:A7_post",
-            "@type": "Observation",
-            "name": "A7 post-training",
-            "measures": {
-              "@id": "_:o_A7"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_post"
-            },
-            "n": 4,
-            "mean": 82.2,
-            "sourceLocation": "Table 6"
-          },
-          {
-            "@id": "_:A4_pre",
-            "@type": "Observation",
-            "name": "A4 pre-training",
-            "measures": {
-              "@id": "_:o_A4"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_pre"
-            },
-            "n": 4,
-            "mean": 27.4,
-            "sourceLocation": "Table 6"
-          },
-          {
-            "@id": "_:A4_post",
-            "@type": "Observation",
-            "name": "A4 post-training",
-            "measures": {
-              "@id": "_:o_A4"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_post"
-            },
-            "n": 4,
-            "mean": 82.7,
-            "sourceLocation": "Table 6"
-          },
-          {
-            "@id": "_:A6_pre",
-            "@type": "Observation",
-            "name": "A6 pre-training",
-            "measures": {
-              "@id": "_:o_A6"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_pre"
-            },
-            "n": 4,
-            "mean": 22.6,
-            "sourceLocation": "Table 6"
-          },
-          {
-            "@id": "_:A6_post",
-            "@type": "Observation",
-            "name": "A6 post-training",
-            "measures": {
-              "@id": "_:o_A6"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_post"
-            },
-            "n": 4,
-            "mean": 75.7,
-            "sourceLocation": "Table 6"
-          },
-          {
-            "@id": "_:A3_pre",
-            "@type": "Observation",
-            "name": "A3 pre-training",
-            "measures": {
-              "@id": "_:o_A3"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_pre"
-            },
-            "n": 4,
-            "mean": 29.0,
-            "sourceLocation": "Table 6"
-          },
-          {
-            "@id": "_:A3_post",
-            "@type": "Observation",
-            "name": "A3 post-training",
-            "measures": {
-              "@id": "_:o_A3"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_post"
-            },
-            "n": 4,
-            "mean": 81.7,
-            "sourceLocation": "Table 6"
-          },
-          {
-            "@id": "_:A5_pre",
-            "@type": "Observation",
-            "name": "A5 pre-training",
-            "measures": {
-              "@id": "_:o_A5"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_pre"
-            },
-            "n": 4,
-            "mean": 25.1,
-            "sourceLocation": "Table 6"
-          },
-          {
-            "@id": "_:A5_post",
-            "@type": "Observation",
-            "name": "A5 post-training",
-            "measures": {
-              "@id": "_:o_A5"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_post"
-            },
-            "n": 4,
-            "mean": 76.9,
-            "sourceLocation": "Table 6"
-          },
-          {
-            "@id": "_:A2_pre",
-            "@type": "Observation",
-            "name": "A2 pre-training",
-            "measures": {
-              "@id": "_:o_A2"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_pre"
-            },
-            "n": 4,
-            "mean": 30.4,
-            "sourceLocation": "Table 6"
-          },
-          {
-            "@id": "_:A2_post",
-            "@type": "Observation",
-            "name": "A2 post-training",
-            "measures": {
-              "@id": "_:o_A2"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_post"
-            },
-            "n": 4,
-            "mean": 79.5,
-            "sourceLocation": "Table 6"
-          }
-        ]
-      },
-      {
         "@id": "_:arm_sn_diag",
         "@type": "Arm",
         "name": "Senegal diagnostic sample",
@@ -722,56 +473,312 @@
         "hasSetting": {
           "@id": "_:s_ng"
         }
+      }
+    ],
+    "hasObservation": [
+      {
+        "@id": "_:all_pre",
+        "@type": "Observation",
+        "name": "Pre-training score, all rounds",
+        "measures": {
+          "@id": "_:o_knowledge"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_pre"
+        },
+        "n": 28,
+        "unitOfAnalysis": "knowledge area in a round",
+        "mean": 26.5,
+        "sourceLocation": "Table 3"
       },
       {
-        "@id": "_:arm_ng_adopt",
-        "@type": "Arm",
-        "name": "Nigeria participants and partner bodies",
-        "_gap": "Overlaps the two Nigeria round arms to an unknown degree. The MoU is a result about an institution, not a measurement on a group of units; it is here because an Observation must belong to an Arm.",
-        "hasObservation": [
-          {
-            "@id": "_:ng_bottles",
-            "@type": "Observation",
-            "name": "Upcycled-bottle crop protection, Nwanyi Bu Ihe cooperative, Nsukka",
-            "concerns": {
-              "@id": "_:o_other"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_project"
-            },
-            "description": "Deployed on 15 farms with 2000 devices; 100% crop protection reported; spontaneous adoption by neighbouring non-participants.",
-            "sourceLocation": "Section 4.3.2"
-          },
-          {
-            "@id": "_:ng_digital",
-            "@type": "Observation",
-            "name": "Participants trained on and adopting digital agricultural tools",
-            "measures": {
-              "@id": "_:o_other"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_project"
-            },
-            "n": 207,
-            "sourceLocation": "Section 4.3.2"
-          },
-          {
-            "@id": "_:ng_mou",
-            "@type": "Observation",
-            "name": "Five-year MoU with Enugu State Ministry of Agriculture",
-            "concerns": {
-              "@id": "_:o_other"
-            },
-            "hasTimePoint": {
-              "@id": "_:c_project"
-            },
-            "description": "Institutionalizes the project's locally led adaptation strategies and sets up a Joint Technical Working Group.",
-            "sourceLocation": "Section 4.5"
-          }
-        ],
+        "@id": "_:all_post",
+        "@type": "Observation",
+        "name": "Post-training score, all rounds",
+        "measures": {
+          "@id": "_:o_knowledge"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_post"
+        },
+        "n": 28,
+        "unitOfAnalysis": "knowledge area in a round",
+        "mean": 80.3,
+        "sourceLocation": "Table 3"
+      },
+      {
+        "@id": "_:all_women",
+        "@type": "Observation",
+        "name": "Women attending, all rounds",
+        "measures": {
+          "@id": "_:o_women"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_event"
+        },
+        "n": 1042,
+        "unitOfAnalysis": "attendance",
+        "events": 568,
+        "sourceLocation": "Table 1"
+      },
+      {
+        "@id": "_:A1_pre",
+        "@type": "Observation",
+        "name": "A1 pre-training, all rounds",
+        "measures": {
+          "@id": "_:o_A1"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_pre"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 26.2,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:A1_post",
+        "@type": "Observation",
+        "name": "A1 post-training, all rounds",
+        "measures": {
+          "@id": "_:o_A1"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_post"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 83.7,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:A7_pre",
+        "@type": "Observation",
+        "name": "A7 pre-training, all rounds",
+        "measures": {
+          "@id": "_:o_A7"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_pre"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 25.0,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:A7_post",
+        "@type": "Observation",
+        "name": "A7 post-training, all rounds",
+        "measures": {
+          "@id": "_:o_A7"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_post"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 82.2,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:A4_pre",
+        "@type": "Observation",
+        "name": "A4 pre-training, all rounds",
+        "measures": {
+          "@id": "_:o_A4"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_pre"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 27.4,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:A4_post",
+        "@type": "Observation",
+        "name": "A4 post-training, all rounds",
+        "measures": {
+          "@id": "_:o_A4"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_post"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 82.7,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:A6_pre",
+        "@type": "Observation",
+        "name": "A6 pre-training, all rounds",
+        "measures": {
+          "@id": "_:o_A6"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_pre"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 22.6,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:A6_post",
+        "@type": "Observation",
+        "name": "A6 post-training, all rounds",
+        "measures": {
+          "@id": "_:o_A6"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_post"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 75.7,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:A3_pre",
+        "@type": "Observation",
+        "name": "A3 pre-training, all rounds",
+        "measures": {
+          "@id": "_:o_A3"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_pre"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 29.0,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:A3_post",
+        "@type": "Observation",
+        "name": "A3 post-training, all rounds",
+        "measures": {
+          "@id": "_:o_A3"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_post"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 81.7,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:A5_pre",
+        "@type": "Observation",
+        "name": "A5 pre-training, all rounds",
+        "measures": {
+          "@id": "_:o_A5"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_pre"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 25.1,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:A5_post",
+        "@type": "Observation",
+        "name": "A5 post-training, all rounds",
+        "measures": {
+          "@id": "_:o_A5"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_post"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 76.9,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:A2_pre",
+        "@type": "Observation",
+        "name": "A2 pre-training, all rounds",
+        "measures": {
+          "@id": "_:o_A2"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_pre"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 30.4,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:A2_post",
+        "@type": "Observation",
+        "name": "A2 post-training, all rounds",
+        "measures": {
+          "@id": "_:o_A2"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_post"
+        },
+        "n": 4,
+        "unitOfAnalysis": "workshop round",
+        "mean": 79.5,
+        "sourceLocation": "Table 6"
+      },
+      {
+        "@id": "_:ng_bottles",
+        "@type": "Observation",
+        "name": "Upcycled-bottle crop protection, Nwanyi Bu Ihe cooperative, Nsukka",
+        "concerns": {
+          "@id": "_:o_other"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_project"
+        },
         "hasSetting": {
           "@id": "_:s_ng"
-        }
+        },
+        "description": "Deployed on 15 farms with 2000 devices; 100% crop protection reported; spontaneous adoption by neighbouring non-participants.",
+        "sourceLocation": "Section 4.3.2"
+      },
+      {
+        "@id": "_:ng_digital",
+        "@type": "Observation",
+        "name": "Participants trained on and adopting digital agricultural tools",
+        "measures": {
+          "@id": "_:o_other"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_project"
+        },
+        "hasSetting": {
+          "@id": "_:s_ng"
+        },
+        "n": 207,
+        "_gap": "207 participants in Nigeria, drawn from both Nigeria rounds to an unknown degree. Nothing says which Arms a study-level result draws on.",
+        "sourceLocation": "Section 4.3.2"
+      },
+      {
+        "@id": "_:ng_mou",
+        "@type": "Observation",
+        "name": "Five-year MoU with Enugu State Ministry of Agriculture",
+        "concerns": {
+          "@id": "_:o_other"
+        },
+        "hasTimePoint": {
+          "@id": "_:c_project"
+        },
+        "hasSetting": {
+          "@id": "_:s_ng"
+        },
+        "description": "Institutionalizes the project's locally led adaptation strategies and sets up a Joint Technical Working Group.",
+        "sourceLocation": "Section 4.5"
       }
     ],
     "hasFinding": [
@@ -1049,6 +1056,10 @@
       },
       {
         "@type": "Finding",
+        "name": "Gain in knowledge of ICT tools and emerging technologies, all rounds",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
         "compares": [
           {
             "@id": "_:A1_post"
@@ -1084,6 +1095,10 @@
       },
       {
         "@type": "Finding",
+        "name": "Gain in knowledge of gender equity, diversity and inclusion, all rounds",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
         "compares": [
           {
             "@id": "_:A7_post"
@@ -1119,6 +1134,10 @@
       },
       {
         "@type": "Finding",
+        "name": "Gain in knowledge of community mobilization and engagement, all rounds",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
         "compares": [
           {
             "@id": "_:A4_post"
@@ -1154,6 +1173,10 @@
       },
       {
         "@type": "Finding",
+        "name": "Gain in knowledge of climate financing, all rounds",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
         "compares": [
           {
             "@id": "_:A6_post"
@@ -1189,6 +1212,10 @@
       },
       {
         "@type": "Finding",
+        "name": "Gain in knowledge of agroecology and agroforestry, all rounds",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
         "compares": [
           {
             "@id": "_:A3_post"
@@ -1224,6 +1251,10 @@
       },
       {
         "@type": "Finding",
+        "name": "Gain in knowledge of research and policy advocacy, all rounds",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
         "compares": [
           {
             "@id": "_:A5_post"
@@ -1259,6 +1290,10 @@
       },
       {
         "@type": "Finding",
+        "name": "Gain in knowledge of smart agriculture and value addition, all rounds",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
         "compares": [
           {
             "@id": "_:A2_post"
@@ -1294,6 +1329,10 @@
       },
       {
         "@type": "Finding",
+        "name": "Gain across all rounds",
+        "comparisonType": {
+          "@id": "https://vocab.evidence-repository.org/changeOverTime"
+        },
         "compares": [
           {
             "@id": "_:all_post"
@@ -1911,7 +1950,7 @@
       "@id": "_:o_other",
       "@type": "Outcome",
       "name": "Other reported results",
-      "_gap": "Catch-all. measures is the only way to say what an Observation measured, so one-off results each need an Outcome node."
+      "_gap": "Catch-all. One-off results would each need a Variable of their own to be found by topic; here they share one, so it says nothing about what any of them is."
     },
     {
       "@id": "_:o_heard",
