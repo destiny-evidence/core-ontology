@@ -212,6 +212,55 @@ def test_a_comparator_makes_a_finding_a_comparison_of_two(example: Graph) -> Non
         assert len(parts["compared"]) == 2, f"{example.value(finding, EV('name'))} has a comparator and compares more than two"
 
 
+def _reports_a_number(g: Graph, finding) -> bool:
+    """An effect estimate with a value, or a test with a statistic. A p-value alone is not enough."""
+    for estimate in g.objects(finding, EV("hasEffectEstimate")):
+        if (estimate, EV("pointEstimate"), None) in g:
+            return True
+    tests = set(g.objects(finding, EV("hasHypothesisTest")))
+    tests |= {t for e in g.objects(finding, EV("hasEffectEstimate")) for t in g.objects(e, EV("hasHypothesisTest"))}
+    return any((test, EV("testStatistic"), None) in g for test in tests)
+
+
+def _says_nothing(g: Graph, finding) -> bool:
+    """A Finding that carries no result of its own: it is there only to be compared."""
+    return not any((finding, EV(p), None) in g for p in ("hasEffectEstimate", "hasHypothesisTest", "description"))
+
+
+def no_scaffolding_without_a_number(g: Graph) -> None:
+    """A Finding with nothing in it exists only so another Finding has
+    something to compare. That is worth writing when the Finding above it
+    reports a number a synthesis can use, and not for a bare p-value or a
+    sentence."""
+    for outer, inner in g.subject_objects(EV("compares")):
+        if (inner, RDF.type, EV("Finding")) in g and _says_nothing(g, inner):
+            assert _reports_a_number(g, outer), (
+                f"'{g.value(outer, EV('name')) or outer}' compares a Finding that says nothing, and reports no number itself")
+
+
+def test_no_scaffolding_under_a_result_without_a_number(example: Graph) -> None:
+    no_scaffolding_without_a_number(example)
+
+
+def test_an_interaction_reported_only_as_a_p_value_is_not_given_structure() -> None:
+    def record(outer: dict) -> Graph:
+        ref = lambda i: {"@id": i}  # noqa: E731
+        return Graph().parse(data=json.dumps({
+            "@context": {"@vocab": NS}, "@type": "Investigation",
+            "hasArm": [{"@type": "Arm", "hasObservation": [{"@id": f"_:{arm}{who}", "@type": "Observation"} for who in "xy"]}
+                       for arm in "ab"],
+            "hasFinding": [
+                {"@id": "_:in_x", "@type": "Finding", "compares": [ref("_:ax"), ref("_:bx")]},
+                {"@id": "_:in_y", "@type": "Finding", "compares": [ref("_:ay"), ref("_:by")]},
+                {"@type": "Finding", "name": "Interaction", "compares": [ref("_:in_x"), ref("_:in_y")], **outer},
+            ]}), format="json-ld")
+
+    with pytest.raises(AssertionError):
+        no_scaffolding_without_a_number(record({"hasHypothesisTest": {"@type": "HypothesisTest", "pValue": 0.84}}))
+    no_scaffolding_without_a_number(record({"hasHypothesisTest": {"@type": "FTest", "testStatistic": 5.5, "pValue": 0.02}}))
+    no_scaffolding_without_a_number(record({"hasEffectEstimate": {"@type": "EffectEstimate", "pointEstimate": 3.15}}))
+
+
 def test_typed_findings_follow_the_shape_for_their_type(example: Graph) -> None:
     for finding, kind in example.subject_objects(EV("comparisonType")):
         SHAPES[str(kind)[len(NS):]](example, finding, _parts(example, finding))

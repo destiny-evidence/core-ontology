@@ -42,6 +42,34 @@ Two base rules apply to every Finding, typed or not:
   one other. It then reads as "the other minus the comparator", with nothing
   left to convention. A Finding over more than two things has no comparator.
 
+## What gets structure
+
+Not everything a paper reports is worth writing as Observations and Findings.
+Structure costs nodes, and nodes with nothing in them make a record harder to
+read without making it more useful.
+
+- **A comparison the paper reports is written, with or without figures.** Two
+  groups compared, with the result given only in words or as a p-value, is
+  shape 6: the Observations are empty and the Finding says what was found.
+- **Nothing is built only to hold up something else, unless that something
+  reports a number.** A difference in differences needs a change Finding for
+  each group, and an interaction needs an effect within each subgroup. Where
+  the paper does not report those inner results, they are empty, and they are
+  written only when the Finding above them reports an effect estimate or a
+  test statistic. A p-value alone, or a sentence, is not enough.
+- **What is left out is still noted.** "None of the seven interaction terms
+  was significant" goes in the `description` of the Finding it qualifies,
+  with the source sentence in `supportingText`. That the paper tested it, and
+  what it said, is kept; the scaffolding is not.
+
+The test for the second rule: would a synthesis use this result? An estimate
+or a test statistic can be pooled or converted. "p = 0.84" for an interaction
+cannot, and a third of one test record was empty nodes built to hold results
+like it.
+
+The example checks enforce the second rule: a Finding that compares a Finding
+with nothing in it must report an estimate or a test statistic.
+
 ## 1. Result with no comparison
 
 Prevalence, a descriptive statistic, a qualitative observation.
@@ -580,7 +608,9 @@ The estimate then reads, with every step stated in the record, as
 
 **If the paper reports only the estimate**, the two change Findings carry no
 figures. They are still written, because they are what says which
-measurement is subtracted from which. The same goes for Observations the
+measurement is subtracted from which. If the paper reports no estimate and no
+test statistic either, only a p-value or a sentence, the difference in
+differences is not written at all: see "What gets structure". The same goes for Observations the
 paper does not report: they are included without statistics.
 
 **More than two arms.** The comparator Arm's change is written once and
@@ -651,6 +681,9 @@ underlying numbers.
 - Write the shape for its type as usual.
 - The Observations carry their Arm, Variable and TimePoint, and **no
   statistics**.
+- This is for a comparison of Observations. An analysis layered on other
+  results, such as an interaction, is written without figures only under
+  the rule in "What gets structure".
 - The result goes in the Finding's `description`, with the source sentence in
   `supportingText`. Numbers are never inferred from prose.
 

@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: what gets structure
+
+See "What gets structure" in `docs/shapes.md`. Adds no terms.
+
+- A Finding with nothing in it, written only so another Finding has something
+  to compare, is allowed only when the Finding above it reports an effect
+  estimate or a test statistic. The example checks enforce it.
+
 ## Proposed: Observations that belong to the study
 
 See `docs/study-level-observations.md`. Widens one term.
