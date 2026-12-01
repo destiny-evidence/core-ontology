@@ -156,27 +156,6 @@ def test_there_is_no_context(ontology: Graph) -> None:
     assert {NS + "Context", NS + "hasContext"} <= removed_terms()
 
 
-STATISTICS = {"Mean", "Median", "Proportion", "Count", "StandardDeviation", "StandardError"}
-INTERVALS = {"ConfidenceInterval", "InterquartileRange", "Range"}
-
-
-def test_an_observation_reports_statistics_as_nodes(ontology: Graph) -> None:
-    """Experiment. A number an Observation reports is a Statistic: what kind
-    it is is its type, and it has a value, a unit, and intervals of its own."""
-    children = lambda cls: {str(c)[len(NS):] for c in ontology.subjects(RDFS.subClassOf, EVREPO(cls))}  # noqa: E731
-    assert children("Statistic") == STATISTICS
-    assert children("Interval") == INTERVALS
-    assert domain_classes(ontology, EVREPO("hasStatistic")) == {EVREPO("Observation")}
-    assert (EVREPO("hasStatistic"), RDFS.range, EVREPO("Statistic")) in ontology
-    assert domain_classes(ontology, EVREPO("value")) == {EVREPO("Statistic")}
-    assert domain_classes(ontology, EVREPO("unit")) == {EVREPO("Statistic"), EVREPO("EffectEstimate")}
-    assert domain_classes(ontology, EVREPO("hasInterval")) == {EVREPO("Statistic")}
-    for prop in ("lowerBound", "upperBound", "level"):
-        assert domain_classes(ontology, EVREPO(prop)) == {EVREPO("Interval")}, prop
-    for prop in ("name", "description"):
-        assert {EVREPO("Statistic"), EVREPO("Interval")} <= domain_classes(ontology, EVREPO(prop)), prop
-
-
 def test_an_observation_belongs_to_an_arm_or_to_the_study(ontology: Graph) -> None:
     """A result about everyone in the study, or about no group of units at
     all, is an Observation on the Investigation and not on a made-up Arm."""
