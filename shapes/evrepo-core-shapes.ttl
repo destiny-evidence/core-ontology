@@ -1,0 +1,722 @@
+@prefix evrepo: <https://vocab.evidence-repository.org/> .
+@prefix evsh:   <https://vocab.evidence-repository.org/shapes/> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix dash:   <http://datashapes.org/dash#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# =============================================================================
+# Evidence Repository Core Shapes (version 2 pre-release)
+#
+# Two jobs, one file:
+#
+#   1. Validation. A record that conforms can be relied on by readers.
+#   2. Form generation. Every property shape carries what a form needs: a
+#      label (sh:name), help text (sh:description), a position (sh:order,
+#      sh:group), a value type, how many values, and an editor hint.
+#
+# Editor hints use DASH, which SHACL 1.2 UI is derived from:
+#
+#   dash:DetailsEditor          the value is owned by this node and is edited
+#                               in place (an Arm's Observations)
+#   dash:InstancesSelectEditor  the value is a node described elsewhere in
+#                               the record and is picked, or created once and
+#                               reused (the Variable an Observation measures)
+#   dash:EnumSelectEditor       the value is a concept from a fixed scheme
+#   dash:TextAreaEditor         long free text
+#
+# The owned / picked distinction is the one thing a form cannot work out from
+# sh:class alone, and the record is a graph, not a tree, so it matters.
+#
+# Shapes are open (not sh:closed) so a domain vocabulary can add properties
+# with shapes of its own that target the same classes.
+#
+# The last section needs SHACL-SPARQL. An engine that supports only SHACL Core
+# skips it and still applies everything above.
+# =============================================================================
+
+evsh: a owl:Ontology ;
+    rdfs:label "Evidence Repository Core Shapes"@en ;
+    owl:versionInfo "2.0.0-alpha.2" .
+
+# --- Groups: the sections of a form ---
+
+evsh:AboutGroup a sh:PropertyGroup ; rdfs:label "About"@en ; sh:order 1 .
+evsh:StructureGroup a sh:PropertyGroup ; rdfs:label "Structure"@en ; sh:order 2 .
+evsh:StatisticsGroup a sh:PropertyGroup ; rdfs:label "Statistics"@en ; sh:order 3 .
+evsh:DiagnosticGroup a sh:PropertyGroup ; rdfs:label "Diagnostic accuracy counts"@en ; sh:order 4 .
+evsh:ProvenanceGroup a sh:PropertyGroup ; rdfs:label "Where it came from"@en ; sh:order 5 .
+
+# =============================================================================
+# The record
+# =============================================================================
+
+evsh:LinkedDataEnhancementShape a sh:NodeShape ;
+    sh:targetClass evrepo:LinkedDataEnhancement ;
+    rdfs:label "Linked data enhancement"@en ;
+    sh:property [
+        sh:path evrepo:hasInvestigation ;
+        sh:name "Investigation"@en ;
+        sh:description "The research this reference reports."@en ;
+        sh:class evrepo:Investigation ;
+        sh:nodeKind sh:BlankNodeOrIRI ;
+        sh:minCount 1 ;
+        dash:editor dash:DetailsEditor ;
+        sh:order 1
+    ] .
+
+evsh:InvestigationShape a sh:NodeShape ;
+    sh:targetClass evrepo:Investigation ;
+    rdfs:label "Investigation"@en ;
+    sh:property [
+        sh:path evrepo:n ;
+        sh:name "Units in the study"@en ;
+        sh:description "How many units (people, schools, places) were in the study, as the paper reports it."@en ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:group evsh:AboutGroup ; sh:order 1
+    ] , [
+        sh:path evrepo:hasArm ;
+        sh:name "Arms"@en ;
+        sh:description "The groups of units in the study. One Arm per group; subgroups that are compared are Arms too. A single-group study has one."@en ;
+        sh:class evrepo:Arm ; sh:minCount 1 ;
+        dash:editor dash:DetailsEditor ;
+        sh:group evsh:StructureGroup ; sh:order 3
+    ] , [
+        sh:path evrepo:hasFinding ;
+        sh:name "Findings"@en ;
+        sh:description "Comparisons the study reports. A result with nothing to compare is an Observation on its Arm, not a Finding."@en ;
+        sh:class evrepo:Finding ;
+        dash:editor dash:DetailsEditor ;
+        sh:group evsh:StructureGroup ; sh:order 4
+    ] .
+
+# =============================================================================
+# Arm and what it holds
+# =============================================================================
+
+evsh:ArmShape a sh:NodeShape ;
+    sh:targetClass evrepo:Arm ;
+    rdfs:label "Arm"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "The label the paper uses for this group, such as Control."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:group evsh:AboutGroup ; sh:order 1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:group evsh:AboutGroup ; sh:order 2
+    ] , [
+        sh:path evrepo:n ;
+        sh:name "Units in this Arm"@en ;
+        sh:description "The most units this Arm had, normally those allocated to it or enrolled in it, as the paper reports it."@en ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:group evsh:AboutGroup ; sh:order 3
+    ] , [
+        sh:path evrepo:hasIntervention ;
+        sh:name "Interventions"@en ;
+        sh:description "What was applied to this Arm. Leave empty for an untreated or business-as-usual Arm."@en ;
+        sh:class evrepo:Intervention ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:StructureGroup ; sh:order 5
+    ] , [
+        sh:path evrepo:hasObservation ;
+        sh:name "Observations"@en ;
+        sh:description "Each measurement taken on this Arm. An Arm measured at two times has two."@en ;
+        sh:class evrepo:Observation ; sh:minCount 1 ;
+        dash:editor dash:DetailsEditor ;
+        sh:group evsh:StructureGroup ; sh:order 6
+    ] .
+
+evsh:InterventionShape a sh:NodeShape ;
+    sh:targetClass evrepo:Intervention ;
+    rdfs:label "Intervention"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:order 1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 2
+    ] .
+
+evsh:VariableShape a sh:NodeShape ;
+    sh:targetClass evrepo:Variable , evrepo:Outcome ;
+    rdfs:label "Variable"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "The measure as this study used it: the test, scale, count or question."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:order 1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 2
+    ] .
+
+evsh:ContextShape a sh:NodeShape ;
+    sh:targetClass evrepo:Context ;
+    rdfs:label "Context"@en ;
+    sh:property [
+        sh:path evrepo:timePoint ;
+        sh:name "Time point"@en ;
+        sh:description "When, relative to the study: baseline, post-test, 6-week follow-up."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:order 1
+    ] .
+
+evsh:ObservationShape a sh:NodeShape ;
+    sh:targetClass evrepo:Observation ;
+    rdfs:label "Observation"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:group evsh:AboutGroup ; sh:order 1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:description "In your own words. For a qualitative Observation this is the observation itself."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:group evsh:AboutGroup ; sh:order 2
+    ] , [
+        sh:path evrepo:measures ;
+        sh:name "Measures"@en ;
+        sh:description "The Variable this is a measurement of. Pick the same Variable for every Observation of it."@en ;
+        sh:class evrepo:Variable ; sh:maxCount 1 ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:AboutGroup ; sh:order 3
+    ] , [
+        sh:path evrepo:concerns ;
+        sh:name "Concerns"@en ;
+        sh:description "For a qualitative Observation: the Variables it is about."@en ;
+        sh:class evrepo:Variable ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:AboutGroup ; sh:order 4
+    ] , [
+        sh:path evrepo:hasContext ;
+        sh:name "Context"@en ;
+        sh:description "What is specific to this measurement, usually its time point. Pick the same Context for Observations taken at the same time."@en ;
+        sh:class evrepo:Context ; sh:maxCount 1 ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:AboutGroup ; sh:order 5
+    ] , [
+        sh:path evrepo:n ;
+        sh:name "n"@en ;
+        sh:description "Units that contributed to this measurement."@en ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 10
+    ] , [
+        sh:path evrepo:mean ; sh:name "Mean"@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 11
+    ] , [
+        sh:path evrepo:sd ; sh:name "SD"@en ;
+        sh:description "Standard deviation."@en ;
+        sh:or evsh:Number ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 12
+    ] , [
+        sh:path evrepo:se ; sh:name "SE"@en ;
+        sh:description "Standard error of the mean, when that is what the paper reports."@en ;
+        sh:or evsh:Number ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 13
+    ] , [
+        sh:path evrepo:events ; sh:name "Events"@en ;
+        sh:description "Number of events, for a binary measure."@en ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:lessThanOrEquals evrepo:n ;
+        sh:group evsh:StatisticsGroup ; sh:order 14
+    ] , [
+        sh:path evrepo:confidenceIntervalLower ; sh:name "CI lower"@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:lessThanOrEquals evrepo:confidenceIntervalUpper ;
+        sh:group evsh:StatisticsGroup ; sh:order 15
+    ] , [
+        sh:path evrepo:confidenceIntervalUpper ; sh:name "CI upper"@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 16
+    ] , [
+        sh:path evrepo:clusterCount ; sh:name "Clusters"@en ;
+        sh:description "Number of clusters (schools, classrooms) in a cluster trial."@en ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 17
+    ] , [
+        sh:path evrepo:icc ; sh:name "ICC"@en ;
+        sh:description "Intraclass correlation coefficient."@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 18
+    ] , [
+        sh:path evrepo:truePositive ; sh:name "True positive"@en ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:group evsh:DiagnosticGroup ; sh:order 20
+    ] , [
+        sh:path evrepo:falsePositive ; sh:name "False positive"@en ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:group evsh:DiagnosticGroup ; sh:order 21
+    ] , [
+        sh:path evrepo:falseNegative ; sh:name "False negative"@en ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:group evsh:DiagnosticGroup ; sh:order 22
+    ] , [
+        sh:path evrepo:trueNegative ; sh:name "True negative"@en ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:group evsh:DiagnosticGroup ; sh:order 23
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+
+# A number as JSON-LD delivers it. The ontology declares xsd:decimal, but a
+# JSON number with a fraction arrives as xsd:double and one without as
+# xsd:integer, so a shape that asked for xsd:decimal alone would reject every
+# record written as plain JSON.
+evsh:Number
+    rdf:first [ sh:datatype xsd:decimal ] ;
+    rdf:rest ( [ sh:datatype xsd:double ] [ sh:datatype xsd:integer ] ) .
+
+# --- Provenance, shared by Observation, Finding, EffectEstimate, HypothesisTest ---
+
+evsh:supportingText a sh:PropertyShape ;
+    sh:path evrepo:supportingText ;
+    sh:name "Supporting text"@en ;
+    sh:description "The passage from the source, word for word."@en ;
+    sh:datatype xsd:string ;
+    dash:editor dash:TextAreaEditor ;
+    sh:group evsh:ProvenanceGroup ; sh:order 90 .
+
+evsh:sourceLocation a sh:PropertyShape ;
+    sh:path evrepo:sourceLocation ;
+    sh:name "Source location"@en ;
+    sh:description "Where in the paper: Table 2, page 14."@en ;
+    sh:datatype xsd:string ;
+    sh:group evsh:ProvenanceGroup ; sh:order 91 .
+
+evsh:codedBy a sh:PropertyShape ;
+    sh:path evrepo:codedBy ;
+    sh:name "Coded by"@en ;
+    sh:maxCount 1 ;
+    sh:group evsh:ProvenanceGroup ; sh:order 92 .
+
+# =============================================================================
+# Finding and what it holds
+# =============================================================================
+
+evsh:FindingShape a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Finding"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "Enough to tell this comparison from others over the same Observations."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:group evsh:AboutGroup ; sh:order 1
+    ] , [
+        sh:path evrepo:comparisonType ;
+        sh:name "Comparison type"@en ;
+        sh:description "The kind of comparison. Fixes which Observations are expected and how the comparator is read. Leave empty for a kind that is not in the catalogue yet."@en ;
+        sh:class evrepo:ComparisonTypeConcept ; sh:maxCount 1 ;
+        dash:editor dash:EnumSelectEditor ;
+        sh:group evsh:AboutGroup ; sh:order 2
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:description "What the comparison found, in your own words. Never numbers inferred from prose."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:group evsh:AboutGroup ; sh:order 3
+    ] , [
+        sh:path evrepo:compares ;
+        sh:name "Compares"@en ;
+        sh:description "The Observations compared; for a comparison of changes, the Findings; or one Observation and the Benchmark it is set against."@en ;
+        sh:or ( [ sh:class evrepo:Observation ] [ sh:class evrepo:Finding ] [ sh:class evrepo:Benchmark ] ) ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:StructureGroup ; sh:order 4
+    ] , [
+        sh:path evrepo:comparator ;
+        sh:name "Comparator"@en ;
+        sh:description "The one the comparison is made against: control, baseline, unexposed, or the change in the control Arm when Findings are compared. A positive effect means the others exceeded it."@en ;
+        sh:or ( [ sh:class evrepo:Observation ] [ sh:class evrepo:Finding ] [ sh:class evrepo:Benchmark ] ) ; sh:maxCount 1 ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:StructureGroup ; sh:order 5
+    ] , [
+        sh:path evrepo:concerns ;
+        sh:name "Concerns"@en ;
+        sh:description "Optional. The Variables this Finding is about, from those its Observations measure."@en ;
+        sh:class evrepo:Variable ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:StructureGroup ; sh:order 7
+    ] , [
+        sh:path evrepo:hasEffectEstimate ;
+        sh:name "Effect estimates"@en ;
+        sh:description "The quantified comparison. More than one is fine: unadjusted, adjusted, standardised."@en ;
+        sh:class evrepo:EffectEstimate ;
+        dash:editor dash:DetailsEditor ;
+        sh:group evsh:StatisticsGroup ; sh:order 10
+    ] , [
+        sh:path evrepo:hasHypothesisTest ;
+        sh:name "Hypothesis tests"@en ;
+        sh:description "A hypothesis test the paper reports for this comparison without an estimate."@en ;
+        sh:class evrepo:HypothesisTest ;
+        dash:editor dash:DetailsEditor ;
+        sh:group evsh:StatisticsGroup ; sh:order 11
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy ;
+    # The base rule: a Finding is a comparison.
+    sh:property [ sh:path evrepo:compares ; sh:minCount 2 ;
+                  sh:message "A Finding compares at least two things."@en ] .
+
+evsh:EffectEstimateShape a sh:NodeShape ;
+    sh:targetClass evrepo:EffectEstimate ;
+    rdfs:label "Effect estimate"@en ;
+    sh:property [
+        sh:path evrepo:effectSizeMetric ;
+        sh:name "Metric"@en ;
+        sh:class evrepo:EffectSizeMetricConcept ; sh:maxCount 1 ;
+        dash:editor dash:EnumSelectEditor ;
+        sh:group evsh:StatisticsGroup ; sh:order 1
+    ] , [
+        sh:path evrepo:pointEstimate ; sh:name "Point estimate"@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 2
+    ] , [
+        sh:path evrepo:standardError ; sh:name "Standard error"@en ;
+        sh:or evsh:Number ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 3
+    ] , [
+        sh:path evrepo:variance ; sh:name "Variance"@en ;
+        sh:or evsh:Number ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 4
+    ] , [
+        sh:path evrepo:confidenceIntervalLower ; sh:name "CI lower"@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:lessThanOrEquals evrepo:confidenceIntervalUpper ;
+        sh:group evsh:StatisticsGroup ; sh:order 5
+    ] , [
+        sh:path evrepo:confidenceIntervalUpper ; sh:name "CI upper"@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 6
+    ] , [
+        sh:path evrepo:confidenceLevel ; sh:name "Confidence level"@en ;
+        sh:description "0.95 for a 95% interval."@en ;
+        sh:or evsh:Number ; sh:minExclusive 0 ; sh:maxExclusive 1 ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 7
+    ] , [
+        sh:path evrepo:estimateSource ;
+        sh:name "Source of the estimate"@en ;
+        sh:class evrepo:EstimateSourceConcept ; sh:maxCount 1 ;
+        dash:editor dash:EnumSelectEditor ;
+        sh:group evsh:ProvenanceGroup ; sh:order 10
+    ] , [
+        sh:path evrepo:derivedFrom ;
+        sh:name "Derived from"@en ;
+        sh:description "The Observations this estimate was computed from."@en ;
+        sh:class evrepo:Observation ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:ProvenanceGroup ; sh:order 11
+    ] , [
+        sh:path evrepo:baselineAdjusted ; sh:name "Baseline adjusted"@en ;
+        sh:datatype xsd:boolean ; sh:maxCount 1 ;
+        sh:group evsh:StructureGroup ; sh:order 20
+    ] , [
+        sh:path evrepo:clusteringAdjusted ; sh:name "Clustering adjusted"@en ;
+        sh:in ( "yes" "no" "unknown" "not-applicable" ) ; sh:maxCount 1 ;
+        sh:group evsh:StructureGroup ; sh:order 21
+    ] , [
+        sh:path evrepo:hasAdjustment ;
+        sh:name "Adjustments"@en ;
+        sh:description "Characteristics this estimate was adjusted for."@en ;
+        sh:class evrepo:Adjustment ;
+        dash:editor dash:DetailsEditor ;
+        sh:group evsh:StructureGroup ; sh:order 22
+    ] , [
+        sh:path evrepo:hasHypothesisTest ;
+        sh:name "Hypothesis tests"@en ;
+        sh:class evrepo:HypothesisTest ;
+        dash:editor dash:DetailsEditor ;
+        sh:group evsh:StructureGroup ; sh:order 23
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+
+evsh:AdjustmentShape a sh:NodeShape ;
+    sh:targetClass evrepo:Adjustment ;
+    rdfs:label "Adjustment"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "The characteristic adjusted for: age, baseline score."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:order 1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 2
+    ] , [
+        sh:path evrepo:informedBy ;
+        sh:name "Informed by"@en ;
+        sh:description "The Context that supplies the characteristic."@en ;
+        sh:class evrepo:Context ; sh:maxCount 1 ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:order 3
+    ] .
+
+# Which test was used is the node's type, so there is no field for it. Every
+# kind of test is named as a target, for validators that do not follow
+# rdfs:subClassOf.
+evsh:HypothesisTestShape a sh:NodeShape ;
+    sh:targetClass evrepo:HypothesisTest ,
+        evrepo:TTest ,
+        evrepo:OneSampleTTest ,
+        evrepo:PairedTTest ,
+        evrepo:TwoSampleTTest ,
+        evrepo:WelchTTest ,
+        evrepo:FTest ,
+        evrepo:Anova ,
+        evrepo:ChiSquaredTest ,
+        evrepo:McNemarTest ,
+        evrepo:KruskalWallisTest ,
+        evrepo:LogRankTest ,
+        evrepo:ZTest ,
+        evrepo:FisherExactTest ,
+        evrepo:MannWhitneyUTest ,
+        evrepo:WilcoxonSignedRankTest ,
+        evrepo:WaldTest ;
+    rdfs:label "Hypothesis test"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name of the test"@en ;
+        sh:description "Name the test here when it has no type of its own."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:order 2
+    ] , [
+        sh:path evrepo:testStatistic ; sh:name "Statistic"@en ;
+        sh:description "t, F, z, chi-square, as reported."@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:order 3
+    ] , [
+        sh:path evrepo:degreesOfFreedom ; sh:name "Degrees of freedom"@en ;
+        sh:or evsh:Number ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:order 4
+    ] , [
+        sh:path evrepo:pValueComparator ;
+        sh:name "p is"@en ;
+        sh:description "Exact, or a bound such as p < 0.001. Empty means exact."@en ;
+        sh:in ( evrepo:equalTo evrepo:lessThan evrepo:greaterThan ) ; sh:maxCount 1 ;
+        dash:editor dash:EnumSelectEditor ;
+        sh:order 6
+    ] , [
+        sh:path evrepo:pValue ; sh:name "p-value"@en ;
+        sh:description "As reported. Never one inferred from prose."@en ;
+        sh:or evsh:Number ; sh:minInclusive 0 ; sh:maxInclusive 1 ; sh:maxCount 1 ;
+        sh:order 7
+    ] , [
+        sh:path evrepo:multiplicityAdjustment ; sh:name "Multiplicity adjustment"@en ;
+        sh:description "Holm, Bonferroni, Tukey HSD."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:order 9
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy ;
+    sh:or ( [ sh:class evrepo:FTest ] [ sh:class evrepo:Anova ]
+            [ sh:property [ sh:path evrepo:denominatorDegreesOfFreedom ; sh:maxCount 0 ] ] ) ;
+    sh:message "Only an F-test has denominator degrees of freedom."@en .
+
+evsh:FTestShape a sh:NodeShape ;
+    sh:targetClass evrepo:FTest , evrepo:Anova ;
+    rdfs:label "F-test"@en ;
+    sh:property [
+        sh:path evrepo:denominatorDegreesOfFreedom ; sh:name "Denominator df"@en ;
+        sh:or evsh:Number ; sh:minInclusive 0 ; sh:maxCount 1 ;
+        sh:order 5
+    ] .
+
+evsh:ZTestShape a sh:NodeShape ;
+    sh:targetClass evrepo:ZTest ;
+    rdfs:label "Z-test"@en ;
+    sh:property [ sh:path evrepo:degreesOfFreedom ; sh:maxCount 0 ;
+                  sh:message "A z-test has no degrees of freedom."@en ] .
+
+# =============================================================================
+# The catalogue (docs/shapes.md): one checked way to write each kind of
+# comparison. Each shape applies only to Findings of its comparison type:
+# "either the Finding is not of this type, or it has this form".
+#
+# The Arms a Finding draws on are reached by walking compares, then
+# hasObservation backwards. The same walk feeds a form: once a coder picks a
+# comparison type these shapes say how many Arms, times and Variables to ask
+# for.
+# =============================================================================
+
+evsh:BetweenGroupsShape a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Between groups"@en ;
+    evsh:forComparisonType evrepo:betweenGroups ;
+    sh:or ( [ sh:not evsh:IsBetweenGroups ] evsh:BetweenGroupsForm ) ;
+    sh:message "A between-groups Finding compares Observations, not Findings, from at least two Arms."@en .
+
+evsh:IsBetweenGroups a sh:NodeShape ;
+    sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:betweenGroups ] .
+
+evsh:BetweenGroupsForm a sh:NodeShape ;
+    sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] ;
+    sh:property [ sh:path ( evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 2 ] .
+
+evsh:ComparatorMeansTwoShape a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Comparison of two"@en ;
+    sh:or ( [ sh:property [ sh:path evrepo:comparator ; sh:maxCount 0 ] ]
+            [ sh:property [ sh:path evrepo:comparator ; sh:maxCount 1 ] ;
+              sh:property [ sh:path evrepo:compares ; sh:maxCount 2 ] ] ) ;
+    sh:message "A Finding that names a comparator compares exactly two things: the comparator and one other."@en .
+
+evsh:ChangeOverTimeShape a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Change over time"@en ;
+    evsh:forComparisonType evrepo:changeOverTime ;
+    sh:or ( [ sh:not evsh:IsChangeOverTime ] evsh:ChangeOverTimeForm ) ;
+    sh:message "A change-over-time Finding compares Observations of one Arm at different time points. A change between two times names the earlier Observation as its comparator; a test across more than two has none."@en .
+
+evsh:IsChangeOverTime a sh:NodeShape ;
+    sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:changeOverTime ] .
+
+evsh:ChangeOverTimeForm a sh:NodeShape ;
+    sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] ;
+    sh:property [ sh:path ( evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ( evrepo:compares evrepo:hasContext evrepo:timePoint ) ; sh:minCount 2 ] ;
+    sh:or ( [ sh:property [ sh:path evrepo:comparator ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path evrepo:compares ; sh:minCount 3 ] ] ) .
+
+evsh:IsChangeBetweenTwoTimes a sh:NodeShape ;
+    sh:node evsh:IsChangeOverTime ;
+    sh:property [ sh:path evrepo:compares ; sh:maxCount 2 ] .
+
+evsh:DifferenceInDifferencesShape a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Difference in differences"@en ;
+    evsh:forComparisonType evrepo:differenceInDifferences ;
+    sh:or ( [ sh:not evsh:IsDifferenceInDifferences ] evsh:DifferenceInDifferencesForm ) ;
+    sh:message "A difference in differences compares two change-over-time Findings, one for each of two Arms, and names the comparator Arm's change as its comparator. It never compares Observations directly."@en .
+
+evsh:IsDifferenceInDifferences a sh:NodeShape ;
+    sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:differenceInDifferences ] .
+
+evsh:DifferenceInDifferencesForm a sh:NodeShape ;
+    sh:property [ sh:path evrepo:compares ; sh:minCount 2 ; sh:maxCount 2 ;
+                  sh:class evrepo:Finding ; sh:node evsh:IsChangeBetweenTwoTimes ] ;
+    sh:property [ sh:path ( evrepo:compares evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 2 ] ;
+    sh:property [ sh:path evrepo:comparator ; sh:minCount 1 ] .
+
+evsh:AssociationShape a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Association"@en ;
+    evsh:forComparisonType evrepo:association ;
+    sh:or ( [ sh:not evsh:IsAssociation ] evsh:AssociationForm ) ;
+    sh:message "An association relates Observations of at least two Variables on one Arm, and has no comparator."@en .
+
+evsh:IsAssociation a sh:NodeShape ;
+    sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:association ] .
+
+evsh:AssociationForm a sh:NodeShape ;
+    sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] ;
+    sh:property [ sh:path ( evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ( evrepo:compares [ sh:alternativePath ( evrepo:measures evrepo:concerns ) ] ) ; sh:minCount 2 ] ;
+    sh:property [ sh:path evrepo:comparator ; sh:maxCount 0 ] .
+
+evsh:forComparisonType a owl:AnnotationProperty ;
+    rdfs:label "for comparison type"@en ;
+    rdfs:comment "The comparison type a catalogue shape applies to. Lets a form find the shape for the type a coder picked."@en .
+
+# =============================================================================
+# Rules that relate two nodes' values. These need SHACL-SPARQL.
+# =============================================================================
+
+# One sh:sparql per shape: shacl-engine, which the form uses in the browser,
+# reads only one constraint from a shape that carries several.
+
+evsh:BenchmarkShape a sh:NodeShape ;
+    sh:targetClass evrepo:Benchmark ;
+    rdfs:label "Benchmark"@en ;
+    sh:property [
+        sh:path evrepo:name ; sh:name "Name"@en ;
+        sh:description "What the value is: a national rate, a pass mark, no change."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:order 1
+    ] , [
+        sh:path evrepo:comparatorValue ; sh:name "Value"@en ;
+        sh:description "The number, on the same scale as the Observation it is compared with."@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:order 2
+    ] , [
+        sh:path evrepo:description ; sh:name "Description"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 3
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+
+evsh:BenchmarkIsComparatorRule a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Finding benchmark"@en ;
+    sh:sparql [
+        sh:message "A Benchmark is the comparator of the Finding that compares it, and that Finding has no comparison type."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this evrepo:compares ?value .
+                ?value a evrepo:Benchmark .
+                FILTER (NOT EXISTS { $this evrepo:comparator ?value } || EXISTS { $this evrepo:comparisonType ?type })
+            }"""
+    ] .
+
+evsh:ComparatorIsComparedRule a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Finding comparator"@en ;
+    sh:sparql [
+        sh:message "The comparator must be one of the things the Finding compares."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this evrepo:comparator ?value .
+                FILTER NOT EXISTS { $this evrepo:compares ?value }
+            }"""
+    ] .
+
+evsh:FindingConcernsRule a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Finding topics"@en ;
+    sh:sparql [
+        sh:message "A Finding may only concern a Variable that one of its Observations measures or concerns."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this evrepo:concerns ?value .
+                FILTER NOT EXISTS { $this evrepo:compares ?o . ?o evrepo:measures|evrepo:concerns ?value }
+            }"""
+    ] .
+
+evsh:ArmCountRule a sh:NodeShape ;
+    sh:targetClass evrepo:Arm ;
+    rdfs:label "Arm counts"@en ;
+    sh:sparql [
+        sh:message "An Observation cannot count more units than its Arm."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this evrepo:n ?armN ; evrepo:hasObservation ?value .
+                ?value evrepo:n ?obsN .
+                FILTER (?obsN > ?armN)
+            }"""
+    ] .
+
+evsh: sh:declare [ sh:prefix "evrepo" ; sh:namespace "https://vocab.evidence-repository.org/"^^xsd:anyURI ] .

@@ -110,7 +110,7 @@ def _parts(g: Graph, finding) -> dict:
         "observations": observations,
         "findings": {c for c in compared if (c, RDF.type, EV("Finding")) in g},
         "arms": {a for o in observations for a in g.subjects(EV("hasObservation"), o)},
-        "contexts": {c for o in observations for c in g.objects(o, EV("hasContext"))},
+        "times": {t for o in observations for c in g.objects(o, EV("hasContext")) for t in g.objects(c, EV("timePoint"))},
         "outcomes": {c for o in observations for p in ("measures", "concerns") for c in g.objects(o, EV(p))},
         "comparators": set(g.objects(finding, EV("comparator"))),
     }
@@ -122,7 +122,7 @@ def _between_groups(g: Graph, f, p: dict) -> None:
 
 def _change_over_time(g: Graph, f, p: dict) -> None:
     assert not p["findings"] and len(p["arms"]) == 1, "compares Observations of one Arm"
-    assert len(p["contexts"]) >= 2, "at different times"
+    assert len(p["times"]) >= 2, "at different times"
     if len(p["observations"]) == 2:
         assert len(p["comparators"]) == 1, "a change between two times names the earlier Observation"
 
