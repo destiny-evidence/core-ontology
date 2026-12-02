@@ -64,19 +64,19 @@ ROUNDS = [  # id, label, description, attendances, women, pre, post, gain, lo, h
     ("ng2", "Nigeria Phase II", "Ebonyi and Enugu, Mar 2026. 175 farmers, 113 extension agents, 84 researchers.", 372, 224, 29.0, 80.0, 51.0, 46.9, 55.0, 0.718),
     ("sn2", "Senegal Phase 2", "Podor, May 2026. 115 farmers, 46 extension agents, 24 researchers (online).", 185, 72, 27.6, 78.4, 50.8, 45.3, 56.3, 0.700)]
 LABEL = {r[0]: r[1] for r in ROUNDS}
-N_GAP = "n is the 7 knowledge areas (the paper's unit of analysis), not people. The arm had {} attendances. Core has no way to state the unit of analysis, or the unit of the score (%)."
+N_GAP = "n is the 7 knowledge areas (the paper's unit of analysis), not people. The arm had {} attendances. unitOfAnalysis now says so; the unit of the score (%) still has no home."
 
 arms, findings = [], []
 for i, (rid, label, desc, att, women, pre, post, gain, lo, hi, norm) in enumerate(ROUNDS):
-    arm = {"@id": f"_:arm_{rid}", "@type": "Arm", "name": label, "description": desc + " Attendances, not unique individuals.", "n": att,
+    arm = {"@id": f"_:arm_{rid}", "@type": "Arm", "name": label, "description": desc + " Attendances, not unique individuals.", "n": att, "unitOfAnalysis": "attendance",
            "hasIntervention": ({"@id": "_:int_workshop", "@type": "Intervention", "name": "Brokered capacity-strengthening workshop",
                                 "description": "Participatory workshop for farmers, extension agents and researchers on seven co-designed modules.",
                                 "_gap": "One Intervention shared by four arms, although Phase 2 curricula differed. Sharing or splitting is the coder's call."}
                                if i == 0 else ref("_:int_workshop")),
            "hasObservation": [
-               obs(f"_:{rid}_pre", "Pre-training score", "_:o_knowledge", "_:c_pre", "Table 3", n=7, mean=pre, _gap=N_GAP.format(att)),
-               obs(f"_:{rid}_post", "Post-training score", "_:o_knowledge", "_:c_post", "Table 3", n=7, mean=post),
-               obs(f"_:{rid}_women", "Women attending", "_:o_women", "_:c_event", "Table 1", n=att, events=women)]}
+               obs(f"_:{rid}_pre", "Pre-training score", "_:o_knowledge", "_:c_pre", "Table 3", n=7, unitOfAnalysis="knowledge area", mean=pre, _gap=N_GAP.format(att)),
+               obs(f"_:{rid}_post", "Post-training score", "_:o_knowledge", "_:c_post", "Table 3", n=7, unitOfAnalysis="knowledge area", mean=post),
+               obs(f"_:{rid}_women", "Women attending", "_:o_women", "_:c_event", "Table 1", n=att, unitOfAnalysis="attendance", events=women)]}
     if rid == "sn2":
         arm["hasObservation"].append(obs("_:sn2_gesi", "Reported better understanding of gender equality and social inclusion", "_:o_other", "_:c_post",
             "Section 4.3", description="97% of participants.", _gap="A bare percentage with no denominator. No core property holds it: mean and events/n both misstate it."))
@@ -88,7 +88,7 @@ for i, (rid, label, desc, att, women, pre, post, gain, lo, hi, norm) in enumerat
                 tests=[test("PairedTTest", T_ROUND[rid], 6, p=0.001, below=True), WILCOXON()]),
             est(norm, metric=None, loc="Table 3", gap="Normalized (Hake) gain. Not in EffectSizeMetricScheme, and EffectEstimate has no name, so this number is unlabelled.")]})
 
-pooled = {"@id": "_:arm_pooled", "@type": "Arm", "name": "All rounds pooled", "description": "1042 attendances across the four rounds.", "n": 1042,
+pooled = {"@id": "_:arm_pooled", "@type": "Arm", "name": "All rounds pooled", "description": "1042 attendances across the four rounds.", "n": 1042, "unitOfAnalysis": "attendance",
           "_gap": "A union of the four round arms. Core cannot say an Arm is made of other Arms, so the pooled results look like a fifth independent group.",
           "hasObservation": [obs("_:all_pre", "Pre-training score", "_:o_knowledge", "_:c_pre", "Table 3", n=28, mean=26.5),
                              obs("_:all_post", "Post-training score", "_:o_knowledge", "_:c_post", "Table 3", n=28, mean=80.3),
@@ -175,7 +175,7 @@ arms.append({"@id": "_:arm_ng_adopt", "@type": "Arm", "name": "Nigeria participa
 doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "_outcomes": "@nest", "_contexts": "@nest"},
        "_comment": "Hand mapping of Ozor et al. (2026), Sustainability 18, 8996, doi:10.3390/su18178996, onto the version 2 core model, core terms only. _gap keys mark where the model could not hold what the paper reports.",
        "@type": "LinkedDataEnhancement",
-       "hasInvestigation": {"@type": "Investigation", "n": 1042,
+       "hasInvestigation": {"@type": "Investigation", "n": 1042, "unitOfAnalysis": "attendance",
            "hasArm": arms, "hasFinding": findings},
        "@included": outcomes + contexts}
 from pathlib import Path

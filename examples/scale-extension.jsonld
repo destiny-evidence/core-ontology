@@ -11,6 +11,7 @@
   "hasInvestigation": {
     "@type": "Investigation",
     "n": 1042,
+    "unitOfAnalysis": "attendance",
     "hasArm": [
       {
         "@id": "_:arm_ng1",
@@ -18,6 +19,7 @@
         "name": "Nigeria Phase 1",
         "description": "Aug 2025. 156 farmers, 91 extension agents, 60 researchers. Attendances, not unique individuals.",
         "n": 307,
+        "unitOfAnalysis": "attendance",
         "hasIntervention": {
           "@id": "_:int_workshop",
           "@type": "Intervention",
@@ -37,8 +39,9 @@
               "@id": "_:c_pre"
             },
             "n": 7,
+            "unitOfAnalysis": "knowledge area",
             "mean": 26.4,
-            "_gap": "n is the 7 knowledge areas (the paper's unit of analysis), not people. The arm had 307 attendances. Core has no way to state the unit of analysis, or the unit of the score (%).",
+            "_gap": "n is the 7 knowledge areas (the paper's unit of analysis), not people. The arm had 307 attendances. unitOfAnalysis now says so; the unit of the score (%) still has no home.",
             "sourceLocation": "Table 3"
           },
           {
@@ -52,6 +55,7 @@
               "@id": "_:c_post"
             },
             "n": 7,
+            "unitOfAnalysis": "knowledge area",
             "mean": 78.0,
             "sourceLocation": "Table 3"
           },
@@ -66,6 +70,7 @@
               "@id": "_:c_event"
             },
             "n": 307,
+            "unitOfAnalysis": "attendance",
             "events": 184,
             "sourceLocation": "Table 1"
           }
@@ -77,6 +82,7 @@
         "name": "Senegal Phase 1",
         "description": "Podor, Oct 2025. 100 farmers, 44 extension agents, 34 researchers. Attendances, not unique individuals.",
         "n": 178,
+        "unitOfAnalysis": "attendance",
         "hasIntervention": {
           "@id": "_:int_workshop"
         },
@@ -92,8 +98,9 @@
               "@id": "_:c_pre"
             },
             "n": 7,
+            "unitOfAnalysis": "knowledge area",
             "mean": 23.0,
-            "_gap": "n is the 7 knowledge areas (the paper's unit of analysis), not people. The arm had 178 attendances. Core has no way to state the unit of analysis, or the unit of the score (%).",
+            "_gap": "n is the 7 knowledge areas (the paper's unit of analysis), not people. The arm had 178 attendances. unitOfAnalysis now says so; the unit of the score (%) still has no home.",
             "sourceLocation": "Table 3"
           },
           {
@@ -107,6 +114,7 @@
               "@id": "_:c_post"
             },
             "n": 7,
+            "unitOfAnalysis": "knowledge area",
             "mean": 85.0,
             "sourceLocation": "Table 3"
           },
@@ -121,6 +129,7 @@
               "@id": "_:c_event"
             },
             "n": 178,
+            "unitOfAnalysis": "attendance",
             "events": 88,
             "sourceLocation": "Table 1"
           }
@@ -132,6 +141,7 @@
         "name": "Nigeria Phase II",
         "description": "Ebonyi and Enugu, Mar 2026. 175 farmers, 113 extension agents, 84 researchers. Attendances, not unique individuals.",
         "n": 372,
+        "unitOfAnalysis": "attendance",
         "hasIntervention": {
           "@id": "_:int_workshop"
         },
@@ -147,8 +157,9 @@
               "@id": "_:c_pre"
             },
             "n": 7,
+            "unitOfAnalysis": "knowledge area",
             "mean": 29.0,
-            "_gap": "n is the 7 knowledge areas (the paper's unit of analysis), not people. The arm had 372 attendances. Core has no way to state the unit of analysis, or the unit of the score (%).",
+            "_gap": "n is the 7 knowledge areas (the paper's unit of analysis), not people. The arm had 372 attendances. unitOfAnalysis now says so; the unit of the score (%) still has no home.",
             "sourceLocation": "Table 3"
           },
           {
@@ -162,6 +173,7 @@
               "@id": "_:c_post"
             },
             "n": 7,
+            "unitOfAnalysis": "knowledge area",
             "mean": 80.0,
             "sourceLocation": "Table 3"
           },
@@ -176,6 +188,7 @@
               "@id": "_:c_event"
             },
             "n": 372,
+            "unitOfAnalysis": "attendance",
             "events": 224,
             "sourceLocation": "Table 1"
           }
@@ -187,6 +200,7 @@
         "name": "Senegal Phase 2",
         "description": "Podor, May 2026. 115 farmers, 46 extension agents, 24 researchers (online). Attendances, not unique individuals.",
         "n": 185,
+        "unitOfAnalysis": "attendance",
         "hasIntervention": {
           "@id": "_:int_workshop"
         },
@@ -202,8 +216,9 @@
               "@id": "_:c_pre"
             },
             "n": 7,
+            "unitOfAnalysis": "knowledge area",
             "mean": 27.6,
-            "_gap": "n is the 7 knowledge areas (the paper's unit of analysis), not people. The arm had 185 attendances. Core has no way to state the unit of analysis, or the unit of the score (%).",
+            "_gap": "n is the 7 knowledge areas (the paper's unit of analysis), not people. The arm had 185 attendances. unitOfAnalysis now says so; the unit of the score (%) still has no home.",
             "sourceLocation": "Table 3"
           },
           {
@@ -217,6 +232,7 @@
               "@id": "_:c_post"
             },
             "n": 7,
+            "unitOfAnalysis": "knowledge area",
             "mean": 78.4,
             "sourceLocation": "Table 3"
           },
@@ -231,6 +247,7 @@
               "@id": "_:c_event"
             },
             "n": 185,
+            "unitOfAnalysis": "attendance",
             "events": 72,
             "sourceLocation": "Table 1"
           },
@@ -256,6 +273,7 @@
         "name": "All rounds pooled",
         "description": "1042 attendances across the four rounds.",
         "n": 1042,
+        "unitOfAnalysis": "attendance",
         "_gap": "A union of the four round arms. Core cannot say an Arm is made of other Arms, so the pooled results look like a fifth independent group.",
         "hasObservation": [
           {

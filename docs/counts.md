@@ -43,7 +43,8 @@ a measure:
   does not say which, so "attrition" is the most that can be inferred, not
   "dropout".
 - **Counts may not be of the same thing.** An Arm may count people and an
-  Observation count test items or sites.
+  Observation count test items or sites. `unitOfAnalysis` records what each
+  count counts; see [unit-of-analysis.md](unit-of-analysis.md).
 
 Collecting the counts consistently is what would let attrition be worked out
 later, once the stage and the unit can also be recorded.
@@ -52,7 +53,8 @@ later, once the stage and the unit can also be recorded.
 
 The tests reject an example where an Observation counts more units than its
 Arm. This is a sanity check that catches a mis-stated count. It follows from
-an Arm's `n` being the most units the Arm had. It says nothing about how many
+an Arm's `n` being the most units the Arm had. It applies only where both
+counts are of the same unit, or neither says. It says nothing about how many
 were lost or why.
 
 ## Why `n` stays on the Observation

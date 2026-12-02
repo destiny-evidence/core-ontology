@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: unit of analysis
+
+See `docs/unit-of-analysis.md`. Adds one term.
+
+- Added `unitOfAnalysis` beside `n` on Investigation, Arm and Observation.
+- The check that an Observation counts no more units than its Arm now applies
+  only when both state the same unit, or neither states one.
+
 ## Proposed: core shapes
 
 See `docs/core-shapes.md`. Changes no term.

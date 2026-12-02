@@ -77,6 +77,12 @@ evsh:InvestigationShape a sh:NodeShape ;
         sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
         sh:group evsh:AboutGroup ; sh:order 1
     ] , [
+        sh:path evrepo:unitOfAnalysis ;
+        sh:name "Unit"@en ;
+        sh:description "What the count counts: pupils, schools, attendances."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:group evsh:AboutGroup ; sh:order 1.5
+    ] , [
         sh:path evrepo:hasArm ;
         sh:name "Arms"@en ;
         sh:description "The groups of units in the study. One Arm per group; subgroups that are compared are Arms too. A single-group study has one."@en ;
@@ -117,6 +123,12 @@ evsh:ArmShape a sh:NodeShape ;
         sh:description "The most units this Arm had, normally those allocated to it or enrolled in it, as the paper reports it."@en ;
         sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
         sh:group evsh:AboutGroup ; sh:order 3
+    ] , [
+        sh:path evrepo:unitOfAnalysis ;
+        sh:name "Unit"@en ;
+        sh:description "What the count counts: pupils, schools, attendances."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:group evsh:AboutGroup ; sh:order 3.5
     ] , [
         sh:path evrepo:hasIntervention ;
         sh:name "Interventions"@en ;
@@ -219,6 +231,12 @@ evsh:ObservationShape a sh:NodeShape ;
         sh:description "Units that contributed to this measurement."@en ;
         sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
         sh:group evsh:StatisticsGroup ; sh:order 10
+    ] , [
+        sh:path evrepo:unitOfAnalysis ;
+        sh:name "Unit"@en ;
+        sh:description "What the count counts: pupils, schools, attendances."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 10.5
     ] , [
         sh:path evrepo:mean ; sh:name "Mean"@en ;
         sh:or evsh:Number ; sh:maxCount 1 ;
@@ -709,13 +727,15 @@ evsh:ArmCountRule a sh:NodeShape ;
     sh:targetClass evrepo:Arm ;
     rdfs:label "Arm counts"@en ;
     sh:sparql [
-        sh:message "An Observation cannot count more units than its Arm."@en ;
+        sh:message "An Observation cannot count more units than its Arm, when both count the same unit."@en ;
         sh:prefixes evsh: ;
         sh:select """
             SELECT $this ?value WHERE {
                 $this evrepo:n ?armN ; evrepo:hasObservation ?value .
                 ?value evrepo:n ?obsN .
-                FILTER (?obsN > ?armN)
+                OPTIONAL { $this evrepo:unitOfAnalysis ?armUnit }
+                OPTIONAL { ?value evrepo:unitOfAnalysis ?obsUnit }
+                FILTER (?obsN > ?armN && COALESCE(?armUnit, "") = COALESCE(?obsUnit, ""))
             }"""
     ] .
 
