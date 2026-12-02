@@ -693,6 +693,32 @@ evsh:DifferenceInDifferencesForm a sh:NodeShape ;
     sh:property [ sh:path ( evrepo:compares evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 2 ] ;
     sh:property [ sh:path evrepo:comparator ; sh:minCount 1 ] .
 
+# Times. Kept apart from the forms above so that each failure has its own
+# message. They count the TimePoints reached from a Finding, so they need no
+# SPARQL. An Observation that states no time is not counted: the rule is that
+# stated times agree, not that every Observation states one.
+
+evsh:BetweenGroupsSameTimeShape a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Between groups, at one time"@en ;
+    sh:or ( [ sh:not evsh:IsBetweenGroups ]
+            [ sh:property [ sh:path ( evrepo:compares evrepo:hasTimePoint ) ; sh:maxCount 1 ] ] ) ;
+    sh:message "A between-groups Finding compares groups at the same time: its Observations point at one TimePoint. A comparison of two times is a change over time."@en .
+
+evsh:DifferenceInDifferencesSameTimesShape a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Difference in differences, over the same two times"@en ;
+    sh:or ( [ sh:not evsh:IsDifferenceInDifferences ]
+            [ sh:property [ sh:path ( evrepo:compares evrepo:compares evrepo:hasTimePoint ) ; sh:maxCount 2 ] ] ) ;
+    sh:message "A difference in differences compares two changes over the same two times: both changes are between the same two TimePoints."@en .
+
+evsh:DifferenceInDifferencesSameStartShape a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Difference in differences, from the same time"@en ;
+    sh:or ( [ sh:not evsh:IsDifferenceInDifferences ]
+            [ sh:property [ sh:path ( evrepo:compares evrepo:comparator evrepo:hasTimePoint ) ; sh:maxCount 1 ] ] ) ;
+    sh:message "The two changes in a difference in differences start from the same time: their comparators point at one TimePoint."@en .
+
 evsh:AssociationShape a sh:NodeShape ;
     sh:targetClass evrepo:Finding ;
     rdfs:label "Association"@en ;

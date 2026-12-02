@@ -89,6 +89,10 @@ def _same_arm_for_between_groups(inv: dict) -> None:
     inv["hasFinding"]["comparator"] = {"@id": "_:music_other"}
 
 
+def _between_groups_at_different_times(inv: dict) -> None:
+    inv["hasArm"][1]["hasObservation"]["hasTimePoint"] = {"@type": "TimePoint", "name": "six-week follow-up"}
+
+
 def _change_over_time_without_comparator(inv: dict) -> None:
     inv["hasFinding"]["comparisonType"] = {"@id": NS + "changeOverTime"}
 
@@ -208,6 +212,7 @@ def _no_arms(inv: dict) -> None:
 MISTAKES = {
     _one_observation: "compares at least two things",
     _same_arm_for_between_groups: "from at least two Arms",
+    _between_groups_at_different_times: "compares groups at the same time",
     _change_over_time_without_comparator: "change-over-time Finding",
     _change_over_time_at_one_time_point: "change-over-time Finding",
     _comparator_not_compared: "comparator must be one of the things",
@@ -230,6 +235,52 @@ MISTAKES = {
     _unknown_metric: "ClassConstraintComponent",
     _no_arms: "MinCountConstraintComponent",
 }
+
+
+def test_groups_compared_with_no_time_stated_are_accepted(shapes: Graph, ontology: Graph) -> None:
+    """The rule is that stated times agree, not that every Observation states one."""
+
+    def edit(inv: dict) -> None:
+        del inv["hasArm"][1]["hasObservation"]["hasTimePoint"]
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def did_trial(edit) -> Graph:
+    doc = json.loads((ROOT / "examples" / "did-cluster-trial.jsonld").read_text())
+    nodes = {}
+
+    def index(node) -> None:
+        if isinstance(node, dict):
+            if "@id" in node and len(node) > 1:
+                nodes[node["@id"]] = node
+            for value in node.values():
+                index(value)
+        elif isinstance(node, list):
+            for value in node:
+                index(value)
+
+    index(doc)
+    edit(nodes)
+    return Graph().parse(data=json.dumps(doc), format="json-ld")
+
+
+def test_a_difference_in_differences_is_over_the_same_two_times(shapes: Graph, ontology: Graph) -> None:
+    """Each change is valid alone, but one group's runs to a later time than the other's."""
+
+    def edit(nodes: dict) -> None:
+        nodes["_:control_endline"]["hasTimePoint"] = {"@type": "TimePoint", "name": "one year after endline"}
+
+    assert "over the same two times" in problems(did_trial(edit), shapes, ontology)
+
+
+def test_a_difference_in_differences_runs_both_changes_from_the_same_time(shapes: Graph, ontology: Graph) -> None:
+    """One change is endline minus baseline and the other baseline minus endline."""
+
+    def edit(nodes: dict) -> None:
+        nodes["_:control_change"]["comparator"] = {"@id": "_:control_endline"}
+
+    assert "start from the same time" in problems(did_trial(edit), shapes, ontology)
 
 
 @pytest.mark.parametrize("edit", MISTAKES, ids=lambda f: f.__name__.strip("_"))

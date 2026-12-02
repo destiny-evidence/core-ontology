@@ -37,6 +37,12 @@ that are ordered form a chain, and none can come after itself. A time whose
 place is not known is left out of the chain. An order that would have to be
 guessed is not stated.
 
+**Times are checked where a comparison depends on them.** A between-groups
+Finding compares Observations at one TimePoint. A difference in differences
+compares two changes between the same two TimePoints, both starting from the
+same one. An Observation that states no time is not counted: stated times
+must agree, but a time need not be stated.
+
 **A Setting is stated at the level it applies to.**
 
 | `hasSetting` on | Says |

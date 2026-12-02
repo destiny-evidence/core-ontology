@@ -120,6 +120,7 @@ def _parts(g: Graph, finding) -> dict:
 
 def _between_groups(g: Graph, f, p: dict) -> None:
     assert not p["findings"] and len(p["arms"]) >= 2, "compares Observations of different Arms"
+    assert len(p["times"]) <= 1, "at the same time, where a time is stated"
 
 
 def _change_over_time(g: Graph, f, p: dict) -> None:
@@ -136,6 +137,10 @@ def _difference_in_differences(g: Graph, f, p: dict) -> None:
         assert len(_parts(g, inner)["observations"]) == 2, "each change is between two times"
     arms = [frozenset(_parts(g, inner)["arms"]) for inner in p["findings"]]
     assert arms[0] != arms[1], "the two changes are in different Arms"
+    times = [frozenset(_parts(g, inner)["times"]) for inner in p["findings"]]
+    assert times[0] == times[1], "the two changes are over the same two times"
+    starts = {t for inner in p["findings"] for c in g.objects(inner, EV("comparator")) for t in g.objects(c, EV("hasTimePoint"))}
+    assert len(starts) == 1, "and both start from the same time"
     assert len(p["comparators"]) == 1, "names the comparator Arm's change"
 
 

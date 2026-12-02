@@ -82,6 +82,8 @@ the same time.
 
 - One Arm per group, each with an Observation of the same Variable.
 - The Finding compares Observations from at least two Arms.
+- The Observations are at the same time: where they state a TimePoint, it
+  is the same one. Two groups at different times is not this shape.
 - `comparator` names the Observation of the group compared against, and the
   Finding then compares exactly two Observations. Omit it for a test across
   several arms, such as a one-way ANOVA or a chi-squared test, which has no
@@ -356,6 +358,8 @@ The change in one Arm compared with the change in another.
 - The difference in differences is a Finding that compares those two
   Findings and names the comparator Arm's change with `comparator`.
 - It never compares Observations directly.
+- Both changes are between the same two TimePoints, and both start from the
+  same one.
 
 The estimate then reads, with every step stated in the record, as
 

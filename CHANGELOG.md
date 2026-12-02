@@ -15,6 +15,9 @@ See `docs/setting.md`. Removes terms.
   `hasTimePoint` to point an Observation at one.
 - Added `follows`, from a TimePoint to the one immediately before it. Ordered
   times form a chain.
+- A between-groups Finding compares Observations at one TimePoint, and a
+  difference in differences compares two changes over the same two
+  TimePoints, starting from the same one.
 - Added the class `Setting`, with a `name` and a `description`, and
   `hasSetting` on an Investigation, an Arm or an Observation. Domain
   vocabularies attach coded characteristics, such as country, to it.
