@@ -23,10 +23,11 @@ things. Across the examples, four Contexts in five held only a time.
 | `Setting` | Where: a country, region, institution or type of place. Has a `name` and a `description` |
 | `hasSetting` | Investigation, Arm or Observation → Setting |
 
-**A TimePoint is a node, not a string.** Every Observation made at baseline
-points at the same TimePoint, in every Arm. Two Observations are at the same
-time when they point at the same node. As text, "post-test" and "Post test"
-counted as two times.
+**A TimePoint is described once and shared.** Every Observation made at
+baseline points at the same TimePoint, in every Arm. Two Observations are at
+the same time when they point at the same TimePoint. When a time was a piece
+of text on each Observation, "post-test" and "Post test" counted as two
+times.
 
 **A TimePoint may say which one it follows.** "Week 8 follows week 0" is a
 statement the paper makes, so order is a link between two TimePoints and not
@@ -62,9 +63,9 @@ In a cluster trial the clusters are Settings. Schools are where the pupils
 are, not what was studied, so two Arms in different schools point at
 different Settings.
 
-Setting is a class and not a string so that it is described once and reused,
-so that domain vocabularies have somewhere to attach a country code, and so
-that records can be joined on it by statement and not by matching text.
+**A Setting is described once and shared**, for the same reason. It also
+gives domain vocabularies somewhere to attach a country code, and lets
+records be joined on a place by statement and not by matching text.
 
 ## What is removed
 
@@ -82,7 +83,8 @@ This departs from the hackathon model, in which Context is a named entity.
 ## What it costs
 
 - **"The same circumstances" is no longer one pointer.** Two Observations
-  share a time and a place by sharing two nodes.
+  share a time and a place by pointing at the same TimePoint and the same
+  Setting.
 - **Version 1 records with a non-empty Context cannot be converted
   mechanically.** Whether a property that a domain vocabulary put on a
   Context describes who was studied or where is for that vocabulary to say.

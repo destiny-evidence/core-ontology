@@ -115,8 +115,9 @@ def test_measures_is_one_way_of_concerning_a_variable(ontology: Graph) -> None:
 
 
 def test_when_is_a_time_point_on_the_observation(ontology: Graph) -> None:
-    """A TimePoint is a node, so two Observations are at the same time when
-    they point at the same one, not when two strings happen to match."""
+    """A TimePoint is described once and shared, so two Observations are at
+    the same time when they point at the same one, not when two pieces of
+    text happen to match."""
     assert (EVREPO("TimePoint"), RDF.type, OWL.Class) in ontology
     assert domain_classes(ontology, EVREPO("hasTimePoint")) == {EVREPO("Observation")}
     assert (EVREPO("hasTimePoint"), RDFS.range, EVREPO("TimePoint")) in ontology
