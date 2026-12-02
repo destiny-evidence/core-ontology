@@ -16,7 +16,7 @@
             "mean": 5.2, "se": 2.1, "sourceLocation": "Table 2" },
           { "@id": "_:pd_endline", "@type": "Observation",
             "measures": { "@id": "_:letter_fluency" },
-            "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline, October 2014" } }
+            "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline, October 2014", "follows": { "@id": "_:baseline" } } }
         ]
       },
       {

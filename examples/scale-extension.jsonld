@@ -1927,7 +1927,10 @@
     {
       "@id": "_:c_post",
       "@type": "TimePoint",
-      "name": "post-training"
+      "name": "post-training",
+      "follows": {
+        "@id": "_:c_pre"
+      }
     },
     {
       "@id": "_:c_event",

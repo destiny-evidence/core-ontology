@@ -51,6 +51,17 @@ def test_a_study_a_group_or_a_measurement_may_be_in_several_settings(shapes: Gra
     assert problems(broken(edit), shapes, ontology) == ""
 
 
+def test_time_points_may_be_put_in_order(shapes: Graph, ontology: Graph) -> None:
+    """A chain: each time follows the one before. One with no known place is left out of it."""
+
+    def edit(inv: dict) -> None:
+        week0, week8, week12, relapse = _times(inv, "week 0", "week 8", "week 12", "at first relapse")
+        week8["follows"] = {"@id": "_:t_week 0"}
+        week12["follows"] = {"@id": "_:t_week 8"}
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
 @pytest.mark.parametrize("source", EXAMPLES, ids=lambda source: source[0])
 def test_example_conforms(source, shapes: Graph, ontology: Graph) -> None:
     record = Graph().parse(data=source[1], format="json-ld")
@@ -148,6 +159,44 @@ def _text_for_a_number(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"]["mean"] = "about fourteen"
 
 
+def _times(inv: dict, *names: str) -> list:
+    """Hang extra TimePoints off the study by giving the first Arm an Observation at each."""
+    nodes = [{"@id": f"_:t_{name}", "@type": "TimePoint", "name": name} for name in names]
+    first = inv["hasArm"][0]["hasObservation"]
+    inv["hasArm"][0]["hasObservation"] = [first] + [
+        {"@type": "Observation", "measures": {"@id": "_:isf"}, "hasTimePoint": node} for node in nodes]
+    return nodes
+
+
+def _time_point_that_follows_two(inv: dict) -> None:
+    week0, week8, week12 = _times(inv, "week 0", "week 8", "week 12")
+    week8["follows"] = {"@id": "_:t_week 0"}
+    week12["follows"] = [{"@id": "_:t_week 8"}, {"@id": "_:t_week 0"}]
+
+
+def _time_point_followed_by_two(inv: dict) -> None:
+    week0, week8, week12 = _times(inv, "week 0", "week 8", "week 12")
+    week8["follows"] = {"@id": "_:t_week 0"}
+    week12["follows"] = {"@id": "_:t_week 0"}
+
+
+def _time_point_that_follows_itself(inv: dict) -> None:
+    (week0,) = _times(inv, "week 0")
+    week0["follows"] = {"@id": "_:t_week 0"}
+
+
+def _time_points_in_a_ring(inv: dict) -> None:
+    week0, week8, week12 = _times(inv, "week 0", "week 8", "week 12")
+    week0["follows"] = {"@id": "_:t_week 12"}
+    week8["follows"] = {"@id": "_:t_week 0"}
+    week12["follows"] = {"@id": "_:t_week 8"}
+
+
+def _time_point_that_follows_something_else(inv: dict) -> None:
+    (week0,) = _times(inv, "week 0")
+    week0["follows"] = {"@id": "_:isf"}
+
+
 def _unknown_metric(inv: dict) -> None:
     inv["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "betweenGroups"}
 
@@ -173,6 +222,11 @@ MISTAKES = {
     _observation_larger_than_arm: "cannot count more units than its Arm",
     _negative_sd: "MinInclusiveConstraintComponent",
     _text_for_a_number: "OrConstraintComponent",
+    _time_point_that_follows_two: "follows at most one other",
+    _time_point_followed_by_two: "is followed by at most one other",
+    _time_point_that_follows_itself: "cannot come after itself",
+    _time_points_in_a_ring: "cannot come after itself",
+    _time_point_that_follows_something_else: "follows another TimePoint",
     _unknown_metric: "ClassConstraintComponent",
     _no_arms: "MinCountConstraintComponent",
 }

@@ -56,7 +56,7 @@ SETTING = {"@id": "_:s_study", "@type": "Setting", "name": "Nigeria and Senegal"
 COUNTRY = {"sn": {"@id": "_:s_sn", "@type": "Setting", "name": "Senegal"},
            "ng": {"@id": "_:s_ng", "@type": "Setting", "name": "Nigeria"}}
 times = [{"@id": "_:c_pre", "@type": "TimePoint", "name": "pre-training"},
-         {"@id": "_:c_post", "@type": "TimePoint", "name": "post-training"},
+         {"@id": "_:c_post", "@type": "TimePoint", "name": "post-training", "follows": ref("_:c_pre")},
          {"@id": "_:c_event", "@type": "TimePoint", "name": "at workshop"},
          {"@id": "_:c_diag", "@type": "TimePoint", "name": "diagnostic needs assessment, Jan-Aug 2024"},
          {"@id": "_:c_project", "@type": "TimePoint", "name": "during project, Aug 2025-May 2026"}]

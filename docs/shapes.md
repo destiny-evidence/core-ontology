@@ -261,7 +261,7 @@ Pre against post, with or without a control.
         "@id": "_:endline_score",
         "@type": "Observation",
         "measures": { "@id": "_:fluency" },
-        "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline" },
+        "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline", "follows": { "@id": "_:baseline" } },
         "mean": 42.0,
         "sd": 9.5
       }
@@ -312,7 +312,7 @@ A test across more than two times has no comparator:
         "@id": "_:score_2",
         "@type": "Observation",
         "measures": { "@id": "_:fluency" },
-        "hasTimePoint": { "@id": "_:term 2", "@type": "TimePoint", "name": "term 2" },
+        "hasTimePoint": { "@id": "_:term 2", "@type": "TimePoint", "name": "term 2", "follows": { "@id": "_:term 1" } },
         "mean": 36.5,
         "sd": 9.0
       },
@@ -320,7 +320,7 @@ A test across more than two times has no comparator:
         "@id": "_:score_3",
         "@type": "Observation",
         "measures": { "@id": "_:fluency" },
-        "hasTimePoint": { "@id": "_:term 3", "@type": "TimePoint", "name": "term 3" },
+        "hasTimePoint": { "@id": "_:term 3", "@type": "TimePoint", "name": "term 3", "follows": { "@id": "_:term 2" } },
         "mean": 42.0,
         "sd": 9.5
       }
@@ -387,7 +387,7 @@ The estimate then reads, with every step stated in the record, as
           "@id": "_:programme_endline",
           "@type": "Observation",
           "measures": { "@id": "_:fluency" },
-          "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline" }
+          "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline", "follows": { "@id": "_:baseline" } }
         }
       ]
     },

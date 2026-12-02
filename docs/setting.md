@@ -28,6 +28,14 @@ points at the same TimePoint, in every Arm. Two Observations are at the same
 time when they point at the same node. As text, "post-test" and "Post test"
 counted as two times.
 
+**A TimePoint may say which one it follows.** "Week 8 follows week 0" is a
+statement the paper makes, so order is a link between two TimePoints and not
+a number. Link each time to the one immediately before it. A TimePoint
+follows at most one other and is followed by at most one other, so the times
+that are ordered form a chain, and none can come after itself. A time whose
+place is not known is left out of the chain. An order that would have to be
+guessed is not stated.
+
 **A Setting is stated at the level it applies to.**
 
 | `hasSetting` on | Says |
@@ -95,10 +103,12 @@ This departs from the hackathon model, in which Context is a named entity.
 
 ## Still open
 
-- **A TimePoint does not say its order.** Whether "week 8" follows "week 0"
-  is read from the names. It is not recorded, because it would be inferred
-  and not reported. The one place order is stated is a Finding's
-  `comparator`, which names the earlier of two Observations.
+- **Nothing checks a Finding against the order of its times.** A
+  change-over-time Finding names the earlier Observation as its comparator,
+  and `follows` could confirm it. No rule does yet.
+- **A time with no known place is unordered.** "At first relapse" comes after
+  baseline, but under the chain rule it cannot say so if another time already
+  follows baseline.
 - **An Observation's Setting is found by a rule, not a link.** A reader has
   to know to look at the Arm and then the study.
 - **Nothing checks that an Arm's Setting is within the study's.** Settings

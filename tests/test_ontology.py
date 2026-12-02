@@ -131,6 +131,15 @@ def test_where_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Grap
     assert ontology.value(EVREPO("hasSetting"), EVREPO("allowMultiple")), "a study may be in several Settings"
 
 
+def test_a_time_point_may_say_which_one_it_follows(ontology: Graph) -> None:
+    """Order is a statement the paper makes, week 8 after week 0, so it is a
+    link between TimePoints and not a number. A time whose place is not known
+    has no link."""
+    assert domain_classes(ontology, EVREPO("follows")) == {EVREPO("TimePoint")}
+    assert (EVREPO("follows"), RDFS.range, EVREPO("TimePoint")) in ontology
+    assert not ontology.value(EVREPO("follows"), EVREPO("allowMultiple")), "one predecessor only"
+
+
 def test_there_is_no_context(ontology: Graph) -> None:
     """Context had come to hold only a time and a link to a place. Both are
     stated directly. Context and hasContext were released in version 1 with

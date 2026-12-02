@@ -40,7 +40,8 @@
             "hasTimePoint": {
               "@id": "_:endline",
               "@type": "TimePoint",
-              "name": "endline, October 2014"
+              "name": "endline, October 2014",
+              "follows": { "@id": "_:baseline" }
             }
           }
         ]

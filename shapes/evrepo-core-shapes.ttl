@@ -207,6 +207,27 @@ evsh:TimePointShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
+    ] , [
+        sh:path evrepo:follows ;
+        sh:name "Follows"@en ;
+        sh:description "The time immediately before this one, where the paper makes the order plain."@en ;
+        sh:class evrepo:TimePoint ; sh:maxCount 1 ;
+        sh:message "A TimePoint follows another TimePoint, and follows at most one other: the one immediately before it."@en ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:order 3
+    ] , [
+        sh:path [ sh:inversePath evrepo:follows ] ;
+        sh:maxCount 1 ;
+        sh:message "A TimePoint is followed by at most one other. Link each time to the one immediately before it, so that ordered times form a chain."@en
+    ] .
+
+evsh:TimePointOrderRule a sh:NodeShape ;
+    sh:targetClass evrepo:TimePoint ;
+    sh:sparql [
+        sh:message "A TimePoint cannot come after itself: following the chain of times from this one leads back to it."@en ;
+        sh:select """
+            PREFIX evrepo: <https://vocab.evidence-repository.org/>
+            SELECT $this WHERE { $this evrepo:follows+ $this }"""
     ] .
 
 evsh:SettingShape a sh:NodeShape ;

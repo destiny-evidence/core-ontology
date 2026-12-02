@@ -13,6 +13,8 @@ See `docs/setting.md`. Removes terms.
   `informedBy`.
 - Added the class `TimePoint`, with a `name` and a `description`, and
   `hasTimePoint` to point an Observation at one.
+- Added `follows`, from a TimePoint to the one immediately before it. Ordered
+  times form a chain.
 - Added the class `Setting`, with a `name` and a `description`, and
   `hasSetting` on an Investigation, an Arm or an Observation. Domain
   vocabularies attach coded characteristics, such as country, to it.
