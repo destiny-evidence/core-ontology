@@ -40,6 +40,16 @@ An Observation with no Setting of its own is read as made in its Arm's, and
 an Arm with none in the study's. A place common to the whole study is said
 once.
 
+**There may be several Settings at any level.** A multi-centre trial took
+place in each of its centres, and an observational study may draw on several
+kinds of place. Several Settings mean all of them, not one of them. Those
+stated on an Arm or an Observation are the whole of where it was, and stand
+in place of those above it.
+
+Use one Setting for each place the paper describes or reports on separately.
+Forty hospitals the paper only counts are one Setting, "40 hospitals in six
+countries", not forty.
+
 In a cluster trial the clusters are Settings. Schools are where the pupils
 are, not what was studied, so two Arms in different schools point at
 different Settings.

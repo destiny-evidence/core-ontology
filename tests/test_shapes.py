@@ -39,6 +39,18 @@ def test_counts_of_different_units_are_not_compared(shapes: Graph, ontology: Gra
     assert problems(broken(edit), shapes, ontology) == ""
 
 
+def test_a_study_a_group_or_a_measurement_may_be_in_several_settings(shapes: Graph, ontology: Graph) -> None:
+    """A multi-centre trial took place in each of its centres."""
+    sites = [{"@id": "_:leeds", "@type": "Setting", "name": "Leeds"}, {"@id": "_:perth", "@type": "Setting", "name": "Perth"}]
+
+    def edit(inv: dict) -> None:
+        inv["hasSetting"] = sites
+        inv["hasArm"][0]["hasSetting"] = [{"@id": "_:leeds"}, {"@id": "_:perth"}]
+        inv["hasArm"][0]["hasObservation"]["hasSetting"] = [{"@id": "_:leeds"}, {"@id": "_:perth"}]
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
 @pytest.mark.parametrize("source", EXAMPLES, ids=lambda source: source[0])
 def test_example_conforms(source, shapes: Graph, ontology: Graph) -> None:
     record = Graph().parse(data=source[1], format="json-ld")

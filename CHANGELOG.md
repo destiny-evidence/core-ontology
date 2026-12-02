@@ -16,6 +16,7 @@ See `docs/setting.md`. Removes terms.
 - Added the class `Setting`, with a `name` and a `description`, and
   `hasSetting` on an Investigation, an Arm or an Observation. Domain
   vocabularies attach coded characteristics, such as country, to it.
+  There may be several at any level, as in a multi-centre trial.
 - `migration/v1_to_v2.py` stops on a version 1 Context that holds anything.
 
 ## Proposed: unit of analysis

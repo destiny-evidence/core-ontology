@@ -128,6 +128,7 @@ def test_where_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Grap
     assert domain_classes(ontology, EVREPO("hasSetting")) == {
         EVREPO("Investigation"), EVREPO("Arm"), EVREPO("Observation")}
     assert (EVREPO("hasSetting"), RDFS.range, EVREPO("Setting")) in ontology
+    assert ontology.value(EVREPO("hasSetting"), EVREPO("allowMultiple")), "a study may be in several Settings"
 
 
 def test_there_is_no_context(ontology: Graph) -> None:

@@ -116,7 +116,8 @@ evrepo:hasSetting a owl:ObjectProperty ;
         owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
     ] ;
     rdfs:range evrepo:Setting ;
-    rdfs:comment "Where. On an Investigation: where the study took place. On an Arm: where that group was, when it differs from or narrows the study's. On an Observation: where that measurement was made, when it differs from its Arm's. An Observation with no Setting of its own is read as made in its Arm's, and an Arm with none in the study's."@en .
+    rdfs:comment "Where. On an Investigation: where the study took place. On an Arm: where that group was, when it differs from or narrows the study's. On an Observation: where that measurement was made, when it differs from its Arm's. An Observation with no Setting of its own is read as made in its Arm's, and an Arm with none in the study's. There may be several: a study run in three hospitals took place in each of them. Settings stated lower down are the whole of where that Arm or Observation was, in place of those above."@en ;
+    evrepo:allowMultiple true .
 
 # =============================================================================
 # Structural Relationships

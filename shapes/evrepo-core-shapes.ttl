@@ -84,9 +84,9 @@ evsh:InvestigationShape a sh:NodeShape ;
         sh:group evsh:AboutGroup ; sh:order 1.5
     ] , [
         sh:path evrepo:hasSetting ;
-        sh:name "Setting"@en ;
-        sh:description "Where the study took place."@en ;
-        sh:class evrepo:Setting ; sh:maxCount 1 ;
+        sh:name "Settings"@en ;
+        sh:description "Where the study took place. A study in several places has one Setting for each."@en ;
+        sh:class evrepo:Setting ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:AboutGroup ; sh:order 1.7
     ] , [
@@ -138,9 +138,9 @@ evsh:ArmShape a sh:NodeShape ;
         sh:group evsh:AboutGroup ; sh:order 3.5
     ] , [
         sh:path evrepo:hasSetting ;
-        sh:name "Setting"@en ;
+        sh:name "Settings"@en ;
         sh:description "Where this group was, only when it differs from or narrows the study's."@en ;
-        sh:class evrepo:Setting ; sh:maxCount 1 ;
+        sh:class evrepo:Setting ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 3.7
     ] , [
@@ -264,9 +264,9 @@ evsh:ObservationShape a sh:NodeShape ;
         sh:group evsh:AboutGroup ; sh:order 5
     ] , [
         sh:path evrepo:hasSetting ;
-        sh:name "Setting"@en ;
+        sh:name "Settings"@en ;
         sh:description "Where this measurement was made, only when it differs from its Arm's."@en ;
-        sh:class evrepo:Setting ; sh:maxCount 1 ;
+        sh:class evrepo:Setting ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 6
     ] , [
