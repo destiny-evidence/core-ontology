@@ -271,3 +271,8 @@ def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
 def test_an_intervention_is_not_a_kind_of_anything(ontology: Graph) -> None:
     assert list(ontology.objects(EVREPO("Intervention"), RDFS.subClassOf)) == []
     assert EVREPO("Intervention") in domain_classes(ontology, EVREPO("name"))
+
+
+def test_an_investigation_may_be_named_and_described(ontology: Graph) -> None:
+    for prop in ("name", "description"):
+        assert EVREPO("Investigation") in domain_classes(ontology, EVREPO(prop)), prop
