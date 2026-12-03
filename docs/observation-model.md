@@ -39,9 +39,7 @@ or the same Arm (pre vs post).
 **A Finding is a comparison, not any result.** It always compares at least two
 Observations. "Prevalence was 12%" is a finding in the everyday sense but has
 no `Finding` here: it is an Observation on its own. To list what a study
-found, read its Observations as well as its Findings, leaving out any
-Observation of a Characteristic that no Finding compares. Those describe who
-was studied: see [characteristics.md](characteristics.md).
+found, read its Observations as well as its Findings.
 
 ## Why
 
