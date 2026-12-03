@@ -926,9 +926,8 @@ evsh:PopulationNestingRule a sh:NodeShape ;
             SELECT $this WHERE { $this evrepo:subPopulationOf ?value . ?value evrepo:subPopulationOf* $this }"""
     ] .
 
-# An Arm's Population is the study's or part of it, where both are stated.
-# An Observation's Population is whoever was measured, who need not be who
-# was allocated, so the only thing ruled out is a group of a different Arm.
+# An Arm's Population is the study's Population, or part of it. Checked only
+# when both are stated.
 
 evsh:ArmPopulationRule a sh:NodeShape ;
     sh:targetClass evrepo:Arm ;
@@ -944,11 +943,21 @@ evsh:ArmPopulationRule a sh:NodeShape ;
             }"""
     ] .
 
+# An Observation in one Arm must not point at the people of another Arm.
+#
+# It fails when its Population is another Arm's Population, or part of one.
+# Two exceptions:
+#   - it is also part of its own Arm's Population;
+#   - the other Arm's Population is the whole study's.
+#
+# Nothing else is required. The people measured need not be the people
+# allocated: teachers are trained and their pupils are tested.
+
 evsh:ObservationPopulationRule a sh:NodeShape ;
     sh:targetClass evrepo:Observation ;
     rdfs:label "Observation population"@en ;
     sh:sparql [
-        sh:message "An Observation cannot rest on another Arm's Population. It belongs in that Arm."@en ;
+        sh:message "This Observation's Population belongs to a different Arm. Put the Observation in that Arm."@en ;
         sh:prefixes evsh: ;
         sh:select """
             SELECT $this ?value WHERE {
