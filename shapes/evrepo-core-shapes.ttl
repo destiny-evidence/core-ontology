@@ -423,6 +423,32 @@ evsh:Number
     rdf:first [ sh:datatype xsd:decimal ] ;
     rdf:rest ( [ sh:datatype xsd:double ] [ sh:datatype xsd:integer ] ) .
 
+# --- Notes. Anything in a record may carry one, so the check is on whatever
+# uses hasNote, not on a list of classes. ---
+
+evsh:NoteShape a sh:NodeShape ;
+    sh:targetClass evrepo:Note ;
+    rdfs:label "Note"@en ;
+    sh:property [
+        sh:path evrepo:description ;
+        sh:name "Note"@en ;
+        sh:description "What you have to say about this part of the record, in your own words."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A Note says something: it has one description."@en ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 1
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+
+evsh:HasNoteShape a sh:NodeShape ;
+    sh:targetSubjectsOf evrepo:hasNote ;
+    sh:property [
+        sh:path evrepo:hasNote ;
+        sh:name "Notes"@en ;
+        sh:class evrepo:Note ;
+        sh:message "hasNote points at a Note."@en
+    ] .
+
 # --- Provenance, shared by Observation, Finding, EffectEstimate, HypothesisTest ---
 
 evsh:supportingText a sh:PropertyShape ;

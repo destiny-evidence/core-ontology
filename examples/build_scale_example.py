@@ -1,7 +1,8 @@
 """Builds scale-extension.jsonld: a hand mapping of Ozor et al. (2026),
 Sustainability 18, 8996 (doi:10.3390/su18178996, CC BY) onto the version 2 core model,
-using core terms only. `_gap` keys record where the paper had something to say
-that the core model could not hold, or could only hold by forcing it.
+using core terms only. A `_gap` in this script marks where the paper had something to say
+that the core model could not hold, or could only hold by forcing it. Each is
+written to the record as a Note.
 """
 import json
 
@@ -189,8 +190,22 @@ for arm in arms:
         arm["hasSetting"] = ref(COUNTRY[country]["@id"]) if country in seen else COUNTRY[country]
         seen.add(country)
 
-doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "_outcomes": "@nest"},
-       "_comment": "Hand mapping of Ozor et al. (2026), Sustainability 18, 8996, doi:10.3390/su18178996, onto the version 2 core model, core terms only. _gap keys mark where the model could not hold what the paper reports.",
+def with_notes(node):
+    """Turn each `_gap` into a Note on the node it was written on."""
+    if isinstance(node, dict):
+        gap = node.pop("_gap", None)
+        if gap:
+            node["hasNote"] = {"@type": "Note", "description": gap}
+        for value in node.values():
+            with_notes(value)
+    elif isinstance(node, list):
+        for value in node:
+            with_notes(value)
+    return node
+
+
+doc = {"@context": {"@vocab": NS, "_comment": None, "_outcomes": "@nest"},
+       "_comment": "Hand mapping of Ozor et al. (2026), Sustainability 18, 8996, doi:10.3390/su18178996, onto the version 2 core model, core terms only. Notes mark where the model could not hold what the paper reports.",
        "@type": "LinkedDataEnhancement",
        "hasInvestigation": {"@type": "Investigation", "n": 1042, "unitOfAnalysis": "attendance",
            "hasPopulation": {"@type": "Population", "name": "Farmers, extension agents and researchers",
@@ -199,4 +214,4 @@ doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "_outcomes": "
            "hasSetting": SETTING, "hasArm": arms, "hasObservation": study, "hasFinding": findings},
        "@included": outcomes + times + POPULATIONS}
 from pathlib import Path
-json.dump(doc, open(Path(__file__).parent / "scale-extension.jsonld", "w"), indent=2, ensure_ascii=False)
+json.dump(with_notes(doc), open(Path(__file__).parent / "scale-extension.jsonld", "w"), indent=2, ensure_ascii=False)

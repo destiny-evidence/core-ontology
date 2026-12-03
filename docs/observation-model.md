@@ -145,7 +145,7 @@ From the hackathon model itself:
    value. `informedBy` is removed with Context.
 
 Found by mapping real records (`examples/scale-extension.jsonld` marks each
-with a `_gap` note):
+with a Note):
 
 6. **Findings reported without group-level data.** Papers often give only
    the comparison (a test result, an odds ratio). Handled with *sparse

@@ -81,7 +81,7 @@ evrepo:name a owl:DatatypeProperty ;
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint evrepo:Note )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Free-text description in the coder's own words. For a qualitative Observation this carries the observation itself; for a Finding, what the comparison found. The verbatim source passage belongs in supportingText, not here."@en .
@@ -275,7 +275,7 @@ evrepo:codedValue a rdf:Property ;
 evrepo:supportingText a rdf:Property ;
     rdfs:label "supporting text"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
+        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark evrepo:Note )
     ] ;
     rdfs:range xsd:string ;
     rdfs:comment "Verbatim or near-verbatim text from the source material that supports the coded value."@en .
@@ -283,17 +283,29 @@ evrepo:supportingText a rdf:Property ;
 evrepo:codedBy a rdf:Property ;
     rdfs:label "coded by"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
+        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark evrepo:Note )
     ] ;
     rdfs:comment "The agent (human coder or LLM) who performed the coding."@en .
 
 evrepo:sourceLocation a rdf:Property ;
     rdfs:label "source location"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
+        owl:unionOf ( evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark evrepo:Note )
     ] ;
     rdfs:range xsd:string ;
     rdfs:comment "Location in the source document where the data was found (e.g. table number, page reference)."@en .
+
+# --- Notes ---
+
+evrepo:Note a owl:Class ;
+    rdfs:label "Note"@en ;
+    rdfs:comment "Something a coder or a reviewer has to say about one part of a record, in their own words: the paper contradicts itself here, this was read off a figure, the model had nowhere to put this, this was a judgement call. Its description holds the remark. supportingText and sourceLocation say where in the paper it comes from, and codedBy who wrote it. A Note is part of the record, written by a person or an agent. It is not the output of a validator."@en .
+
+evrepo:hasNote a owl:ObjectProperty ;
+    rdfs:label "has note"@en ;
+    rdfs:range evrepo:Note ;
+    rdfs:comment "A Note about this part of the record. It has no domain: any part of a record may carry one, and may carry several."@en ;
+    evrepo:allowMultiple true .
 
 # --- Coding Status Enumeration ---
 # A closed set of named individuals representing workflow states of a

@@ -136,6 +136,21 @@ def test_no_variable_is_both_an_outcome_and_a_characteristic(example: Graph) -> 
     assert both == set()
 
 
+def test_what_a_coder_has_to_say_is_a_note_not_a_private_key() -> None:
+    """`_gap` was an ad hoc key the JSON-LD context threw away, so a record
+    read as a graph lost every remark made about it."""
+    for name, text in example_sources():
+        assert '"_gap"' not in text, name
+
+
+def test_the_scale_example_keeps_its_notes() -> None:
+    (text,) = [text for name, text in example_sources() if "scale-extension" in name]
+    g = Graph().parse(data=text, format="json-ld")
+    notes = set(g.subjects(RDF.type, URIRef(NS + "Note")))
+    assert len(notes) >= 10
+    assert all((n, URIRef(NS + "description"), None) in g for n in notes)
+
+
 # --- Shapes: one checked way to write each kind of comparison (docs/shapes.md) ---
 
 EV = lambda name: URIRef(NS + name)  # noqa: E731

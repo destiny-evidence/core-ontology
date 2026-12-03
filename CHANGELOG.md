@@ -4,6 +4,16 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: Notes
+
+See `docs/notes.md`. Adds terms.
+
+- Added the class `Note` and the property `hasNote`, for what a coder or a
+  reviewer has to say about one part of a record. `hasNote` has no domain.
+- `description`, `supportingText`, `sourceLocation` and `codedBy` apply to a
+  Note.
+- The `_gap` keys in `examples/scale-extension.jsonld` are now Notes.
+
 ## Proposed: Observations that belong to the study
 
 See `docs/study-level-observations.md`. Widens one term.

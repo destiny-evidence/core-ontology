@@ -273,3 +273,14 @@ def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
 def test_an_intervention_is_not_a_kind_of_anything(ontology: Graph) -> None:
     assert list(ontology.objects(EVREPO("Intervention"), RDFS.subClassOf)) == []
     assert EVREPO("Intervention") in domain_classes(ontology, EVREPO("name"))
+
+
+def test_anything_in_a_record_can_carry_a_note(ontology: Graph) -> None:
+    """A Note is what a coder or reviewer has to say about one part of a
+    record. It has no domain, because any part may need one."""
+    assert (EVREPO("Note"), RDF.type, OWL.Class) in ontology
+    assert (EVREPO("hasNote"), RDFS.range, EVREPO("Note")) in ontology
+    assert (EVREPO("hasNote"), RDFS.domain, None) not in ontology
+    assert ontology.value(EVREPO("hasNote"), EVREPO("allowMultiple"))
+    for said_with in ("description", "supportingText", "sourceLocation", "codedBy"):
+        assert EVREPO("Note") in domain_classes(ontology, EVREPO(said_with)), said_with

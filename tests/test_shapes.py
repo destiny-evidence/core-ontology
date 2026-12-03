@@ -84,6 +84,22 @@ def test_an_observation_may_state_a_population_when_its_arm_states_none(shapes: 
     assert problems(broken(edit), shapes, ontology) == ""
 
 
+def test_any_part_of_a_record_can_carry_a_note(shapes: Graph, ontology: Graph) -> None:
+    """On the study, an Arm, an Intervention, an Observation, its Variable and a Finding, with more than one on the last."""
+    note = lambda text: {"@type": "Note", "description": text}  # noqa: E731
+
+    def edit(inv: dict) -> None:
+        inv["hasNote"] = note("The abstract and Table 2 give different sample sizes.")
+        arm = inv["hasArm"][0]
+        arm["hasNote"] = note("Called the experimental group in Section 2 and the music group in Table 1.")
+        arm["hasIntervention"]["hasNote"] = note("Session length is not reported.")
+        arm["hasObservation"]["hasNote"] = {**note("Read off Figure 2."), "sourceLocation": "Figure 2", "codedBy": "reviewer 2"}
+        arm["hasObservation"]["measures"]["hasNote"] = note("The paper does not say which version of the scale.")
+        inv["hasFinding"]["hasNote"] = [note("One-tailed or two-tailed is not stated."), note("Checked against the thesis.")]
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
 def test_time_points_may_be_put_in_order(shapes: Graph, ontology: Graph) -> None:
     """A chain: each time follows the one before. One with no known place is left out of it."""
 
@@ -268,6 +284,14 @@ def _unknown_metric(inv: dict) -> None:
     inv["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "betweenGroups"}
 
 
+def _note_that_says_nothing(inv: dict) -> None:
+    inv["hasFinding"]["hasNote"] = {"@type": "Note", "sourceLocation": "Table 2"}
+
+
+def _note_that_is_not_a_note(inv: dict) -> None:
+    inv["hasFinding"]["hasNote"] = {"@id": "_:isf"}
+
+
 def _no_arms(inv: dict) -> None:
     del inv["hasArm"], inv["hasFinding"]
 
@@ -302,6 +326,8 @@ MISTAKES = {
     _time_points_in_a_ring: "cannot come after itself",
     _time_point_that_follows_something_else: "follows another TimePoint",
     _unknown_metric: "ClassConstraintComponent",
+    _note_that_says_nothing: "A Note says something",
+    _note_that_is_not_a_note: "hasNote points at a Note",
     _no_arms: "MinCountConstraintComponent",
 }
 
