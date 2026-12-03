@@ -694,8 +694,8 @@ evsh:DifferenceInDifferencesForm a sh:NodeShape ;
     sh:property [ sh:path evrepo:comparator ; sh:minCount 1 ] .
 
 # Times. Kept apart from the forms above so that each failure has its own
-# message. They count the TimePoints reached from a Finding, so they need no
-# SPARQL. An Observation that states no time is not counted: the rule is that
+# message. They count the TimePoints reached from a Finding
+# An Observation that states no time is not counted: the rule is that
 # stated times agree, not that every Observation states one.
 
 evsh:BetweenGroupsSameTimeShape a sh:NodeShape ;
