@@ -4,6 +4,19 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: `name` and `description` as standard terms
+
+Adds axioms to two terms. Existing records keep their meaning.
+
+- Made `name` a sub-property of `rdfs:label` and `dcterms:title`, and
+  `description` a sub-property of `rdfs:comment` and `dcterms:description`.
+  Tools that apply RDFS read our names and descriptions as labels, titles and
+  comments. The links are one way: a `dcterms:title` or `rdfs:label` is not
+  read as a `name`.
+- `rdfs:label` and `rdfs:comment` are annotation properties in OWL 2 DL, so
+  these links place the ontology in OWL Full. Reasoners that require OWL 2 DL
+  may warn about or ignore them.
+
 ## Proposed: A name and description on any node
 
 Widens two terms.
