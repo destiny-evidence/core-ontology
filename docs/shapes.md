@@ -216,9 +216,8 @@ the same time.
     "compares": [ { "@id": "_:programme" }, { "@id": "_:control" } ],
     "comparator": { "@id": "_:control" },
     "hasEffectEstimate": {
-      "@type": "EffectEstimate",
-      "pointEstimate": 4.0,
-      "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" }
+      "@type": "MeanDifference",
+      "pointEstimate": 4.0
     }
   }
 }
@@ -272,9 +271,8 @@ Subgroups within one Arm:
     "compares": [ { "@id": "_:girls_score" }, { "@id": "_:boys_score" } ],
     "comparator": { "@id": "_:boys_score" },
     "hasEffectEstimate": {
-      "@type": "EffectEstimate",
-      "pointEstimate": 4.0,
-      "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" }
+      "@type": "MeanDifference",
+      "pointEstimate": 4.0
     }
   }
 }
@@ -404,9 +402,8 @@ Pre against post, with or without a control.
     "compares": [ { "@id": "_:endline_score" }, { "@id": "_:baseline_score" } ],
     "comparator": { "@id": "_:baseline_score" },
     "hasEffectEstimate": {
-      "@type": "EffectEstimate",
-      "pointEstimate": 12.0,
-      "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" }
+      "@type": "MeanDifference",
+      "pointEstimate": 12.0
     }
   }
 }
@@ -566,9 +563,8 @@ The estimate then reads, with every step stated in the record, as
       "compares": [ { "@id": "_:programme_change" }, { "@id": "_:control_change" } ],
       "comparator": { "@id": "_:control_change" },
       "hasEffectEstimate": {
-        "@type": "EffectEstimate",
-        "pointEstimate": 7.1,
-        "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" }
+        "@type": "MeanDifference",
+        "pointEstimate": 7.1
       }
     }
   ]
@@ -633,9 +629,8 @@ Correlation, or a regression of one measure on another, within one group.
     "comparisonType": { "@id": "https://vocab.evidence-repository.org/association" },
     "compares": [ { "@id": "_:attendance" }, { "@id": "_:fluency_score" } ],
     "hasEffectEstimate": {
-      "@type": "EffectEstimate",
-      "pointEstimate": 0.42,
-      "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/correlationR" }
+      "@type": "Correlation",
+      "pointEstimate": 0.42
     }
   }
 }

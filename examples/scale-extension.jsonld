@@ -802,14 +802,11 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 51.6,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": 48.2,
             "confidenceIntervalUpper": 55.0,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -841,12 +838,13 @@
           },
           {
             "@type": "EffectEstimate",
+            "name": "Normalized (Hake) gain",
             "pointEstimate": 0.701,
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Table 3",
-            "_gap": "Normalized (Hake) gain. Not in EffectSizeMetricScheme, and EffectEstimate has no name, so this number is unlabelled."
+            "_gap": "No class for this metric, so it is known only by name: nothing says what scale it is on."
           }
         ]
       },
@@ -870,14 +868,11 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 62.0,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": 59.2,
             "confidenceIntervalUpper": 64.8,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -909,12 +904,13 @@
           },
           {
             "@type": "EffectEstimate",
+            "name": "Normalized (Hake) gain",
             "pointEstimate": 0.806,
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Table 3",
-            "_gap": "Normalized (Hake) gain. Not in EffectSizeMetricScheme, and EffectEstimate has no name, so this number is unlabelled."
+            "_gap": "No class for this metric, so it is known only by name: nothing says what scale it is on."
           }
         ]
       },
@@ -938,14 +934,11 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 51.0,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": 46.9,
             "confidenceIntervalUpper": 55.0,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -977,12 +970,13 @@
           },
           {
             "@type": "EffectEstimate",
+            "name": "Normalized (Hake) gain",
             "pointEstimate": 0.718,
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Table 3",
-            "_gap": "Normalized (Hake) gain. Not in EffectSizeMetricScheme, and EffectEstimate has no name, so this number is unlabelled."
+            "_gap": "No class for this metric, so it is known only by name: nothing says what scale it is on."
           }
         ]
       },
@@ -1006,14 +1000,11 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 50.8,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": 45.3,
             "confidenceIntervalUpper": 56.3,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1045,12 +1036,13 @@
           },
           {
             "@type": "EffectEstimate",
+            "name": "Normalized (Hake) gain",
             "pointEstimate": 0.7,
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Table 3",
-            "_gap": "Normalized (Hake) gain. Not in EffectSizeMetricScheme, and EffectEstimate has no name, so this number is unlabelled."
+            "_gap": "No class for this metric, so it is known only by name: nothing says what scale it is on."
           }
         ]
       },
@@ -1073,11 +1065,8 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 57.5,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1112,11 +1101,8 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 57.2,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1151,11 +1137,8 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 55.3,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1190,11 +1173,8 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 53.1,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1229,11 +1209,8 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 52.7,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1268,11 +1245,8 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 51.8,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1307,11 +1281,8 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 49.1,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1346,14 +1317,11 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 53.8,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": 51.4,
             "confidenceIntervalUpper": 56.3,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1399,14 +1367,11 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 10.44,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": 7.26,
             "confidenceIntervalUpper": 13.62,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1449,14 +1414,11 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": -11.06,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": -14.69,
             "confidenceIntervalUpper": -7.42,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1499,14 +1461,11 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": -11.26,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": -16.18,
             "confidenceIntervalUpper": -6.34,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1549,14 +1508,11 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": -0.61,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": -6.41,
             "confidenceIntervalUpper": 5.18,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1599,14 +1555,11 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": -0.81,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": -6.24,
             "confidenceIntervalUpper": 4.61,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1649,14 +1602,11 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": -0.2,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": -5.4,
             "confidenceIntervalUpper": 5.0,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1712,12 +1662,13 @@
         "hasEffectEstimate": [
           {
             "@type": "EffectEstimate",
+            "name": "Partial eta-squared",
             "pointEstimate": 0.72,
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
             "sourceLocation": "Table 4",
-            "_gap": "Partial eta-squared for the round effect. The metric is not in EffectSizeMetricScheme, so the number is unlabelled."
+            "_gap": "No class for this metric, so it is known only by name: nothing checks that it lies between 0 and 1."
           }
         ],
         "sourceLocation": "Table 4"
@@ -1741,14 +1692,11 @@
         ],
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 5.12,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": 2.21,
             "confidenceIntervalUpper": 8.03,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1785,14 +1733,11 @@
         ],
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": -5.94,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": -8.84,
             "confidenceIntervalUpper": -3.03,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -1832,14 +1777,11 @@
         ],
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": -5.32,
             "confidenceLevel": 0.95,
             "confidenceIntervalLower": -8.23,
             "confidenceIntervalUpper": -2.41,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },

@@ -7,7 +7,6 @@ import json
 
 NS = "https://vocab.evidence-repository.org/"
 ref = lambda i: {"@id": i}
-SCHEME = NS
 
 def obs(i, name, outcome, ctx, loc, **kw):
     measured = any(k in kw for k in ("n", "mean", "events"))
@@ -29,10 +28,11 @@ def test(kind=None, stat=None, df=None, df2=None, p=None, below=False, name=None
 WILCOXON = lambda: test("WilcoxonSignedRankTest", stat=0, p=0.016)
 T_ROUND = {"ng1": 37.12, "sn1": 54.80, "ng2": 30.61, "sn2": 22.55}
 
-def est(pe, lo=None, hi=None, metric="meanDifference", loc=None, gap=None, derived=None, tests=None):
-    e = {"@type": "EffectEstimate", "pointEstimate": pe}
+def est(pe, lo=None, hi=None, metric="MeanDifference", name=None, loc=None, gap=None, derived=None, tests=None):
+    e = {"@type": metric or "EffectEstimate"}
+    if name: e["name"] = name
+    e["pointEstimate"] = pe
     if lo is not None: e.update(confidenceLevel=0.95, confidenceIntervalLower=lo, confidenceIntervalUpper=hi)
-    if metric: e["effectSizeMetric"] = ref(SCHEME + metric)
     e["estimateSource"] = ref(NS + "extractedFromPaper")
     if derived: e["derivedFrom"] = [ref(d) for d in derived]
     if loc: e["sourceLocation"] = loc
@@ -89,7 +89,7 @@ for i, (rid, label, desc, att, women, pre, post, gain, lo, hi, norm) in enumerat
         "hasEffectEstimate": [
             est(gain, lo, hi, loc="Table 3", derived=[f"_:{rid}_post", f"_:{rid}_pre"],
                 tests=[test("PairedTTest", T_ROUND[rid], 6, p=0.001, below=True), WILCOXON()]),
-            est(norm, metric=None, loc="Table 3", gap="Normalized (Hake) gain. Not in EffectSizeMetricScheme, and EffectEstimate has no name, so this number is unlabelled.")]})
+            est(norm, metric=None, name="Normalized (Hake) gain", loc="Table 3", gap="No class for this metric, so it is known only by name: nothing says what scale it is on.")]})
 
 # Results for all four rounds together are about the study as a whole, so they belong to the Investigation, not to an Arm.
 study = [obs("_:all_pre", "Pre-training score, all rounds", "_:o_knowledge", "_:c_pre", "Table 3", n=28, unitOfAnalysis="knowledge area in a round", mean=26.5),
@@ -121,8 +121,8 @@ for a, b, d, lo, hi, t, holm, tukey in [
 all8 = [ref(f"_:gain_{r[0]}") for r in ROUNDS]
 findings.append({"@type": "Finding", "name": "Difference in gain between the four rounds", "compares": all8,
     "hasHypothesisTest": [test("Anova", 15.63, 3, 18, p=0.001, below=True)],
-    "hasEffectEstimate": [est(0.72, metric=None, loc="Table 4",
-    gap="Partial eta-squared for the round effect. The metric is not in EffectSizeMetricScheme, so the number is unlabelled.")],
+    "hasEffectEstimate": [est(0.72, metric=None, name="Partial eta-squared", loc="Table 4",
+    gap="No class for this metric, so it is known only by name: nothing checks that it lies between 0 and 1.")],
     "sourceLocation": "Table 4"})
 for label, d, lo, hi, f, pv, below in [("country (Senegal - Nigeria)", 5.12, 2.21, 8.03, 13.70, 0.0016, False),
                                        ("phase (Phase 2 - Phase 1)", -5.94, -8.84, -3.03, 18.40, 0.001, True),

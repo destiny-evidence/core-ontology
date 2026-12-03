@@ -15,6 +15,10 @@ import sys
 
 NS = "https://vocab.evidence-repository.org/"
 TYPES = {"betweenGroups": NS + "betweenGroups", "changeOverTime": NS + "changeOverTime"}
+# Version 1 named the metric with a concept; version 2 makes it the estimate's type.
+METRICS = {NS + "meanDifference": "MeanDifference", NS + "cohensD": "CohensD", NS + "hedgesG": "HedgesG",
+           NS + "glassDelta": "GlassDelta", NS + "oddsRatio": "OddsRatio", NS + "riskRatio": "RiskRatio",
+           NS + "riskDifference": "RiskDifference", NS + "correlationR": "Correlation"}
 
 
 def as_list(value):
@@ -27,6 +31,16 @@ def ref(node_id):
 
 def node_id(value):
     return value if isinstance(value, str) else value["@id"]
+
+
+def convert_estimate(estimate: dict) -> dict:
+    out = {k: v for k, v in estimate.items() if k != "effectSizeMetric"}
+    if "effectSizeMetric" in estimate:
+        metric = node_id(estimate["effectSizeMetric"])
+        if metric not in METRICS:
+            raise ValueError(f"No version 2 class for the effect size metric {metric}")
+        out["@type"] = METRICS[metric]
+    return out
 
 
 def convert(record: dict) -> dict:
@@ -127,6 +141,9 @@ def convert_investigation(inv: dict) -> dict:
         if variable_ref: new["concerns"] = variable_ref
         new.update({k: v for k, v in finding.items()
                     if k not in ("@type", "evaluates", "comparedTo", "hasArmData", "hasContext", "hasOutcome")})
+        if "hasEffectEstimate" in new:
+            estimates = [convert_estimate(e) for e in as_list(new["hasEffectEstimate"])]
+            new["hasEffectEstimate"] = estimates if len(estimates) > 1 else estimates[0]
         findings.append(new)
         if variable is not None and not any(o.get("measures") is variable for a in arms.values() for o in a["hasObservation"]):
             first = next(o for a in arms.values() for o in a["hasObservation"] if o.get("measures") == variable_ref)
