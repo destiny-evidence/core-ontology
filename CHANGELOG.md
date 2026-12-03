@@ -13,8 +13,9 @@ See `docs/setting.md`. Removes terms.
   `informedBy`.
 - Added the class `TimePoint`, with a `name` and a `description`, and
   `hasTimePoint` to point an Observation at one.
-- Added `follows`, from a TimePoint to the one immediately before it. Ordered
-  times form a chain.
+- Added `follows`, from a TimePoint to the latest one it is known to come
+  after. A TimePoint follows at most one other; several may follow the same
+  one where the paper does not order them.
 - A between-groups Finding compares Observations at one TimePoint, and a
   difference in differences compares two changes over the same two
   TimePoints, starting from the same one.

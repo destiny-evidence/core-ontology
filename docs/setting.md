@@ -31,11 +31,15 @@ times.
 
 **A TimePoint may say which one it follows.** "Week 8 follows week 0" is a
 statement the paper makes, so order is a link between two TimePoints and not
-a number. Link each time to the one immediately before it. A TimePoint
-follows at most one other and is followed by at most one other, so the times
-that are ordered form a chain, and none can come after itself. A time whose
-place is not known is left out of the chain. An order that would have to be
-guessed is not stated.
+a number. Link each time to the latest one it is known to come after: week
+12 follows week 8, not week 0. A TimePoint follows at most one other, and
+none can come after itself.
+
+Two times may follow the same one. "Week 12" and "at first relapse" both come
+after baseline, and the paper does not say which of the two is first. An
+earlier draft allowed only a single chain, which left one of them with no
+stated order at all. An order that would have to be guessed is still not
+stated.
 
 **Times are checked where a comparison depends on them.** A between-groups
 Finding compares Observations at one TimePoint. A difference in differences
@@ -114,9 +118,13 @@ This departs from the hackathon model, in which Context is a named entity.
 - **Nothing checks a Finding against the order of its times.** A
   change-over-time Finding names the earlier Observation as its comparator,
   and `follows` could confirm it. No rule does yet.
-- **A time with no known place is unordered.** "At first relapse" comes after
-  baseline, but under the chain rule it cannot say so if another time already
-  follows baseline.
+- **Nothing stops every time being hung off baseline.** Week 8 and week 12
+  both written as following baseline is accepted, and loses that week 12
+  comes after week 8. The shapes cannot tell that from two times the paper
+  really does not order. It is a coding decision, and the easy one, because
+  papers describe most times relative to baseline.
+- **The times are a partial order.** A display has to walk a tree, and two
+  times on different branches have no order between them.
 - **An Observation's Setting is found by a rule, not a link.** A reader has
   to know to look at the Arm and then the study.
 - **Nothing checks that an Arm's Setting is within the study's.** Settings

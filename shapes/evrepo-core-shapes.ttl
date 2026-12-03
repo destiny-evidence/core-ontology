@@ -210,15 +210,11 @@ evsh:TimePointShape a sh:NodeShape ;
     ] , [
         sh:path evrepo:follows ;
         sh:name "Follows"@en ;
-        sh:description "The time immediately before this one, where the paper makes the order plain."@en ;
+        sh:description "The latest time this one is known to come after, where the paper makes the order plain."@en ;
         sh:class evrepo:TimePoint ; sh:maxCount 1 ;
-        sh:message "A TimePoint follows another TimePoint, and follows at most one other: the one immediately before it."@en ;
+        sh:message "A TimePoint follows another TimePoint, and follows at most one other: the latest time it is known to come after."@en ;
         dash:editor dash:InstancesSelectEditor ;
         sh:order 3
-    ] , [
-        sh:path [ sh:inversePath evrepo:follows ] ;
-        sh:maxCount 1 ;
-        sh:message "A TimePoint is followed by at most one other. Link each time to the one immediately before it, so that ordered times form a chain."@en
     ] .
 
 evsh:TimePointOrderRule a sh:NodeShape ;

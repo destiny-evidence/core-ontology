@@ -51,6 +51,17 @@ def test_a_study_a_group_or_a_measurement_may_be_in_several_settings(shapes: Gra
     assert problems(broken(edit), shapes, ontology) == ""
 
 
+def test_two_times_may_follow_the_same_one(shapes: Graph, ontology: Graph) -> None:
+    """Both come after baseline, and the paper does not say which of the two is first."""
+
+    def edit(inv: dict) -> None:
+        baseline, week12, relapse = _times(inv, "baseline", "week 12", "at first relapse")
+        week12["follows"] = {"@id": "_:t_baseline"}
+        relapse["follows"] = {"@id": "_:t_baseline"}
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
 def test_time_points_may_be_put_in_order(shapes: Graph, ontology: Graph) -> None:
     """A chain: each time follows the one before. One with no known place is left out of it."""
 
@@ -178,12 +189,6 @@ def _time_point_that_follows_two(inv: dict) -> None:
     week12["follows"] = [{"@id": "_:t_week 8"}, {"@id": "_:t_week 0"}]
 
 
-def _time_point_followed_by_two(inv: dict) -> None:
-    week0, week8, week12 = _times(inv, "week 0", "week 8", "week 12")
-    week8["follows"] = {"@id": "_:t_week 0"}
-    week12["follows"] = {"@id": "_:t_week 0"}
-
-
 def _time_point_that_follows_itself(inv: dict) -> None:
     (week0,) = _times(inv, "week 0")
     week0["follows"] = {"@id": "_:t_week 0"}
@@ -228,7 +233,6 @@ MISTAKES = {
     _negative_sd: "MinInclusiveConstraintComponent",
     _text_for_a_number: "OrConstraintComponent",
     _time_point_that_follows_two: "follows at most one other",
-    _time_point_followed_by_two: "is followed by at most one other",
     _time_point_that_follows_itself: "cannot come after itself",
     _time_points_in_a_ring: "cannot come after itself",
     _time_point_that_follows_something_else: "follows another TimePoint",

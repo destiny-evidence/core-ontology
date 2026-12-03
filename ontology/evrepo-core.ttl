@@ -105,7 +105,7 @@ evrepo:follows a owl:ObjectProperty ;
     rdfs:domain evrepo:TimePoint ;
     rdfs:range evrepo:TimePoint ;
     rdfs:seeAlso <http://www.w3.org/2006/time#after> ;
-    rdfs:comment "The TimePoint that comes immediately before this one: week 8 follows week 0. Stated only where the paper makes the order plain. A TimePoint follows at most one other and is followed by at most one other, so those that are ordered form a chain; one whose place is not known, such as the time of a first relapse, is left out of it."@en .
+    rdfs:comment "The latest TimePoint that this one is known to come after: week 8 follows week 0, and week 12 follows week 8, not week 0. Stated only where the paper makes the order plain. A TimePoint follows at most one other. Two may follow the same one where the paper does not order them against each other: week 12 and the time of a first relapse both follow baseline."@en .
 
 evrepo:hasTimePoint a owl:ObjectProperty ;
     rdfs:label "has time point"@en ;
