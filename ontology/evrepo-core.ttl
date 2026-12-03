@@ -274,11 +274,8 @@ evrepo:codedValue a rdf:Property ;
 
 evrepo:supportingText a rdf:Property ;
     rdfs:label "supporting text"@en ;
-    rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:CodingAnnotation evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
-    ] ;
     rdfs:range xsd:string ;
-    rdfs:comment "Verbatim or near-verbatim text from the source material that supports the coded value."@en .
+    rdfs:comment "Verbatim or near-verbatim text from the source material that supports what is recorded on the node it is given on. Any node may carry it."@en .
 
 evrepo:codedBy a rdf:Property ;
     rdfs:label "coded by"@en ;

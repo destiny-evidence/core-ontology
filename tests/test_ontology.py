@@ -170,9 +170,8 @@ def test_a_count_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Gr
 # --- Describing a Finding: what it says, and what kind of comparison it is ---
 
 
-def test_a_finding_can_be_named_described_and_evidenced(ontology: Graph) -> None:
-    """description is the coder's wording; supportingText is the verbatim source."""
-    for prop in ("name", "description", "supportingText", "codedBy", "sourceLocation"):
+def test_a_finding_can_be_named_and_described(ontology: Graph) -> None:
+    for prop in ("name", "description", "codedBy", "sourceLocation"):
         assert EVREPO("Finding") in domain_classes(ontology, EVREPO(prop)), prop
 
 
@@ -256,13 +255,18 @@ def test_only_an_f_test_has_a_second_degrees_of_freedom(ontology: Graph) -> None
 def test_a_benchmark_holds_the_fixed_value_and_says_where_it_came_from(ontology: Graph) -> None:
     assert (EVREPO("Benchmark"), RDF.type, OWL.Class) in ontology
     assert domain_classes(ontology, EVREPO("comparatorValue")) == {EVREPO("Benchmark")}
-    for prop in ("name", "description", "supportingText", "sourceLocation", "codedBy"):
+    for prop in ("name", "description", "sourceLocation", "codedBy"):
         assert EVREPO("Benchmark") in domain_classes(ontology, EVREPO(prop)), prop
 
 
 def test_provenance_applies_to_hypothesis_tests(ontology: Graph) -> None:
-    for prop in ("supportingText", "codedBy", "sourceLocation", "name"):
+    for prop in ("codedBy", "sourceLocation", "name"):
         assert EVREPO("HypothesisTest") in domain_classes(ontology, EVREPO(prop)), prop
+
+
+def test_supporting_text_may_be_given_on_any_node(ontology: Graph) -> None:
+    """Provenance information from the source can be recorded on any node."""
+    assert (EVREPO("supportingText"), RDFS.domain, None) not in ontology
 
 
 def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
