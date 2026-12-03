@@ -127,13 +127,13 @@ evrepo:hasPopulation a owl:ObjectProperty ;
         owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
     ] ;
     rdfs:range evrepo:Population ;
-    rdfs:comment "Who this is about. On an Investigation: everyone or everything the study enrolled. On an Arm: the units allocated to that Arm. On an Observation: the units that measurement rests on, stated only when they are fewer than or different from the Arm's. Each is linked to the one above it with subPopulationOf, so the narrowing from study to Arm to measurement is stated, not implied by position."@en .
+    rdfs:comment "Who this is about. On an Investigation: everyone or everything the study enrolled. On an Arm: the units allocated to that Arm. On an Observation: the units that measurement rests on, stated only when they are fewer than or different from the Arm's. A subset is linked to what it is part of with subPopulationOf, so narrowing is stated, not implied by position. Who is measured need not be part of who was allocated: teachers are trained and their pupils tested."@en .
 
 evrepo:subPopulationOf a owl:ObjectProperty ;
     rdfs:label "sub-population of"@en ;
     rdfs:domain evrepo:Population ;
     rdfs:range evrepo:Population ;
-    rdfs:comment "This Population is part of the other: every unit in it is also in the broader one. What is said of the broader Population's make-up therefore holds here unless this one narrows it. An Arm's Population is a sub-population of its Investigation's; the Population of an Observation that rests on fewer units is a sub-population of its Arm's."@en ;
+    rdfs:comment "This Population is part of the other: every unit in it is also in the broader one. What is said of the broader Population's make-up therefore holds here unless this one narrows it. An Arm's Population is a sub-population of its Investigation's. The Population of an Observation that rests on a subgroup or an analysed subset of its Arm is a sub-population of the Arm's, or of the Investigation's where the Arm states none."@en ;
     evrepo:allowMultiple true .
 
 evrepo:hasSetting a owl:ObjectProperty ;

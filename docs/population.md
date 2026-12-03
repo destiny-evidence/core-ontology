@@ -24,9 +24,10 @@ membership, such as an age band, to it.
 | Arm | The units allocated to that Arm |
 | Observation | The units that measurement rests on, stated only when they are fewer than or different from the Arm's |
 
-**`subPopulationOf` links each to the one above it.** An Arm's Population is
-part of the study's; the Population of an Observation that rests on an
-analysed subset is part of its Arm's.
+**`subPopulationOf` links a part to what it is part of.** An Arm's Population
+is part of the study's. The Population of an Observation that rests on a
+subgroup or an analysed subset is part of its Arm's, or of the study's where
+the Arm states none.
 
 ```
 Investigation --hasPopulation--> Study participants (87)
@@ -40,10 +41,23 @@ Investigation --hasPopulation--> Study participants (87)
  Observation ----hasPopulation--> Analysed participants (45)
 ```
 
-The narrowing from study to Arm to measurement is stated in the data. Where
-two neighbouring levels both state a Population, the shapes and the example
-tests require the lower one to be the same Population or a sub-population of
-it, and reject a Population that is part of itself.
+Narrowing is stated in the data, and three things are checked by the shapes
+and the example tests.
+
+- A Population is not part of itself.
+- An Arm's Population is the study's or part of it, where both are stated.
+- An Observation's Population is not part of a different Arm's Population,
+  unless it is also part of its own Arm's.
+
+**Who is measured need not be who was allocated.** In
+`examples/did-cluster-trial.jsonld` teachers are trained and pupils' letter
+fluency is tested. Pupils are not part of teachers, or the reverse. So an
+Observation's Population is not required to sit inside its Arm's: the
+Observation states who it measured, and only a group that belongs to another
+Arm is rejected, because that Observation is in the wrong Arm. An earlier
+draft required each level to sit inside the one above. That rejected the
+teacher and pupil case, and it checked nothing at all when the Arm stated no
+Population.
 
 **A subgroup is an Observation's Population, not an Arm.** An Arm is a group
 the design creates: by allocation, by exposure, or by recruiting it
@@ -94,21 +108,13 @@ What `subContextOf` was used for was always a statement about people: these
   and farmers that one Arm's Observations rest on.
 - The subgroups snippet in [shapes.md](shapes.md): girls against boys within
   one Arm.
-- Four deliberate mistakes are rejected: a between-groups Finding whose
+- Deliberate mistakes are rejected: a between-groups Finding whose
   Observations share an Arm and a Population, a Population that is part of
   itself, an Arm's Population unconnected to the study's, and an
-  Observation's unconnected to its Arm's.
+  Observation resting on another Arm's Population.
 
 ## Decisions to make
 
-- **Can an Arm involve more than one Population?** In
-  `examples/did-cluster-trial.jsonld` the intervention is professional
-  development for teachers and the outcome is pupils' letter fluency.
-  Teachers are not a sub-population of pupils, or the reverse. A trial that
-  reports a teacher-level and a pupil-level outcome for the same Arm would
-  fail the chain check as written, because an Arm takes one Population. The
-  smallest fix: let an Arm point at several, and require an Observation's
-  Population to be within one of them.
 - **When does an Observation state its own Population?** Proposed: when it
   rests on a subgroup or an analysed subset of its Arm. Where units are lost between time points, the counts are all that
   records it.
@@ -136,12 +142,28 @@ What `subContextOf` was used for was always a statement about people: these
 - **An Observation with no Population is read as resting on its Arm's.** That
   is what "a measurement on an Arm" means, and it is reached by a link, but
   it is still something a reader has to know.
-- **The chain can be left half-built.** If an Observation states a Population
-  and its Arm does not, nothing connects it to anything and no check fires.
+- **A Population unrelated to anything in the study is accepted.** That is
+  the cost of letting the measured differ from the allocated: an Observation
+  pointing at a stray Population passes.
+- **Nothing says who within an Arm an Intervention was applied to.** Where
+  only at-risk pupils in the treatment schools are taught differently, the
+  Arm has one Population and one Intervention and the record cannot say the
+  Intervention reached part of it.
+- **A contrast of contrasts cannot be written, beyond one case.** A
+  difference in differences is a Finding over two change-over-time Findings.
+  Nothing else may compare Findings. That leaves out a triple difference (a
+  difference in differences compared across two subgroups), a factorial
+  interaction (the difference between two between-groups contrasts) and a
+  group-by-time contrast over more than two times. They are one gap and need
+  their own proposal, not a patch here.
 - **Pooled Arms.** A pooled Arm's Population is the union of other Arms'.
   `subPopulationOf` can point the parts at the whole; nothing says the whole
   is exactly those parts.
-- **Narrowing is checked by link, not by meaning.**
+- **Narrowing is checked by link, not by meaning.** The other-Arm check
+  fires only where a `subPopulationOf` link leads to that Arm's Population.
+  A pooled Arm's Population contains the other Arms', so it is the one place
+  the check can misfire: an Observation in an Arm that states no Population,
+  resting on part of the pooled group, is rejected.
 - **An Adjustment for a named characteristic** such as age would be better
   pointed at the Variable for it. `informedBy` says whose make-up, not which
   characteristic.

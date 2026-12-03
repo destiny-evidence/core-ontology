@@ -62,6 +62,28 @@ def test_two_times_may_follow_the_same_one(shapes: Graph, ontology: Graph) -> No
     assert problems(broken(edit), shapes, ontology) == ""
 
 
+def test_who_is_measured_need_not_be_who_was_allocated(shapes: Graph, ontology: Graph) -> None:
+    """Teachers were trained and pupils were tested: neither is part of the other."""
+
+    def edit(inv: dict) -> None:
+        inv["hasArm"][0]["hasPopulation"] = {"@type": "Population", "name": "Teachers given the training"}
+        inv["hasArm"][0]["hasObservation"]["hasPopulation"] = {"@type": "Population", "name": "Pupils of those teachers"}
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_an_observation_may_state_a_population_when_its_arm_states_none(shapes: Graph, ontology: Graph) -> None:
+    """A subgroup of the study, in an Arm nobody described."""
+
+    def edit(inv: dict) -> None:
+        inv["hasPopulation"] = {"@id": "_:all", "@type": "Population", "name": "Kindergarten pupils"}
+        inv["hasArm"][1]["hasPopulation"] = {"@id": "_:all"}
+        inv["hasArm"][0]["hasObservation"]["hasPopulation"] = {
+            "@type": "Population", "name": "Girls", "subPopulationOf": {"@id": "_:all"}}
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
 def test_time_points_may_be_put_in_order(shapes: Graph, ontology: Graph) -> None:
     """A chain: each time follows the one before. One with no known place is left out of it."""
 
@@ -181,9 +203,16 @@ def _arm_population_not_part_of_the_study(inv: dict) -> None:
     inv["hasArm"][0]["hasPopulation"] = {"@type": "Population", "name": "Pupils given music therapy"}
 
 
-def _observation_population_not_part_of_the_arm(inv: dict) -> None:
+def _observation_on_another_arms_population(inv: dict) -> None:
     inv["hasArm"][0]["hasPopulation"] = {"@type": "Population", "name": "Pupils given music therapy"}
-    inv["hasArm"][0]["hasObservation"]["hasPopulation"] = {"@type": "Population", "name": "Pupils tested"}
+    inv["hasArm"][1]["hasPopulation"] = {"@id": "_:others", "@type": "Population", "name": "Pupils taught as usual"}
+    inv["hasArm"][0]["hasObservation"]["hasPopulation"] = {
+        "@type": "Population", "name": "Girls taught as usual", "subPopulationOf": {"@id": "_:others"}}
+
+
+def _observation_on_another_arms_population_when_its_own_states_none(inv: dict) -> None:
+    inv["hasArm"][1]["hasPopulation"] = {"@id": "_:others", "@type": "Population", "name": "Pupils taught as usual"}
+    inv["hasArm"][0]["hasObservation"]["hasPopulation"] = {"@id": "_:others"}
 
 
 def _negative_sd(inv: dict) -> None:
@@ -253,7 +282,8 @@ MISTAKES = {
     _observation_larger_than_arm: "cannot count more units than its Arm",
     _population_part_of_itself: "cannot be part of itself",
     _arm_population_not_part_of_the_study: "the study's Population or part of it",
-    _observation_population_not_part_of_the_arm: "its Arm's Population or part of it",
+    _observation_on_another_arms_population: "cannot rest on another Arm's Population",
+    _observation_on_another_arms_population_when_its_own_states_none: "cannot rest on another Arm's Population",
     _negative_sd: "MinInclusiveConstraintComponent",
     _text_for_a_number: "OrConstraintComponent",
     _time_point_that_follows_two: "follows at most one other",

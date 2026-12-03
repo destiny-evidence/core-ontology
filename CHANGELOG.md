@@ -15,8 +15,11 @@ See `docs/population.md`. Adds terms. The design is not settled.
 - A subgroup is a Population on its Observations, not an Arm. The shapes
   compare groups: a Population where an Observation states one, otherwise its
   Arm.
-  Where two neighbouring levels state a Population, the lower must be the
-  same one or part of it.
+- An Arm's Population must be the study's or part of it, where both are
+  stated. An Observation's Population is whoever was measured and need not
+  be part of its Arm's; it may not be a group of a different Arm.
+- The definitions of between-groups and difference-in-differences comparisons
+  speak of groups, not Arms.
 - Added `informedBy`, pointing an Adjustment at the Population whose make-up
   it accounts for.
 

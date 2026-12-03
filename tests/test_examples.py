@@ -99,20 +99,23 @@ def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
                 assert float(obs_n) <= float(arm_n), (arm, obs)
 
 
-def test_populations_narrow_from_study_to_arm_to_observation(example: Graph) -> None:
-    """Who a measurement rests on is stated by links, not by where a node
-    sits. subPopulationOf never loops, and where an Arm and its Investigation,
-    or an Observation and its Arm, both state a Population, the lower one is
-    the same Population or part of it."""
+def test_populations_are_linked_not_implied_by_position(example: Graph) -> None:
+    """subPopulationOf never loops. An Arm's Population is the study's or part
+    of it, where both are stated. An Observation's Population may be anything
+    the paper measured, except a group that belongs to a different Arm."""
     ev = lambda name: URIRef(NS + name)  # noqa: E731
     part_of = lambda p: set(example.transitive_objects(p, ev("subPopulationOf")))  # noqa: E731
+    stated = lambda node: set(example.objects(node, ev("hasPopulation")))  # noqa: E731
     for population in set(example.subjects(ev("subPopulationOf"), None)):
         assert all(population not in part_of(b) for b in part_of(population) - {population}), population
-    for link in ("hasArm", "hasObservation"):
-        for upper, lower in example.subject_objects(ev(link)):
-            for broad in example.objects(upper, ev("hasPopulation")):
-                for narrow in example.objects(lower, ev("hasPopulation")):
-                    assert broad in part_of(narrow), (upper, lower)
+    for study, arm in example.subject_objects(ev("hasArm")):
+        for narrow in stated(arm):
+            assert all(broad in part_of(narrow) for broad in stated(study)), arm
+        others = {p for other in example.objects(study, ev("hasArm")) if other != arm for p in stated(other)}
+        for observation in example.objects(arm, ev("hasObservation")):
+            for measured in stated(observation):
+                inside = part_of(measured)
+                assert inside & stated(arm) or not inside & (others - stated(study)), observation
 
 
 # --- Shapes: one checked way to write each kind of comparison (docs/shapes.md) ---

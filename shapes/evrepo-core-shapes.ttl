@@ -926,8 +926,9 @@ evsh:PopulationNestingRule a sh:NodeShape ;
             SELECT $this WHERE { $this evrepo:subPopulationOf ?value . ?value evrepo:subPopulationOf* $this }"""
     ] .
 
-# The chain from study to Arm to measurement. Where two neighbouring levels
-# both state a Population, the lower one is the same Population or part of it.
+# An Arm's Population is the study's or part of it, where both are stated.
+# An Observation's Population is whoever was measured, who need not be who
+# was allocated, so the only thing ruled out is a group of a different Arm.
 
 evsh:ArmPopulationRule a sh:NodeShape ;
     sh:targetClass evrepo:Arm ;
@@ -947,13 +948,18 @@ evsh:ObservationPopulationRule a sh:NodeShape ;
     sh:targetClass evrepo:Observation ;
     rdfs:label "Observation population"@en ;
     sh:sparql [
-        sh:message "An Observation's Population is its Arm's Population or part of it."@en ;
+        sh:message "An Observation cannot rest on another Arm's Population. It belongs in that Arm."@en ;
         sh:prefixes evsh: ;
         sh:select """
             SELECT $this ?value WHERE {
                 $this evrepo:hasPopulation ?value .
-                ?arm evrepo:hasObservation $this ; evrepo:hasPopulation ?broader .
-                FILTER NOT EXISTS { ?value evrepo:subPopulationOf* ?broader }
+                ?arm evrepo:hasObservation $this .
+                ?investigation evrepo:hasArm ?arm , ?other .
+                FILTER (?other != ?arm)
+                ?other evrepo:hasPopulation ?theirs .
+                ?value evrepo:subPopulationOf* ?theirs .
+                FILTER NOT EXISTS { ?investigation evrepo:hasPopulation ?theirs }
+                FILTER NOT EXISTS { ?arm evrepo:hasPopulation ?own . ?value evrepo:subPopulationOf* ?own }
             }"""
     ] .
 
