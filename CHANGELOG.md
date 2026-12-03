@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: A name and description for an Investigation
+
+Widens two terms.
+
+- Widened `name` and `description` to an Investigation, for a short title for
+  the study and the coder's account of it.
+
 ## Proposed: provenance property improvements
 
 Widens two terms and removes one.

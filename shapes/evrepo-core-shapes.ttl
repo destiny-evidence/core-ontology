@@ -71,6 +71,18 @@ evsh:InvestigationShape a sh:NodeShape ;
     sh:targetClass evrepo:Investigation ;
     rdfs:label "Investigation"@en ;
     sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "A short title for this study, such as the name the paper gives it."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:group evsh:AboutGroup ; sh:order 0.1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:group evsh:AboutGroup ; sh:order 0.2
+    ] , [
         sh:path evrepo:n ;
         sh:name "Units in the study"@en ;
         sh:description "How many units (people, schools, places) were in the study, as the paper reports it."@en ;
