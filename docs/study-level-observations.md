@@ -74,9 +74,13 @@ Observation on an Arm, and is not checked against the study's.
 - **Nothing says which Arms a study-level result draws on.** `scale-extension`
   has 207 participants in Nigeria adopting digital tools, drawn from both
   Nigeria rounds to an unknown degree.
-- **A whole compared with one of its parts passes as between groups.** A
-  Finding that sets a study-level Observation against one Arm's has two
-  groups by the rule above.
+- **A whole compared with one of its parts passes as two groups.** A
+  between-groups Finding that sets a study-level Observation against one
+  Arm's has two groups by the rule above. So does a difference in differences
+  that sets the study's change against one Arm's change. Change over time and
+  association need one group, so they reject the mix.
+  [population.md](population.md) has the same gap for an Arm and a subgroup
+  inside it. Papers do report such comparisons, so they are not rejected.
 - **This departs from the hackathon model,** in which every Observation
   belongs to an Arm.
 - **Arm or study is a judgement at the edge.** A result for "all
