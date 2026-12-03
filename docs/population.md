@@ -159,6 +159,12 @@ What `subContextOf` was used for was always a statement about people: these
 - **Pooled Arms.** A pooled Arm's Population is the union of other Arms'.
   `subPopulationOf` can point the parts at the whole; nothing says the whole
   is exactly those parts.
+- **A whole compared with one of its parts passes as two groups.** A
+  between-groups Finding, or a difference in differences, needs different
+  groups. An Arm's Observation that states no Population and one that states
+  a sub-population of that Arm are different groups by the rule, so everyone
+  against the girls among them is accepted. Papers do report such
+  comparisons, so it is not rejected. Nothing marks it either.
 - **Narrowing is checked by link, not by meaning.** The other-Arm check
   fires only where a `subPopulationOf` link leads to that Arm's Population.
   A pooled Arm's Population contains the other Arms', so it is the one place
