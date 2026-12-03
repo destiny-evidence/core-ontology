@@ -7,9 +7,11 @@ Status: proposed, on branch `proposal/characteristics`. Builds on
 
 A paper's baseline table reports the mean age of each group, the share of
 girls, and so on. These are statistics, so they fit an Observation. But
-[observation-model.md](observation-model.md) says that to list what a study
-found, a reader reads its Observations. Mean age would then show up as
-something the study found, and nothing tells it apart from an outcome.
+[observation-model.md](observation-model.md) said that to list what a study
+found, a reader reads its Observations as well as its Findings. Findings
+alone would not do: "prevalence was 12%" is a result and compares nothing.
+Mean age would then show up as something the study found, and nothing tells
+it apart from an outcome.
 
 ## The design
 
@@ -47,9 +49,13 @@ Neither makes age an outcome.
 
 ## How a reader tells a result from a description
 
-A result is an Observation that takes part in a Finding or measures an
-Outcome. An Observation of a Characteristic that no Finding compares
-describes the group and is not a result.
+Every Finding is a result. Every Observation is a result too, with one
+exception: an Observation of a Characteristic that no Finding compares. That
+one describes the group.
+
+The rule is stated by what it leaves out so that nothing falls between. An
+Observation of a Variable that is neither an Outcome nor a Characteristic,
+such as an exposure, is a result whether or not a Finding compares it.
 
 ## What it was tested on
 
@@ -68,8 +74,16 @@ describes the group and is not a result.
   changed here.
 - **Whole-sample figures need an owner.** Observations belong to Arms, so
   "mean age of the full sample" needs a pooled Arm (open question 13).
-- **Characteristics with several categories.** Ethnicity across five groups
-  is five Observations, a limit of Observation and not of this proposal.
+- **A category is hidden in a name.** The example writes sex as a
+  Characteristic named "Girls", with 31 of 60. Nothing says the Variable is
+  sex, that the category is female, or that there are only two, so a reader
+  cannot work out the boys without knowing what the name means. Ethnicity
+  across five groups is five unrelated Characteristics, with nothing to say
+  they are categories of one Variable or should add up to `n`. Writing the
+  other sex as well would not help: it would be one more unrelated
+  Characteristic, and a figure the paper may not have printed. What is
+  missing is a way to say that an Observation is of one category of a
+  Variable. That is a limit of Observation and needs its own proposal.
 - **Which Population an Observation of a Characteristic describes** follows
   the same rule as any other: its own, if it states one, otherwise its
   Arm's.
