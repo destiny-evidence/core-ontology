@@ -653,7 +653,8 @@ underlying numbers.
 
 - Write the shape for its type as usual.
 - The Observations carry their Arm, Variable and TimePoint, and **no
-  statistics**.
+  statistics**. Each can say which figures the paper does not give, with
+  `notReported`: see [not-reported.md](not-reported.md).
 - The result goes in the Finding's `description`, with the source sentence in
   `supportingText`. Numbers are never inferred from prose.
 

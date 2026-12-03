@@ -3,6 +3,9 @@
     "@vocab": "https://vocab.evidence-repository.org/",
     "_gap": null,
     "_comment": null,
+    "notReported": {
+      "@type": "@vocab"
+    },
     "_outcomes": "@nest"
   },
   "_comment": "Hand mapping of Ozor et al. (2026), Sustainability 18, 8996, doi:10.3390/su18178996, onto the version 2 core model, core terms only. _gap keys mark where the model could not hold what the paper reports.",
@@ -381,6 +384,10 @@
               }
             },
             "sourceLocation": "Section 4.6",
+            "notReported": [
+              "events",
+              "n"
+            ],
             "_comment": "Sparse Observation: the paper says this group was measured but reports no figures for it. It records what was compared so the Finding has something to refer to."
           },
           {
@@ -400,6 +407,10 @@
               }
             },
             "sourceLocation": "Section 4.6",
+            "notReported": [
+              "events",
+              "n"
+            ],
             "_comment": "Sparse Observation: the paper says this group was measured but reports no figures for it. It records what was compared so the Finding has something to refer to."
           }
         ],

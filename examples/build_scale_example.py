@@ -150,7 +150,7 @@ for sex in ("women", "men"):
         {"@id": f"_:sn_heard_{sex}", "@type": "Observation", "measures": ref("_:o_heard"), "hasTimePoint": ref("_:c_diag"),
          "hasPopulation": {"@type": "Population", "name": f"{sex.capitalize()} farmers, Senegal diagnostic sample",
                            "subPopulationOf": ref("_:p_sn_farmers")},
-         "sourceLocation": "Section 4.6", "_comment": SPARSE})
+         "sourceLocation": "Section 4.6", "notReported": ["events", "n"], "_comment": SPARSE})
 findings.append({"@type": "Finding", "compares": [ref("_:sn_heard_women"), ref("_:sn_heard_men")],
     "comparisonType": ref(NS + "betweenGroups"),
     "description": "Whether a farmer reported being listened to by advisers differed significantly by gender. The direction is not reported.",
@@ -189,7 +189,7 @@ for arm in arms:
         arm["hasSetting"] = ref(COUNTRY[country]["@id"]) if country in seen else COUNTRY[country]
         seen.add(country)
 
-doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "_outcomes": "@nest"},
+doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "notReported": {"@type": "@vocab"}, "_outcomes": "@nest"},
        "_comment": "Hand mapping of Ozor et al. (2026), Sustainability 18, 8996, doi:10.3390/su18178996, onto the version 2 core model, core terms only. _gap keys mark where the model could not hold what the paper reports.",
        "@type": "LinkedDataEnhancement",
        "hasInvestigation": {"@type": "Investigation", "n": 1042, "unitOfAnalysis": "attendance",

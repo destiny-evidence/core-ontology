@@ -273,3 +273,12 @@ def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
 def test_an_intervention_is_not_a_kind_of_anything(ontology: Graph) -> None:
     assert list(ontology.objects(EVREPO("Intervention"), RDFS.subClassOf)) == []
     assert EVREPO("Intervention") in domain_classes(ontology, EVREPO("name"))
+
+
+def test_a_record_can_say_what_the_paper_does_not_report(ontology: Graph) -> None:
+    """notReported names the properties the paper gives no value for. Its
+    values are properties, and it can be said of any part of a record."""
+    assert (EVREPO("notReported"), RDF.type, RDF.Property) in ontology
+    assert (EVREPO("notReported"), RDFS.range, RDF.Property) in ontology
+    assert (EVREPO("notReported"), RDFS.domain, None) not in ontology
+    assert ontology.value(EVREPO("notReported"), EVREPO("allowMultiple"))

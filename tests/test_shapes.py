@@ -84,6 +84,34 @@ def test_an_observation_may_state_a_population_when_its_arm_states_none(shapes: 
     assert problems(broken(edit), shapes, ontology) == ""
 
 
+def test_a_record_can_say_what_the_paper_does_not_report(shapes: Graph, ontology: Graph) -> None:
+    """A mean with no SD, a group with no count, a comparison with no estimate."""
+    term = lambda name: {"@id": NS + name}  # noqa: E731
+
+    def edit(inv: dict) -> None:
+        observation = inv["hasArm"][0]["hasObservation"]
+        observation.pop("sd", None)
+        observation["notReported"] = term("sd")
+        inv["hasArm"][1].pop("n", None)
+        inv["hasArm"][1]["notReported"] = term("n")
+        del inv["hasFinding"]["hasEffectEstimate"]
+        inv["hasFinding"]["notReported"] = term("hasEffectEstimate")
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_an_observation_can_say_that_none_of_its_figures_are_reported(shapes: Graph, ontology: Graph) -> None:
+    """The group was measured and the paper gives no number for it."""
+
+    def edit(inv: dict) -> None:
+        observation = inv["hasArm"][0]["hasObservation"]
+        for figure in ("n", "mean", "sd"):
+            observation.pop(figure, None)
+        observation["notReported"] = [{"@id": NS + figure} for figure in ("n", "mean", "sd")]
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
 def test_time_points_may_be_put_in_order(shapes: Graph, ontology: Graph) -> None:
     """A chain: each time follows the one before. One with no known place is left out of it."""
 
@@ -268,6 +296,16 @@ def _unknown_metric(inv: dict) -> None:
     inv["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "betweenGroups"}
 
 
+def _not_reported_and_also_given(inv: dict) -> None:
+    observation = inv["hasArm"][0]["hasObservation"]
+    observation["mean"] = 14.2
+    observation["notReported"] = {"@id": NS + "mean"}
+
+
+def _not_reported_names_something_that_is_not_a_property(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["notReported"] = {"@id": NS + "Observation"}
+
+
 def _no_arms(inv: dict) -> None:
     del inv["hasArm"], inv["hasFinding"]
 
@@ -302,6 +340,8 @@ MISTAKES = {
     _time_points_in_a_ring: "cannot come after itself",
     _time_point_that_follows_something_else: "follows another TimePoint",
     _unknown_metric: "ClassConstraintComponent",
+    _not_reported_and_also_given: "cannot be both given and not reported",
+    _not_reported_names_something_that_is_not_a_property: "notReported names a property",
     _no_arms: "MinCountConstraintComponent",
 }
 

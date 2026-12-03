@@ -295,6 +295,14 @@ evrepo:sourceLocation a rdf:Property ;
     rdfs:range xsd:string ;
     rdfs:comment "Location in the source document where the data was found (e.g. table number, page reference)."@en .
 
+# --- What the paper does not report ---
+
+evrepo:notReported a rdf:Property ;
+    rdfs:label "not reported"@en ;
+    rdfs:range rdf:Property ;
+    rdfs:comment "A property the paper gives no value for, for this part of the record: the standard deviation of an Observation, the count of an Arm, the estimate of a Finding. It says the coder looked and the paper does not give it. Leaving a property out says nothing either way. It has no domain, because any part of a record may lack a value a reader would expect. A node never states a value for a property it says is not reported."@en ;
+    evrepo:allowMultiple true .
+
 # --- Coding Status Enumeration ---
 # A closed set of named individuals representing workflow states of a
 # CodingAnnotation. The fourth state — "not yet coded" — is represented by

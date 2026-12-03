@@ -423,6 +423,38 @@ evsh:Number
     rdf:first [ sh:datatype xsd:decimal ] ;
     rdf:rest ( [ sh:datatype xsd:double ] [ sh:datatype xsd:integer ] ) .
 
+# --- What the paper does not report. Checked on whatever uses notReported.
+# Two shapes, because the form reads one SPARQL rule per shape. ---
+
+evsh:NotReportedIsAPropertyRule a sh:NodeShape ;
+    sh:targetSubjectsOf evrepo:notReported ;
+    sh:sparql [
+        sh:message "notReported names a property, such as sd or n."@en ;
+        sh:select """
+            PREFIX evrepo: <https://vocab.evidence-repository.org/>
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            SELECT $this ?value WHERE {
+                $this evrepo:notReported ?value .
+                FILTER NOT EXISTS {
+                    ?value a ?kind .
+                    FILTER (?kind IN (rdf:Property, owl:ObjectProperty, owl:DatatypeProperty))
+                }
+            }"""
+    ] .
+
+evsh:NotReportedIsNotGivenRule a sh:NodeShape ;
+    sh:targetSubjectsOf evrepo:notReported ;
+    sh:sparql [
+        sh:message "A value cannot be both given and not reported."@en ;
+        sh:select """
+            PREFIX evrepo: <https://vocab.evidence-repository.org/>
+            SELECT $this ?value WHERE {
+                $this evrepo:notReported ?value .
+                $this ?value ?given .
+            }"""
+    ] .
+
 # --- Provenance, shared by Observation, Finding, EffectEstimate, HypothesisTest ---
 
 evsh:supportingText a sh:PropertyShape ;

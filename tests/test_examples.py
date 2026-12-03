@@ -136,6 +136,18 @@ def test_no_variable_is_both_an_outcome_and_a_characteristic(example: Graph) -> 
     assert both == set()
 
 
+def test_nothing_is_both_given_and_not_reported(example: Graph) -> None:
+    for node, prop in example.subject_objects(URIRef(NS + "notReported")):
+        assert (node, prop, None) not in example, (node, prop)
+
+
+def test_observations_the_paper_gives_no_figures_for_say_so() -> None:
+    """The endline means in Piper et al. are not printed: only the estimates are."""
+    (text,) = [text for name, text in example_sources() if "did-cluster-trial" in name]
+    g = Graph().parse(data=text, format="json-ld")
+    assert (None, URIRef(NS + "notReported"), URIRef(NS + "mean")) in g
+
+
 # --- Shapes: one checked way to write each kind of comparison (docs/shapes.md) ---
 
 EV = lambda name: URIRef(NS + name)  # noqa: E731

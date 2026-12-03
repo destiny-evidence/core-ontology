@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: notReported
+
+See `docs/not-reported.md`. Adds one term.
+
+- Added `notReported`, which names the properties the paper gives no value
+  for on one part of a record. It has no domain.
+- A node may not both give a value and say it is not reported.
+
 ## Proposed: Observations that belong to the study
 
 See `docs/study-level-observations.md`. Widens one term.

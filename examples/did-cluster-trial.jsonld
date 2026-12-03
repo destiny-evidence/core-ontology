@@ -1,5 +1,5 @@
 {
-  "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null, "notReported": { "@type": "@vocab" } },
   "_comment": "One result from Piper et al. (2018), World Development 106, 324-336, doi:10.1016/j.worlddev.2018.01.018: the effect of teacher professional development and coaching on grade 1 English letter fluency, against control. A cluster-randomised trial analysed by difference in differences. The paper reports baseline means and the estimate, but no endline means and no sample size per arm, so the endline Observations and the two change-over-time Findings carry no figures. Shows how a difference in differences is written: a change for each arm, and a Finding that compares the two changes.",
   "@type": "LinkedDataEnhancement",
   "hasInvestigation": {
@@ -16,7 +16,8 @@
             "mean": 5.2, "se": 2.1, "sourceLocation": "Table 2" },
           { "@id": "_:pd_endline", "@type": "Observation",
             "measures": { "@id": "_:letter_fluency" },
-            "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline, October 2014", "follows": { "@id": "_:baseline" } } }
+            "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline, October 2014", "follows": { "@id": "_:baseline" } },
+            "notReported": "mean" }
         ]
       },
       {
@@ -27,7 +28,8 @@
             "measures": { "@id": "_:letter_fluency" }, "hasTimePoint": { "@id": "_:baseline" },
             "mean": 2.0, "se": 0.7, "sourceLocation": "Table 2" },
           { "@id": "_:control_endline", "@type": "Observation",
-            "measures": { "@id": "_:letter_fluency" }, "hasTimePoint": { "@id": "_:endline" } }
+            "measures": { "@id": "_:letter_fluency" }, "hasTimePoint": { "@id": "_:endline" },
+            "notReported": "mean" }
         ]
       }
     ],
