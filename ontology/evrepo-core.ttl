@@ -55,7 +55,7 @@ evrepo:Finding a owl:Class ;
 
 evrepo:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
-    rdfs:comment "The specific thing a study measured or recorded: a particular test, scale, count or question, as that study used it. It is not the shared concept. Two studies that use different literacy tests have two Variables; a domain vocabulary links each to the same concept, and that link is where results are joined across studies. Whether a Variable is the outcome or the predictor is its role in a particular Finding, not a property of the Variable."@en .
+    rdfs:comment "The specific thing a study measured or recorded: a particular test, scale, count or question, as that study used it. It is not the shared concept. Two studies that use different literacy tests have two Variables; sharedConcept links each to the same concept in a domain vocabulary, and that link is where results are joined across studies. Whether a Variable is the outcome or the predictor is its role in a particular Finding, not a property of the Variable."@en .
 
 evrepo:Outcome a owl:Class ;
     rdfs:subClassOf evrepo:Variable ;
@@ -73,10 +73,62 @@ evrepo:Characteristic a owl:Class ;
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
+        owl:unionOf ( evrepo:Investigation evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
     ];
     rdfs:range xsd:string ;
-    rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
+    rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic). On an Investigation, the short name a review knows the study by, such as 'Harrison 2004'."@en .
+
+# --- What a Variable is measured in, and which way it runs ---
+
+evrepo:measurementUnit a owl:DatatypeProperty ;
+    rdfs:label "unit of measurement"@en ;
+    rdfs:domain evrepo:Variable ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The unit this study recorded the Variable in: days, mmHg, points on the scale. It belongs to the study's own Variable because two studies may record the same thing in different units. It is not unitOfAnalysis, which says what a count counts."@en .
+
+evrepo:desirableDirection a owl:ObjectProperty ;
+    rdfs:label "desirable direction"@en ;
+    rdfs:domain evrepo:Variable ;
+    rdfs:range evrepo:DesirableDirectionConcept ;
+    rdfs:comment "Which way the Variable runs: whether more of it is better or worse. For a count of events, more of it means more events. It describes the measure, not any result: the direction of an effect is read from the estimate."@en .
+
+evrepo:DesirableDirectionConcept a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Desirable Direction Concept"@en .
+
+evrepo:DesirableDirectionScheme a skos:ConceptScheme ;
+    rdfs:label "Desirable Direction"@en ;
+    rdfs:comment "Which way a Variable runs."@en ;
+    skos:hasTopConcept evrepo:higherIsBetter , evrepo:lowerIsBetter , evrepo:neitherIsBetter .
+
+evrepo:higherIsBetter a evrepo:DesirableDirectionConcept , skos:Concept ;
+    skos:inScheme evrepo:DesirableDirectionScheme ;
+    skos:topConceptOf evrepo:DesirableDirectionScheme ;
+    skos:prefLabel "Higher is better"@en ;
+    skos:definition "A higher value, or more events, is the better result: a reading score, survival."@en .
+
+evrepo:lowerIsBetter a evrepo:DesirableDirectionConcept , skos:Concept ;
+    skos:inScheme evrepo:DesirableDirectionScheme ;
+    skos:topConceptOf evrepo:DesirableDirectionScheme ;
+    skos:prefLabel "Lower is better"@en ;
+    skos:definition "A lower value, or fewer events, is the better result: pain, days to recovery, treatment failure."@en .
+
+evrepo:neitherIsBetter a evrepo:DesirableDirectionConcept , skos:Concept ;
+    skos:inScheme evrepo:DesirableDirectionScheme ;
+    skos:topConceptOf evrepo:DesirableDirectionScheme ;
+    skos:prefLabel "Neither is better"@en ;
+    skos:definition "The Variable has no better direction: age, class size."@en .
+
+# --- The link to a domain vocabulary ---
+
+evrepo:sharedConcept a owl:ObjectProperty ;
+    rdfs:label "shared concept"@en ;
+    rdfs:domain [ a owl:Class ;
+        owl:unionOf ( evrepo:Variable evrepo:Intervention )
+    ] ;
+    rdfs:range skos:Concept ;
+    rdfs:comment "The concept, in a review's or a community's vocabulary, that this study's own Variable or Intervention is a case of. A study's Variable is the measure as that study used it; this link is where results from different studies are joined. A vocabulary may define its own property under this one, with a narrower range."@en ;
+    evrepo:allowMultiple true .
 
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
@@ -507,7 +559,9 @@ evrepo:EffectSizeMetricScheme a skos:ConceptScheme ;
     rdfs:comment "Controlled vocabulary of effect size metrics."@en ;
     skos:hasTopConcept evrepo:hedgesG , evrepo:cohensD , evrepo:glassDelta ,
         evrepo:oddsRatio , evrepo:riskRatio , evrepo:riskDifference ,
-        evrepo:meanDifference , evrepo:correlationR .
+        evrepo:meanDifference , evrepo:correlationR ,
+        evrepo:hazardRatio , evrepo:rateRatio ,
+        evrepo:logOddsRatio , evrepo:logRiskRatio , evrepo:logHazardRatio , evrepo:logRateRatio .
 
 evrepo:hedgesG a evrepo:EffectSizeMetricConcept , skos:Concept ;
     skos:inScheme evrepo:EffectSizeMetricScheme ;
@@ -548,6 +602,47 @@ evrepo:riskDifference a evrepo:EffectSizeMetricConcept , skos:Concept ;
     skos:inScheme evrepo:EffectSizeMetricScheme ;
     skos:topConceptOf evrepo:EffectSizeMetricScheme ;
     skos:prefLabel "Risk difference"@en .
+
+evrepo:hazardRatio a evrepo:EffectSizeMetricConcept , skos:Concept ;
+    skos:inScheme evrepo:EffectSizeMetricScheme ;
+    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
+    skos:prefLabel "Hazard ratio"@en .
+
+evrepo:rateRatio a evrepo:EffectSizeMetricConcept , skos:Concept ;
+    skos:inScheme evrepo:EffectSizeMetricScheme ;
+    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
+    skos:prefLabel "Rate ratio"@en .
+
+# A ratio and its logarithm are different numbers, so each is its own metric.
+# The log is the scale a ratio's standard error is given on.
+
+evrepo:logOddsRatio a evrepo:EffectSizeMetricConcept , skos:Concept ;
+    skos:inScheme evrepo:EffectSizeMetricScheme ;
+    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
+    skos:prefLabel "Log odds ratio"@en ;
+    skos:definition "The natural logarithm of the odds ratio. No difference is 0, not 1."@en ;
+    skos:related evrepo:oddsRatio .
+
+evrepo:logRiskRatio a evrepo:EffectSizeMetricConcept , skos:Concept ;
+    skos:inScheme evrepo:EffectSizeMetricScheme ;
+    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
+    skos:prefLabel "Log risk ratio"@en ;
+    skos:definition "The natural logarithm of the risk ratio. No difference is 0, not 1."@en ;
+    skos:related evrepo:riskRatio .
+
+evrepo:logHazardRatio a evrepo:EffectSizeMetricConcept , skos:Concept ;
+    skos:inScheme evrepo:EffectSizeMetricScheme ;
+    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
+    skos:prefLabel "Log hazard ratio"@en ;
+    skos:definition "The natural logarithm of the hazard ratio. No difference is 0, not 1."@en ;
+    skos:related evrepo:hazardRatio .
+
+evrepo:logRateRatio a evrepo:EffectSizeMetricConcept , skos:Concept ;
+    skos:inScheme evrepo:EffectSizeMetricScheme ;
+    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
+    skos:prefLabel "Log rate ratio"@en ;
+    skos:definition "The natural logarithm of the rate ratio. No difference is 0, not 1."@en ;
+    skos:related evrepo:rateRatio .
 
 # --- Estimate Source ---
 

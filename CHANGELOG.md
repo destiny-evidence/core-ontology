@@ -4,6 +4,20 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: Terms a review's data needs
+
+See `docs/review-data.md`. Adds terms and widens one.
+
+- Widened `name` to an Investigation, for the short name a review knows a
+  study by.
+- Added the metrics `hazardRatio` and `rateRatio`, and the log of each ratio
+  as its own metric: `logOddsRatio`, `logRiskRatio`, `logHazardRatio`,
+  `logRateRatio`.
+- Added `measurementUnit` and `desirableDirection` on a Variable, with the
+  values `higherIsBetter`, `lowerIsBetter` and `neitherIsBetter`.
+- Added `sharedConcept`, linking a study's own Variable or Intervention to
+  the concept a review's or a community's vocabulary shares across studies.
+
 ## Proposed: Observations that belong to the study
 
 See `docs/study-level-observations.md`. Widens one term.

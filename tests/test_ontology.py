@@ -273,3 +273,51 @@ def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
 def test_an_intervention_is_not_a_kind_of_anything(ontology: Graph) -> None:
     assert list(ontology.objects(EVREPO("Intervention"), RDFS.subClassOf)) == []
     assert EVREPO("Intervention") in domain_classes(ontology, EVREPO("name"))
+
+
+# --- Terms a review's data needs: found by converting Cochrane study data both ways ---
+
+
+def test_a_study_can_be_named(ontology: Graph) -> None:
+    """Reviews refer to a study by a short name, such as 'Harrison 2004'."""
+    assert EVREPO("Investigation") in domain_classes(ontology, EVREPO("name"))
+
+
+def test_a_ratio_can_be_recorded_on_the_log_scale(ontology: Graph) -> None:
+    """A ratio's standard error is given on the log scale, so the log of a
+    ratio is its own metric and not the ratio with a flag."""
+    metrics = set(ontology.subjects(SKOS.inScheme, EVREPO("EffectSizeMetricScheme")))
+    for ratio in ("oddsRatio", "riskRatio", "hazardRatio", "rateRatio"):
+        log = "log" + ratio[0].upper() + ratio[1:]
+        assert EVREPO(ratio) in metrics, ratio
+        assert EVREPO(log) in metrics, log
+        assert (EVREPO(log), SKOS.related, EVREPO(ratio)) in ontology, log
+        assert (EVREPO(log), SKOS.definition, None) in ontology, log
+    for metric in metrics:
+        assert (metric, RDF.type, EVREPO("EffectSizeMetricConcept")) in ontology, metric
+        assert (EVREPO("EffectSizeMetricScheme"), SKOS.hasTopConcept, metric) in ontology, metric
+
+
+def test_a_variable_can_state_its_unit(ontology: Graph) -> None:
+    assert domain_classes(ontology, EVREPO("measurementUnit")) == {EVREPO("Variable")}
+    assert (EVREPO("measurementUnit"), RDFS.range, URIRef("http://www.w3.org/2001/XMLSchema#string")) in ontology
+
+
+def test_a_variable_can_say_which_direction_is_better(ontology: Graph) -> None:
+    """Not the direction of an effect: which way the measure itself runs."""
+    assert domain_classes(ontology, EVREPO("desirableDirection")) == {EVREPO("Variable")}
+    assert (EVREPO("desirableDirection"), RDFS.range, EVREPO("DesirableDirectionConcept")) in ontology
+    assert (EVREPO("DesirableDirectionConcept"), RDFS.subClassOf, SKOS.Concept) in ontology
+    directions = set(ontology.subjects(SKOS.inScheme, EVREPO("DesirableDirectionScheme")))
+    assert directions == {EVREPO("higherIsBetter"), EVREPO("lowerIsBetter"), EVREPO("neitherIsBetter")}
+    for direction in directions:
+        assert (direction, RDF.type, EVREPO("DesirableDirectionConcept")) in ontology, direction
+        assert (direction, SKOS.definition, None) in ontology, direction
+
+
+def test_what_a_study_measured_or_did_can_point_at_a_shared_concept(ontology: Graph) -> None:
+    """A study's Variable is its own. The concept that joins it to other
+    studies' Variables lives in a domain vocabulary, and this is the link."""
+    assert domain_classes(ontology, EVREPO("sharedConcept")) == {EVREPO("Variable"), EVREPO("Intervention")}
+    assert (EVREPO("sharedConcept"), RDFS.range, SKOS.Concept) in ontology
+    assert (EVREPO("sharedConcept"), EVREPO("allowMultiple"), None) in ontology

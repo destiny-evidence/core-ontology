@@ -71,6 +71,12 @@ evsh:InvestigationShape a sh:NodeShape ;
     sh:targetClass evrepo:Investigation ;
     rdfs:label "Investigation"@en ;
     sh:property [
+        sh:path evrepo:name ;
+        sh:name "Study name"@en ;
+        sh:description "The short name a review knows the study by, such as Harrison 2004."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:group evsh:AboutGroup ; sh:order 0.5
+    ] , [
         sh:path evrepo:n ;
         sh:name "Units in the study"@en ;
         sh:description "How many units (people, schools, places) were in the study, as the paper reports it."@en ;
@@ -194,6 +200,13 @@ evsh:InterventionShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
+    ] , [
+        sh:path evrepo:sharedConcept ;
+        sh:name "Shared concept"@en ;
+        sh:description "The concept this intervention is a case of, in a review's or a community's vocabulary."@en ;
+        sh:nodeKind sh:IRI ;
+        sh:message "sharedConcept points at a concept in a vocabulary, by its IRI."@en ;
+        sh:order 3
     ] .
 
 evsh:VariableShape a sh:NodeShape ;
@@ -211,6 +224,26 @@ evsh:VariableShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
+    ] , [
+        sh:path evrepo:measurementUnit ;
+        sh:name "Unit of measurement"@en ;
+        sh:description "What this study recorded it in: days, mmHg, points on the scale."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:order 3
+    ] , [
+        sh:path evrepo:desirableDirection ;
+        sh:name "Desirable direction"@en ;
+        sh:description "Whether more of it is better or worse. About the measure, not about any result."@en ;
+        sh:class evrepo:DesirableDirectionConcept ; sh:maxCount 1 ;
+        dash:editor dash:EnumSelectEditor ;
+        sh:order 4
+    ] , [
+        sh:path evrepo:sharedConcept ;
+        sh:name "Shared concept"@en ;
+        sh:description "The concept this measure is a case of, in a review's or a community's vocabulary."@en ;
+        sh:nodeKind sh:IRI ;
+        sh:message "sharedConcept points at a concept in a vocabulary, by its IRI."@en ;
+        sh:order 5
     ] .
 
 evsh:CharacteristicShape a sh:NodeShape ;

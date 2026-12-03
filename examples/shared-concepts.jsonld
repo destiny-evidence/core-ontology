@@ -1,0 +1,49 @@
+{
+  "@context": {
+    "@vocab": "https://vocab.evidence-repository.org/",
+    "review": "https://example.org/vocab/asthma-review/",
+    "_comment": null
+  },
+  "_comment": "Illustrative only, not from a study. Shows what a review's data needs beside the figures: the study's short name; a unit and a desirable direction on each Outcome; a link from the study's own Outcome and Intervention to the concept a review vocabulary shares across studies; and an odds ratio recorded on the log scale, where its standard error is given.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "name": "Example 2020",
+    "hasArm": [
+      { "@type": "Arm", "name": "Doubled dose",
+        "hasIntervention": { "@type": "Intervention", "name": "Budesonide 800 micrograms twice daily for 14 days",
+          "sharedConcept": { "@id": "review:intervention-increased-dose" } },
+        "hasObservation": [
+          { "@id": "_:doubled_steroids", "@type": "Observation", "n": 60, "events": 12,
+            "measures": { "@id": "_:steroids", "@type": "Outcome", "name": "Started oral prednisolone",
+              "desirableDirection": { "@id": "https://vocab.evidence-repository.org/lowerIsBetter" },
+              "sharedConcept": { "@id": "review:outcome-treatment-failure" } } },
+          { "@id": "_:doubled_days", "@type": "Observation", "n": 60, "mean": 6.8, "sd": 5.8,
+            "measures": { "@id": "_:days", "@type": "Outcome", "name": "Days until peak flow returned to baseline",
+              "measurementUnit": "days",
+              "desirableDirection": { "@id": "https://vocab.evidence-repository.org/lowerIsBetter" },
+              "sharedConcept": { "@id": "review:outcome-time-to-recovery" } } }
+        ] },
+      { "@type": "Arm", "name": "Usual dose",
+        "hasIntervention": { "@type": "Intervention", "name": "Placebo inhaler beside usual budesonide",
+          "sharedConcept": { "@id": "review:intervention-stable-dose" } },
+        "hasObservation": [
+          { "@id": "_:usual_steroids", "@type": "Observation", "n": 60, "events": 18, "measures": { "@id": "_:steroids" } },
+          { "@id": "_:usual_days", "@type": "Observation", "n": 60, "mean": 7.0, "sd": 6.4, "measures": { "@id": "_:days" } }
+        ] }
+    ],
+    "hasFinding": {
+      "@type": "Finding",
+      "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+      "compares": [ { "@id": "_:doubled_steroids" }, { "@id": "_:usual_steroids" } ],
+      "comparator": { "@id": "_:usual_steroids" },
+      "hasEffectEstimate": {
+        "@type": "EffectEstimate",
+        "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/logOddsRatio" },
+        "estimateSource": { "@id": "https://vocab.evidence-repository.org/computedFromStats" },
+        "derivedFrom": [ { "@id": "_:doubled_steroids" }, { "@id": "_:usual_steroids" } ],
+        "pointEstimate": -0.539, "standardError": 0.4284
+      }
+    }
+  }
+}

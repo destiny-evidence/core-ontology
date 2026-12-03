@@ -106,8 +106,9 @@ write a record. These were added and need confirming:
   entity for what an Observation measured. `Variable` is the neutral class:
   an outcome, an exposure, a predictor. It is the specific measure a study
   used, not the shared concept: two studies with different literacy tests
-  have two Variables, and a domain vocabulary links each to the same concept.
-  That link is where results are joined across studies. `Outcome` is kept as a kind of
+  have two Variables, and `sharedConcept` links each to the same concept in a
+  domain vocabulary. That link is where results are joined across studies
+  (see [review-data.md](review-data.md)). `Outcome` is kept as a kind of
   Variable, for domain vocabularies that code outcomes. `hasOutcome` was not
   reused: "an Observation has an outcome" reads wrongly.
 - **`Characteristic`.** A second kind of Variable, for what describes who

@@ -268,6 +268,22 @@ def _unknown_metric(inv: dict) -> None:
     inv["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "betweenGroups"}
 
 
+def _two_units_for_one_variable(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["measures"]["measurementUnit"] = ["sounds per minute", "sounds"]
+
+
+def _direction_that_is_not_a_direction(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["measures"]["desirableDirection"] = {"@id": NS + "betweenGroups"}
+
+
+def _shared_concept_written_as_text(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["measures"]["sharedConcept"] = "Early literacy"
+
+
+def _study_with_two_names(inv: dict) -> None:
+    inv["name"] = ["Smith 2019", "The music study"]
+
+
 def _no_arms(inv: dict) -> None:
     del inv["hasArm"], inv["hasFinding"]
 
@@ -303,6 +319,10 @@ MISTAKES = {
     _time_point_that_follows_something_else: "follows another TimePoint",
     _unknown_metric: "ClassConstraintComponent",
     _no_arms: "MinCountConstraintComponent",
+    _two_units_for_one_variable: "MaxCountConstraintComponent",
+    _direction_that_is_not_a_direction: "ClassConstraintComponent",
+    _shared_concept_written_as_text: "points at a concept in a vocabulary",
+    _study_with_two_names: "MaxCountConstraintComponent",
 }
 
 
