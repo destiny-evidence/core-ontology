@@ -15,6 +15,8 @@ See `docs/review-data.md`. Adds terms and widens one.
   `logRateRatio`.
 - Added `measurementUnit` and `desirableDirection` on a Variable, with the
   values `higherIsBetter`, `lowerIsBetter` and `neitherIsBetter`.
+- Widened `confidenceLevel` to an Observation, which could already hold an
+  interval but not its level.
 - Added `sharedConcept`, linking a study's own Variable or Intervention to
   the concept a review's or a community's vocabulary shares across studies.
 

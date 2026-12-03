@@ -420,6 +420,11 @@ evsh:ObservationShape a sh:NodeShape ;
         sh:or evsh:Number ; sh:maxCount 1 ;
         sh:group evsh:StatisticsGroup ; sh:order 16
     ] , [
+        sh:path evrepo:confidenceLevel ; sh:name "Confidence level"@en ;
+        sh:description "0.95 for a 95% interval."@en ;
+        sh:or evsh:Number ; sh:minExclusive 0 ; sh:maxExclusive 1 ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 16.5
+    ] , [
         sh:path evrepo:clusterCount ; sh:name "Clusters"@en ;
         sh:description "Number of clusters (schools, classrooms) in a cluster trial."@en ;
         sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;

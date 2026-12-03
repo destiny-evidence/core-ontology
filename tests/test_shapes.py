@@ -280,6 +280,10 @@ def _shared_concept_written_as_text(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"]["measures"]["sharedConcept"] = "Early literacy"
 
 
+def _observation_confidence_level_as_a_percentage(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["confidenceLevel"] = 95
+
+
 def _study_with_two_names(inv: dict) -> None:
     inv["name"] = ["Smith 2019", "The music study"]
 
@@ -323,6 +327,7 @@ MISTAKES = {
     _direction_that_is_not_a_direction: "ClassConstraintComponent",
     _shared_concept_written_as_text: "points at a concept in a vocabulary",
     _study_with_two_names: "MaxCountConstraintComponent",
+    _observation_confidence_level_as_a_percentage: "MaxExclusiveConstraintComponent",
 }
 
 

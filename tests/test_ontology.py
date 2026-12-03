@@ -321,3 +321,9 @@ def test_what_a_study_measured_or_did_can_point_at_a_shared_concept(ontology: Gr
     assert domain_classes(ontology, EVREPO("sharedConcept")) == {EVREPO("Variable"), EVREPO("Intervention")}
     assert (EVREPO("sharedConcept"), RDFS.range, SKOS.Concept) in ontology
     assert (EVREPO("sharedConcept"), EVREPO("allowMultiple"), None) in ontology
+
+
+def test_an_interval_can_state_its_level_wherever_it_sits(ontology: Graph) -> None:
+    """An interval without its level could be 90% or 95%."""
+    for bound in ("confidenceIntervalLower", "confidenceIntervalUpper"):
+        assert domain_classes(ontology, EVREPO("confidenceLevel")) == domain_classes(ontology, EVREPO(bound))

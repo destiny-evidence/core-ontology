@@ -10,7 +10,7 @@ A Cochrane review's study data was converted into this model and back again,
 mechanically. Nine studies went through. The conversion needed terms of its
 own wherever the core had no place for something. Most of those were
 references and free text, which are not this ontology's business. Five were
-gaps, and they are added here.
+gaps, and they are added here, with one found beside them.
 
 The example is `examples/shared-concepts.jsonld`.
 
@@ -72,6 +72,12 @@ Variable may be a case of concepts in several vocabularies.
 
 The shapes check only that it points at an IRI. They cannot check the concept
 exists, because the vocabulary it lives in is not part of the record.
+
+### A level for an Observation's interval
+
+An Observation could hold a confidence interval but not its level, which only
+an EffectEstimate could state. `confidenceLevel` now applies to both. Without
+it an arm's "6.8 (5.7 to 7.9)" could be a 90% interval or a 95% one.
 
 ## How a review's vocabulary uses it
 
