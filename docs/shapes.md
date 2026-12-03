@@ -414,19 +414,20 @@ A test across more than two times has no comparator:
 
 ## 4. Difference in differences
 
-The change in one Arm compared with the change in another.
+The change in one group compared with the change in another. The groups are
+usually Arms; they may be subgroups within one Arm.
 
-- Write each Arm's change as a change-over-time Finding between two times
+- Write each group's change as a change-over-time Finding between two times
   (shape 3).
 - The difference in differences is a Finding that compares those two
-  Findings and names the comparator Arm's change with `comparator`.
+  Findings and names the comparator group's change with `comparator`.
 - It never compares Observations directly.
 - Both changes are between the same two TimePoints, and both start from the
   same one.
 
 The estimate then reads, with every step stated in the record, as
 
-    (other Arm: later − earlier) − (comparator Arm: later − earlier)
+    (other group: later − earlier) − (comparator group: later − earlier)
 
 <!-- shape: 4-difference-in-differences | Two Arms observed at baseline and endline. Each Arm has a change-over-time Finding whose comparator is its baseline. A third Finding compares the two changes, and its comparator is the control Arm's change. -->
 ![Two Arms observed at baseline and endline. Each Arm has a change-over-time Finding whose comparator is its baseline. A third Finding compares the two changes, and its comparator is the control Arm's change.](img/shapes/4-difference-in-differences.svg)

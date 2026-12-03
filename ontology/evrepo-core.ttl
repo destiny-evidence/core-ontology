@@ -601,7 +601,7 @@ evrepo:betweenGroups a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;
     skos:topConceptOf evrepo:ComparisonTypeScheme ;
     skos:prefLabel "Between groups"@en ;
-    skos:definition "Compares Observations of different Arms at the same time. Where one Arm is compared against another, the Finding compares two Observations and the comparator is that of the Arm compared against (e.g. control)."@en .
+    skos:definition "Compares Observations of different groups at the same time. A group is the Population an Observation states, otherwise its Arm. Where one group is compared against another, the Finding compares two Observations and the comparator is that of the group compared against (e.g. control)."@en .
 
 evrepo:changeOverTime a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;
@@ -613,7 +613,7 @@ evrepo:differenceInDifferences a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;
     skos:topConceptOf evrepo:ComparisonTypeScheme ;
     skos:prefLabel "Difference in differences"@en ;
-    skos:definition "Compares the change over time in one Arm with the change in another. The Finding compares two change-over-time Findings, one for each Arm, and names the comparator Arm's change with comparator. It never compares Observations directly. Where the paper reports only the estimate, the two change Findings are still written and carry no figures. The estimate is (other Arm: later minus earlier) minus (comparator Arm: later minus earlier)."@en .
+    skos:definition "Compares the change over time in one group with the change in another. A group is the Population an Observation states, otherwise its Arm, so the two may be Arms or subgroups within one Arm. The Finding compares two change-over-time Findings, one for each group, and names the comparator group's change with comparator. It never compares Observations directly. Where the paper reports only the estimate, the two change Findings are still written and carry no figures. The estimate is (other group: later minus earlier) minus (comparator group: later minus earlier)."@en .
 
 evrepo:association a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;
