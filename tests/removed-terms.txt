@@ -1,13 +1,15 @@
 # Terms released in version 1 and removed in version 2, with what replaces them.
 # A removed term is never defined again: its IRI keeps the meaning version 1 gave it.
-https://vocab.evidence-repository.org/Condition	The group is an Arm; what was done to it is an Intervention; the time is timePoint on a Context.
+https://vocab.evidence-repository.org/Condition	The group is an Arm; what was done to it is an Intervention; the time is a TimePoint on the Observation.
+https://vocab.evidence-repository.org/Context	When is a TimePoint and where is a Setting, each stated directly; who is a Population.
 https://vocab.evidence-repository.org/ControlCondition	An Arm with no Intervention, or with the comparator as its Intervention.
 https://vocab.evidence-repository.org/ObservedResult	Observation, held by an Arm.
-https://vocab.evidence-repository.org/TemporalCondition	timePoint on the Observation's Context.
+https://vocab.evidence-repository.org/TemporalCondition	A TimePoint on the Observation.
 https://vocab.evidence-repository.org/comparedTo	comparator.
 https://vocab.evidence-repository.org/evaluates	compares.
 https://vocab.evidence-repository.org/forCondition	An Observation belongs to its Arm.
 https://vocab.evidence-repository.org/hasArmData	hasArm and hasObservation; a Finding refers to Observations with compares.
+https://vocab.evidence-repository.org/hasContext	hasTimePoint on the Observation; hasSetting on the Investigation, Arm or Observation.
 https://vocab.evidence-repository.org/hasOutcome	measures, on the Observation.
 https://vocab.evidence-repository.org/preMean	A baseline Observation of its own.
 https://vocab.evidence-repository.org/preSd	A baseline Observation of its own.

@@ -20,8 +20,7 @@ except free text.
 | Arm | The most units that Arm had, normally those allocated to it or enrolled in it |
 | Observation | The units that measurement rests on |
 
-Each is recorded as the paper reports it. Nothing else changes: where a
-Context can be stated is not touched.
+Each is recorded as the paper reports it. Nothing else changes.
 
 ## What this does and does not give you
 

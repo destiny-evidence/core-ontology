@@ -81,7 +81,7 @@ def figures_for(doc: dict) -> str:
     def label(obs: dict, prop: str, field: str) -> str:
         return full(obs.get(prop, {})).get(field, "")
 
-    times = list(dict.fromkeys(label(o, "hasContext", "timePoint") for *_, o in observations))
+    times = list(dict.fromkeys(label(o, "hasTimePoint", "name") for *_, o in observations))
     variables = list(dict.fromkeys(label(o, "measures", "name") for *_, o in observations))
     by_time = len(times) > 1 or len(variables) == 1
     headers = times if by_time else variables
@@ -94,7 +94,7 @@ def figures_for(doc: dict) -> str:
         x = LEFT + column * (BOX_W + COL_GAP) + BOX_W / 2
         out.append(f'<text class="hd" x="{x:g}" y="18" text-anchor="middle">{escape(" · ".join(part for part in (shared, text) if part).upper())}</text>')
     for key, row, arm, obs in observations:
-        value = label(obs, "hasContext", "timePoint") if by_time else label(obs, "measures", "name")
+        value = label(obs, "hasTimePoint", "name") if by_time else label(obs, "measures", "name")
         x = LEFT + headers.index(value) * (BOX_W + COL_GAP)
         y = TOP + row * (BOX_H + ROW_GAP)
         boxes[key] = (x, y, BOX_W, BOX_H)

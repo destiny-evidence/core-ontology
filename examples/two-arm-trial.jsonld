@@ -10,12 +10,12 @@
         "hasObservation": {
           "@id": "_:music_post", "@type": "Observation",
           "measures": { "@id": "_:isf", "@type": "Outcome", "name": "DIBELS Initial Sounds Fluency" },
-          "hasContext": { "@id": "_:post", "@type": "Context", "timePoint": "post-test" },
+          "hasTimePoint": { "@id": "_:post", "@type": "TimePoint", "name": "post-test" },
           "n": 22, "mean": 14.27, "sd": 8.469 } },
       { "@type": "Arm", "name": "Control", "description": "Business as usual",
         "hasObservation": {
           "@id": "_:control_post", "@type": "Observation",
-          "measures": { "@id": "_:isf" }, "hasContext": { "@id": "_:post" },
+          "measures": { "@id": "_:isf" }, "hasTimePoint": { "@id": "_:post" },
           "n": 20, "mean": 11.9, "sd": 6.415 } }
     ],
     "hasFinding": {

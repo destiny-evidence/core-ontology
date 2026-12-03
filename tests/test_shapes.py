@@ -39,6 +39,40 @@ def test_counts_of_different_units_are_not_compared(shapes: Graph, ontology: Gra
     assert problems(broken(edit), shapes, ontology) == ""
 
 
+def test_a_study_a_group_or_a_measurement_may_be_in_several_settings(shapes: Graph, ontology: Graph) -> None:
+    """A multi-centre trial took place in each of its centres."""
+    sites = [{"@id": "_:leeds", "@type": "Setting", "name": "Leeds"}, {"@id": "_:perth", "@type": "Setting", "name": "Perth"}]
+
+    def edit(inv: dict) -> None:
+        inv["hasSetting"] = sites
+        inv["hasArm"][0]["hasSetting"] = [{"@id": "_:leeds"}, {"@id": "_:perth"}]
+        inv["hasArm"][0]["hasObservation"]["hasSetting"] = [{"@id": "_:leeds"}, {"@id": "_:perth"}]
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_two_times_may_follow_the_same_one(shapes: Graph, ontology: Graph) -> None:
+    """Both come after baseline, and the paper does not say which of the two is first."""
+
+    def edit(inv: dict) -> None:
+        baseline, week12, relapse = _times(inv, "baseline", "week 12", "at first relapse")
+        week12["follows"] = {"@id": "_:t_baseline"}
+        relapse["follows"] = {"@id": "_:t_baseline"}
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_time_points_may_be_put_in_order(shapes: Graph, ontology: Graph) -> None:
+    """A chain: each time follows the one before. One with no known place is left out of it."""
+
+    def edit(inv: dict) -> None:
+        week0, week8, week12, relapse = _times(inv, "week 0", "week 8", "week 12", "at first relapse")
+        week8["follows"] = {"@id": "_:t_week 0"}
+        week12["follows"] = {"@id": "_:t_week 8"}
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
 @pytest.mark.parametrize("source", EXAMPLES, ids=lambda source: source[0])
 def test_example_conforms(source, shapes: Graph, ontology: Graph) -> None:
     record = Graph().parse(data=source[1], format="json-ld")
@@ -66,8 +100,21 @@ def _same_arm_for_between_groups(inv: dict) -> None:
     inv["hasFinding"]["comparator"] = {"@id": "_:music_other"}
 
 
+def _between_groups_at_different_times(inv: dict) -> None:
+    inv["hasArm"][1]["hasObservation"]["hasTimePoint"] = {"@type": "TimePoint", "name": "six-week follow-up"}
+
+
 def _change_over_time_without_comparator(inv: dict) -> None:
     inv["hasFinding"]["comparisonType"] = {"@id": NS + "changeOverTime"}
+
+
+def _change_over_time_at_one_time_point(inv: dict) -> None:
+    """Two Observations of one Arm that point at the same TimePoint are not a change over time."""
+    first = inv["hasArm"][0]["hasObservation"]
+    second = {"@id": "_:music_again", "@type": "Observation", "measures": {"@id": "_:isf"}, "hasTimePoint": {"@id": "_:post"}}
+    inv["hasArm"][0]["hasObservation"] = [first, second]
+    inv["hasFinding"].update(comparisonType={"@id": NS + "changeOverTime"},
+                             compares=[{"@id": "_:music_post"}, {"@id": "_:music_again"}], comparator={"@id": "_:music_again"})
 
 
 def _comparator_not_compared(inv: dict) -> None:
@@ -127,6 +174,38 @@ def _text_for_a_number(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"]["mean"] = "about fourteen"
 
 
+def _times(inv: dict, *names: str) -> list:
+    """Hang extra TimePoints off the study by giving the first Arm an Observation at each."""
+    nodes = [{"@id": f"_:t_{name}", "@type": "TimePoint", "name": name} for name in names]
+    first = inv["hasArm"][0]["hasObservation"]
+    inv["hasArm"][0]["hasObservation"] = [first] + [
+        {"@type": "Observation", "measures": {"@id": "_:isf"}, "hasTimePoint": node} for node in nodes]
+    return nodes
+
+
+def _time_point_that_follows_two(inv: dict) -> None:
+    week0, week8, week12 = _times(inv, "week 0", "week 8", "week 12")
+    week8["follows"] = {"@id": "_:t_week 0"}
+    week12["follows"] = [{"@id": "_:t_week 8"}, {"@id": "_:t_week 0"}]
+
+
+def _time_point_that_follows_itself(inv: dict) -> None:
+    (week0,) = _times(inv, "week 0")
+    week0["follows"] = {"@id": "_:t_week 0"}
+
+
+def _time_points_in_a_ring(inv: dict) -> None:
+    week0, week8, week12 = _times(inv, "week 0", "week 8", "week 12")
+    week0["follows"] = {"@id": "_:t_week 12"}
+    week8["follows"] = {"@id": "_:t_week 0"}
+    week12["follows"] = {"@id": "_:t_week 8"}
+
+
+def _time_point_that_follows_something_else(inv: dict) -> None:
+    (week0,) = _times(inv, "week 0")
+    week0["follows"] = {"@id": "_:isf"}
+
+
 def _unknown_metric(inv: dict) -> None:
     inv["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "betweenGroups"}
 
@@ -138,7 +217,9 @@ def _no_arms(inv: dict) -> None:
 MISTAKES = {
     _one_observation: "compares at least two things",
     _same_arm_for_between_groups: "from at least two Arms",
+    _between_groups_at_different_times: "compares groups at the same time",
     _change_over_time_without_comparator: "change-over-time Finding",
+    _change_over_time_at_one_time_point: "change-over-time Finding",
     _comparator_not_compared: "comparator must be one of the things",
     _comparator_among_three: "names a comparator compares exactly two things",
     _difference_in_differences_over_observations: "compares two change-over-time Findings",
@@ -151,9 +232,59 @@ MISTAKES = {
     _observation_larger_than_arm: "cannot count more units than its Arm",
     _negative_sd: "MinInclusiveConstraintComponent",
     _text_for_a_number: "OrConstraintComponent",
+    _time_point_that_follows_two: "follows at most one other",
+    _time_point_that_follows_itself: "cannot come after itself",
+    _time_points_in_a_ring: "cannot come after itself",
+    _time_point_that_follows_something_else: "follows another TimePoint",
     _unknown_metric: "ClassConstraintComponent",
     _no_arms: "MinCountConstraintComponent",
 }
+
+
+def test_groups_compared_with_no_time_stated_are_accepted(shapes: Graph, ontology: Graph) -> None:
+    """The rule is that stated times agree, not that every Observation states one."""
+
+    def edit(inv: dict) -> None:
+        del inv["hasArm"][1]["hasObservation"]["hasTimePoint"]
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def did_trial(edit) -> Graph:
+    doc = json.loads((ROOT / "examples" / "did-cluster-trial.jsonld").read_text())
+    nodes = {}
+
+    def index(node) -> None:
+        if isinstance(node, dict):
+            if "@id" in node and len(node) > 1:
+                nodes[node["@id"]] = node
+            for value in node.values():
+                index(value)
+        elif isinstance(node, list):
+            for value in node:
+                index(value)
+
+    index(doc)
+    edit(nodes)
+    return Graph().parse(data=json.dumps(doc), format="json-ld")
+
+
+def test_a_difference_in_differences_is_over_the_same_two_times(shapes: Graph, ontology: Graph) -> None:
+    """Each change is valid alone, but one group's runs to a later time than the other's."""
+
+    def edit(nodes: dict) -> None:
+        nodes["_:control_endline"]["hasTimePoint"] = {"@type": "TimePoint", "name": "one year after endline"}
+
+    assert "over the same two times" in problems(did_trial(edit), shapes, ontology)
+
+
+def test_a_difference_in_differences_runs_both_changes_from_the_same_time(shapes: Graph, ontology: Graph) -> None:
+    """One change is endline minus baseline and the other baseline minus endline."""
+
+    def edit(nodes: dict) -> None:
+        nodes["_:control_change"]["comparator"] = {"@id": "_:control_endline"}
+
+    assert "start from the same time" in problems(did_trial(edit), shapes, ontology)
 
 
 @pytest.mark.parametrize("edit", MISTAKES, ids=lambda f: f.__name__.strip("_"))

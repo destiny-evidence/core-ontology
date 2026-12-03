@@ -23,7 +23,7 @@
 evrepo: a owl:Ontology ;
     owl:versionInfo "2.0.0-alpha.2" ;
     rdfs:label "Evidence Repository Core Vocabulary"@en ;
-    rdfs:comment "Foundational infrastructure for evidence repositories. Defines the evidence graph structure (Investigation, Arm, Observation, Context, Finding, EffectEstimate, Adjustment) and the CodingAnnotation provenance pattern."@en .
+    rdfs:comment "Foundational infrastructure for evidence repositories. Defines the evidence graph structure (Investigation, Arm, Observation, Finding, EffectEstimate, Adjustment) and the CodingAnnotation provenance pattern."@en .
 
 evrepo:allowMultiple a owl:AnnotationProperty ;
     rdfs:label "allow multiple"@en ;
@@ -47,15 +47,11 @@ evrepo:Arm a owl:Class ;
 
 evrepo:Observation a owl:Class ;
     rdfs:label "Observation"@en ;
-    rdfs:comment "A single measurement on an Arm, situated in a Context. Quantitative Observations carry summary statistics (n, mean, sd, events, etc.); qualitative Observations are carried by description and supportingText. An Observation stands on its own and need not take part in a Finding."@en .
+    rdfs:comment "A single measurement on an Arm. When it was taken is its TimePoint and where is its Setting. Quantitative Observations carry summary statistics (n, mean, sd, events, etc.); qualitative Observations are carried by description and supportingText. An Observation stands on its own and need not take part in a Finding."@en .
 
 evrepo:Finding a owl:Class ;
     rdfs:label "Finding"@en ;
     rdfs:comment "A comparison, not any result of a study. Every Finding is derived from Observations: it compares them with each other or with a Benchmark, or compares other Findings that are themselves derived from Observations (see compares). An Observation that is not compared with anything, such as a prevalence or a qualitative observation reported on its own, has no Finding; the same prevalence set against a target or a null value is a Finding with a Benchmark as its comparator. Where a paper reports a comparison without the underlying figures, the Finding still compares Observations, and they carry no statistics."@en .
-
-evrepo:Context a owl:Class ;
-    rdfs:label "Context"@en ;
-    rdfs:comment "The population, setting and time in which evidence was observed. Stated for an Observation; Observations made in the same circumstances share one."@en .
 
 evrepo:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
@@ -71,7 +67,7 @@ evrepo:Outcome a owl:Class ;
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
@@ -79,7 +75,7 @@ evrepo:name a owl:DatatypeProperty ;
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Benchmark )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Free-text description in the coder's own words. For a qualitative Observation this carries the observation itself; for a Finding, what the comparison found. The verbatim source passage belongs in supportingText, not here."@en .
@@ -98,13 +94,37 @@ evrepo:EffectEstimate a owl:Class ;
 
 evrepo:Adjustment a owl:Class ;
     rdfs:label "Adjustment"@en ;
-    rdfs:comment "A characteristic an EffectEstimate was adjusted for (e.g. age, baseline score, population difference). May be linked to the Context that supplies the characteristic."@en .
+    rdfs:comment "A characteristic an EffectEstimate was adjusted for (e.g. age, baseline score, population difference)."@en .
 
-evrepo:timePoint a owl:DatatypeProperty ;
-    rdfs:label "time point"@en ;
-    rdfs:domain evrepo:Context ;
-    rdfs:range xsd:string ;
-    rdfs:comment "When the evidence was observed, relative to the study (e.g. pre-test, post-test, 6-week follow-up, pre-policy period)."@en .
+evrepo:TimePoint a owl:Class ;
+    rdfs:label "Time Point"@en ;
+    rdfs:comment "When evidence was observed, relative to the study: pre-test, post-test, week 8, a six-week follow-up, a pre-policy period. Described once, with a name, and pointed to by every Observation made then, across Arms. Two Observations are at the same time when they point at the same TimePoint. It may say which TimePoint it follows."@en .
+
+evrepo:follows a owl:ObjectProperty ;
+    rdfs:label "follows"@en ;
+    rdfs:domain evrepo:TimePoint ;
+    rdfs:range evrepo:TimePoint ;
+    rdfs:seeAlso <http://www.w3.org/2006/time#after> ;
+    rdfs:comment "The latest TimePoint that this one is known to come after: week 8 follows week 0, and week 12 follows week 8, not week 0. Stated only where the paper makes the order plain. A TimePoint follows at most one other. Two may follow the same one where the paper does not order them against each other: week 12 and the time of a first relapse both follow baseline."@en .
+
+evrepo:hasTimePoint a owl:ObjectProperty ;
+    rdfs:label "has time point"@en ;
+    rdfs:domain evrepo:Observation ;
+    rdfs:range evrepo:TimePoint ;
+    rdfs:comment "When this Observation was made. Observations made at the same time point to the same TimePoint."@en .
+
+evrepo:Setting a owl:Class ;
+    rdfs:label "Setting"@en ;
+    rdfs:comment "Where evidence was observed: a country, region, institution or type of place (e.g. rural primary schools, Kenya). Described once and pointed to from wherever it applies: the study, an Arm, or a single Observation. Domain vocabularies attach coded characteristics, such as country, to it."@en .
+
+evrepo:hasSetting a owl:ObjectProperty ;
+    rdfs:label "has setting"@en ;
+    rdfs:domain [ a owl:Class ;
+        owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
+    ] ;
+    rdfs:range evrepo:Setting ;
+    rdfs:comment "Where. On an Investigation: where the study took place. On an Arm: where that group was, when it differs from or narrows the study's. On an Observation: where that measurement was made, when it differs from its Arm's. An Observation with no Setting of its own is read as made in its Arm's, and an Arm with none in the study's. There may be several: a study run in three hospitals took place in each of them. Settings stated lower down are the whole of where that Arm or Observation was, in place of those above."@en ;
+    evrepo:allowMultiple true .
 
 # =============================================================================
 # Structural Relationships
@@ -139,12 +159,6 @@ evrepo:hasFinding a owl:ObjectProperty ;
     rdfs:domain evrepo:Investigation ;
     rdfs:range evrepo:Finding ;
     evrepo:allowMultiple true .
-
-evrepo:hasContext a owl:ObjectProperty ;
-    rdfs:label "has context"@en ;
-    rdfs:domain evrepo:Observation ;
-    rdfs:range evrepo:Context ;
-    rdfs:comment "The population, setting and time in which this Observation was made. Observations made in the same circumstances point to the same Context."@en .
 
 evrepo:concerns a owl:ObjectProperty ;
     rdfs:label "concerns"@en ;
@@ -203,12 +217,6 @@ evrepo:hasAdjustment a owl:ObjectProperty ;
     rdfs:range evrepo:Adjustment ;
     rdfs:comment "A characteristic this EffectEstimate was adjusted for."@en ;
     evrepo:allowMultiple true .
-
-evrepo:informedBy a owl:ObjectProperty ;
-    rdfs:label "informed by"@en ;
-    rdfs:domain evrepo:Adjustment ;
-    rdfs:range evrepo:Context ;
-    rdfs:comment "The Context that supplies the characteristic being adjusted for."@en .
 
 # =============================================================================
 # CodingAnnotation Pattern — Base Class and Properties

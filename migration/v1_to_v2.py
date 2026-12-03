@@ -4,6 +4,10 @@ A starting point for re-mapping existing records, not a finished tool. It
 handles the core structure and passes every other property through untouched,
 so domain properties that version 1 attached to a Finding stay on the Finding.
 
+Version 2 has no Context. An empty one is dropped. One that holds anything
+stops the conversion: only the vocabulary that defined those properties can
+say whether they belong on a Population or a Setting.
+
     python migration/v1_to_v2.py in.jsonld out.jsonld
 """
 import json
@@ -62,6 +66,11 @@ def convert_investigation(inv: dict) -> dict:
         emitted.add(node["@id"])
         return node
 
+    def time_point(condition):
+        """A version 1 time was a condition. It becomes one TimePoint, shared by every Observation made then."""
+        return once({"@id": "_:time_" + condition["@id"].lstrip("_:"), "@type": "TimePoint",
+                     "name": condition.get("name", condition["@id"])}, "time")
+
     def arm_for(key, label_from=None):
         if key not in arms:
             arm = {"@id": f"_:arm{len(arms) + 1}", "@type": "Arm"}
@@ -77,6 +86,11 @@ def convert_investigation(inv: dict) -> dict:
     findings = []
     for finding in v1_findings:
         evaluated, comparator = resolve(finding["evaluates"]), resolve(finding["comparedTo"])
+        held = set(resolve(finding.get("hasContext", {}))) - {"@id", "@type"}
+        if held:
+            raise ValueError(
+                f"The Finding's Context holds {sorted(held)}. Version 2 has no Context: who was studied is a "
+                "Population and where is a Setting. Map these properties before converting.")
         over_time = {evaluated.get("@type"), comparator.get("@type")} == {"TemporalCondition"}
         variable = once(finding["hasOutcome"], "variable") if "hasOutcome" in finding else None
         variable_ref = ref(variable["@id"]) if variable else None
@@ -89,13 +103,11 @@ def convert_investigation(inv: dict) -> dict:
             if variable is not None:
                 observation["measures"] = variable if variable is not None and not arm["hasObservation"] and not by_condition else variable_ref
             if over_time:
-                observation["hasContext"] = {"@type": "Context", "timePoint": condition.get("name", condition["@id"])}
-            elif "hasContext" in finding:  # the Finding's Context moves to its Observations, shared by reference
-                observation["hasContext"] = once(finding["hasContext"], "context")
+                observation["hasTimePoint"] = time_point(condition)
             observation.update({k: v for k, v in result.items() if k not in ("@id", "@type", "forCondition", "preMean", "preSd")})
             arm["hasObservation"].append(observation)
             if "preMean" in result:  # a baseline carried on the result becomes its own Observation
-                baseline = {"@type": "Observation", "hasContext": {"@type": "Context", "timePoint": "baseline"}, "mean": result["preMean"]}
+                baseline = {"@type": "Observation", "hasTimePoint": time_point({"@id": "_:baseline", "name": "baseline"}), "mean": result["preMean"]}
                 if variable_ref: baseline["measures"] = variable_ref
                 if "preSd" in result: baseline["sd"] = result["preSd"]
                 if "n" in result: baseline["n"] = result["n"]
@@ -106,7 +118,7 @@ def convert_investigation(inv: dict) -> dict:
                 arm = arm_for("the group" if over_time else condition["@id"], None if over_time else condition)
                 sparse = {"@id": f"_:observation{next(counter)}", "@type": "Observation"}
                 if variable_ref: sparse["measures"] = variable_ref
-                if over_time: sparse["hasContext"] = {"@type": "Context", "timePoint": condition.get("name", condition["@id"])}
+                if over_time: sparse["hasTimePoint"] = time_point(condition)
                 arm["hasObservation"].append(sparse)
                 by_condition[condition["@id"]] = sparse["@id"]
         new = {"@type": "Finding", "comparisonType": ref(TYPES["changeOverTime" if over_time else "betweenGroups"]),

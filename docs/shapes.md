@@ -46,7 +46,7 @@ Two base rules apply to every Finding, typed or not:
 
 Prevalence, a descriptive statistic, a qualitative observation.
 
-- One Arm, one Observation with its Context and the Variable it measures.
+- One Arm, one Observation with its TimePoint and the Variable it measures.
 - **No Finding.** A Finding is a comparison.
 
 <!-- shape: 1-no-comparison | One Arm with one Observation and no Finding. -->
@@ -82,6 +82,8 @@ the same time.
 
 - One Arm per group, each with an Observation of the same Variable.
 - The Finding compares Observations from at least two Arms.
+- The Observations are at the same time: where they state a TimePoint, it
+  is the same one. Two groups at different times is not this shape.
 - `comparator` names the Observation of the group compared against, and the
   Finding then compares exactly two Observations. Omit it for a test across
   several arms, such as a one-way ANOVA or a chi-squared test, which has no
@@ -115,7 +117,7 @@ the same time.
         "@id": "_:programme",
         "@type": "Observation",
         "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
-        "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" },
+        "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline" },
         "n": 60,
         "mean": 42.0,
         "sd": 9.5
@@ -128,7 +130,7 @@ the same time.
         "@id": "_:control",
         "@type": "Observation",
         "measures": { "@id": "_:fluency" },
-        "hasContext": { "@id": "_:endline" },
+        "hasTimePoint": { "@id": "_:endline" },
         "n": 58,
         "mean": 38.0,
         "sd": 9.1
@@ -172,7 +174,7 @@ A test across several groups has no comparator:
         "@id": "_:programme",
         "@type": "Observation",
         "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
-        "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" },
+        "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline" },
         "mean": 42.0,
         "sd": 9.5
       }
@@ -184,7 +186,7 @@ A test across several groups has no comparator:
         "@id": "_:coaching",
         "@type": "Observation",
         "measures": { "@id": "_:fluency" },
-        "hasContext": { "@id": "_:endline" },
+        "hasTimePoint": { "@id": "_:endline" },
         "mean": 45.5,
         "sd": 9.8
       }
@@ -196,7 +198,7 @@ A test across several groups has no comparator:
         "@id": "_:control",
         "@type": "Observation",
         "measures": { "@id": "_:fluency" },
-        "hasContext": { "@id": "_:endline" },
+        "hasTimePoint": { "@id": "_:endline" },
         "mean": 38.0,
         "sd": 9.1
       }
@@ -227,8 +229,8 @@ A test across several groups has no comparator:
 
 Pre against post, with or without a control.
 
-- **One Arm observed more than once**, with the time in each Observation's
-  Context. Not one Arm per time point.
+- **One Arm observed more than once**, each at its own TimePoint. Not one
+  Arm per time point.
 - The Finding compares Observations of that one Arm.
 - A change between two times compares two Observations, and `comparator`
   names the earlier one.
@@ -253,7 +255,7 @@ Pre against post, with or without a control.
         "@id": "_:baseline_score",
         "@type": "Observation",
         "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
-        "hasContext": { "@id": "_:baseline", "@type": "Context", "timePoint": "baseline" },
+        "hasTimePoint": { "@id": "_:baseline", "@type": "TimePoint", "name": "baseline" },
         "mean": 30.0,
         "sd": 8.8
       },
@@ -261,7 +263,7 @@ Pre against post, with or without a control.
         "@id": "_:endline_score",
         "@type": "Observation",
         "measures": { "@id": "_:fluency" },
-        "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" },
+        "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline", "follows": { "@id": "_:baseline" } },
         "mean": 42.0,
         "sd": 9.5
       }
@@ -304,7 +306,7 @@ A test across more than two times has no comparator:
         "@id": "_:score_1",
         "@type": "Observation",
         "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
-        "hasContext": { "@id": "_:term 1", "@type": "Context", "timePoint": "term 1" },
+        "hasTimePoint": { "@id": "_:term 1", "@type": "TimePoint", "name": "term 1" },
         "mean": 30.0,
         "sd": 8.8
       },
@@ -312,7 +314,7 @@ A test across more than two times has no comparator:
         "@id": "_:score_2",
         "@type": "Observation",
         "measures": { "@id": "_:fluency" },
-        "hasContext": { "@id": "_:term 2", "@type": "Context", "timePoint": "term 2" },
+        "hasTimePoint": { "@id": "_:term 2", "@type": "TimePoint", "name": "term 2", "follows": { "@id": "_:term 1" } },
         "mean": 36.5,
         "sd": 9.0
       },
@@ -320,7 +322,7 @@ A test across more than two times has no comparator:
         "@id": "_:score_3",
         "@type": "Observation",
         "measures": { "@id": "_:fluency" },
-        "hasContext": { "@id": "_:term 3", "@type": "Context", "timePoint": "term 3" },
+        "hasTimePoint": { "@id": "_:term 3", "@type": "TimePoint", "name": "term 3", "follows": { "@id": "_:term 2" } },
         "mean": 42.0,
         "sd": 9.5
       }
@@ -356,6 +358,8 @@ The change in one Arm compared with the change in another.
 - The difference in differences is a Finding that compares those two
   Findings and names the comparator Arm's change with `comparator`.
 - It never compares Observations directly.
+- Both changes are between the same two TimePoints, and both start from the
+  same one.
 
 The estimate then reads, with every step stated in the record, as
 
@@ -380,14 +384,14 @@ The estimate then reads, with every step stated in the record, as
           "@id": "_:programme_baseline",
           "@type": "Observation",
           "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
-          "hasContext": { "@id": "_:baseline", "@type": "Context", "timePoint": "baseline" },
+          "hasTimePoint": { "@id": "_:baseline", "@type": "TimePoint", "name": "baseline" },
           "mean": 30.0
         },
         {
           "@id": "_:programme_endline",
           "@type": "Observation",
           "measures": { "@id": "_:fluency" },
-          "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" }
+          "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline", "follows": { "@id": "_:baseline" } }
         }
       ]
     },
@@ -399,14 +403,14 @@ The estimate then reads, with every step stated in the record, as
           "@id": "_:control_baseline",
           "@type": "Observation",
           "measures": { "@id": "_:fluency" },
-          "hasContext": { "@id": "_:baseline" },
+          "hasTimePoint": { "@id": "_:baseline" },
           "mean": 29.0
         },
         {
           "@id": "_:control_endline",
           "@type": "Observation",
           "measures": { "@id": "_:fluency" },
-          "hasContext": { "@id": "_:endline" }
+          "hasTimePoint": { "@id": "_:endline" }
         }
       ]
     }
@@ -515,7 +519,7 @@ A paper gives a comparison ("significantly higher in women") and none of the
 underlying numbers.
 
 - Write the shape for its type as usual.
-- The Observations carry their Arm, Variable and Context, and **no
+- The Observations carry their Arm, Variable and TimePoint, and **no
   statistics**.
 - The result goes in the Finding's `description`, with the source sentence in
   `supportingText`. Numbers are never inferred from prose.
@@ -538,7 +542,7 @@ underlying numbers.
         "@id": "_:programme",
         "@type": "Observation",
         "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
-        "hasContext": { "@id": "_:endline", "@type": "Context", "timePoint": "endline" }
+        "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline" }
       }
     },
     {
@@ -548,7 +552,7 @@ underlying numbers.
         "@id": "_:control",
         "@type": "Observation",
         "measures": { "@id": "_:fluency" },
-        "hasContext": { "@id": "_:endline" }
+        "hasTimePoint": { "@id": "_:endline" }
       }
     }
   ],

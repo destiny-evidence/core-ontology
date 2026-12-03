@@ -20,9 +20,9 @@ the "counts may not be of the same thing" limit in [counts.md](counts.md).
 Observation: wherever `n` can be stated. It says what that count counts:
 pupils, schools, households, attendances.
 
-It sits beside the count, not on the Context. In `scale-extension` the
-Observations that share the "pre-training" Context count knowledge areas in
-one place and workshop rounds in another, so a unit stated on the Context
+It sits beside the count, not on the time point. In `scale-extension` the
+Observations that share the "pre-training" TimePoint count knowledge areas
+in one place and workshop rounds in another, so a unit stated for the time
 would be wrong for some of them.
 
 The rule that an Observation cannot count more units than its Arm now applies
