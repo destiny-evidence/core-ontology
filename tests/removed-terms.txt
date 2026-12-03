@@ -3,13 +3,24 @@
 https://vocab.evidence-repository.org/Condition	The group is an Arm; what was done to it is an Intervention; the time is a TimePoint on the Observation.
 https://vocab.evidence-repository.org/Context	When is a TimePoint and where is a Setting, each stated directly; who is a Population.
 https://vocab.evidence-repository.org/ControlCondition	An Arm with no Intervention, or with the comparator as its Intervention.
+https://vocab.evidence-repository.org/EffectSizeMetricConcept	A metric is a subclass of EffectEstimate, the estimate's type.
+https://vocab.evidence-repository.org/EffectSizeMetricScheme	A metric is a subclass of EffectEstimate, the estimate's type.
 https://vocab.evidence-repository.org/ObservedResult	Observation, held by an Arm.
 https://vocab.evidence-repository.org/TemporalCondition	A TimePoint on the Observation.
+https://vocab.evidence-repository.org/cohensD	The EffectEstimate's type: CohensD.
 https://vocab.evidence-repository.org/comparedTo	comparator.
+https://vocab.evidence-repository.org/correlationR	The EffectEstimate's type: Correlation.
+https://vocab.evidence-repository.org/effectSizeMetric	The EffectEstimate's type: a subclass such as MeanDifference; a plain EffectEstimate with a name for a metric with no class.
 https://vocab.evidence-repository.org/evaluates	compares.
 https://vocab.evidence-repository.org/forCondition	An Observation belongs to its Arm.
+https://vocab.evidence-repository.org/glassDelta	The EffectEstimate's type: GlassDelta.
 https://vocab.evidence-repository.org/hasArmData	hasArm and hasObservation; a Finding refers to Observations with compares.
 https://vocab.evidence-repository.org/hasContext	hasTimePoint on the Observation; hasSetting on the Investigation, Arm or Observation.
 https://vocab.evidence-repository.org/hasOutcome	measures, on the Observation.
+https://vocab.evidence-repository.org/hedgesG	The EffectEstimate's type: HedgesG.
+https://vocab.evidence-repository.org/meanDifference	The EffectEstimate's type: MeanDifference.
+https://vocab.evidence-repository.org/oddsRatio	The EffectEstimate's type: OddsRatio.
 https://vocab.evidence-repository.org/preMean	A baseline Observation of its own.
 https://vocab.evidence-repository.org/preSd	A baseline Observation of its own.
+https://vocab.evidence-repository.org/riskDifference	The EffectEstimate's type: RiskDifference.
+https://vocab.evidence-repository.org/riskRatio	The EffectEstimate's type: RiskRatio.

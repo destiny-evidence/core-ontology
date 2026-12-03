@@ -264,8 +264,58 @@ def _time_point_that_follows_something_else(inv: dict) -> None:
     week0["follows"] = {"@id": "_:isf"}
 
 
-def _unknown_metric(inv: dict) -> None:
-    inv["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "betweenGroups"}
+def _estimate(inv: dict) -> dict:
+    return inv["hasFinding"]["hasEffectEstimate"]
+
+
+def _observations(inv: dict) -> list:
+    return [arm["hasObservation"] for arm in inv["hasArm"]]
+
+
+def _estimate_that_is_not_an_estimate(inv: dict) -> None:
+    _estimate(inv)["@type"] = "PairedTTest"
+
+
+def _ratio_of_zero(inv: dict) -> None:
+    _estimate(inv).update({"@type": "OddsRatio", "pointEstimate": 0, "confidenceIntervalLower": 0.5, "confidenceIntervalUpper": 1.5})
+
+
+def _ratio_interval_below_zero(inv: dict) -> None:
+    _estimate(inv).update({"@type": "RiskRatio", "pointEstimate": 1.2})
+
+
+def _risk_difference_interval_beyond_minus_one(inv: dict) -> None:
+    _estimate(inv).update({"@type": "RiskDifference", "pointEstimate": 0.1, "confidenceIntervalLower": -1.2, "confidenceIntervalUpper": 0.3})
+
+
+def _correlation_above_one(inv: dict) -> None:
+    del inv["hasFinding"]["comparator"], inv["hasFinding"]["comparisonType"]
+    _estimate(inv).update({"@type": "Correlation", "pointEstimate": 1.2, "confidenceIntervalLower": 0.5, "confidenceIntervalUpper": 0.9})
+
+
+def _correlation_with_a_comparator(inv: dict) -> None:
+    _estimate(inv).update({"@type": "Correlation", "pointEstimate": 0.3, "confidenceIntervalLower": 0.1, "confidenceIntervalUpper": 0.5})
+
+
+def _difference_with_no_comparator(inv: dict) -> None:
+    del inv["hasFinding"]["comparator"]
+
+
+def _computed_from_nothing(inv: dict) -> None:
+    del _estimate(inv)["derivedFrom"]
+    _estimate(inv)["estimateSource"] = {"@id": NS + "computedFromStats"}
+
+
+def _standardised_difference_computed_without_spread(inv: dict) -> None:
+    _estimate(inv).update({"@type": "HedgesG", "pointEstimate": 0.31, "estimateSource": {"@id": NS + "computedFromStats"}})
+    del _estimate(inv)["standardError"], _estimate(inv)["confidenceIntervalLower"], _estimate(inv)["confidenceIntervalUpper"]
+    for observation in _observations(inv):
+        del observation["sd"]
+
+
+def _ratio_computed_without_events(inv: dict) -> None:
+    _estimate(inv).update({"@type": "OddsRatio", "pointEstimate": 1.4, "estimateSource": {"@id": NS + "computedFromStats"}})
+    del _estimate(inv)["standardError"], _estimate(inv)["confidenceIntervalLower"], _estimate(inv)["confidenceIntervalUpper"]
 
 
 def _study_observation_on_one_arms_population(inv: dict) -> None:
@@ -316,7 +366,16 @@ MISTAKES = {
     _time_point_that_follows_itself: "cannot come after itself",
     _time_points_in_a_ring: "cannot come after itself",
     _time_point_that_follows_something_else: "follows another TimePoint",
-    _unknown_metric: "ClassConstraintComponent",
+    _estimate_that_is_not_an_estimate: "ClassConstraintComponent",
+    _ratio_of_zero: "A ratio is greater than zero",
+    _ratio_interval_below_zero: "A ratio is greater than zero",
+    _risk_difference_interval_beyond_minus_one: "lies between -1 and 1",
+    _correlation_above_one: "lies between -1 and 1",
+    _correlation_with_a_comparator: "names no comparator",
+    _difference_with_no_comparator: "names its comparator",
+    _computed_from_nothing: "each have a mean",
+    _standardised_difference_computed_without_spread: "each have a mean and an SD or SE",
+    _ratio_computed_without_events: "each have events and n",
     _no_arms: "MinCountConstraintComponent",
     _study_observation_on_one_arms_population: "rests on one Arm's Population",
     _observation_in_two_arms: "belongs to one Arm, or to the study",
@@ -418,3 +477,49 @@ def test_every_shape_path_is_a_core_term(shapes: Graph, ontology: Graph) -> None
 
     paths = {str(o) for o in shapes.objects(None, SH.path) if isinstance(o, URIRef)}
     assert {p for p in paths if p.startswith(NS)} - core_terms(ontology) == set()
+
+
+def test_a_metric_with_no_class_is_named(shapes: Graph, ontology: Graph) -> None:
+    def edit(inv: dict) -> None:
+        _estimate(inv).update({"@type": "EffectEstimate", "name": "Normalized gain"})
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_a_contrast_with_no_comparison_type_may_report_a_difference(shapes: Graph, ontology: Graph) -> None:
+    """Nothing can yet say which side of a contrast between groups of Arms is
+    which, so a difference on an untyped Finding is not asked for a comparator."""
+
+    def edit(inv: dict) -> None:
+        del inv["hasFinding"]["comparator"], inv["hasFinding"]["comparisonType"]
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_estimates_computed_from_the_figures_they_need_are_accepted(shapes: Graph, ontology: Graph) -> None:
+    """A standardised difference from means and SEs; a ratio from events and n."""
+
+    def from_se(inv: dict) -> None:
+        _estimate(inv).update({"@type": "CohensD", "pointEstimate": 0.31, "estimateSource": {"@id": NS + "computedFromStats"}})
+        del _estimate(inv)["standardError"], _estimate(inv)["confidenceIntervalLower"], _estimate(inv)["confidenceIntervalUpper"]
+        for observation in _observations(inv):
+            observation["se"] = observation.pop("sd")
+
+    def from_events(inv: dict) -> None:
+        _ratio_computed_without_events(inv)
+        for observation, events in zip(_observations(inv), (12, 7)):
+            observation["events"] = events
+
+    assert problems(broken(from_se), shapes, ontology) == ""
+    assert problems(broken(from_events), shapes, ontology) == ""
+
+
+def test_every_metric_is_a_target_of_the_estimate_shape(shapes: Graph, ontology: Graph) -> None:
+    """shacl-engine does not follow rdfs:subClassOf, so each metric is named."""
+    from rdflib import RDFS, URIRef
+    from rdflib.namespace import SH
+
+    estimate = URIRef(NS + "EffectEstimate")
+    metrics = set(ontology.transitive_subjects(RDFS.subClassOf, estimate))
+    targets = set(shapes.objects(URIRef("https://vocab.evidence-repository.org/shapes/EffectEstimateShape"), SH.targetClass))
+    assert metrics <= targets
