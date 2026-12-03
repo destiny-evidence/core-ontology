@@ -7,11 +7,9 @@ Status: proposed, on branch `proposal/characteristics`. Builds on
 
 A paper's baseline table reports the mean age of each group, the share of
 girls, and so on. These are statistics, so they fit an Observation. But
-[observation-model.md](observation-model.md) said that to list what a study
-found, a reader reads its Observations as well as its Findings. Findings
-alone would not do: "prevalence was 12%" is a result and compares nothing.
-Mean age would then show up as something the study found, and nothing tells
-it apart from an outcome.
+nothing then tells a figure that describes the sample apart from one the
+study set out to measure. Mean age sits beside the reading score, and a
+reader listing a study's Observations gets both.
 
 ## The design
 
@@ -47,15 +45,18 @@ the members is an Observation.**
 compares Arms on age, and an association study may relate age to an outcome.
 Neither makes age an outcome.
 
-## How a reader tells a result from a description
+## Choosing between them
 
-Every Finding is a result. Every Observation is a result too, with one
-exception: an Observation of a Characteristic that no Finding compares. That
-one describes the group.
+The type of the Variable is all that separates the baseline table from the
+rest: a reader who wants one or the other filters on it. Nothing else in the
+record changes, and an Observation of a Characteristic stays what it is
+whether or not a Finding compares it.
 
-The rule is stated by what it leaves out so that nothing falls between. An
-Observation of a Variable that is neither an Outcome nor a Characteristic,
-such as an exposure, is a result whether or not a Finding compares it.
+To choose, ask why the authors measured it. To describe the sample:
+`Characteristic`. To answer their question: `Outcome`. Neither, such as an
+exposure or a predictor: plain `Variable`. This is a judgement about what the
+study was for, and it will be disputed at the edges. A variable used only to
+split the sample into subgroups is one such edge.
 
 ## What it was tested on
 
