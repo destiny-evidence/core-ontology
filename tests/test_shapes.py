@@ -341,6 +341,15 @@ def test_a_difference_in_differences_runs_both_changes_from_the_same_time(shapes
     assert "start from the same time" in problems(did_trial(edit), shapes, ontology)
 
 
+def test_a_difference_in_differences_reported_only_as_a_p_value_is_still_nested(shapes: Graph, ontology: Graph) -> None:
+    """No estimate, and no figures for either change: the nesting is what says what was compared."""
+    doc = json.loads((ROOT / "examples" / "did-cluster-trial.jsonld").read_text())
+    (outer,) = [f for f in doc["hasInvestigation"]["hasFinding"] if "differenceInDifferences" in json.dumps(f.get("comparisonType"))]
+    del outer["hasEffectEstimate"]
+    outer["hasHypothesisTest"] = {"@type": "HypothesisTest", "pValue": 0.08}
+    assert problems(Graph().parse(data=json.dumps(doc), format="json-ld"), shapes, ontology) == ""
+
+
 @pytest.mark.parametrize("edit", MISTAKES, ids=lambda f: f.__name__.strip("_"))
 def test_mistake_is_rejected(edit, shapes: Graph, ontology: Graph) -> None:
     assert MISTAKES[edit] in problems(broken(edit), shapes, ontology)

@@ -613,7 +613,7 @@ evrepo:differenceInDifferences a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;
     skos:topConceptOf evrepo:ComparisonTypeScheme ;
     skos:prefLabel "Difference in differences"@en ;
-    skos:definition "Compares the change over time in one group with the change in another. A group is the Population an Observation states, otherwise its Arm, so the two may be Arms or subgroups within one Arm. The Finding compares two change-over-time Findings, one for each group, and names the comparator group's change with comparator. It never compares Observations directly. Where the paper reports only the estimate, the two change Findings are still written and carry no figures. The estimate is (other group: later minus earlier) minus (comparator group: later minus earlier)."@en .
+    skos:definition "Compares the change over time in one group with the change in another. A group is the Population an Observation states, otherwise its Arm, so the two may be Arms or subgroups within one Arm. The Finding compares two change-over-time Findings, one for each group, and names the comparator group's change with comparator. It never compares Observations directly. The two change Findings are written whenever the paper reports the comparison, however little it gives: where it reports only the estimate, or only a p-value or a sentence, they carry no figures, and they still say which measurement is subtracted from which. The estimate is (other group: later minus earlier) minus (comparator group: later minus earlier)."@en .
 
 evrepo:association a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;

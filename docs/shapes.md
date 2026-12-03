@@ -512,10 +512,13 @@ The estimate then reads, with every step stated in the record, as
 </details>
 <!-- /shape -->
 
-**If the paper reports only the estimate**, the two change Findings carry no
-figures. They are still written, because they are what says which
+**However little the paper reports, the nesting is written.** Where it gives
+only the estimate, or only a p-value or a sentence, the two change Findings
+carry no figures. They are still written, because they are what says which
 measurement is subtracted from which. The same goes for Observations the
-paper does not report: they are included without statistics.
+paper does not report: they are included without statistics. There is one
+way to write a difference in differences, and it does not depend on what
+happened to be printed.
 
 **More than two arms.** The comparator Arm's change is written once and
 shared by every contrast against it. See `examples/multi-arm-trial.jsonld`.
