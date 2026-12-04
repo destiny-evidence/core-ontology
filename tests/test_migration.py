@@ -61,3 +61,15 @@ def test_a_version_1_context_with_content_is_not_dropped_silently() -> None:
     record["hasInvestigation"]["hasFinding"]["hasContext"] = {"@type": "Context", "name": "Year 3, urban schools"}
     with pytest.raises(ValueError, match="Context"):
         load_converter()(record)
+
+
+def test_who_coded_a_version_1_record_is_dropped() -> None:
+    """Version 2 removed codedBy, so a converted record does not carry it,
+    even on a CodingAnnotation inside a property the conversion passes through."""
+    record = json.loads((ROOT / "migration" / "v1-two-arm-trial.jsonld").read_text())
+    finding = record["hasInvestigation"]["hasFinding"]
+    finding["hasEffectEstimate"]["codedBy"] = "coder-1"
+    finding["hasArmData"][0]["codedBy"] = "coder-1"
+    finding["domainProperty"] = {"@type": "CodingAnnotation", "codedValue": "x", "codedBy": "coder-1"}
+    graph = Graph().parse(data=json.dumps(load_converter()(record)), format="json-ld")
+    assert not any(graph.triples((None, URIRef(NS + "codedBy"), None)))

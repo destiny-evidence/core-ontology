@@ -17,6 +17,7 @@ Widens two terms and removes one.
   CodingAnnotation has a shape for its provenance fields; its value and
   status are still not shaped.
 - Removed `codedBy`, recorded in `tests/removed-terms.txt`.
+  `migration/v1_to_v2.py` drops it from converted records.
 
 ## Proposed: Observations that belong to the study
 
