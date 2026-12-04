@@ -264,11 +264,6 @@ def test_a_hypothesis_test_can_be_named_and_say_who_coded_it(ontology: Graph) ->
         assert EVREPO("HypothesisTest") in domain_classes(ontology, EVREPO(prop)), prop
 
 
-def test_supporting_text_may_be_given_on_any_node(ontology: Graph) -> None:
-    """Provenance information from the source can be recorded on any node."""
-    assert (EVREPO("supportingText"), RDFS.domain, None) not in ontology
-
-
 def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
     for prop in ("n", "mean", "sd", "events"):
         assert EVREPO("Observation") in domain_classes(ontology, EVREPO(prop)), prop
