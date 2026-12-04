@@ -174,8 +174,8 @@ evsh:ArmShape a sh:NodeShape ;
     ] , [
         sh:path evrepo:hasObservation ;
         sh:name "Observations"@en ;
-        sh:description "Each measurement taken on this Arm. An Arm measured at two times has two."@en ;
-        sh:class evrepo:Observation ; sh:minCount 1 ;
+        sh:description "Each measurement taken on this Arm. An Arm measured at two times has two. An Arm the paper gives no figures for has none."@en ;
+        sh:class evrepo:Observation ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StructureGroup ; sh:order 6
     ] .

@@ -48,6 +48,11 @@ Observation on the Investigation cannot count more units than the study, when
 both count the same unit. Its Population is whoever was measured, as for an
 Observation on an Arm, and is not checked against the study's.
 
+**An Arm need not have an Observation.** The shapes used to require one.
+Now that a result can belong to the study, a paper may report only pooled
+figures, and a review may list a study's groups with no usable data for
+them. The Arm is still a fact about the design.
+
 **An Observation has one owner.** It belongs to one Arm, or to the study,
 and never to two. The shapes and the example checks reject an Observation
 listed under more than one.

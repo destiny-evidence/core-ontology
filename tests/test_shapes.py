@@ -338,6 +338,16 @@ def test_a_study_observation_may_rest_on_a_population_several_arms_share(shapes:
     assert problems(broken(edit), shapes, ontology) == ""
 
 
+def test_an_arm_may_have_nothing_measured_on_it(shapes: Graph, ontology: Graph) -> None:
+    """A group the design created is part of the study whether or not the
+    paper reports a figure for it."""
+
+    def edit(inv: dict) -> None:
+        inv["hasArm"].append({"@type": "Arm", "name": "Waiting list"})
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
 def test_groups_compared_with_no_time_stated_are_accepted(shapes: Graph, ontology: Graph) -> None:
     """The rule is that stated times agree, not that every Observation states one."""
 
