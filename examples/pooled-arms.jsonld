@@ -1,0 +1,51 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
+  "_comment": "A result that pools some of the Arms but not all. Three Arms: nicotine patch, nicotine gum and placebo. The paper reports the two nicotine Arms together against placebo. The pooled figures are not a measurement on any one Arm, so the Observation belongs to the Investigation, and it states the Population it rests on. The pooled Population is part of the study's, and each pooled Arm's Population is part of the pooled one. That direction matters: a Population marked as part of both Arms' would be the people in both, which is nobody. The placebo Arm's Population is part of the study's only. Each Arm also has its own Observation. The figures are made up.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "n": 300, "unitOfAnalysis": "participant",
+    "hasPopulation": { "@id": "_:everyone", "@type": "Population", "name": "Adults who smoke daily" },
+    "hasArm": [
+      { "@type": "Arm", "name": "Nicotine patch", "n": 100, "unitOfAnalysis": "participant",
+        "hasPopulation": { "@id": "_:patch", "@type": "Population", "name": "Allocated to nicotine patch",
+          "subPopulationOf": { "@id": "_:either", "@type": "Population", "name": "Allocated to either nicotine product",
+            "subPopulationOf": { "@id": "_:everyone" } } },
+        "hasIntervention": { "@type": "Intervention", "name": "Nicotine patch, 12 weeks" },
+        "hasObservation": {
+          "@id": "_:patch_quit", "@type": "Observation", "n": 100, "events": 30,
+          "measures": { "@id": "_:quit", "@type": "Outcome", "name": "Not smoking", "description": "Self-reported, confirmed by breath test." },
+          "hasTimePoint": { "@id": "_:six_months", "@type": "TimePoint", "name": "6 months" } } },
+      { "@type": "Arm", "name": "Nicotine gum", "n": 100, "unitOfAnalysis": "participant",
+        "hasPopulation": { "@id": "_:gum", "@type": "Population", "name": "Allocated to nicotine gum",
+          "subPopulationOf": { "@id": "_:either" } },
+        "hasIntervention": { "@type": "Intervention", "name": "Nicotine gum, 12 weeks" },
+        "hasObservation": {
+          "@id": "_:gum_quit", "@type": "Observation", "n": 100, "events": 26,
+          "measures": { "@id": "_:quit" }, "hasTimePoint": { "@id": "_:six_months" } } },
+      { "@type": "Arm", "name": "Placebo", "n": 100, "unitOfAnalysis": "participant",
+        "hasPopulation": { "@id": "_:placebo", "@type": "Population", "name": "Allocated to placebo",
+          "subPopulationOf": { "@id": "_:everyone" } },
+        "hasIntervention": { "@type": "Intervention", "name": "Placebo patch and gum, 12 weeks" },
+        "hasObservation": {
+          "@id": "_:placebo_quit", "@type": "Observation", "n": 100, "events": 15,
+          "measures": { "@id": "_:quit" }, "hasTimePoint": { "@id": "_:six_months" } } }
+    ],
+    "hasObservation": {
+      "@id": "_:either_quit", "@type": "Observation", "n": 200, "unitOfAnalysis": "participant", "events": 56,
+      "hasPopulation": { "@id": "_:either" },
+      "measures": { "@id": "_:quit" }, "hasTimePoint": { "@id": "_:six_months" } },
+    "hasFinding": {
+      "@type": "Finding",
+      "name": "Either nicotine product compared with placebo: not smoking at 6 months",
+      "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+      "compares": [ { "@id": "_:either_quit" }, { "@id": "_:placebo_quit" } ],
+      "comparator": { "@id": "_:placebo_quit" },
+      "hasEffectEstimate": {
+        "@type": "EffectEstimate",
+        "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/riskRatio" },
+        "estimateSource": { "@id": "https://vocab.evidence-repository.org/extractedFromPaper" },
+        "pointEstimate": 1.87, "confidenceLevel": 0.95,
+        "confidenceIntervalLower": 1.11, "confidenceIntervalUpper": 3.13 } }
+  }
+}

@@ -48,6 +48,20 @@ Observation on the Investigation cannot count more units than the study, when
 both count the same unit. Its Population is whoever was measured, as for an
 Observation on an Arm, and is not checked against the study's.
 
+**A result that pools some of the Arms is the study's too.** Two treatment
+Arms reported together against a control are not the whole study, and not
+one Arm. The pooled Observation belongs to the Investigation and states the
+Population it rests on. The links run downwards:
+
+| Population | Is part of |
+|------------|------------|
+| The pooled group | The study's Population |
+| Each pooled Arm's | The pooled group |
+| Any other Arm's | The study's Population |
+
+A pooled Population marked as part of each Arm's would say the opposite: the
+units that are in both Arms, which is none.
+
 ## What it was tested on
 
 - `examples/scale-extension.jsonld`: the pooled Arm and the "participants and
@@ -58,6 +72,9 @@ Observation on an Arm, and is not checked against the study's.
 - The eight changes computed from those Observations had no comparison type
   and no name. They are changes over time and now say so. That was an
   omission in the example, not something the model prevented.
+- `examples/pooled-arms.jsonld`: three Arms, two of them reported together
+  against the third, with a Population on the study, on each Arm and on the
+  pooled Observation.
 - A snippet and figure in [shapes.md](shapes.md): two Arms and a whole-sample
   baseline figure.
 - An Observation on the Investigation that counts more units than the study
@@ -65,12 +82,9 @@ Observation on an Arm, and is not checked against the study's.
 
 ## Still open
 
-- **Pooling some of the Arms but not all.** Two treatment Arms pooled against
-  a control is not the whole study. The pooled Observation belongs to the
-  Investigation and states a Population, and each pooled Arm's Population is
-  marked as part of that one. It works with the terms there are, but it is
-  indirect, and nothing checks that the pooled Population is exactly those
-  Arms.
+- **Nothing checks a pooled Population is exactly the Arms it pools.** The
+  link from each pooled Arm's Population to the pooled one is the only record
+  of which Arms went in, and it is indirect.
 - **Nothing says which Arms a study-level result draws on.** `scale-extension`
   has 207 participants in Nigeria adopting digital tools, drawn from both
   Nigeria rounds to an unknown degree.
