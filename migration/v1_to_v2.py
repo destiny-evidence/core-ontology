@@ -8,6 +8,9 @@ Version 2 has no Context. An empty one is dropped. One that holds anything
 stops the conversion: only the vocabulary that defined those properties can
 say whether they belong on a Population or a Setting.
 
+codedBy is dropped wherever it appears, including on CodingAnnotations inside
+domain properties: version 2 removed it, and nothing replaces it.
+
     python migration/v1_to_v2.py in.jsonld out.jsonld
 """
 import json
@@ -33,7 +36,16 @@ def convert(record: dict) -> dict:
     investigations = [convert_investigation(inv) for inv in as_list(record["hasInvestigation"])]
     out = {k: v for k, v in record.items() if k != "hasInvestigation"}
     out["hasInvestigation"] = investigations if len(investigations) > 1 else investigations[0]
-    return out
+    return without_coded_by(out)
+
+
+def without_coded_by(value):
+    """A copy of value with codedBy taken off every node, however deeply nested."""
+    if isinstance(value, dict):
+        return {k: without_coded_by(v) for k, v in value.items() if k != "codedBy"}
+    if isinstance(value, list):
+        return [without_coded_by(v) for v in value]
+    return value
 
 
 def convert_investigation(inv: dict) -> dict:
