@@ -48,6 +48,17 @@ Observation on the Investigation cannot count more units than the study, when
 both count the same unit. Its Population is whoever was measured, as for an
 Observation on an Arm, and is not checked against the study's.
 
+**An Observation has one owner.** It belongs to one Arm, or to the study,
+and never to two. The shapes and the example checks reject an Observation
+listed under more than one.
+
+**A study's Observation is not one Arm's in disguise.** If its Population is
+one Arm's, or part of one Arm's and no other's, it is a measurement on that
+Arm and is rejected on the Investigation. This mirrors the existing rule for
+an Arm's Observation that rests on another Arm's Population. A Population
+that several Arms share, as when the same people are in each, is not one
+Arm's.
+
 **A result that pools some of the Arms is the study's too.** Two treatment
 Arms reported together against a control are not the whole study, and not
 one Arm. The pooled Observation belongs to the Investigation and states the

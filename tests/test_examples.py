@@ -109,6 +109,28 @@ def test_a_study_with_observations_of_its_own_still_has_its_arms(example: Graph)
             assert (investigation, ev("hasArm"), None) in example, "no Arm beside the study's own Observations"
 
 
+def test_an_observation_belongs_to_one_arm_or_to_the_study(example: Graph) -> None:
+    """An Observation is one group's figures. Listed under two Arms, or under
+    an Arm and the study, it would say two things about whose they are."""
+    has_obs = URIRef(NS + "hasObservation")
+    for observation in set(example.objects(None, has_obs)):
+        assert len(set(example.subjects(has_obs, observation))) == 1, observation
+
+
+def test_a_study_observation_does_not_rest_on_one_arms_population(example: Graph) -> None:
+    """Observations on the Investigation are for results across its Arms. One
+    whose Population lies inside a single Arm's is a measurement on that Arm."""
+    ev = lambda name: URIRef(NS + name)  # noqa: E731
+    for study in set(example.subjects(ev("hasArm"), None)):
+        whole = set(example.objects(study, ev("hasPopulation")))
+        for observation in example.objects(study, ev("hasObservation")):
+            for measured in example.objects(observation, ev("hasPopulation")):
+                inside = set(example.transitive_objects(measured, ev("subPopulationOf")))
+                arms = {arm for arm in example.objects(study, ev("hasArm"))
+                        if inside & (set(example.objects(arm, ev("hasPopulation"))) - whole)}
+                assert len(arms) != 1, observation
+
+
 def test_populations_are_linked_not_implied_by_position(example: Graph) -> None:
     """subPopulationOf never loops. An Arm's Population is the study's or part
     of it, where both are stated. An Observation's Population may be anything

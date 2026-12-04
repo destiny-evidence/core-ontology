@@ -985,4 +985,36 @@ evsh:ObservationPopulationRule a sh:NodeShape ;
             }"""
     ] .
 
+evsh:StudyObservationPopulationRule a sh:NodeShape ;
+    sh:targetClass evrepo:Observation ;
+    rdfs:label "Study observation population"@en ;
+    sh:sparql [
+        sh:message "This Observation belongs to the study but rests on one Arm's Population. Put the Observation in that Arm."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                ?investigation evrepo:hasObservation $this ; evrepo:hasArm ?arm .
+                $this evrepo:hasPopulation ?value .
+                ?arm evrepo:hasPopulation ?theirs .
+                ?value evrepo:subPopulationOf* ?theirs .
+                FILTER NOT EXISTS { ?investigation evrepo:hasPopulation ?theirs }
+                FILTER NOT EXISTS {
+                    ?investigation evrepo:hasArm ?other .
+                    FILTER (?other != ?arm)
+                    ?other evrepo:hasPopulation ?also .
+                    ?value evrepo:subPopulationOf* ?also .
+                    FILTER NOT EXISTS { ?investigation evrepo:hasPopulation ?also }
+                }
+            }"""
+    ] .
+
+evsh:ObservationOwnerRule a sh:NodeShape ;
+    sh:targetClass evrepo:Observation ;
+    rdfs:label "Observation owner"@en ;
+    sh:property [
+        sh:path [ sh:inversePath evrepo:hasObservation ] ;
+        sh:maxCount 1 ;
+        sh:message "An Observation belongs to one Arm, or to the study. This one is listed under more than one."@en
+    ] .
+
 evsh: sh:declare [ sh:prefix "evrepo" ; sh:namespace "https://vocab.evidence-repository.org/"^^xsd:anyURI ] .
