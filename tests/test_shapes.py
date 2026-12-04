@@ -297,23 +297,6 @@ def _difference_with_no_comparator(inv: dict) -> None:
     del inv["hasFinding"]["comparator"]
 
 
-def _computed_from_nothing(inv: dict) -> None:
-    del _estimate(inv)["derivedFrom"]
-    _estimate(inv)["estimateSource"] = {"@id": NS + "computedFromStats"}
-
-
-def _standardised_difference_computed_without_spread(inv: dict) -> None:
-    _estimate(inv).update({"@type": "HedgesG", "pointEstimate": 0.31, "estimateSource": {"@id": NS + "computedFromStats"}})
-    del _estimate(inv)["standardError"], _estimate(inv)["confidenceIntervalLower"], _estimate(inv)["confidenceIntervalUpper"]
-    for observation in _observations(inv):
-        del observation["sd"]
-
-
-def _ratio_computed_without_events(inv: dict) -> None:
-    _estimate(inv).update({"@type": "OddsRatio", "pointEstimate": 1.4, "estimateSource": {"@id": NS + "computedFromStats"}})
-    del _estimate(inv)["standardError"], _estimate(inv)["confidenceIntervalLower"], _estimate(inv)["confidenceIntervalUpper"]
-
-
 def _study_observation_on_one_arms_population(inv: dict) -> None:
     inv["hasArm"][0]["hasPopulation"] = {"@id": "_:music_pupils", "@type": "Population", "name": "Pupils given music therapy"}
     inv["hasObservation"] = {
@@ -368,9 +351,6 @@ MISTAKES = {
     _correlation_above_one: "lies between -1 and 1",
     _correlation_with_a_comparator: "names no comparator",
     _difference_with_no_comparator: "names its comparator",
-    _computed_from_nothing: "each have a mean",
-    _standardised_difference_computed_without_spread: "each have a mean and an SD or SE",
-    _ratio_computed_without_events: "each have events and n",
     _no_arms: "MinCountConstraintComponent",
     _study_observation_on_one_arms_population: "rests on one Arm's Population",
     _observation_in_two_arms: "belongs to one Arm, or to the study",
@@ -521,22 +501,18 @@ def test_a_risk_difference_may_be_in_percentage_points(shapes: Graph, ontology: 
     assert problems(broken(edit), shapes, ontology) == ""
 
 
-def test_estimates_computed_from_the_figures_they_need_are_accepted(shapes: Graph, ontology: Graph) -> None:
-    """A standardised difference from means and SEs; a ratio from events and n."""
+def test_an_estimate_computed_from_figures_the_record_does_not_hold_is_accepted(shapes: Graph, ontology: Graph) -> None:
+    """A paper may not give every figure an estimate was computed from, and
+    the estimate is still worth recording."""
 
-    def from_se(inv: dict) -> None:
-        _estimate(inv).update({"@type": "CohensD", "pointEstimate": 0.31, "estimateSource": {"@id": NS + "computedFromStats"}})
-        del _estimate(inv)["standardError"], _estimate(inv)["confidenceIntervalLower"], _estimate(inv)["confidenceIntervalUpper"]
+    def edit(inv: dict) -> None:
+        _estimate(inv).update({"@type": "HedgesG", "pointEstimate": 0.31, "estimateSource": {"@id": NS + "computedFromStats"}})
+        del _estimate(inv)["derivedFrom"], _estimate(inv)["standardError"]
+        del _estimate(inv)["confidenceIntervalLower"], _estimate(inv)["confidenceIntervalUpper"]
         for observation in _observations(inv):
-            observation["se"] = observation.pop("sd")
+            del observation["sd"]
 
-    def from_events(inv: dict) -> None:
-        _ratio_computed_without_events(inv)
-        for observation, events in zip(_observations(inv), (12, 7)):
-            observation["events"] = events
-
-    assert problems(broken(from_se), shapes, ontology) == ""
-    assert problems(broken(from_events), shapes, ontology) == ""
+    assert problems(broken(edit), shapes, ontology) == ""
 
 
 def test_every_metric_is_a_target_of_the_estimate_shape(shapes: Graph, ontology: Graph) -> None:

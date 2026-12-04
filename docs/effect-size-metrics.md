@@ -80,9 +80,6 @@ proposal, if one is wanted.
 | `CorrelationRangeShape` | `Correlation` | Point estimate and both bounds in [-1, 1] |
 | `CorrelationHasNoComparatorShape` | `Correlation` | Its Finding names no comparator |
 | `DirectionalEstimateShape` | differences and ratios | If its Finding has a comparison type other than association, the Finding names a comparator |
-| `ComputedMeanDifferenceShape` | `MeanDifference` | Computed from summary statistics: derived from Observations that each have a mean |
-| `ComputedStandardisedMeanDifferenceShape` | the SMD family | The same, with an SD or SE as well |
-| `ComputedProportionsShape` | ratios, `RiskDifference` | The same, with events and n |
 
 All of these are SHACL Core. The Finding is reached by walking
 `hasEffectEstimate` backwards, so none of them needs SPARQL.
@@ -124,13 +121,13 @@ a code.
   knows their scale.
 - `migration/v1_to_v2.py` turns a version 1 `effectSizeMetric` into the
   estimate's type, and stops on a metric with no class.
-- Nine records with one mistake each, all rejected: a ratio of zero or with an
+- Six records with one mistake each, all rejected: a ratio of zero or with an
   interval below zero, a correlation out of range, a correlation with a
-  comparator, a typed difference with no comparator, and estimates computed
-  from Observations without the figures they need. Six records that look
-  similar but are valid are all accepted, among them an odds ratio on an
-  association, a ratio interval rounded to zero and a risk difference in
-  percentage points.
+  comparator, and a typed difference with no comparator. Six records that
+  look similar but are valid are all accepted, among them an odds ratio on an
+  association, a ratio interval rounded to zero, a risk difference in
+  percentage points, and an estimate computed from figures the record does
+  not hold.
 
 ## Deliberately left out
 
@@ -138,8 +135,10 @@ a code.
   Anything else uses `name`.
 - **That Glass's delta is standardised by the comparator's SD.** It is in the
   comment and not checked.
-- **That a computed estimate matches its Observations.** The shapes check
-  that the figures are there, not the arithmetic.
+- **The figures behind a computed estimate.** Nothing checks that the
+  Observations it was computed from hold them, or that the arithmetic is
+  right. A paper may not give every figure, and the estimate is still worth
+  recording.
 
 ## Open points for review
 

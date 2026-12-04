@@ -643,39 +643,6 @@ evsh:DirectionalEstimateShape a sh:NodeShape ;
             [ sh:property [ sh:path ( [ sh:inversePath evrepo:hasEffectEstimate ] evrepo:comparator ) ; sh:minCount 1 ] ] ) ;
     sh:message "A difference or a ratio has a direction: the Finding it belongs to names its comparator."@en .
 
-# An estimate computed from summary statistics points at the Observations it
-# was computed from, and they hold the figures its metric needs.
-
-evsh:IsComputedFromStatistics a sh:NodeShape ;
-    sh:property [ sh:path evrepo:estimateSource ; sh:hasValue evrepo:computedFromStats ] .
-
-evsh:ComputedMeanDifferenceShape a sh:NodeShape ;
-    sh:targetClass evrepo:MeanDifference ;
-    rdfs:label "Mean difference, computed"@en ;
-    sh:or ( [ sh:not evsh:IsComputedFromStatistics ]
-            [ sh:property [ sh:path evrepo:derivedFrom ; sh:minCount 1 ;
-                            sh:node [ sh:property [ sh:path evrepo:mean ; sh:minCount 1 ] ] ] ] ) ;
-    sh:message "A mean difference computed from summary statistics is derived from Observations that each have a mean."@en .
-
-evsh:ComputedStandardisedMeanDifferenceShape a sh:NodeShape ;
-    sh:targetClass evrepo:StandardisedMeanDifference , evrepo:CohensD , evrepo:HedgesG , evrepo:GlassDelta ;
-    rdfs:label "Standardised mean difference, computed"@en ;
-    sh:or ( [ sh:not evsh:IsComputedFromStatistics ]
-            [ sh:property [ sh:path evrepo:derivedFrom ; sh:minCount 1 ;
-                            sh:node [ sh:property [ sh:path evrepo:mean ; sh:minCount 1 ] ;
-                                      sh:or ( [ sh:property [ sh:path evrepo:sd ; sh:minCount 1 ] ]
-                                              [ sh:property [ sh:path evrepo:se ; sh:minCount 1 ] ] ) ] ] ] ) ;
-    sh:message "A standardised mean difference computed from summary statistics is derived from Observations that each have a mean and an SD or SE."@en .
-
-evsh:ComputedProportionsShape a sh:NodeShape ;
-    sh:targetClass evrepo:Ratio , evrepo:OddsRatio , evrepo:RiskRatio , evrepo:RiskDifference ;
-    rdfs:label "Ratio or risk difference, computed"@en ;
-    sh:or ( [ sh:not evsh:IsComputedFromStatistics ]
-            [ sh:property [ sh:path evrepo:derivedFrom ; sh:minCount 1 ;
-                            sh:node [ sh:property [ sh:path evrepo:events ; sh:minCount 1 ] ;
-                                      sh:property [ sh:path evrepo:n ; sh:minCount 1 ] ] ] ] ) ;
-    sh:message "A ratio or a risk difference computed from summary statistics is derived from Observations that each have events and n."@en .
-
 evsh:AdjustmentShape a sh:NodeShape ;
     sh:targetClass evrepo:Adjustment ;
     rdfs:label "Adjustment"@en ;
