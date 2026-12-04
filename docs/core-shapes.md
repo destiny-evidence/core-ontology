@@ -68,8 +68,9 @@ at the same one, and two spellings of a name cannot pass as two times.
 
 - Catalogue shapes 1, 7 and 8 have no SHACL of their own; the base rule covers
   them.
-- The CodingAnnotation pattern. No example uses it, so there was nothing to
-  test a shape against.
+- The CodingAnnotation pattern, beyond its provenance fields. Its
+  `codedValue` and `status` have no shape: no example uses the pattern, so
+  there was nothing to test one against.
 - The version 1 shapes in destiny-repository were not consulted.
 - SHACL 1.2 UI was not consulted directly; the editor hints are DASH terms,
   which that draft builds on. Check the names before relying on them.
