@@ -4,6 +4,15 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: A name and description on any node
+
+Widens two terms.
+
+- Removed the domain of `name` and `description`, so any node may carry
+  them. There is no longer a list of classes to keep up to date.
+- The Investigation shape offers a name, a short label such as the first
+  author and year, and a description.
+
 ## Proposed: provenance property improvements
 
 Widens two terms and removes one.
