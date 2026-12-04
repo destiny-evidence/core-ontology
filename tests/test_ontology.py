@@ -1,6 +1,6 @@
 """Checks that keep the core ontology reliable for its consumers."""
 
-from rdflib import OWL, RDF, RDFS, SKOS, Graph, URIRef
+from rdflib import DCTERMS, OWL, RDF, RDFS, SKOS, Graph, URIRef
 
 from conftest import NS, ROOT
 
@@ -252,3 +252,20 @@ def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
 
 def test_an_intervention_is_not_a_kind_of_anything(ontology: Graph) -> None:
     assert list(ontology.objects(EVREPO("Intervention"), RDFS.subClassOf)) == []
+
+
+def test_a_name_is_a_label_and_a_title(ontology: Graph) -> None:
+    """Tools that know RDFS or Dublin Core read a name as a label and a title.
+    The link is one way: a dcterms:title elsewhere is not an evrepo name, so
+    the domain of name is never applied to things outside the record."""
+    assert (EVREPO("name"), RDFS.subPropertyOf, RDFS.label) in ontology
+    assert (EVREPO("name"), RDFS.subPropertyOf, DCTERMS.title) in ontology
+    assert (EVREPO("name"), OWL.equivalentProperty, None) not in ontology
+
+
+def test_a_description_is_a_comment_and_a_dcterms_description(ontology: Graph) -> None:
+    """Tools that know RDFS or Dublin Core read a description as a comment and
+    a dcterms:description. The link is one way, for the same reason as name."""
+    assert (EVREPO("description"), RDFS.subPropertyOf, RDFS.comment) in ontology
+    assert (EVREPO("description"), RDFS.subPropertyOf, DCTERMS.description) in ontology
+    assert (EVREPO("description"), OWL.equivalentProperty, None) not in ontology
