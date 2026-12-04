@@ -62,6 +62,12 @@ evrepo:Outcome a owl:Class ;
     rdfs:label "Outcome"@en ;
     rdfs:comment "A Variable recorded as an outcome. Domain vocabularies build their outcome coding on it. An Observation points to it, or to any other Variable, with measures."@en .
 
+evrepo:Characteristic a owl:Class ;
+    rdfs:subClassOf evrepo:Variable ;
+    owl:disjointWith evrepo:Outcome ;
+    rdfs:label "Characteristic"@en ;
+    rdfs:comment "A Variable that describes who was studied and is not an outcome of the study: age, sex, prior attainment. An Observation of a Characteristic describes the Arm or Population it was taken on, whether or not a Finding compares it, as a baseline balance test does. A baseline measurement of an outcome is an Observation of that Outcome, not a Characteristic. Domain vocabularies build their coding of participant characteristics on it."@en .
+
 # --- Shared descriptive properties ---
 
 evrepo:name a owl:DatatypeProperty ;

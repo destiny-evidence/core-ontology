@@ -190,7 +190,7 @@ evsh:InterventionShape a sh:NodeShape ;
     ] .
 
 evsh:VariableShape a sh:NodeShape ;
-    sh:targetClass evrepo:Variable , evrepo:Outcome ;
+    sh:targetClass evrepo:Variable , evrepo:Outcome , evrepo:Characteristic ;
     rdfs:label "Variable"@en ;
     sh:property [
         sh:path evrepo:name ;
@@ -205,6 +205,12 @@ evsh:VariableShape a sh:NodeShape ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
     ] .
+
+evsh:CharacteristicShape a sh:NodeShape ;
+    sh:targetClass evrepo:Characteristic ;
+    rdfs:label "Characteristic"@en ;
+    sh:not [ sh:class evrepo:Outcome ] ;
+    sh:message "A Variable is an Outcome or a Characteristic, not both. A baseline measurement of an outcome is an Observation of the Outcome."@en .
 
 evsh:TimePointShape a sh:NodeShape ;
     sh:targetClass evrepo:TimePoint ;
