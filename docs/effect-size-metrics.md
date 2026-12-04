@@ -65,17 +65,6 @@ EffectEstimate
   `standardError` and `variance` are of its natural logarithm. A ratio above 1
   means the other exceeded the comparator.
 
-### Why the estimate's type and not a metric class pointed at
-
-`effectSizeMetric` could have kept its name and pointed at a class instead of
-a concept. That was not chosen, for three reasons.
-
-- An estimate is in exactly one metric. The metric is what it is, not
-  something it refers to.
-- A shape targets the node it checks. With a pointer, every rule would start
-  by walking `effectSizeMetric` and testing the class at the other end.
-- It is how tests are written.
-
 ### Why the comparison type is not done too
 
 `comparisonType` is still a concept scheme. The catalogue shapes depend on it,
@@ -122,8 +111,9 @@ a code.
 ## What it was tested on
 
 - Every example and shape snippet now names its metric by type. The examples
-  hold 27 mean differences, 4 Cohen's d and a correlation. The snippets in
-  [shapes.md](shapes.md) hold 4 mean differences and a correlation.
+  hold 27 mean differences, 4 Cohen's d, a risk ratio and a correlation. The
+  snippets in [shapes.md](shapes.md) hold 4 mean differences and a
+  correlation.
 - `scale-extension`: the four normalized gains and the partial eta-squared are
   plain EffectEstimates with a name. Their `_gap` notes now say that nothing
   knows their scale.
@@ -160,5 +150,6 @@ a code.
 4. **Records state only the most specific type,** as for tests. Asking for
    "all standardised mean differences" means following `rdfs:subClassOf`.
 5. **The log-scale standard error of a ratio is now stated.** Records that
-   gave the standard error of the ratio itself would be misread. None of the
-   examples has a ratio.
+   gave the standard error of the ratio itself would be misread. The one
+   ratio in the examples, in `pooled-arms`, gives an interval and no standard
+   error.
