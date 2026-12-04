@@ -287,6 +287,18 @@ def _no_arms(inv: dict) -> None:
     del inv["hasArm"], inv["hasFinding"]
 
 
+def _bare_study_factor(inv: dict) -> None:
+    inv["hasArm"][0]["hasIntervention"]["@type"] = "StudyFactor"
+
+
+def _intervention_that_is_also_an_exposure(inv: dict) -> None:
+    inv["hasArm"][0]["hasIntervention"]["@type"] = ["Intervention", "Exposure"]
+
+
+def _exposure_with_no_name(inv: dict) -> None:
+    inv["hasArm"][1]["hasExposure"] = {"@type": "Exposure"}
+
+
 MISTAKES = {
     _one_observation: "compares at least two things",
     _same_arm_for_between_groups: "from at least two groups",
@@ -321,6 +333,9 @@ MISTAKES = {
     _study_observation_on_one_arms_population: "rests on one Arm's Population",
     _observation_in_two_arms: "belongs to one Arm, or to the study",
     _observation_in_an_arm_and_the_study: "belongs to one Arm, or to the study",
+    _bare_study_factor: "never a bare StudyFactor",
+    _intervention_that_is_also_an_exposure: "exactly one of them",
+    _exposure_with_no_name: "MinCountConstraintComponent",
 }
 
 
@@ -334,6 +349,26 @@ def test_a_study_observation_may_rest_on_a_population_several_arms_share(shapes:
         inv["hasObservation"] = {
             "@type": "Observation", "measures": {"@id": "_:isf"},
             "hasPopulation": {"@type": "Population", "name": "Girls", "subPopulationOf": {"@id": "_:pupils"}}}
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_an_arm_may_be_set_apart_by_an_exposure(shapes: Graph, ontology: Graph) -> None:
+    """A cohort study compares people who were flooded with people who were
+    not. Nobody applied the flood, so it is an Exposure, not an Intervention."""
+
+    def edit(inv: dict) -> None:
+        del inv["hasArm"][0]["hasIntervention"]
+        inv["hasArm"][0]["hasExposure"] = {"@type": "Exposure", "name": "Home flooded"}
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_an_arm_may_have_an_intervention_and_an_exposure(shapes: Graph, ontology: Graph) -> None:
+    """A programme delivered only to flooded households: both set the Arm apart."""
+
+    def edit(inv: dict) -> None:
+        inv["hasArm"][0]["hasExposure"] = {"@type": "Exposure", "name": "Home flooded"}
 
     assert problems(broken(edit), shapes, ontology) == ""
 
@@ -426,14 +461,15 @@ def node_classes(ontology: Graph) -> set:
     Concepts, and classes the ontology defines by listing their members
     (owl:oneOf), such as CodingStatus and PValueComparator, are values picked
     in a form, not nodes filled in. LinkedDataEnhancement only wraps a
-    reference. These are all left out.
+    reference. StudyFactor is abstract: a form fills in an Intervention or an
+    Exposure, never a bare StudyFactor. These are all left out.
     """
     from rdflib import OWL, RDF, RDFS, SKOS, URIRef
 
     classes = {c for c in ontology.subjects(RDF.type, OWL.Class) if isinstance(c, URIRef) and str(c).startswith(NS)}
     concepts = {c for c in classes if SKOS.Concept in ontology.transitive_objects(c, RDFS.subClassOf)}
     defined_by_members = {c for c in classes if (c, OWL.oneOf, None) in ontology}
-    return classes - concepts - defined_by_members - {URIRef(NS + "LinkedDataEnhancement")}
+    return classes - concepts - defined_by_members - {URIRef(NS + "LinkedDataEnhancement"), URIRef(NS + "StudyFactor")}
 
 
 def offered(shapes: Graph, cls) -> set:
