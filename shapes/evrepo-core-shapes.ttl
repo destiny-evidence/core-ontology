@@ -296,7 +296,7 @@ evsh:SettingShape a sh:NodeShape ;
     ] .
 
 evsh:ObservationShape a sh:NodeShape ;
-    sh:targetClass evrepo:Observation ;
+    sh:targetClass evrepo:Observation , evrepo:DichotomousObservation , evrepo:ContinuousObservation ;
     rdfs:label "Observation"@en ;
     sh:property [
         sh:path evrepo:name ;
@@ -386,6 +386,36 @@ evsh:ObservationShape a sh:NodeShape ;
         sh:path evrepo:confidenceIntervalUpper ; sh:name "CI upper"@en ;
         sh:or evsh:Number ; sh:maxCount 1 ;
         sh:group evsh:StatisticsGroup ; sh:order 16
+    ] , [
+        sh:path evrepo:confidenceLevel ; sh:name "Confidence level"@en ;
+        sh:description "0.95 for a 95% interval."@en ;
+        sh:or evsh:Number ; sh:minExclusive 0 ; sh:maxExclusive 1 ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 17
+    ] , [
+        sh:path evrepo:percentage ; sh:name "Percentage"@en ;
+        sh:description "The share of this Observation's units that had the outcome, as printed."@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 18
+    ] , [
+        sh:path evrepo:median ; sh:name "Median"@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 19
+    ] , [
+        sh:path evrepo:lowerQuartile ; sh:name "Lower quartile"@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 20
+    ] , [
+        sh:path evrepo:upperQuartile ; sh:name "Upper quartile"@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 21
+    ] , [
+        sh:path evrepo:minimum ; sh:name "Minimum"@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 22
+    ] , [
+        sh:path evrepo:maximum ; sh:name "Maximum"@en ;
+        sh:or evsh:Number ; sh:maxCount 1 ;
+        sh:group evsh:StatisticsGroup ; sh:order 23
     ] , [
         sh:path evrepo:clusterCount ; sh:name "Clusters"@en ;
         sh:description "Number of clusters (schools, classrooms) in a cluster trial."@en ;
@@ -967,7 +997,7 @@ evsh:ArmPopulationRule a sh:NodeShape ;
 # allocated: teachers are trained and their pupils are tested.
 
 evsh:ObservationPopulationRule a sh:NodeShape ;
-    sh:targetClass evrepo:Observation ;
+    sh:targetClass evrepo:Observation , evrepo:DichotomousObservation , evrepo:ContinuousObservation ;
     rdfs:label "Observation population"@en ;
     sh:sparql [
         sh:message "This Observation's Population belongs to a different Arm. Put the Observation in that Arm."@en ;
@@ -986,7 +1016,7 @@ evsh:ObservationPopulationRule a sh:NodeShape ;
     ] .
 
 evsh:StudyObservationPopulationRule a sh:NodeShape ;
-    sh:targetClass evrepo:Observation ;
+    sh:targetClass evrepo:Observation , evrepo:DichotomousObservation , evrepo:ContinuousObservation ;
     rdfs:label "Study observation population"@en ;
     sh:sparql [
         sh:message "This Observation belongs to the study but rests on one Arm's Population. Put the Observation in that Arm."@en ;
@@ -1009,7 +1039,7 @@ evsh:StudyObservationPopulationRule a sh:NodeShape ;
     ] .
 
 evsh:ObservationOwnerRule a sh:NodeShape ;
-    sh:targetClass evrepo:Observation ;
+    sh:targetClass evrepo:Observation , evrepo:DichotomousObservation , evrepo:ContinuousObservation ;
     rdfs:label "Observation owner"@en ;
     sh:property [
         sh:path [ sh:inversePath evrepo:hasObservation ] ;
@@ -1018,3 +1048,51 @@ evsh:ObservationOwnerRule a sh:NodeShape ;
     ] .
 
 evsh: sh:declare [ sh:prefix "evrepo" ; sh:namespace "https://vocab.evidence-repository.org/"^^xsd:anyURI ] .
+
+
+# =============================================================================
+# EXPERIMENT: kinds of Observation. The class says which numbers belong, so
+# these need no SPARQL except to check a percentage against its count.
+# =============================================================================
+
+evsh:DichotomousObservationShape a sh:NodeShape ;
+    sh:targetClass evrepo:DichotomousObservation ;
+    rdfs:label "Dichotomous observation"@en ;
+    sh:property [
+        sh:path evrepo:percentage ;
+        sh:minInclusive 0 ; sh:maxInclusive 100 ;
+        sh:message "A percentage is between 0 and 100."@en
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( evrepo:mean evrepo:sd evrepo:se evrepo:median evrepo:lowerQuartile evrepo:upperQuartile evrepo:minimum evrepo:maximum ) ] ;
+        sh:maxCount 0 ;
+        sh:message "A dichotomous measure is counted, not averaged: it has events, n and a percentage."@en
+    ] ;
+    sh:sparql [
+        sh:message "A percentage is the share of this Observation's own units that had the outcome: it must agree with events out of n to within one percentage point."@en ;
+        sh:select """
+            PREFIX evrepo: <https://vocab.evidence-repository.org/>
+            SELECT $this WHERE {
+                $this evrepo:percentage ?percentage ; evrepo:events ?events ; evrepo:n ?n .
+                FILTER (?n > 0 && ABS(100 * ?events / ?n - ?percentage) > 1)
+            }"""
+    ] .
+
+evsh:ContinuousObservationShape a sh:NodeShape ;
+    sh:targetClass evrepo:ContinuousObservation ;
+    rdfs:label "Continuous observation"@en ;
+    sh:property [
+        sh:path [ sh:alternativePath ( evrepo:events evrepo:percentage ) ] ;
+        sh:maxCount 0 ;
+        sh:message "A continuous measure is summarised, not counted: it has a mean or a median, not events or a percentage."@en
+    ] ;
+    sh:property [
+        sh:path evrepo:lowerQuartile ;
+        sh:lessThanOrEquals evrepo:upperQuartile ;
+        sh:message "The lower quartile cannot be above the upper."@en
+    ] ;
+    sh:property [
+        sh:path evrepo:minimum ;
+        sh:lessThanOrEquals evrepo:maximum ;
+        sh:message "The minimum cannot be above the maximum."@en
+    ] .

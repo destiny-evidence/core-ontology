@@ -221,7 +221,7 @@ def _outcome_that_is_also_a_characteristic(inv: dict) -> None:
 
 def _study_observation_larger_than_the_study(inv: dict) -> None:
     inv["n"] = 42
-    inv["hasObservation"] = {"@type": "Observation", "measures": {"@id": "_:isf"}, "n": 60, "mean": 13.1}
+    inv["hasObservation"] = {"@type": "ContinuousObservation", "measures": {"@id": "_:isf"}, "n": 60, "mean": 13.1}
 
 
 def _negative_sd(inv: dict) -> None:
@@ -264,6 +264,37 @@ def _time_point_that_follows_something_else(inv: dict) -> None:
     week0["follows"] = {"@id": "_:isf"}
 
 
+def _as_dichotomous(inv: dict, **numbers) -> None:
+    observation = inv["hasArm"][0]["hasObservation"]
+    for prop in ("mean", "sd", "se"):
+        observation.pop(prop, None)
+    observation.update({"@type": "DichotomousObservation"}, **numbers)
+
+
+def _percentage_above_one_hundred(inv: dict) -> None:
+    _as_dichotomous(inv, n=20, percentage=250)
+
+
+def _percentage_that_is_not_the_share_of_its_group(inv: dict) -> None:
+    _as_dichotomous(inv, n=20, events=5, percentage=40)
+
+
+def _more_events_than_units(inv: dict) -> None:
+    _as_dichotomous(inv, n=20, events=30)
+
+
+def _mean_of_a_dichotomous_observation(inv: dict) -> None:
+    _as_dichotomous(inv, n=20, events=5, mean=0.25)
+
+
+def _events_of_a_continuous_observation(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["events"] = 5
+
+
+def _quartiles_out_of_order(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"].update(median=14, lowerQuartile=18, upperQuartile=11)
+
+
 def _unknown_metric(inv: dict) -> None:
     inv["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "betweenGroups"}
 
@@ -281,6 +312,14 @@ def _observation_in_two_arms(inv: dict) -> None:
 
 def _observation_in_an_arm_and_the_study(inv: dict) -> None:
     inv["hasObservation"] = {"@id": "_:music_post"}
+
+
+def _observation_confidence_level_as_a_percentage(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["confidenceLevel"] = 95
+
+
+def _observation_confidence_level_of_one(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["confidenceLevel"] = 1
 
 
 def _no_arms(inv: dict) -> None:
@@ -316,8 +355,16 @@ MISTAKES = {
     _time_point_that_follows_itself: "cannot come after itself",
     _time_points_in_a_ring: "cannot come after itself",
     _time_point_that_follows_something_else: "follows another TimePoint",
+    _percentage_above_one_hundred: "A percentage is between 0 and 100",
+    _percentage_that_is_not_the_share_of_its_group: "the share of this Observation's own units",
+    _more_events_than_units: "LessThanOrEqualsConstraintComponent",
+    _mean_of_a_dichotomous_observation: "is counted, not averaged",
+    _events_of_a_continuous_observation: "is summarised, not counted",
+    _quartiles_out_of_order: "lower quartile cannot be above the upper",
     _unknown_metric: "ClassConstraintComponent",
     _no_arms: "MinCountConstraintComponent",
+    _observation_confidence_level_as_a_percentage: "MaxExclusiveConstraintComponent",
+    _observation_confidence_level_of_one: "MaxExclusiveConstraintComponent",
     _study_observation_on_one_arms_population: "rests on one Arm's Population",
     _observation_in_two_arms: "belongs to one Arm, or to the study",
     _observation_in_an_arm_and_the_study: "belongs to one Arm, or to the study",
@@ -346,6 +393,16 @@ def test_an_arm_may_have_nothing_measured_on_it(shapes: Graph, ontology: Graph) 
         inv["hasArm"].append({"@type": "Arm", "name": "Waiting list"})
 
     assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_a_rule_about_observations_names_every_kind(shapes: Graph) -> None:
+    """The form's SHACL engine does not follow subclasses, so a shape that
+    targets Observation must name the kinds of Observation too."""
+    from rdflib import URIRef
+    from rdflib.namespace import SH
+    kinds = {URIRef(NS + name) for name in ("Observation", "DichotomousObservation", "ContinuousObservation")}
+    for shape in set(shapes.subjects(SH.targetClass, URIRef(NS + "Observation"))):
+        assert kinds <= set(shapes.objects(shape, SH.targetClass)), shape
 
 
 def test_groups_compared_with_no_time_stated_are_accepted(shapes: Graph, ontology: Graph) -> None:

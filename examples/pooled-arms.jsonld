@@ -13,7 +13,7 @@
             "subPopulationOf": { "@id": "_:everyone" } } },
         "hasIntervention": { "@type": "Intervention", "name": "Nicotine patch, 12 weeks" },
         "hasObservation": {
-          "@id": "_:patch_quit", "@type": "Observation", "n": 100, "events": 30,
+          "@id": "_:patch_quit", "@type": "DichotomousObservation", "n": 100, "events": 30,
           "measures": { "@id": "_:quit", "@type": "Outcome", "name": "Not smoking", "description": "Self-reported, confirmed by breath test." },
           "hasTimePoint": { "@id": "_:six_months", "@type": "TimePoint", "name": "6 months" } } },
       { "@type": "Arm", "name": "Nicotine gum", "n": 100, "unitOfAnalysis": "participant",
@@ -21,18 +21,18 @@
           "subPopulationOf": { "@id": "_:either" } },
         "hasIntervention": { "@type": "Intervention", "name": "Nicotine gum, 12 weeks" },
         "hasObservation": {
-          "@id": "_:gum_quit", "@type": "Observation", "n": 100, "events": 26,
+          "@id": "_:gum_quit", "@type": "DichotomousObservation", "n": 100, "events": 26,
           "measures": { "@id": "_:quit" }, "hasTimePoint": { "@id": "_:six_months" } } },
       { "@type": "Arm", "name": "Placebo", "n": 100, "unitOfAnalysis": "participant",
         "hasPopulation": { "@id": "_:placebo", "@type": "Population", "name": "Allocated to placebo",
           "subPopulationOf": { "@id": "_:everyone" } },
         "hasIntervention": { "@type": "Intervention", "name": "Placebo patch and gum, 12 weeks" },
         "hasObservation": {
-          "@id": "_:placebo_quit", "@type": "Observation", "n": 100, "events": 15,
+          "@id": "_:placebo_quit", "@type": "DichotomousObservation", "n": 100, "events": 15,
           "measures": { "@id": "_:quit" }, "hasTimePoint": { "@id": "_:six_months" } } }
     ],
     "hasObservation": {
-      "@id": "_:either_quit", "@type": "Observation", "n": 200, "unitOfAnalysis": "participant", "events": 56,
+      "@id": "_:either_quit", "@type": "DichotomousObservation", "n": 200, "unitOfAnalysis": "participant", "events": 56,
       "hasPopulation": { "@id": "_:either" },
       "measures": { "@id": "_:quit" }, "hasTimePoint": { "@id": "_:six_months" } },
     "hasFinding": {

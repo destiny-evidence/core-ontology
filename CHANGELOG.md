@@ -4,6 +4,19 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: Kinds of Observation
+
+See `docs/observation-kinds.md`. Changes how existing Observations are typed.
+
+- Added `DichotomousObservation` and `ContinuousObservation`, subclasses of
+  Observation. The kind of measure decides which numbers one may hold.
+- `events` now belongs to a DichotomousObservation; `mean`, `sd` and `se` to a
+  ContinuousObservation. An Observation that states them must state its kind.
+- Added `percentage`, and `median`, `lowerQuartile`, `upperQuartile`,
+  `minimum` and `maximum`.
+- Widened `confidenceLevel` to an Observation, which could already hold an
+  interval but not its level.
+
 ## Proposed: Observations that belong to the study
 
 See `docs/study-level-observations.md`. Widens one term.

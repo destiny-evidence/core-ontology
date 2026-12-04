@@ -355,6 +355,59 @@ evrepo:NumericCodingAnnotation a owl:Class ;
 # is given by hasObservation.
 # =============================================================================
 
+# =============================================================================
+# EXPERIMENT: kinds of Observation
+#
+# What numbers an Observation may hold follows from the kind of measure, as in
+# Cochrane's study data: a count of those with the outcome, or a summary of a
+# quantity. See docs/observation-kinds.md.
+# =============================================================================
+
+evrepo:DichotomousObservation a owl:Class ;
+    rdfs:subClassOf evrepo:Observation ;
+    rdfs:label "Dichotomous observation"@en ;
+    rdfs:comment "An Observation of a measure each unit either has or has not: how many of the group had the outcome. The class follows the measure, so it applies even where the paper prints no figure. It holds the count (events), the group it is out of (n) and the percentage, each as the paper prints it. Only for figures got by counting the group's own units. A figure a method produced, such as a Kaplan-Meier probability or a weighted or adjusted percentage, is not one of these."@en .
+
+evrepo:ContinuousObservation a owl:Class ;
+    rdfs:subClassOf evrepo:Observation ;
+    rdfs:label "Continuous observation"@en ;
+    rdfs:comment "An Observation of a quantity each unit has an amount of: a summary of the group's values. The class follows the measure, so it applies even where the paper prints no figure. It holds the mean with its standard deviation or standard error, or the median with the quartiles and the smallest and largest values. Only for figures got by summarising the group's own values. A figure a model produced, such as an adjusted or least-squares mean, is not one of these."@en .
+
+evrepo:percentage a owl:DatatypeProperty ;
+    rdfs:label "percentage"@en ;
+    rdfs:domain evrepo:DichotomousObservation ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "The share of this Observation's own units that had the outcome, from 0 to 100, as the paper prints it. Recorded beside events and n when the paper gives them, and without them when it does not; nothing is worked out from the others. It is always events out of n: a percentage of some other group belongs on an Observation of that group."@en .
+
+evrepo:median a owl:DatatypeProperty ;
+    rdfs:label "median"@en ;
+    rdfs:domain evrepo:ContinuousObservation ;
+    rdfs:range xsd:decimal .
+
+evrepo:lowerQuartile a owl:DatatypeProperty ;
+    rdfs:label "lower quartile"@en ;
+    rdfs:domain evrepo:ContinuousObservation ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "The first quartile. With upperQuartile, the interquartile range as two values."@en .
+
+evrepo:upperQuartile a owl:DatatypeProperty ;
+    rdfs:label "upper quartile"@en ;
+    rdfs:domain evrepo:ContinuousObservation ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "The third quartile."@en .
+
+evrepo:minimum a owl:DatatypeProperty ;
+    rdfs:label "minimum"@en ;
+    rdfs:domain evrepo:ContinuousObservation ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "The smallest value in the group. With maximum, the range."@en .
+
+evrepo:maximum a owl:DatatypeProperty ;
+    rdfs:label "maximum"@en ;
+    rdfs:domain evrepo:ContinuousObservation ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "The largest value in the group."@en .
+
 evrepo:n a owl:DatatypeProperty ;
     rdfs:label "sample size"@en ;
     rdfs:domain [ a owl:Class ;
@@ -373,17 +426,17 @@ evrepo:unitOfAnalysis a owl:DatatypeProperty ;
 
 evrepo:mean a owl:DatatypeProperty ;
     rdfs:label "mean"@en ;
-    rdfs:domain evrepo:Observation ;
+    rdfs:domain evrepo:ContinuousObservation ;
     rdfs:range xsd:decimal .
 
 evrepo:sd a owl:DatatypeProperty ;
     rdfs:label "standard deviation"@en ;
-    rdfs:domain evrepo:Observation ;
+    rdfs:domain evrepo:ContinuousObservation ;
     rdfs:range xsd:decimal .
 
 evrepo:se a owl:DatatypeProperty ;
     rdfs:label "standard error"@en ;
-    rdfs:domain evrepo:Observation ;
+    rdfs:domain evrepo:ContinuousObservation ;
     rdfs:range xsd:decimal ;
     rdfs:comment "Standard error of the mean. Alternative to sd when that is what is reported."@en .
 
@@ -400,9 +453,9 @@ evrepo:icc a owl:DatatypeProperty ;
 
 evrepo:events a owl:DatatypeProperty ;
     rdfs:label "number of events"@en ;
-    rdfs:domain evrepo:Observation ;
+    rdfs:domain evrepo:DichotomousObservation ;
     rdfs:range xsd:integer ;
-    rdfs:comment "Number of events for binary outcomes."@en .
+    rdfs:comment "How many of this Observation's units had the outcome. Never more than n."@en .
 
 evrepo:truePositive a owl:DatatypeProperty ;
     rdfs:label "true positive"@en ;
@@ -449,21 +502,21 @@ evrepo:variance a owl:DatatypeProperty ;
 
 evrepo:confidenceLevel a owl:DatatypeProperty ;
     rdfs:label "confidence level"@en ;
-    rdfs:domain evrepo:EffectEstimate ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( evrepo:EffectEstimate evrepo:Observation ) ] ;
     rdfs:range xsd:decimal ;
-    rdfs:comment "e.g. 0.95 for a 95% confidence interval."@en .
+    rdfs:comment "The level of the confidence interval stated beside it, e.g. 0.95 for a 95% interval. Applies wherever an interval does: EffectEstimate and Observation."@en .
 
 evrepo:confidenceIntervalLower a owl:DatatypeProperty ;
     rdfs:label "confidence interval lower bound"@en ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( evrepo:EffectEstimate evrepo:Observation ) ] ;
     rdfs:range xsd:decimal ;
-    rdfs:comment "Applies to EffectEstimate (effect size CI) and Observation (group mean CI)."@en .
+    rdfs:comment "On an EffectEstimate, the interval around the effect. On a ContinuousObservation, around the group mean. On a DichotomousObservation, around the percentage, in percent."@en .
 
 evrepo:confidenceIntervalUpper a owl:DatatypeProperty ;
     rdfs:label "confidence interval upper bound"@en ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( evrepo:EffectEstimate evrepo:Observation ) ] ;
     rdfs:range xsd:decimal ;
-    rdfs:comment "Applies to EffectEstimate (effect size CI) and Observation (group mean CI)."@en .
+    rdfs:comment "On an EffectEstimate, the interval around the effect. On a ContinuousObservation, around the group mean. On a DichotomousObservation, around the percentage, in percent."@en .
 
 evrepo:baselineAdjusted a owl:DatatypeProperty ;
     rdfs:label "baseline adjusted"@en ;

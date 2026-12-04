@@ -11,7 +11,8 @@ SCHEME = NS
 
 def obs(i, name, outcome, ctx, loc, **kw):
     measured = any(k in kw for k in ("n", "mean", "events"))
-    return {"@id": i, "@type": "Observation", "name": name, ("measures" if measured else "concerns"): ref(outcome),
+    kind = "DichotomousObservation" if "events" in kw else "ContinuousObservation" if "mean" in kw else "Observation"
+    return {"@id": i, "@type": kind, "name": name, ("measures" if measured else "concerns"): ref(outcome),
             "hasTimePoint": ref(ctx), **kw, "sourceLocation": loc}
 
 def test(kind=None, stat=None, df=None, df2=None, p=None, below=False, name=None, adjustment=None, text=None):
