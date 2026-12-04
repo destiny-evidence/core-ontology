@@ -9,9 +9,13 @@ patch only changes labels, comments or documentation.
 Widens two terms.
 
 - Removed the domain of `supportingText`, so any node can carry the passage
-  from the source it rests on.
+  from the source that supports it.
 - Removed the domain of `sourceLocation`, so any node can say where in the
   source it was found.
+- The shapes offer both on every kind of node but `LinkedDataEnhancement`, so
+  a form has a place for them on a study, an Arm or a Population too. A
+  CodingAnnotation has a shape for its provenance fields; its value and
+  status are still not shaped.
 
 ## Proposed: Observations that belong to the study
 

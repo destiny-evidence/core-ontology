@@ -117,7 +117,8 @@ evsh:InvestigationShape a sh:NodeShape ;
         sh:class evrepo:Finding ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StructureGroup ; sh:order 4
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 # =============================================================================
 # Arm and what it holds
@@ -178,7 +179,8 @@ evsh:ArmShape a sh:NodeShape ;
         sh:class evrepo:Observation ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StructureGroup ; sh:order 6
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:InterventionShape a sh:NodeShape ;
     sh:targetClass evrepo:Intervention ;
@@ -194,7 +196,8 @@ evsh:InterventionShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:VariableShape a sh:NodeShape ;
     sh:targetClass evrepo:Variable , evrepo:Outcome , evrepo:Characteristic ;
@@ -211,7 +214,8 @@ evsh:VariableShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:CharacteristicShape a sh:NodeShape ;
     sh:targetClass evrepo:Characteristic ;
@@ -242,7 +246,8 @@ evsh:TimePointShape a sh:NodeShape ;
         sh:message "A TimePoint follows another TimePoint, and follows at most one other: the latest time it is known to come after."@en ;
         dash:editor dash:InstancesSelectEditor ;
         sh:order 3
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:TimePointOrderRule a sh:NodeShape ;
     sh:targetClass evrepo:TimePoint ;
@@ -276,7 +281,8 @@ evsh:PopulationShape a sh:NodeShape ;
         sh:class evrepo:Population ;
         dash:editor dash:InstancesSelectEditor ;
         sh:order 3
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:SettingShape a sh:NodeShape ;
     sh:targetClass evrepo:Setting ;
@@ -293,7 +299,8 @@ evsh:SettingShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:ObservationShape a sh:NodeShape ;
     sh:targetClass evrepo:Observation ;
@@ -423,7 +430,10 @@ evsh:Number
     rdf:first [ sh:datatype xsd:decimal ] ;
     rdf:rest ( [ sh:datatype xsd:double ] [ sh:datatype xsd:integer ] ) .
 
-# --- Provenance, shared by Observation, Finding, EffectEstimate, HypothesisTest ---
+# --- Provenance, shared by every node shape but LinkedDataEnhancement's ---
+#
+# Any node may quote the passage from the source that supports it and say
+# where that passage is. codedBy is offered only where its domain allows.
 
 evsh:supportingText a sh:PropertyShape ;
     sh:path evrepo:supportingText ;
@@ -445,6 +455,17 @@ evsh:codedBy a sh:PropertyShape ;
     sh:name "Coded by"@en ;
     sh:maxCount 1 ;
     sh:group evsh:ProvenanceGroup ; sh:order 92 .
+
+# A coded value's provenance. Its codedValue and status are not shaped here:
+# what they hold depends on the subclass and on the domain vocabulary that
+# uses the pattern. Every subclass is named as a target, for validators that
+# do not follow rdfs:subClassOf.
+evsh:CodingAnnotationShape a sh:NodeShape ;
+    sh:targetClass evrepo:CodingAnnotation ,
+        evrepo:StringCodingAnnotation ,
+        evrepo:NumericCodingAnnotation ;
+    rdfs:label "Coding annotation"@en ;
+    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
 
 # =============================================================================
 # Finding and what it holds
@@ -608,7 +629,8 @@ evsh:AdjustmentShape a sh:NodeShape ;
         sh:class evrepo:Population ; sh:maxCount 1 ;
         dash:editor dash:InstancesSelectEditor ;
         sh:order 3
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 # Which test was used is the node's type, so there is no field for it. Every
 # kind of test is named as a target, for validators that do not follow
