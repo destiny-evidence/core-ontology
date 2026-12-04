@@ -528,7 +528,7 @@ evrepo:Ratio a owl:Class ;
     rdfs:subClassOf evrepo:EffectEstimate ;
     rdfs:label "Ratio"@en ;
     rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000622> ;
-    rdfs:comment "A ratio measure of effect. Its point estimate and interval are greater than zero, and no difference is 1. Its standardError and variance are on the log scale. Use a more specific class where the paper says which ratio."@en .
+    rdfs:comment "A ratio measure of effect. Its point estimate is greater than zero, and its interval does not go below zero (a paper may round a bound to 0). No difference is 1. Its standardError and variance are on the log scale. Use a more specific class where the paper says which ratio."@en .
 
 evrepo:OddsRatio a owl:Class ;
     rdfs:subClassOf evrepo:Ratio ;

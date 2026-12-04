@@ -606,10 +606,10 @@ evsh:RatioShape a sh:NodeShape ;
     rdfs:label "Ratio"@en ;
     sh:property [ sh:path evrepo:pointEstimate ; sh:minExclusive 0 ;
                   sh:message "A ratio is greater than zero."@en ] ,
-                [ sh:path evrepo:confidenceIntervalLower ; sh:minExclusive 0 ;
-                  sh:message "A ratio is greater than zero."@en ] ,
-                [ sh:path evrepo:confidenceIntervalUpper ; sh:minExclusive 0 ;
-                  sh:message "A ratio is greater than zero."@en ] .
+                [ sh:path evrepo:confidenceIntervalLower ; sh:minInclusive 0 ;
+                  sh:message "A ratio's interval does not go below zero."@en ] ,
+                [ sh:path evrepo:confidenceIntervalUpper ; sh:minInclusive 0 ;
+                  sh:message "A ratio's interval does not go below zero."@en ] .
 
 evsh:BetweenMinusOneAndOneShape a sh:NodeShape ;
     sh:targetClass evrepo:RiskDifference , evrepo:Correlation ;

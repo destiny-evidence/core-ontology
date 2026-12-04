@@ -76,7 +76,7 @@ proposal, if one is wanted.
 
 | Shape | Applies to | Rule |
 |-------|------------|------|
-| `RatioShape` | `Ratio` and its subclasses | Point estimate and both bounds above 0 |
+| `RatioShape` | `Ratio` and its subclasses | Point estimate above 0; both bounds 0 or above, as a paper may round a bound to 0 |
 | `BetweenMinusOneAndOneShape` | `RiskDifference`, `Correlation` | Point estimate and both bounds in [-1, 1] |
 | `CorrelationHasNoComparatorShape` | `Correlation` | Its Finding names no comparator |
 | `DirectionalEstimateShape` | differences and ratios | If its Finding has a comparison type other than association, the Finding names a comparator |

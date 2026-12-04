@@ -368,7 +368,7 @@ MISTAKES = {
     _time_point_that_follows_something_else: "follows another TimePoint",
     _estimate_that_is_not_an_estimate: "ClassConstraintComponent",
     _ratio_of_zero: "A ratio is greater than zero",
-    _ratio_interval_below_zero: "A ratio is greater than zero",
+    _ratio_interval_below_zero: "A ratio's interval does not go below zero",
     _risk_difference_interval_beyond_minus_one: "lies between -1 and 1",
     _correlation_above_one: "lies between -1 and 1",
     _correlation_with_a_comparator: "names no comparator",
@@ -503,6 +503,17 @@ def test_an_association_may_report_a_ratio_with_no_comparator(shapes: Graph, ont
     doc["hasFinding"]["hasEffectEstimate"] = {
         "@type": "OddsRatio", "pointEstimate": 1.4, "confidenceIntervalLower": 1.1, "confidenceIntervalUpper": 1.8}
     assert problems(Graph().parse(data=json.dumps(doc), format="json-ld"), shapes, ontology) == ""
+
+
+def test_a_ratio_interval_may_be_rounded_to_zero(shapes: Graph, ontology: Graph) -> None:
+    """OR 0.02 (0.00 to 0.31), as the paper prints it."""
+
+    def edit(inv: dict) -> None:
+        _estimate(inv).update({"@type": "OddsRatio", "pointEstimate": 0.02,
+                               "confidenceIntervalLower": 0, "confidenceIntervalUpper": 0.31})
+        del _estimate(inv)["standardError"]
+
+    assert problems(broken(edit), shapes, ontology) == ""
 
 
 def test_estimates_computed_from_the_figures_they_need_are_accepted(shapes: Graph, ontology: Graph) -> None:
