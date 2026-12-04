@@ -72,19 +72,13 @@ evrepo:Characteristic a owl:Class ;
 
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
-    rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Investigation evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
-    ];
     rdfs:range xsd:string ;
-    rdfs:comment "Short name or title (e.g. study title, arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
+    rdfs:comment "Short name or label (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic). Any node may carry it."@en .
 
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
-    rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Investigation evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
-    ];
     rdfs:range xsd:string ;
-    rdfs:comment "Free-text description in the coder's own words. For a qualitative Observation this carries the observation itself; for a Finding, what the comparison found. The verbatim source passage belongs in supportingText, not here."@en .
+    rdfs:comment "Free-text description in the coder's own words. For a qualitative Observation this carries the observation itself; for a Finding, what the comparison found. The verbatim source passage belongs in supportingText, not here. Any node may carry it."@en .
 
 evrepo:Intervention a owl:Class ;
     rdfs:label "Intervention"@en ;

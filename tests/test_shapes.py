@@ -420,28 +420,52 @@ def test_every_shape_path_is_a_core_term(shapes: Graph, ontology: Graph) -> None
     assert {p for p in paths if p.startswith(NS)} - core_terms(ontology) == set()
 
 
-def test_every_kind_of_node_offers_supporting_text_and_where_it_is(shapes: Graph, ontology: Graph) -> None:
-    """A form has a place for the passage from the source, and where it is, on
-    every kind of node.
-    
-    Concepts, and classes the ontology defines by listing
-    their members (owl:oneOf), such as CodingStatus and PValueComparator, are
-    values picked in a form, not nodes filled in. LinkedDataEnhancement only
-    wraps a reference. These are all excluded from checks.
+def node_classes(ontology: Graph) -> set:
+    """The kinds of node a form fills in.
+
+    Concepts, and classes the ontology defines by listing their members
+    (owl:oneOf), such as CodingStatus and PValueComparator, are values picked
+    in a form, not nodes filled in. LinkedDataEnhancement only wraps a
+    reference. These are all left out.
     """
     from rdflib import OWL, RDF, RDFS, SKOS, URIRef
-    from rdflib.namespace import SH
 
-    provenance = {URIRef(NS + "supportingText"), URIRef(NS + "sourceLocation")}
     classes = {c for c in ontology.subjects(RDF.type, OWL.Class) if isinstance(c, URIRef) and str(c).startswith(NS)}
     concepts = {c for c in classes if SKOS.Concept in ontology.transitive_objects(c, RDFS.subClassOf)}
     defined_by_members = {c for c in classes if (c, OWL.oneOf, None) in ontology}
-    nodes = classes - concepts - defined_by_members - {URIRef(NS + "LinkedDataEnhancement")}
+    return classes - concepts - defined_by_members - {URIRef(NS + "LinkedDataEnhancement")}
 
-    def offered(cls: URIRef) -> set:
-        return {path
-                for shape in shapes.subjects(SH.targetClass, cls)
-                for prop in shapes.objects(shape, SH.property)
-                for path in shapes.objects(prop, SH.path)}
 
-    assert {str(c)[len(NS):] for c in nodes if not provenance <= offered(c)} == set()
+def offered(shapes: Graph, cls) -> set:
+    """The properties a form offers on a node of this class."""
+    from rdflib.namespace import SH
+
+    return {path
+            for shape in shapes.subjects(SH.targetClass, cls)
+            for prop in shapes.objects(shape, SH.property)
+            for path in shapes.objects(prop, SH.path)}
+
+
+def test_every_kind_of_node_offers_supporting_text_and_where_it_is(shapes: Graph, ontology: Graph) -> None:
+    """A form has a place for the passage from the source, and where it is, on
+    every kind of node."""
+    from rdflib import URIRef
+
+    provenance = {URIRef(NS + "supportingText"), URIRef(NS + "sourceLocation")}
+    nodes = node_classes(ontology)
+    assert {str(c)[len(NS):] for c in nodes if not provenance <= offered(shapes, c)} == set()
+
+
+def test_every_kind_of_node_offers_a_name_and_a_description(shapes: Graph, ontology: Graph) -> None:
+    """A form has a place for a name and a description on every kind of node.
+
+    Hypothesis tests, effect estimates and coding annotations, and their
+    kinds, are left out: their forms do not offer both.
+    """
+    from rdflib import RDFS, URIRef
+
+    naming = {URIRef(NS + "name"), URIRef(NS + "description")}
+    left_out = {URIRef(NS + c) for c in ("HypothesisTest", "EffectEstimate", "CodingAnnotation")}
+    nodes = {c for c in node_classes(ontology)
+             if not left_out & set(ontology.transitive_objects(c, RDFS.subClassOf))}
+    assert {str(c)[len(NS):] for c in nodes if not naming <= offered(shapes, c)} == set()
