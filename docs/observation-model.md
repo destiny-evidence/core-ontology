@@ -13,6 +13,7 @@ erDiagram
     INVESTIGATION ||--|{ ARM : "hasArm"
     INVESTIGATION ||--o{ FINDING : "hasFinding"
     ARM ||--o{ INTERVENTION : "hasIntervention"
+    ARM ||--o{ EXPOSURE : "hasExposure"
     ARM ||--|{ OBSERVATION : "hasObservation"
     OBSERVATION }o--o| TIME_POINT : "hasTimePoint"
     OBSERVATION }o--o| SETTING : "hasSetting"
@@ -121,6 +122,9 @@ write a record. These were added and need confirming:
   for both properties.
 - **`Intervention` and `hasIntervention` on Arm.** The worked examples label
   arms by intervention; the diagram has no entity for it.
+- **`Exposure`, and `StudyFactor` above it and `Intervention`.** For Arms
+  set apart by something nobody applied, as in a cohort study. See
+  [study-factors.md](study-factors.md).
 - **`comparator`.** "Compares two or more observations" loses the
   direction version 1 had, and without it the sign of an effect is undefined.
 - **`hasFinding` stays on Investigation.** Otherwise a Finding has no home in a

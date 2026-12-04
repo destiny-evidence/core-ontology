@@ -185,6 +185,13 @@ evsh:ArmShape a sh:NodeShape ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:StructureGroup ; sh:order 5
     ] , [
+        sh:path evrepo:hasExposure ;
+        sh:name "Exposures"@en ;
+        sh:description "What this Arm's units were exposed to that nobody applied: a flood, a heatwave, air pollution. Leave empty for an unexposed Arm."@en ;
+        sh:class evrepo:Exposure ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:StructureGroup ; sh:order 5.5
+    ] , [
         sh:path evrepo:hasObservation ;
         sh:name "Observations"@en ;
         sh:description "Each measurement taken on this Arm. An Arm measured at two times has two. An Arm the paper gives no figures for has none."@en ;
@@ -210,6 +217,34 @@ evsh:InterventionShape a sh:NodeShape ;
         sh:order 2
     ] ;
     sh:property evsh:supportingText , evsh:sourceLocation .
+
+evsh:ExposureShape a sh:NodeShape ;
+    sh:targetClass evrepo:Exposure ;
+    rdfs:label "Exposure"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "What the units were exposed to, as this study defined it: homes flooded in the winter 2013-14 floods."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:order 1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 2
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
+
+# StudyFactor is abstract: a node is an Intervention or an Exposure, exactly
+# one, and never a bare StudyFactor. The subclasses are listed as targets
+# because a validator sees rdfs:subClassOf only when the ontology is loaded
+# with the record.
+evsh:StudyFactorShape a sh:NodeShape ;
+    sh:targetClass evrepo:StudyFactor , evrepo:Intervention , evrepo:Exposure ;
+    rdfs:label "Study factor"@en ;
+    sh:xone ( [ sh:class evrepo:Intervention ] [ sh:class evrepo:Exposure ] ) ;
+    sh:message "A study factor is an Intervention or an Exposure: exactly one of them, and never a bare StudyFactor. Something someone applied is an Intervention; something the units were exposed to that nobody applied is an Exposure."@en .
 
 evsh:VariableShape a sh:NodeShape ;
     sh:targetClass evrepo:Variable , evrepo:Outcome , evrepo:Characteristic ;

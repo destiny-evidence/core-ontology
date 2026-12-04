@@ -1,0 +1,37 @@
+{
+  "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
+  "_comment": "Illustrative only, not from a study. A cohort study that compares households whose homes were flooded with households nearby whose homes were not. Nobody applied the flood, so it is an Exposure on the first Arm, not an Intervention; the unexposed Arm has none. The Arms are set apart by exposure, not by allocation. A domain vocabulary, such as a climate and health one, would code the Exposure; the core only says that it is one.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "name": "Illustrative flood cohort",
+    "hasArm": [
+      { "@type": "Arm", "name": "Flooded households", "n": 400, "unitOfAnalysis": "adult",
+        "hasExposure": { "@type": "Exposure", "name": "Home flooded in the winter floods",
+          "description": "Floodwater entered the living area of the home." },
+        "hasObservation": {
+          "@id": "_:flooded_depression", "@type": "Observation",
+          "measures": { "@id": "_:phq", "@type": "Outcome", "name": "Probable depression (PHQ-9 score of 10 or more)" },
+          "hasTimePoint": { "@id": "_:year1", "@type": "TimePoint", "name": "one year after the floods" },
+          "n": 380, "events": 76 } },
+      { "@type": "Arm", "name": "Unflooded households", "description": "Households in the same areas whose homes were not flooded.",
+        "n": 600, "unitOfAnalysis": "adult",
+        "hasObservation": {
+          "@id": "_:unflooded_depression", "@type": "Observation",
+          "measures": { "@id": "_:phq" }, "hasTimePoint": { "@id": "_:year1" },
+          "n": 570, "events": 57 } }
+    ],
+    "hasFinding": {
+      "@type": "Finding",
+      "comparisonType": { "@id": "https://vocab.evidence-repository.org/betweenGroups" },
+      "compares": [ { "@id": "_:flooded_depression" }, { "@id": "_:unflooded_depression" } ],
+      "comparator": { "@id": "_:unflooded_depression" },
+      "hasEffectEstimate": {
+        "@type": "EffectEstimate",
+        "derivedFrom": [ { "@id": "_:flooded_depression" }, { "@id": "_:unflooded_depression" } ],
+        "pointEstimate": 2.0,
+        "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/riskRatio" }
+      }
+    }
+  }
+}
