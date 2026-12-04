@@ -24,11 +24,10 @@
       "compares": [ { "@id": "_:music_post" }, { "@id": "_:control_post" } ],
       "comparator": { "@id": "_:control_post" },
       "hasEffectEstimate": {
-        "@type": "EffectEstimate",
+        "@type": "MeanDifference",
         "derivedFrom": [ { "@id": "_:music_post" }, { "@id": "_:control_post" } ],
         "pointEstimate": 2.37, "standardError": 2.306,
-        "confidenceIntervalLower": -2.15, "confidenceIntervalUpper": 6.89,
-        "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" }
+        "confidenceIntervalLower": -2.15, "confidenceIntervalUpper": 6.89
       }
     }
   }

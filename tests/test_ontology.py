@@ -265,6 +265,46 @@ def test_provenance_applies_to_hypothesis_tests(ontology: Graph) -> None:
         assert EVREPO("HypothesisTest") in domain_classes(ontology, EVREPO(prop)), prop
 
 
+# --- Effect size metrics: the estimate's type ---
+
+METRIC_KINDS = {
+    "StandardisedMeanDifference": {"CohensD", "HedgesG", "GlassDelta"},
+    "Ratio": {"OddsRatio", "RiskRatio"},
+    "Correlation": set(),
+}
+OTHER_METRICS = {"MeanDifference", "RiskDifference"}
+
+
+def test_metrics_are_classes_grouped_by_the_scale_they_are_on(ontology: Graph) -> None:
+    """Which metric an estimate is in is the node's type, as the test is for a
+    HypothesisTest. Standardised mean differences, ratios and correlations
+    each sit under a class for that kind."""
+    children = lambda cls: {str(c)[len(NS):] for c in ontology.subjects(RDFS.subClassOf, EVREPO(cls))}  # noqa: E731
+    assert children("EffectEstimate") == set(METRIC_KINDS) | OTHER_METRICS
+    for kind, metrics in METRIC_KINDS.items():
+        assert children(kind) == metrics, kind
+
+
+def test_every_metric_points_to_a_stato_term(ontology: Graph) -> None:
+    named = set(METRIC_KINDS) | OTHER_METRICS | {m for metrics in METRIC_KINDS.values() for m in metrics}
+    for name in named:
+        assert (EVREPO(name), RDF.type, OWL.Class) in ontology, name
+        assert any(str(o).startswith("http://purl.obolibrary.org/obo/STATO_")
+                   for o in ontology.objects(EVREPO(name), RDFS.seeAlso)), name
+
+
+def test_the_metric_is_not_also_a_concept(ontology: Graph) -> None:
+    """The scheme and the property that pointed at it are removed, and
+    recorded as removed."""
+    gone = {"effectSizeMetric", "EffectSizeMetricScheme", "EffectSizeMetricConcept", "meanDifference", "correlationR"}
+    assert not gone & {term[len(NS):] for term in core_terms(ontology)}
+    assert {NS + term for term in gone} <= removed_terms()
+
+
+def test_an_estimate_with_no_class_for_its_metric_names_it(ontology: Graph) -> None:
+    assert EVREPO("EffectEstimate") in domain_classes(ontology, EVREPO("name"))
+
+
 def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
     for prop in ("n", "mean", "sd", "events"):
         assert EVREPO("Observation") in domain_classes(ontology, EVREPO(prop)), prop

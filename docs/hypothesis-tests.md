@@ -82,8 +82,8 @@ An earlier version of this proposal had a `TestResult` class with a
   natural link.
 
 The cost: asking for "all t-tests" means following `rdfs:subClassOf`, and
-effect size metrics and comparison types are still concept schemes. Metrics
-are expected to follow in a later proposal.
+comparison types are still a concept scheme. Effect size metrics followed in
+[effect-size-metrics.md](effect-size-metrics.md).
 
 ### Why not TestResult
 

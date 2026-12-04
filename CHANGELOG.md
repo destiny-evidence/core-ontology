@@ -4,6 +4,27 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: effect size metrics as classes
+
+See `docs/effect-size-metrics.md`. Removes terms.
+
+- Removed `effectSizeMetric`, `EffectSizeMetricScheme`,
+  `EffectSizeMetricConcept` and its eight concepts, all recorded in
+  `tests/removed-terms.txt`.
+- Added subclasses of `EffectEstimate`, one for each metric: `MeanDifference`,
+  `StandardisedMeanDifference` (`CohensD`, `HedgesG`, `GlassDelta`), `Ratio`
+  (`OddsRatio`, `RiskRatio`), `RiskDifference` and `Correlation`. The metric
+  is the estimate's type, as the test is for a HypothesisTest. Each points to
+  a STATO term.
+- Widened `name` to an EffectEstimate, for a metric with no class.
+- Shapes: a ratio is above zero; a risk difference or a correlation lies
+  between -1 and 1; a correlation's Finding names no comparator; a difference
+  or ratio on a typed Finding has a comparator; an estimate computed from
+  summary statistics is derived from Observations that hold the figures its
+  metric needs.
+- `migration/v1_to_v2.py` turns a version 1 metric concept into the
+  estimate's type.
+
 ## Proposed: Observations that belong to the study
 
 See `docs/study-level-observations.md`. Widens one term.

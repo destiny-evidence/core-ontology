@@ -286,12 +286,9 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 13.9,
             "standardError": 4.8,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -299,11 +296,8 @@
             "sourceLocation": "Table 4"
           },
           {
-            "@type": "EffectEstimate",
+            "@type": "CohensD",
             "pointEstimate": 0.87,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/cohensD"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -331,12 +325,9 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 20.5,
             "standardError": 8.5,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -344,11 +335,8 @@
             "sourceLocation": "Table 4"
           },
           {
-            "@type": "EffectEstimate",
+            "@type": "CohensD",
             "pointEstimate": 1.37,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/cohensD"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -376,12 +364,9 @@
         },
         "hasEffectEstimate": [
           {
-            "@type": "EffectEstimate",
+            "@type": "MeanDifference",
             "pointEstimate": 30.2,
             "standardError": 5.1,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/meanDifference"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
@@ -389,11 +374,8 @@
             "sourceLocation": "Table 4"
           },
           {
-            "@type": "EffectEstimate",
+            "@type": "CohensD",
             "pointEstimate": 2.15,
-            "effectSizeMetric": {
-              "@id": "https://vocab.evidence-repository.org/cohensD"
-            },
             "estimateSource": {
               "@id": "https://vocab.evidence-repository.org/extractedFromPaper"
             },
