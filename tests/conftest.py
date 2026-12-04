@@ -2,7 +2,7 @@ import importlib.util
 from pathlib import Path
 
 import pytest
-from rdflib import Graph
+from rdflib import RDF, RDFS, Graph
 
 ROOT = Path(__file__).parent.parent
 NS = "https://vocab.evidence-repository.org/"
@@ -22,3 +22,16 @@ def example_sources() -> list:
 @pytest.fixture(scope="session")
 def ontology() -> Graph:
     return Graph().parse(ROOT / "ontology" / "evrepo-core.ttl")
+
+
+def with_inferred_types(record: Graph, ontology: Graph) -> Graph:
+    """The record, with every node also typed as each class its stated type
+    is a kind of. A record states the most specific type only, so a check
+    that asks for Observations must be told a ContinuousObservation is one."""
+    inferred = Graph()
+    for triple in record:
+        inferred.add(triple)
+    for node, cls in record.subject_objects(RDF.type):
+        for parent in ontology.transitive_objects(cls, RDFS.subClassOf):
+            inferred.add((node, RDF.type, parent))
+    return inferred

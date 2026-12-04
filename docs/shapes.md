@@ -63,7 +63,7 @@ Prevalence, a descriptive statistic, a qualitative observation.
     "@type": "Arm",
     "name": "Year 3 pupils",
     "hasObservation": {
-      "@type": "Observation",
+      "@type": "DichotomousObservation",
       "measures": { "@type": "Outcome", "name": "Reading at benchmark" },
       "events": 54,
       "n": 120
@@ -104,7 +104,7 @@ a result about no group of units at all, such as an agreement signed.
       "name": "Programme",
       "n": 60,
       "hasObservation": {
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:age", "@type": "Characteristic", "name": "Age in years" },
         "hasTimePoint": { "@id": "_:baseline", "@type": "TimePoint", "name": "baseline" },
         "n": 60,
@@ -117,7 +117,7 @@ a result about no group of units at all, such as an agreement signed.
       "name": "Control",
       "n": 58,
       "hasObservation": {
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:age" },
         "hasTimePoint": { "@id": "_:baseline" },
         "n": 58,
@@ -127,7 +127,7 @@ a result about no group of units at all, such as an agreement signed.
     }
   ],
   "hasObservation": {
-    "@type": "Observation",
+    "@type": "ContinuousObservation",
     "name": "All participants",
     "measures": { "@id": "_:age" },
     "hasTimePoint": { "@id": "_:baseline" },
@@ -188,7 +188,7 @@ the same time.
       "name": "Programme",
       "hasObservation": {
         "@id": "_:programme",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
         "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline" },
         "n": 60,
@@ -201,7 +201,7 @@ the same time.
       "name": "Control",
       "hasObservation": {
         "@id": "_:control",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:fluency" },
         "hasTimePoint": { "@id": "_:endline" },
         "n": 58,
@@ -246,7 +246,7 @@ Subgroups within one Arm:
     "hasObservation": [
       {
         "@id": "_:girls_score",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
         "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline" },
         "hasPopulation": { "@type": "Population", "name": "Girls", "subPopulationOf": { "@id": "_:pupils" } },
@@ -256,7 +256,7 @@ Subgroups within one Arm:
       },
       {
         "@id": "_:boys_score",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:fluency" },
         "hasTimePoint": { "@id": "_:endline" },
         "hasPopulation": { "@type": "Population", "name": "Boys", "subPopulationOf": { "@id": "_:pupils" } },
@@ -301,7 +301,7 @@ A test across several groups has no comparator:
       "name": "Programme",
       "hasObservation": {
         "@id": "_:programme",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
         "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline" },
         "mean": 42.0,
@@ -313,7 +313,7 @@ A test across several groups has no comparator:
       "name": "Programme with coaching",
       "hasObservation": {
         "@id": "_:coaching",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:fluency" },
         "hasTimePoint": { "@id": "_:endline" },
         "mean": 45.5,
@@ -325,7 +325,7 @@ A test across several groups has no comparator:
       "name": "Control",
       "hasObservation": {
         "@id": "_:control",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:fluency" },
         "hasTimePoint": { "@id": "_:endline" },
         "mean": 38.0,
@@ -382,7 +382,7 @@ Pre against post, with or without a control.
     "hasObservation": [
       {
         "@id": "_:baseline_score",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
         "hasTimePoint": { "@id": "_:baseline", "@type": "TimePoint", "name": "baseline" },
         "mean": 30.0,
@@ -390,7 +390,7 @@ Pre against post, with or without a control.
       },
       {
         "@id": "_:endline_score",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:fluency" },
         "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline", "follows": { "@id": "_:baseline" } },
         "mean": 42.0,
@@ -433,7 +433,7 @@ A test across more than two times has no comparator:
     "hasObservation": [
       {
         "@id": "_:score_1",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
         "hasTimePoint": { "@id": "_:term 1", "@type": "TimePoint", "name": "term 1" },
         "mean": 30.0,
@@ -441,7 +441,7 @@ A test across more than two times has no comparator:
       },
       {
         "@id": "_:score_2",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:fluency" },
         "hasTimePoint": { "@id": "_:term 2", "@type": "TimePoint", "name": "term 2", "follows": { "@id": "_:term 1" } },
         "mean": 36.5,
@@ -449,7 +449,7 @@ A test across more than two times has no comparator:
       },
       {
         "@id": "_:score_3",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "measures": { "@id": "_:fluency" },
         "hasTimePoint": { "@id": "_:term 3", "@type": "TimePoint", "name": "term 3", "follows": { "@id": "_:term 2" } },
         "mean": 42.0,
@@ -512,14 +512,14 @@ The estimate then reads, with every step stated in the record, as
       "hasObservation": [
         {
           "@id": "_:programme_baseline",
-          "@type": "Observation",
+          "@type": "ContinuousObservation",
           "measures": { "@id": "_:fluency", "@type": "Outcome", "name": "Reading fluency" },
           "hasTimePoint": { "@id": "_:baseline", "@type": "TimePoint", "name": "baseline" },
           "mean": 30.0
         },
         {
           "@id": "_:programme_endline",
-          "@type": "Observation",
+          "@type": "ContinuousObservation",
           "measures": { "@id": "_:fluency" },
           "hasTimePoint": { "@id": "_:endline", "@type": "TimePoint", "name": "endline", "follows": { "@id": "_:baseline" } }
         }
@@ -531,14 +531,14 @@ The estimate then reads, with every step stated in the record, as
       "hasObservation": [
         {
           "@id": "_:control_baseline",
-          "@type": "Observation",
+          "@type": "ContinuousObservation",
           "measures": { "@id": "_:fluency" },
           "hasTimePoint": { "@id": "_:baseline" },
           "mean": 29.0
         },
         {
           "@id": "_:control_endline",
-          "@type": "Observation",
+          "@type": "ContinuousObservation",
           "measures": { "@id": "_:fluency" },
           "hasTimePoint": { "@id": "_:endline" }
         }
@@ -734,7 +734,7 @@ change against zero.
     "name": "Survey sample",
     "hasObservation": {
       "@id": "_:prevalence",
-      "@type": "Observation",
+      "@type": "DichotomousObservation",
       "measures": { "@type": "Outcome", "name": "Condition present" },
       "n": 400,
       "events": 60

@@ -15,7 +15,7 @@
         "hasObservation": [
           {
             "@id": "_:control_baseline",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "measures": {
               "@id": "_:letter_fluency",
               "@type": "Outcome",
@@ -33,7 +33,7 @@
           },
           {
             "@id": "_:control_endline",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "measures": {
               "@id": "_:letter_fluency"
             },
@@ -60,7 +60,7 @@
         "hasObservation": [
           {
             "@id": "_:pd_baseline",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "measures": {
               "@id": "_:letter_fluency"
             },
@@ -73,7 +73,7 @@
           },
           {
             "@id": "_:pd_endline",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "measures": {
               "@id": "_:letter_fluency"
             },
@@ -100,7 +100,7 @@
         "hasObservation": [
           {
             "@id": "_:books_baseline",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "measures": {
               "@id": "_:letter_fluency"
             },
@@ -113,7 +113,7 @@
           },
           {
             "@id": "_:books_endline",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "measures": {
               "@id": "_:letter_fluency"
             },
@@ -143,7 +143,7 @@
         "hasObservation": [
           {
             "@id": "_:guides_baseline",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "measures": {
               "@id": "_:letter_fluency"
             },
@@ -156,7 +156,7 @@
           },
           {
             "@id": "_:guides_endline",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "measures": {
               "@id": "_:letter_fluency"
             },

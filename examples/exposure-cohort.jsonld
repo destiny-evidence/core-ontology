@@ -10,14 +10,14 @@
         "hasExposure": { "@type": "Exposure", "name": "Home flooded in the winter floods",
           "description": "Floodwater entered the living area of the home." },
         "hasObservation": {
-          "@id": "_:flooded_depression", "@type": "Observation",
+          "@id": "_:flooded_depression", "@type": "DichotomousObservation",
           "measures": { "@id": "_:phq", "@type": "Outcome", "name": "Probable depression (PHQ-9 score of 10 or more)" },
           "hasTimePoint": { "@id": "_:year1", "@type": "TimePoint", "name": "one year after the floods" },
           "n": 380, "events": 76 } },
       { "@type": "Arm", "name": "Unflooded households", "description": "Households in the same areas whose homes were not flooded.",
         "n": 600, "unitOfAnalysis": "adult",
         "hasObservation": {
-          "@id": "_:unflooded_depression", "@type": "Observation",
+          "@id": "_:unflooded_depression", "@type": "DichotomousObservation",
           "measures": { "@id": "_:phq" }, "hasTimePoint": { "@id": "_:year1" },
           "n": 570, "events": 57 } }
     ],

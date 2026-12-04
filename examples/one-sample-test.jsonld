@@ -9,7 +9,7 @@
       "name": "Survey sample",
       "hasObservation": {
         "@id": "_:prevalence",
-        "@type": "Observation",
+        "@type": "DichotomousObservation",
         "measures": { "@type": "Outcome", "name": "Condition present" },
         "hasTimePoint": { "@type": "TimePoint", "name": "at survey" },
         "n": 400,
