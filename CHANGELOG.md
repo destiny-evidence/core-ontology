@@ -18,11 +18,10 @@ See `docs/effect-size-metrics.md`. Removes terms.
   a STATO term.
 - Widened `name` to an EffectEstimate, for a metric with no class.
 - Shapes: a ratio is above zero and its interval does not go below zero; a
-  risk difference or a correlation lies between -1 and 1; a correlation's
-  Finding names no comparator; a difference or ratio on a typed Finding other
-  than an association has a comparator; an estimate computed from summary
-  statistics is derived from Observations that hold the figures its metric
-  needs.
+  correlation lies between -1 and 1; a correlation's Finding names no
+  comparator; a difference or ratio on a typed Finding other than an
+  association has a comparator; an estimate computed from summary statistics
+  is derived from Observations that hold the figures its metric needs.
 - `migration/v1_to_v2.py` turns a version 1 metric concept into the
   estimate's type.
 

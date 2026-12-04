@@ -284,10 +284,6 @@ def _ratio_interval_below_zero(inv: dict) -> None:
     _estimate(inv).update({"@type": "RiskRatio", "pointEstimate": 1.2})
 
 
-def _risk_difference_interval_beyond_minus_one(inv: dict) -> None:
-    _estimate(inv).update({"@type": "RiskDifference", "pointEstimate": 0.1, "confidenceIntervalLower": -1.2, "confidenceIntervalUpper": 0.3})
-
-
 def _correlation_above_one(inv: dict) -> None:
     del inv["hasFinding"]["comparator"], inv["hasFinding"]["comparisonType"]
     _estimate(inv).update({"@type": "Correlation", "pointEstimate": 1.2, "confidenceIntervalLower": 0.5, "confidenceIntervalUpper": 0.9})
@@ -369,7 +365,6 @@ MISTAKES = {
     _estimate_that_is_not_an_estimate: "ClassConstraintComponent",
     _ratio_of_zero: "A ratio is greater than zero",
     _ratio_interval_below_zero: "A ratio's interval does not go below zero",
-    _risk_difference_interval_beyond_minus_one: "lies between -1 and 1",
     _correlation_above_one: "lies between -1 and 1",
     _correlation_with_a_comparator: "names no comparator",
     _difference_with_no_comparator: "names its comparator",
@@ -512,6 +507,16 @@ def test_a_ratio_interval_may_be_rounded_to_zero(shapes: Graph, ontology: Graph)
         _estimate(inv).update({"@type": "OddsRatio", "pointEstimate": 0.02,
                                "confidenceIntervalLower": 0, "confidenceIntervalUpper": 0.31})
         del _estimate(inv)["standardError"]
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_a_risk_difference_may_be_in_percentage_points(shapes: Graph, ontology: Graph) -> None:
+    """12.5 percentage points, recorded as the paper gives it."""
+
+    def edit(inv: dict) -> None:
+        _estimate(inv).update({"@type": "RiskDifference", "pointEstimate": 12.5,
+                               "confidenceIntervalLower": 4.0, "confidenceIntervalUpper": 21.0})
 
     assert problems(broken(edit), shapes, ontology) == ""
 

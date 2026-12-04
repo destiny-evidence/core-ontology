@@ -611,15 +611,15 @@ evsh:RatioShape a sh:NodeShape ;
                 [ sh:path evrepo:confidenceIntervalUpper ; sh:minInclusive 0 ;
                   sh:message "A ratio's interval does not go below zero."@en ] .
 
-evsh:BetweenMinusOneAndOneShape a sh:NodeShape ;
-    sh:targetClass evrepo:RiskDifference , evrepo:Correlation ;
-    rdfs:label "Between -1 and 1"@en ;
+evsh:CorrelationRangeShape a sh:NodeShape ;
+    sh:targetClass evrepo:Correlation ;
+    rdfs:label "Correlation, between -1 and 1"@en ;
     sh:property [ sh:path evrepo:pointEstimate ; sh:minInclusive -1 ; sh:maxInclusive 1 ;
-                  sh:message "A risk difference or a correlation lies between -1 and 1."@en ] ,
+                  sh:message "A correlation lies between -1 and 1."@en ] ,
                 [ sh:path evrepo:confidenceIntervalLower ; sh:minInclusive -1 ; sh:maxInclusive 1 ;
-                  sh:message "A risk difference or a correlation lies between -1 and 1."@en ] ,
+                  sh:message "A correlation lies between -1 and 1."@en ] ,
                 [ sh:path evrepo:confidenceIntervalUpper ; sh:minInclusive -1 ; sh:maxInclusive 1 ;
-                  sh:message "A risk difference or a correlation lies between -1 and 1."@en ] .
+                  sh:message "A correlation lies between -1 and 1."@en ] .
 
 evsh:CorrelationHasNoComparatorShape a sh:NodeShape ;
     sh:targetClass evrepo:Correlation ;

@@ -544,7 +544,7 @@ evrepo:RiskDifference a owl:Class ;
     rdfs:subClassOf evrepo:EffectEstimate ;
     rdfs:label "Risk difference"@en ;
     rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000424> ;
-    rdfs:comment "A difference between two proportions. It lies between -1 and 1."@en .
+    rdfs:comment "A difference between two proportions, recorded as the paper reports it: as a fraction or in percentage points. Which of the two is not recorded."@en .
 
 evrepo:Correlation a owl:Class ;
     rdfs:subClassOf evrepo:EffectEstimate ;

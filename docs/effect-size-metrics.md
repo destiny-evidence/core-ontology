@@ -77,7 +77,7 @@ proposal, if one is wanted.
 | Shape | Applies to | Rule |
 |-------|------------|------|
 | `RatioShape` | `Ratio` and its subclasses | Point estimate above 0; both bounds 0 or above, as a paper may round a bound to 0 |
-| `BetweenMinusOneAndOneShape` | `RiskDifference`, `Correlation` | Point estimate and both bounds in [-1, 1] |
+| `CorrelationRangeShape` | `Correlation` | Point estimate and both bounds in [-1, 1] |
 | `CorrelationHasNoComparatorShape` | `Correlation` | Its Finding names no comparator |
 | `DirectionalEstimateShape` | differences and ratios | If its Finding has a comparison type other than association, the Finding names a comparator |
 | `ComputedMeanDifferenceShape` | `MeanDifference` | Computed from summary statistics: derived from Observations that each have a mean |
@@ -124,11 +124,13 @@ a code.
   knows their scale.
 - `migration/v1_to_v2.py` turns a version 1 `effectSizeMetric` into the
   estimate's type, and stops on a metric with no class.
-- Ten records with one mistake each, all rejected: a ratio of zero or with an
-  interval below zero, a risk difference or a correlation out of range, a
-  correlation with a comparator, a typed difference with no comparator, and
-  estimates computed from Observations without the figures they need. Three
-  records that look similar but are valid are all accepted.
+- Nine records with one mistake each, all rejected: a ratio of zero or with an
+  interval below zero, a correlation out of range, a correlation with a
+  comparator, a typed difference with no comparator, and estimates computed
+  from Observations without the figures they need. Six records that look
+  similar but are valid are all accepted, among them an odds ratio on an
+  association, a ratio interval rounded to zero and a risk difference in
+  percentage points.
 
 ## Deliberately left out
 
@@ -158,3 +160,8 @@ a code.
    gave the standard error of the ratio itself would be misread. The one
    ratio in the examples, in `pooled-arms`, gives an interval and no standard
    error.
+6. **A risk difference's scale is not recorded.** Papers give it as a
+   fraction (0.125) or in percentage points (12.5), and it is recorded as
+   given, so its range is not checked. Nothing says which of the two a value
+   is. This is the same gap as a percentage on an Observation (open question
+   10 in [observation-model.md](observation-model.md)).
