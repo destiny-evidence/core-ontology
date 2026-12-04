@@ -1,20 +1,24 @@
 {
   "@context": { "@vocab": "https://vocab.evidence-repository.org/", "_comment": null },
-  "_comment": "Counts at more than one level. The source gives a study sample of 87 and a correlation computed on 45 of them. The Arm states the first and the Observations the second, each as reported. The record does not say why the two differ, or at what point the 87 were counted. From the Cooperation Databank export of Bruntsch & Wagner (2015), 'Personality, character strengths, and behavior in economic games'. The export does not name the trait, so the predictor is left unnamed.",
+  "_comment": "Counts at more than one level, and a Population within a Population. The source gives a study sample of 87 and a correlation computed on 45 of them. The Arm states the first and the Observations the second, each as reported. The record does not say why the two differ, or at what point the 87 were counted. The single Arm is the whole sample, so it points at the study's Population; the Observations point at a Population of their own for the 45, which is a sub-population of it. From the Cooperation Databank export of Bruntsch & Wagner (2015), 'Personality, character strengths, and behavior in economic games'. The export does not name the trait, so the predictor is left unnamed.",
   "@type": "LinkedDataEnhancement",
   "hasInvestigation": {
     "@type": "Investigation",
     "n": 87,
     "unitOfAnalysis": "participant",
+    "hasPopulation": { "@id": "_:participants", "@type": "Population", "name": "Study participants", "description": "Participants in a study of personality, character strengths and behaviour in economic games." },
     "hasArm": {
       "@type": "Arm",
       "name": "Study sample",
       "n": 87,
       "unitOfAnalysis": "participant",
+      "hasPopulation": { "@id": "_:participants" },
       "hasObservation": [
         { "@id": "_:trait", "@type": "Observation", "n": 45, "unitOfAnalysis": "participant",
+          "hasPopulation": { "@id": "_:analysed", "@type": "Population", "name": "Analysed participants", "description": "The 45 participants the correlation was computed on.", "subPopulationOf": { "@id": "_:participants" } },
           "measures": { "@type": "Variable", "name": "Personality trait (not named in the source export)" } },
         { "@id": "_:cooperation", "@type": "Observation", "n": 45, "unitOfAnalysis": "participant",
+          "hasPopulation": { "@id": "_:analysed" },
           "measures": { "@type": "Outcome", "name": "Cooperation", "description": "Choice in a one-shot prisoner's dilemma." } }
       ]
     },

@@ -9,8 +9,8 @@ block:
     <!-- /shape -->
 
 The figure is drawn from that block, so a picture cannot show something its
-example does not say. Arms are rows; times (or, where there is only one time,
-Variables) are columns; Findings sit to the right of what they compare.
+example does not say. Groups are rows (an Arm, or a subgroup within one);
+times (or, where there is only one time, Variables) are columns; Findings sit to the right of what they compare.
 
 Run this after changing a snippet. The tests fail if a figure is out of date.
 
@@ -72,11 +72,16 @@ def figures_for(doc: dict) -> str:
     nodes = index(doc, {})
     full = lambda n: nodes.get(n.get("@id"), n) if isinstance(n, dict) else {}  # noqa: E731
 
-    observations = []  # (key, arm row, observation)
-    for row, arm in enumerate(as_list(doc.get("hasArm"))):
+    # A row is a group: an Arm, or a Population within it where an Observation states one.
+    observations, groups = [], []  # (key, row, arm, observation)
+    for number, arm in enumerate(as_list(doc.get("hasArm"))):
         for obs in as_list(arm.get("hasObservation")):
-            observations.append((obs.get("@id", id(obs)), row, arm, obs))
-    rows = len(as_list(doc.get("hasArm")))
+            population = obs.get("hasPopulation")
+            group = (number, population.get("@id", id(population)) if population else None)
+            if group not in groups:
+                groups.append(group)
+            observations.append((obs.get("@id", id(obs)), groups.index(group), arm, obs))
+    rows = len(groups)
 
     def label(obs: dict, prop: str, field: str) -> str:
         return full(obs.get(prop, {})).get(field, "")
@@ -104,9 +109,12 @@ def figures_for(doc: dict) -> str:
             stat = f"{obs['events']} of {obs['n']}"
         else:
             stat = "no figures"
-        empty = " empty" if stat == "no figures" else ""
+        title = arm.get("name", "Arm")
+        if "hasPopulation" in obs:  # a subgroup: name it, and say which Arm it is part of
+            title, stat = full(obs["hasPopulation"]).get("name", "Subgroup"), f"{title} · {stat}"
+        empty = " empty" if stat.endswith("no figures") else ""
         out.append(f'<rect class="obs{empty}" x="{x}" y="{y}" width="{BOX_W}" height="{BOX_H}" rx="4"/>')
-        out.append(f'<text class="t" x="{x + BOX_W / 2:g}" y="{y + 23}" text-anchor="middle">{escape(arm.get("name", "Arm"))}</text>')
+        out.append(f'<text class="t" x="{x + BOX_W / 2:g}" y="{y + 23}" text-anchor="middle">{escape(title)}</text>')
         out.append(f'<text class="m" x="{x + BOX_W / 2:g}" y="{y + 40}" text-anchor="middle">{escape(stat)}</text>')
 
     findings = as_list(doc.get("hasFinding"))

@@ -166,9 +166,9 @@ with a `_gap` note):
 11. **No unit of analysis.** `n` may count people, clusters or something else.
     Addressed by the proposal in [docs/unit-of-analysis.md](unit-of-analysis.md).
 12. **Core Context holds only `timePoint`.** Without a domain vocabulary,
-    country, population and subgroup fall into free text. Addressed for the
-    setting by the proposal in [docs/setting.md](setting.md), which also removes
-    Context.
+    country, population and subgroup fall into free text. Addressed by the
+    proposals in [docs/setting.md](setting.md), which also removes Context,
+    and [docs/population.md](population.md).
 13. **Arms cannot be composed**, so pooled results need an unrelated Arm.
 14. **`EffectSizeMetricScheme` is short**: no normalized gain or
     variance-explained measures. Candidate source and mapping target: STATO.

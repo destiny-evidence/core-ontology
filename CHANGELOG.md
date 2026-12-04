@@ -4,6 +4,25 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: Population
+
+See `docs/population.md`. Adds terms. The design is not settled.
+
+- Added the class `Population`, with a `name` and a `description`. Domain
+  vocabularies attach coded characteristics to it.
+- Added `hasPopulation` on Investigation, Arm and Observation, and
+  `subPopulationOf` to link each Population to the broader one it is part of.
+- A subgroup is a Population on its Observations, not an Arm. The shapes
+  compare groups: a Population where an Observation states one, otherwise its
+  Arm.
+- An Arm's Population must be the study's or part of it, where both are
+  stated. An Observation's Population is whoever was measured and need not
+  be part of its Arm's; it may not be a group of a different Arm.
+- The definitions of between-groups and difference-in-differences comparisons
+  speak of groups, not Arms.
+- Added `informedBy`, pointing an Adjustment at the Population whose make-up
+  it accounts for.
+
 ## Proposed: TimePoint and Setting, in place of Context
 
 See `docs/setting.md`. Removes terms.

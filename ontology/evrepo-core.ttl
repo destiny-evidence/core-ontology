@@ -67,7 +67,7 @@ evrepo:Outcome a owl:Class ;
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
@@ -75,7 +75,7 @@ evrepo:name a owl:DatatypeProperty ;
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
     ];
     rdfs:range xsd:string ;
     rdfs:comment "Free-text description in the coder's own words. For a qualitative Observation this carries the observation itself; for a Finding, what the comparison found. The verbatim source passage belongs in supportingText, not here."@en .
@@ -94,7 +94,7 @@ evrepo:EffectEstimate a owl:Class ;
 
 evrepo:Adjustment a owl:Class ;
     rdfs:label "Adjustment"@en ;
-    rdfs:comment "A characteristic an EffectEstimate was adjusted for (e.g. age, baseline score, population difference)."@en .
+    rdfs:comment "A characteristic an EffectEstimate was adjusted for (e.g. age, baseline score, population difference). May point with informedBy to the Population whose make-up it accounts for."@en .
 
 evrepo:TimePoint a owl:Class ;
     rdfs:label "Time Point"@en ;
@@ -113,9 +113,28 @@ evrepo:hasTimePoint a owl:ObjectProperty ;
     rdfs:range evrepo:TimePoint ;
     rdfs:comment "When this Observation was made. Observations made at the same time point to the same TimePoint."@en .
 
+evrepo:Population a owl:Class ;
+    rdfs:label "Population"@en ;
+    rdfs:comment "Who or what was studied: the kind of units (e.g. grade 1 pupils in public schools; smallholder farmers). A study's population, the part of it allocated to an Arm, and the part of that a measurement rests on are each a Population, linked by subPopulationOf. Domain vocabularies attach coded characteristics, such as age band or sex, to it."@en .
+
 evrepo:Setting a owl:Class ;
     rdfs:label "Setting"@en ;
     rdfs:comment "Where evidence was observed: a country, region, institution or type of place (e.g. rural primary schools, Kenya). Described once and pointed to from wherever it applies: the study, an Arm, or a single Observation. Domain vocabularies attach coded characteristics, such as country, to it."@en .
+
+evrepo:hasPopulation a owl:ObjectProperty ;
+    rdfs:label "has population"@en ;
+    rdfs:domain [ a owl:Class ;
+        owl:unionOf ( evrepo:Investigation evrepo:Arm evrepo:Observation )
+    ] ;
+    rdfs:range evrepo:Population ;
+    rdfs:comment "Who this is about. On an Investigation: everyone or everything the study enrolled. On an Arm: the units allocated to that Arm. On an Observation: the units that measurement rests on, stated only when they are fewer than or different from the Arm's. A subset is linked to what it is part of with subPopulationOf, so narrowing is stated, not implied by position. Who is measured need not be part of who was allocated: teachers are trained and their pupils tested."@en .
+
+evrepo:subPopulationOf a owl:ObjectProperty ;
+    rdfs:label "sub-population of"@en ;
+    rdfs:domain evrepo:Population ;
+    rdfs:range evrepo:Population ;
+    rdfs:comment "This Population is part of the other: every unit in it is also in the broader one. What is said of the broader Population's make-up therefore holds here unless this one narrows it. An Arm's Population is a sub-population of its Investigation's. The Population of an Observation that rests on a subgroup or an analysed subset of its Arm is a sub-population of the Arm's, or of the Investigation's where the Arm states none."@en ;
+    evrepo:allowMultiple true .
 
 evrepo:hasSetting a owl:ObjectProperty ;
     rdfs:label "has setting"@en ;
@@ -217,6 +236,12 @@ evrepo:hasAdjustment a owl:ObjectProperty ;
     rdfs:range evrepo:Adjustment ;
     rdfs:comment "A characteristic this EffectEstimate was adjusted for."@en ;
     evrepo:allowMultiple true .
+
+evrepo:informedBy a owl:ObjectProperty ;
+    rdfs:label "informed by"@en ;
+    rdfs:domain evrepo:Adjustment ;
+    rdfs:range evrepo:Population ;
+    rdfs:comment "The Population whose make-up this Adjustment accounts for. For a paper that says only that an estimate was adjusted for the population, or for differences between groups, this records which population without claiming to know which of its characteristics were used."@en .
 
 # =============================================================================
 # CodingAnnotation Pattern — Base Class and Properties
@@ -576,7 +601,7 @@ evrepo:betweenGroups a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;
     skos:topConceptOf evrepo:ComparisonTypeScheme ;
     skos:prefLabel "Between groups"@en ;
-    skos:definition "Compares Observations of different Arms at the same time. Where one Arm is compared against another, the Finding compares two Observations and the comparator is that of the Arm compared against (e.g. control)."@en .
+    skos:definition "Compares Observations of different groups at the same time. A group is the Population an Observation states, otherwise its Arm. Where one group is compared against another, the Finding compares two Observations and the comparator is that of the group compared against (e.g. control)."@en .
 
 evrepo:changeOverTime a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;
@@ -588,7 +613,7 @@ evrepo:differenceInDifferences a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;
     skos:topConceptOf evrepo:ComparisonTypeScheme ;
     skos:prefLabel "Difference in differences"@en ;
-    skos:definition "Compares the change over time in one Arm with the change in another. The Finding compares two change-over-time Findings, one for each Arm, and names the comparator Arm's change with comparator. It never compares Observations directly. Where the paper reports only the estimate, the two change Findings are still written and carry no figures. The estimate is (other Arm: later minus earlier) minus (comparator Arm: later minus earlier)."@en .
+    skos:definition "Compares the change over time in one group with the change in another. A group is the Population an Observation states, otherwise its Arm, so the two may be Arms or subgroups within one Arm. The Finding compares two change-over-time Findings, one for each group, and names the comparator group's change with comparator. It never compares Observations directly. The two change Findings are written whenever the paper reports the comparison, however little it gives: where it reports only the estimate, or only a p-value or a sentence, they carry no figures, and they still say which measurement is subtracted from which. The estimate is (other group: later minus earlier) minus (comparator group: later minus earlier)."@en .
 
 evrepo:association a evrepo:ComparisonTypeConcept , skos:Concept ;
     skos:inScheme evrepo:ComparisonTypeScheme ;

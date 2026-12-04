@@ -11,6 +11,12 @@
     "@type": "Investigation",
     "n": 1042,
     "unitOfAnalysis": "attendance",
+    "hasPopulation": {
+      "@type": "Population",
+      "name": "Farmers, extension agents and researchers",
+      "description": "Attending capacity-strengthening workshops.",
+      "_gap": "Described in words. Participant type as a coded value needs a domain vocabulary. The Arms state no Population of their own: each round's mix of participants is still in its description."
+    },
     "hasSetting": {
       "@id": "_:s_study",
       "@type": "Setting",
@@ -542,7 +548,6 @@
         "@type": "Arm",
         "name": "Senegal diagnostic sample",
         "description": "Podor needs assessment: key informant interviews with farmers, extension agents and researchers.",
-        "_gap": "Each Observation below is about a different subgroup (extension agents, researchers, farmers). Subgroup belongs to neither the Arm nor anything else in the core, so it is only in the Observation name.",
         "hasObservation": [
           {
             "@id": "_:sn_fin_unaware",
@@ -553,6 +558,9 @@
             },
             "hasTimePoint": {
               "@id": "_:c_diag"
+            },
+            "hasPopulation": {
+              "@id": "_:p_sn_agents"
             },
             "description": "92%",
             "sourceLocation": "Section 4.2"
@@ -567,6 +575,9 @@
             "hasTimePoint": {
               "@id": "_:c_diag"
             },
+            "hasPopulation": {
+              "@id": "_:p_sn_agents"
+            },
             "description": "16.67%",
             "sourceLocation": "Section 4.2"
           },
@@ -579,6 +590,9 @@
             },
             "hasTimePoint": {
               "@id": "_:c_diag"
+            },
+            "hasPopulation": {
+              "@id": "_:p_sn_agents"
             },
             "description": "8.33%",
             "sourceLocation": "Section 4.2"
@@ -593,20 +607,12 @@
             "hasTimePoint": {
               "@id": "_:c_diag"
             },
+            "hasPopulation": {
+              "@id": "_:p_sn_farmers"
+            },
             "description": "70%",
             "sourceLocation": "Section 4.6"
-          }
-        ],
-        "hasSetting": {
-          "@id": "_:s_sn"
-        }
-      },
-      {
-        "@id": "_:arm_sn_women",
-        "@type": "Arm",
-        "name": "Senegal diagnostic sample: women farmers",
-        "_gap": "A subgroup of the Senegal diagnostic sample. Core cannot say so: Arms cannot be composed.",
-        "hasObservation": [
+          },
           {
             "@id": "_:sn_heard_women",
             "@type": "Observation",
@@ -616,20 +622,16 @@
             "hasTimePoint": {
               "@id": "_:c_diag"
             },
+            "hasPopulation": {
+              "@type": "Population",
+              "name": "Women farmers, Senegal diagnostic sample",
+              "subPopulationOf": {
+                "@id": "_:p_sn_farmers"
+              }
+            },
             "sourceLocation": "Section 4.6",
             "_comment": "Sparse Observation: the paper says this group was measured but reports no figures for it. It records what was compared so the Finding has something to refer to."
-          }
-        ],
-        "hasSetting": {
-          "@id": "_:s_sn"
-        }
-      },
-      {
-        "@id": "_:arm_sn_men",
-        "@type": "Arm",
-        "name": "Senegal diagnostic sample: men farmers",
-        "_gap": "A subgroup of the Senegal diagnostic sample. Core cannot say so: Arms cannot be composed.",
-        "hasObservation": [
+          },
           {
             "@id": "_:sn_heard_men",
             "@type": "Observation",
@@ -638,6 +640,13 @@
             },
             "hasTimePoint": {
               "@id": "_:c_diag"
+            },
+            "hasPopulation": {
+              "@type": "Population",
+              "name": "Men farmers, Senegal diagnostic sample",
+              "subPopulationOf": {
+                "@id": "_:p_sn_farmers"
+              }
             },
             "sourceLocation": "Section 4.6",
             "_comment": "Sparse Observation: the paper says this group was measured but reports no figures for it. It records what was compared so the Finding has something to refer to."
@@ -663,20 +672,12 @@
             "hasTimePoint": {
               "@id": "_:c_diag"
             },
+            "hasPopulation": {
+              "@id": "_:p_ng_farmers"
+            },
             "description": "65.1%",
             "sourceLocation": "Section 4.2"
-          }
-        ],
-        "hasSetting": {
-          "@id": "_:s_ng"
-        }
-      },
-      {
-        "@id": "_:arm_ng_women",
-        "@type": "Arm",
-        "name": "Nigeria diagnostic sample: women farmers",
-        "_gap": "A subgroup of the Nigeria diagnostic sample. Core cannot say so: Arms cannot be composed.",
-        "hasObservation": [
+          },
           {
             "@id": "_:ng_prio_women",
             "@type": "Observation",
@@ -688,19 +689,15 @@
               "@id": "_:c_diag"
             },
             "description": "Financial literacy and organic, chemical-free pest and disease management to reduce input costs.",
+            "hasPopulation": {
+              "@type": "Population",
+              "name": "Women farmers, Nigeria diagnostic sample",
+              "subPopulationOf": {
+                "@id": "_:p_ng_farmers"
+              }
+            },
             "sourceLocation": "Section 4.2"
-          }
-        ],
-        "hasSetting": {
-          "@id": "_:s_ng"
-        }
-      },
-      {
-        "@id": "_:arm_ng_men",
-        "@type": "Arm",
-        "name": "Nigeria diagnostic sample: men farmers",
-        "_gap": "A subgroup of the Nigeria diagnostic sample. Core cannot say so: Arms cannot be composed.",
-        "hasObservation": [
+          },
           {
             "@id": "_:ng_prio_men",
             "@type": "Observation",
@@ -712,6 +709,13 @@
               "@id": "_:c_diag"
             },
             "description": "Advanced agro-technologies such as push-pull systems, and ICT tools for real-time weather forecasts.",
+            "hasPopulation": {
+              "@type": "Population",
+              "name": "Men farmers, Nigeria diagnostic sample",
+              "subPopulationOf": {
+                "@id": "_:p_ng_farmers"
+              }
+            },
             "sourceLocation": "Section 4.2"
           }
         ],
@@ -1946,6 +1950,21 @@
       "@id": "_:c_project",
       "@type": "TimePoint",
       "name": "during project, Aug 2025-May 2026"
+    },
+    {
+      "@id": "_:p_sn_agents",
+      "@type": "Population",
+      "name": "Extension agents, Senegal diagnostic sample"
+    },
+    {
+      "@id": "_:p_sn_farmers",
+      "@type": "Population",
+      "name": "Farmers, Senegal diagnostic sample"
+    },
+    {
+      "@id": "_:p_ng_farmers",
+      "@type": "Population",
+      "name": "Farmers, Nigeria diagnostic sample"
     }
   ]
 }

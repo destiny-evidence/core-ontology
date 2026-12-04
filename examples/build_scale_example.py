@@ -132,20 +132,24 @@ for label, d, lo, hi, f, pv, below in [("country (Senegal - Nigeria)", 5.12, 2.2
 
 arms.append({"@id": "_:arm_sn_diag", "@type": "Arm", "name": "Senegal diagnostic sample",
     "description": "Podor needs assessment: key informant interviews with farmers, extension agents and researchers.",
-    "_gap": "Each Observation below is about a different subgroup (extension agents, researchers, farmers). Subgroup belongs to neither the Arm nor anything else in the core, so it is only in the Observation name.",
     "hasObservation": [
-        obs("_:sn_fin_unaware", "Extension agents unaware of climate finance opportunities", "_:o_other", "_:c_diag", "Section 4.2", description="92%"),
-        obs("_:sn_fin_access", "Extension agents with access to financial resources for adaptation", "_:o_other", "_:c_diag", "Section 4.2", description="16.67%"),
-        obs("_:sn_women_agents", "Women among surveyed extension agents", "_:o_other", "_:c_diag", "Section 4.2", description="8.33%"),
-        obs("_:sn_heard", "Farmers reporting that advisers listen to them", "_:o_other", "_:c_diag", "Section 4.6", description="70%")]})
+        obs("_:sn_fin_unaware", "Extension agents unaware of climate finance opportunities", "_:o_other", "_:c_diag", "Section 4.2", hasPopulation=ref("_:p_sn_agents"), description="92%"),
+        obs("_:sn_fin_access", "Extension agents with access to financial resources for adaptation", "_:o_other", "_:c_diag", "Section 4.2", hasPopulation=ref("_:p_sn_agents"), description="16.67%"),
+        obs("_:sn_women_agents", "Women among surveyed extension agents", "_:o_other", "_:c_diag", "Section 4.2", hasPopulation=ref("_:p_sn_agents"), description="8.33%"),
+        obs("_:sn_heard", "Farmers reporting that advisers listen to them", "_:o_other", "_:c_diag", "Section 4.6", hasPopulation=ref("_:p_sn_farmers"), description="70%")]})
+POPULATIONS = [{"@id": "_:p_sn_agents", "@type": "Population", "name": "Extension agents, Senegal diagnostic sample"},
+               {"@id": "_:p_sn_farmers", "@type": "Population", "name": "Farmers, Senegal diagnostic sample"},
+               {"@id": "_:p_ng_farmers", "@type": "Population", "name": "Farmers, Nigeria diagnostic sample"}]
+by_id = lambda i: next(a for a in arms if a["@id"] == i)  # noqa: E731
 outcomes.append({"@id": "_:o_heard", "@type": "Outcome", "name": "Farmer reports being listened to by advisers"})
 SPARSE = ("Sparse Observation: the paper says this group was measured but reports no figures for it. "
           "It records what was compared so the Finding has something to refer to.")
 for sex in ("women", "men"):
-    arms.append({"@id": f"_:arm_sn_{sex}", "@type": "Arm", "name": f"Senegal diagnostic sample: {sex} farmers",
-        "_gap": "A subgroup of the Senegal diagnostic sample. Core cannot say so: Arms cannot be composed.",
-        "hasObservation": [{"@id": f"_:sn_heard_{sex}", "@type": "Observation", "measures": ref("_:o_heard"),
-                            "hasTimePoint": ref("_:c_diag"), "sourceLocation": "Section 4.6", "_comment": SPARSE}]})
+    by_id("_:arm_sn_diag")["hasObservation"].append(
+        {"@id": f"_:sn_heard_{sex}", "@type": "Observation", "measures": ref("_:o_heard"), "hasTimePoint": ref("_:c_diag"),
+         "hasPopulation": {"@type": "Population", "name": f"{sex.capitalize()} farmers, Senegal diagnostic sample",
+                           "subPopulationOf": ref("_:p_sn_farmers")},
+         "sourceLocation": "Section 4.6", "_comment": SPARSE})
 findings.append({"@type": "Finding", "compares": [ref("_:sn_heard_women"), ref("_:sn_heard_men")],
     "comparisonType": ref(NS + "betweenGroups"),
     "description": "Whether a farmer reported being listened to by advisers differed significantly by gender. The direction is not reported.",
@@ -155,13 +159,14 @@ findings.append({"@type": "Finding", "compares": [ref("_:sn_heard_women"), ref("
     "_gap": "The paper names no test and gives no statistic or p-value, so the HypothesisTest holds only a name: numbers are never inferred from prose."})
 arms.append({"@id": "_:arm_ng_diag", "@type": "Arm", "name": "Nigeria diagnostic sample", "description": "Enugu and Ebonyi needs assessment and validation workshops.",
     "hasObservation": [
-        obs("_:ng_fin_barrier", "Farmers citing poor awareness of climate finance as primary barrier", "_:o_other", "_:c_diag", "Section 4.2", description="65.1%")]})
+        obs("_:ng_fin_barrier", "Farmers citing poor awareness of climate finance as primary barrier", "_:o_other", "_:c_diag", "Section 4.2", hasPopulation=ref("_:p_ng_farmers"), description="65.1%")]})
 outcomes.append({"@id": "_:o_priorities", "@type": "Outcome", "name": "Training priorities"})
 for sex, text in (("women", "Financial literacy and organic, chemical-free pest and disease management to reduce input costs."),
                   ("men", "Advanced agro-technologies such as push-pull systems, and ICT tools for real-time weather forecasts.")):
-    arms.append({"@id": f"_:arm_ng_{sex}", "@type": "Arm", "name": f"Nigeria diagnostic sample: {sex} farmers",
-        "_gap": "A subgroup of the Nigeria diagnostic sample. Core cannot say so: Arms cannot be composed.",
-        "hasObservation": [obs(f"_:ng_prio_{sex}", "Training priorities", "_:o_priorities", "_:c_diag", "Section 4.2", description=text)]})
+    by_id("_:arm_ng_diag")["hasObservation"].append(
+        obs(f"_:ng_prio_{sex}", "Training priorities", "_:o_priorities", "_:c_diag", "Section 4.2", description=text,
+            hasPopulation={"@type": "Population", "name": f"{sex.capitalize()} farmers, Nigeria diagnostic sample",
+                           "subPopulationOf": ref("_:p_ng_farmers")}))
 findings.append({"@type": "Finding", "compares": [ref("_:ng_prio_women"), ref("_:ng_prio_men")],
     "comparisonType": ref(NS + "betweenGroups"),
     "description": "Female farmers prioritised financial literacy and low-input pest management; male farmers prioritised advanced agro-technologies and ICT tools.",
@@ -187,7 +192,10 @@ doc = {"@context": {"@vocab": NS, "_gap": None, "_comment": None, "_outcomes": "
        "_comment": "Hand mapping of Ozor et al. (2026), Sustainability 18, 8996, doi:10.3390/su18178996, onto the version 2 core model, core terms only. _gap keys mark where the model could not hold what the paper reports.",
        "@type": "LinkedDataEnhancement",
        "hasInvestigation": {"@type": "Investigation", "n": 1042, "unitOfAnalysis": "attendance",
+           "hasPopulation": {"@type": "Population", "name": "Farmers, extension agents and researchers",
+                             "description": "Attending capacity-strengthening workshops.",
+                             "_gap": "Described in words. Participant type as a coded value needs a domain vocabulary. The Arms state no Population of their own: each round's mix of participants is still in its description."},
            "hasSetting": SETTING, "hasArm": arms, "hasFinding": findings},
-       "@included": outcomes + times}
+       "@included": outcomes + times + POPULATIONS}
 from pathlib import Path
 json.dump(doc, open(Path(__file__).parent / "scale-extension.jsonld", "w"), indent=2, ensure_ascii=False)

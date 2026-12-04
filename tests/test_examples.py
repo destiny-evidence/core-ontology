@@ -99,9 +99,33 @@ def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
                 assert float(obs_n) <= float(arm_n), (arm, obs)
 
 
+def test_populations_are_linked_not_implied_by_position(example: Graph) -> None:
+    """subPopulationOf never loops. An Arm's Population is the study's or part
+    of it, where both are stated. An Observation's Population may be anything
+    the paper measured, except a group that belongs to a different Arm."""
+    ev = lambda name: URIRef(NS + name)  # noqa: E731
+    part_of = lambda p: set(example.transitive_objects(p, ev("subPopulationOf")))  # noqa: E731
+    stated = lambda node: set(example.objects(node, ev("hasPopulation")))  # noqa: E731
+    for population in set(example.subjects(ev("subPopulationOf"), None)):
+        assert all(population not in part_of(b) for b in part_of(population) - {population}), population
+    for study, arm in example.subject_objects(ev("hasArm")):
+        for narrow in stated(arm):
+            assert all(broad in part_of(narrow) for broad in stated(study)), arm
+        others = {p for other in example.objects(study, ev("hasArm")) if other != arm for p in stated(other)}
+        for observation in example.objects(arm, ev("hasObservation")):
+            for measured in stated(observation):
+                inside = part_of(measured)
+                assert inside & stated(arm) or not inside & (others - stated(study)), observation
+
+
 # --- Shapes: one checked way to write each kind of comparison (docs/shapes.md) ---
 
 EV = lambda name: URIRef(NS + name)  # noqa: E731
+
+
+def _group(g: Graph, observation):
+    """Who an Observation rests on: its own Population where it states one, otherwise its Arm."""
+    return g.value(observation, EV("hasPopulation")) or g.value(None, EV("hasObservation"), observation)
 
 
 def _parts(g: Graph, finding) -> dict:
@@ -112,6 +136,8 @@ def _parts(g: Graph, finding) -> dict:
         "observations": observations,
         "findings": {c for c in compared if (c, RDF.type, EV("Finding")) in g},
         "arms": {a for o in observations for a in g.subjects(EV("hasObservation"), o)},
+        "populations": {p for o in observations for p in g.objects(o, EV("hasPopulation"))},
+        "groups": {_group(g, o) for o in observations},
         "times": {t for o in observations for t in g.objects(o, EV("hasTimePoint"))},
         "outcomes": {c for o in observations for p in ("measures", "concerns") for c in g.objects(o, EV(p))},
         "comparators": set(g.objects(finding, EV("comparator"))),
@@ -119,12 +145,13 @@ def _parts(g: Graph, finding) -> dict:
 
 
 def _between_groups(g: Graph, f, p: dict) -> None:
-    assert not p["findings"] and len(p["arms"]) >= 2, "compares Observations of different Arms"
+    assert not p["findings"] and len(p["groups"]) >= 2, "compares Observations of different groups"
     assert len(p["times"]) <= 1, "at the same time, where a time is stated"
 
 
 def _change_over_time(g: Graph, f, p: dict) -> None:
     assert not p["findings"] and len(p["arms"]) == 1, "compares Observations of one Arm"
+    assert len(p["populations"]) <= 1, "and of one group within it"
     assert len(p["times"]) >= 2, "at different times"
     if len(p["observations"]) == 2:
         assert len(p["comparators"]) == 1, "a change between two times names the earlier Observation"
@@ -135,17 +162,18 @@ def _difference_in_differences(g: Graph, f, p: dict) -> None:
     for inner in p["findings"]:
         assert (inner, EV("comparisonType"), EV("changeOverTime")) in g
         assert len(_parts(g, inner)["observations"]) == 2, "each change is between two times"
-    arms = [frozenset(_parts(g, inner)["arms"]) for inner in p["findings"]]
-    assert arms[0] != arms[1], "the two changes are in different Arms"
+    groups = [frozenset(_parts(g, inner)["groups"]) for inner in p["findings"]]
+    assert groups[0] != groups[1], "the two changes are in different groups"
     times = [frozenset(_parts(g, inner)["times"]) for inner in p["findings"]]
     assert times[0] == times[1], "the two changes are over the same two times"
     starts = {t for inner in p["findings"] for c in g.objects(inner, EV("comparator")) for t in g.objects(c, EV("hasTimePoint"))}
     assert len(starts) == 1, "and both start from the same time"
-    assert len(p["comparators"]) == 1, "names the comparator Arm's change"
+    assert len(p["comparators"]) == 1, "names the comparator group's change"
 
 
 def _association(g: Graph, f, p: dict) -> None:
     assert not p["findings"] and len(p["arms"]) == 1, "relates measures on one Arm"
+    assert len(p["populations"]) <= 1, "and on one group within it"
     assert len(p["outcomes"]) >= 2 and not p["comparators"]
 
 

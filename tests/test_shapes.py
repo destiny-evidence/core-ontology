@@ -1,7 +1,7 @@
 """The SHACL shapes accept every example and reject the mistakes they exist to catch.
 
-The shapes also say what a form needs to draw each field, so a shape that is
-wrong here produces a wrong form."""
+The shapes also drive the record builder in form/, so a shape that is wrong
+here produces a wrong form there."""
 
 import copy
 import json
@@ -30,7 +30,7 @@ def problems(record: Graph, shapes: Graph, ontology: Graph) -> str:
 
 
 def test_counts_of_different_units_are_not_compared(shapes: Graph, ontology: Graph) -> None:
-    """Seven test items are not more than ten pupils."""
+    """Seven knowledge areas are not more than five people."""
 
     def edit(inv: dict) -> None:
         inv["hasArm"][0].update(n=10, unitOfAnalysis="pupil")
@@ -58,6 +58,28 @@ def test_two_times_may_follow_the_same_one(shapes: Graph, ontology: Graph) -> No
         baseline, week12, relapse = _times(inv, "baseline", "week 12", "at first relapse")
         week12["follows"] = {"@id": "_:t_baseline"}
         relapse["follows"] = {"@id": "_:t_baseline"}
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_who_is_measured_need_not_be_who_was_allocated(shapes: Graph, ontology: Graph) -> None:
+    """Teachers were trained and pupils were tested: neither is part of the other."""
+
+    def edit(inv: dict) -> None:
+        inv["hasArm"][0]["hasPopulation"] = {"@type": "Population", "name": "Teachers given the training"}
+        inv["hasArm"][0]["hasObservation"]["hasPopulation"] = {"@type": "Population", "name": "Pupils of those teachers"}
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_an_observation_may_state_a_population_when_its_arm_states_none(shapes: Graph, ontology: Graph) -> None:
+    """A subgroup of the study, in an Arm nobody described."""
+
+    def edit(inv: dict) -> None:
+        inv["hasPopulation"] = {"@id": "_:all", "@type": "Population", "name": "Kindergarten pupils"}
+        inv["hasArm"][1]["hasPopulation"] = {"@id": "_:all"}
+        inv["hasArm"][0]["hasObservation"]["hasPopulation"] = {
+            "@type": "Population", "name": "Girls", "subPopulationOf": {"@id": "_:all"}}
 
     assert problems(broken(edit), shapes, ontology) == ""
 
@@ -102,6 +124,12 @@ def _same_arm_for_between_groups(inv: dict) -> None:
 
 def _between_groups_at_different_times(inv: dict) -> None:
     inv["hasArm"][1]["hasObservation"]["hasTimePoint"] = {"@type": "TimePoint", "name": "six-week follow-up"}
+
+
+def _same_population_for_between_groups(inv: dict) -> None:
+    _same_arm_for_between_groups(inv)
+    for observation in inv["hasArm"][0]["hasObservation"]:
+        observation["hasPopulation"] = {"@id": "_:everyone", "@type": "Population", "name": "Everyone in the group"}
 
 
 def _change_over_time_without_comparator(inv: dict) -> None:
@@ -166,6 +194,27 @@ def _observation_larger_than_arm(inv: dict) -> None:
     inv["hasArm"][0]["n"] = 10
 
 
+def _population_part_of_itself(inv: dict) -> None:
+    inv["hasPopulation"] = {"@id": "_:all", "@type": "Population", "name": "Pupils", "subPopulationOf": {"@id": "_:all"}}
+
+
+def _arm_population_not_part_of_the_study(inv: dict) -> None:
+    inv["hasPopulation"] = {"@type": "Population", "name": "Kindergarten pupils"}
+    inv["hasArm"][0]["hasPopulation"] = {"@type": "Population", "name": "Pupils given music therapy"}
+
+
+def _observation_on_another_arms_population(inv: dict) -> None:
+    inv["hasArm"][0]["hasPopulation"] = {"@type": "Population", "name": "Pupils given music therapy"}
+    inv["hasArm"][1]["hasPopulation"] = {"@id": "_:others", "@type": "Population", "name": "Pupils taught as usual"}
+    inv["hasArm"][0]["hasObservation"]["hasPopulation"] = {
+        "@type": "Population", "name": "Girls taught as usual", "subPopulationOf": {"@id": "_:others"}}
+
+
+def _observation_on_another_arms_population_when_its_own_states_none(inv: dict) -> None:
+    inv["hasArm"][1]["hasPopulation"] = {"@id": "_:others", "@type": "Population", "name": "Pupils taught as usual"}
+    inv["hasArm"][0]["hasObservation"]["hasPopulation"] = {"@id": "_:others"}
+
+
 def _negative_sd(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"]["sd"] = -1
 
@@ -216,7 +265,8 @@ def _no_arms(inv: dict) -> None:
 
 MISTAKES = {
     _one_observation: "compares at least two things",
-    _same_arm_for_between_groups: "from at least two Arms",
+    _same_arm_for_between_groups: "from at least two groups",
+    _same_population_for_between_groups: "from at least two groups",
     _between_groups_at_different_times: "compares groups at the same time",
     _change_over_time_without_comparator: "change-over-time Finding",
     _change_over_time_at_one_time_point: "change-over-time Finding",
@@ -230,6 +280,10 @@ MISTAKES = {
     _benchmark_with_no_name: "MinCountConstraintComponent",
     _concerns_something_unmeasured: "may only concern a Variable",
     _observation_larger_than_arm: "cannot count more units than its Arm",
+    _population_part_of_itself: "cannot be part of itself",
+    _arm_population_not_part_of_the_study: "the study's Population or part of it",
+    _observation_on_another_arms_population: "belongs to a different Arm",
+    _observation_on_another_arms_population_when_its_own_states_none: "belongs to a different Arm",
     _negative_sd: "MinInclusiveConstraintComponent",
     _text_for_a_number: "OrConstraintComponent",
     _time_point_that_follows_two: "follows at most one other",
@@ -285,6 +339,15 @@ def test_a_difference_in_differences_runs_both_changes_from_the_same_time(shapes
         nodes["_:control_change"]["comparator"] = {"@id": "_:control_endline"}
 
     assert "start from the same time" in problems(did_trial(edit), shapes, ontology)
+
+
+def test_a_difference_in_differences_reported_only_as_a_p_value_is_still_nested(shapes: Graph, ontology: Graph) -> None:
+    """No estimate, and no figures for either change: the nesting is what says what was compared."""
+    doc = json.loads((ROOT / "examples" / "did-cluster-trial.jsonld").read_text())
+    (outer,) = [f for f in doc["hasInvestigation"]["hasFinding"] if "differenceInDifferences" in json.dumps(f.get("comparisonType"))]
+    del outer["hasEffectEstimate"]
+    outer["hasHypothesisTest"] = {"@type": "HypothesisTest", "pValue": 0.08}
+    assert problems(Graph().parse(data=json.dumps(doc), format="json-ld"), shapes, ontology) == ""
 
 
 @pytest.mark.parametrize("edit", MISTAKES, ids=lambda f: f.__name__.strip("_"))

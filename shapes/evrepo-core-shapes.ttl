@@ -88,11 +88,18 @@ evsh:InvestigationShape a sh:NodeShape ;
         sh:description "Where the study took place. A study in several places has one Setting for each."@en ;
         sh:class evrepo:Setting ;
         dash:editor dash:DetailsEditor ;
+        sh:group evsh:AboutGroup ; sh:order 1.6
+    ] , [
+        sh:path evrepo:hasPopulation ;
+        sh:name "Population"@en ;
+        sh:description "Everyone or everything the study enrolled."@en ;
+        sh:class evrepo:Population ; sh:maxCount 1 ;
+        dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 1.7
     ] , [
         sh:path evrepo:hasArm ;
         sh:name "Arms"@en ;
-        sh:description "The groups of units in the study. One Arm per group; subgroups that are compared are Arms too. A single-group study has one."@en ;
+        sh:description "The groups of units in the study. One Arm for each group the design creates, by allocation, exposure or separate recruitment. A subgroup is not an Arm: it is a Population on the Observations that rest on it. A single-group study has one Arm."@en ;
         sh:class evrepo:Arm ; sh:minCount 1 ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StructureGroup ; sh:order 3
@@ -141,6 +148,13 @@ evsh:ArmShape a sh:NodeShape ;
         sh:name "Settings"@en ;
         sh:description "Where this group was, only when it differs from or narrows the study's."@en ;
         sh:class evrepo:Setting ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:AboutGroup ; sh:order 3.6
+    ] , [
+        sh:path evrepo:hasPopulation ;
+        sh:name "Population"@en ;
+        sh:description "The units allocated to this Arm. Make it part of the study population."@en ;
+        sh:class evrepo:Population ; sh:maxCount 1 ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 3.7
     ] , [
@@ -226,6 +240,31 @@ evsh:TimePointOrderRule a sh:NodeShape ;
             SELECT $this WHERE { $this evrepo:follows+ $this }"""
     ] .
 
+evsh:PopulationShape a sh:NodeShape ;
+    sh:targetClass evrepo:Population ;
+    rdfs:label "Population"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "Who or what was studied, briefly: grade 1 pupils, smallholder farmers."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:order 1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:description "Eligibility, how they were recruited, anything else the paper says about who they are."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 2
+    ] , [
+        sh:path evrepo:subPopulationOf ;
+        sh:name "Part of"@en ;
+        sh:description "The broader Population this one is drawn from: the study population for an Arm, the Arm's for an analysed subset."@en ;
+        sh:class evrepo:Population ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:order 3
+    ] .
+
 evsh:SettingShape a sh:NodeShape ;
     sh:targetClass evrepo:Setting ;
     rdfs:label "Setting"@en ;
@@ -284,6 +323,13 @@ evsh:ObservationShape a sh:NodeShape ;
         sh:name "Settings"@en ;
         sh:description "Where this measurement was made, only when it differs from its Arm's."@en ;
         sh:class evrepo:Setting ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:AboutGroup ; sh:order 5.9
+    ] , [
+        sh:path evrepo:hasPopulation ;
+        sh:name "Population"@en ;
+        sh:description "When this measurement rests on a subgroup or an analysed subset of the Arm. Make it part of the Arm's population."@en ;
+        sh:class evrepo:Population ; sh:maxCount 1 ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:AboutGroup ; sh:order 6
     ] , [
@@ -542,6 +588,13 @@ evsh:AdjustmentShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
+    ] , [
+        sh:path evrepo:informedBy ;
+        sh:name "Informed by"@en ;
+        sh:description "The Population whose make-up this adjustment accounts for, when the paper says only that it adjusted for the population."@en ;
+        sh:class evrepo:Population ; sh:maxCount 1 ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:order 3
     ] .
 
 # Which test was used is the node's type, so there is no field for it. Every
@@ -628,6 +681,10 @@ evsh:ZTestShape a sh:NodeShape ;
 # hasObservation backwards. The same walk feeds a form: once a coder picks a
 # comparison type these shapes say how many Arms, times and Variables to ask
 # for.
+#
+# A group is who an Observation rests on: its own Population where it states
+# one (a subgroup), otherwise its Arm. Telling two groups apart needs
+# SHACL-SPARQL, so those rules are further down.
 # =============================================================================
 
 evsh:BetweenGroupsShape a sh:NodeShape ;
@@ -635,14 +692,13 @@ evsh:BetweenGroupsShape a sh:NodeShape ;
     rdfs:label "Between groups"@en ;
     evsh:forComparisonType evrepo:betweenGroups ;
     sh:or ( [ sh:not evsh:IsBetweenGroups ] evsh:BetweenGroupsForm ) ;
-    sh:message "A between-groups Finding compares Observations, not Findings, from at least two Arms."@en .
+    sh:message "A between-groups Finding compares Observations, not Findings."@en .
 
 evsh:IsBetweenGroups a sh:NodeShape ;
     sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:betweenGroups ] .
 
 evsh:BetweenGroupsForm a sh:NodeShape ;
-    sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] ;
-    sh:property [ sh:path ( evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 2 ] .
+    sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] .
 
 evsh:ComparatorMeansTwoShape a sh:NodeShape ;
     sh:targetClass evrepo:Finding ;
@@ -657,7 +713,7 @@ evsh:ChangeOverTimeShape a sh:NodeShape ;
     rdfs:label "Change over time"@en ;
     evsh:forComparisonType evrepo:changeOverTime ;
     sh:or ( [ sh:not evsh:IsChangeOverTime ] evsh:ChangeOverTimeForm ) ;
-    sh:message "A change-over-time Finding compares Observations of one Arm at different time points. A change between two times names the earlier Observation as its comparator; a test across more than two has none."@en .
+    sh:message "A change-over-time Finding compares Observations of one group, within one Arm, at different time points. A change between two times names the earlier Observation as its comparator; a test across more than two has none."@en .
 
 evsh:IsChangeOverTime a sh:NodeShape ;
     sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:changeOverTime ] .
@@ -665,6 +721,7 @@ evsh:IsChangeOverTime a sh:NodeShape ;
 evsh:ChangeOverTimeForm a sh:NodeShape ;
     sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] ;
     sh:property [ sh:path ( evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ( evrepo:compares evrepo:hasPopulation ) ; sh:maxCount 1 ] ;
     sh:property [ sh:path ( evrepo:compares evrepo:hasTimePoint ) ; sh:minCount 2 ] ;
     sh:or ( [ sh:property [ sh:path evrepo:comparator ; sh:minCount 1 ] ]
             [ sh:property [ sh:path evrepo:compares ; sh:minCount 3 ] ] ) .
@@ -678,7 +735,7 @@ evsh:DifferenceInDifferencesShape a sh:NodeShape ;
     rdfs:label "Difference in differences"@en ;
     evsh:forComparisonType evrepo:differenceInDifferences ;
     sh:or ( [ sh:not evsh:IsDifferenceInDifferences ] evsh:DifferenceInDifferencesForm ) ;
-    sh:message "A difference in differences compares two change-over-time Findings, one for each of two Arms, and names the comparator Arm's change as its comparator. It never compares Observations directly."@en .
+    sh:message "A difference in differences compares two change-over-time Findings, and names the comparator group's change as its comparator. It never compares Observations directly."@en .
 
 evsh:IsDifferenceInDifferences a sh:NodeShape ;
     sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:differenceInDifferences ] .
@@ -686,7 +743,6 @@ evsh:IsDifferenceInDifferences a sh:NodeShape ;
 evsh:DifferenceInDifferencesForm a sh:NodeShape ;
     sh:property [ sh:path evrepo:compares ; sh:minCount 2 ; sh:maxCount 2 ;
                   sh:class evrepo:Finding ; sh:node evsh:IsChangeBetweenTwoTimes ] ;
-    sh:property [ sh:path ( evrepo:compares evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 2 ] ;
     sh:property [ sh:path evrepo:comparator ; sh:minCount 1 ] .
 
 # Times. Kept apart from the forms above so that each failure has its own
@@ -720,7 +776,7 @@ evsh:AssociationShape a sh:NodeShape ;
     rdfs:label "Association"@en ;
     evsh:forComparisonType evrepo:association ;
     sh:or ( [ sh:not evsh:IsAssociation ] evsh:AssociationForm ) ;
-    sh:message "An association relates Observations of at least two Variables on one Arm, and has no comparator."@en .
+    sh:message "An association relates Observations of at least two Variables on one group, within one Arm, and has no comparator."@en .
 
 evsh:IsAssociation a sh:NodeShape ;
     sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:association ] .
@@ -728,6 +784,7 @@ evsh:IsAssociation a sh:NodeShape ;
 evsh:AssociationForm a sh:NodeShape ;
     sh:property [ sh:path evrepo:compares ; sh:class evrepo:Observation ] ;
     sh:property [ sh:path ( evrepo:compares [ sh:inversePath evrepo:hasObservation ] ) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ( evrepo:compares evrepo:hasPopulation ) ; sh:maxCount 1 ] ;
     sh:property [ sh:path ( evrepo:compares [ sh:alternativePath ( evrepo:measures evrepo:concerns ) ] ) ; sh:minCount 2 ] ;
     sh:property [ sh:path evrepo:comparator ; sh:maxCount 0 ] .
 
@@ -790,6 +847,46 @@ evsh:ComparatorIsComparedRule a sh:NodeShape ;
             }"""
     ] .
 
+evsh:BetweenGroupsGroupsRule a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Between groups: different groups"@en ;
+    sh:sparql [
+        sh:message "A between-groups Finding compares Observations from at least two groups: different Arms, or different Populations within an Arm."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this WHERE {
+                $this evrepo:comparisonType evrepo:betweenGroups .
+                FILTER NOT EXISTS {
+                    $this evrepo:compares ?a , ?b .
+                    ?armA evrepo:hasObservation ?a .
+                    ?armB evrepo:hasObservation ?b .
+                    OPTIONAL { ?a evrepo:hasPopulation ?populationA }
+                    OPTIONAL { ?b evrepo:hasPopulation ?populationB }
+                    FILTER (COALESCE(?populationA, ?armA) != COALESCE(?populationB, ?armB))
+                }
+            }"""
+    ] .
+
+evsh:DifferenceInDifferencesGroupsRule a sh:NodeShape ;
+    sh:targetClass evrepo:Finding ;
+    rdfs:label "Difference in differences: different groups"@en ;
+    sh:sparql [
+        sh:message "A difference in differences compares the changes in two different groups."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this WHERE {
+                $this evrepo:comparisonType evrepo:differenceInDifferences .
+                FILTER NOT EXISTS {
+                    $this evrepo:compares/evrepo:compares ?a , ?b .
+                    ?armA evrepo:hasObservation ?a .
+                    ?armB evrepo:hasObservation ?b .
+                    OPTIONAL { ?a evrepo:hasPopulation ?populationA }
+                    OPTIONAL { ?b evrepo:hasPopulation ?populationB }
+                    FILTER (COALESCE(?populationA, ?armA) != COALESCE(?populationB, ?armB))
+                }
+            }"""
+    ] .
+
 evsh:FindingConcernsRule a sh:NodeShape ;
     sh:targetClass evrepo:Finding ;
     rdfs:label "Finding topics"@en ;
@@ -816,6 +913,62 @@ evsh:ArmCountRule a sh:NodeShape ;
                 OPTIONAL { $this evrepo:unitOfAnalysis ?armUnit }
                 OPTIONAL { ?value evrepo:unitOfAnalysis ?obsUnit }
                 FILTER (?obsN > ?armN && COALESCE(?armUnit, "") = COALESCE(?obsUnit, ""))
+            }"""
+    ] .
+
+evsh:PopulationNestingRule a sh:NodeShape ;
+    sh:targetClass evrepo:Population ;
+    rdfs:label "Population nesting"@en ;
+    sh:sparql [
+        sh:message "A Population cannot be part of itself, directly or through other Populations."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this WHERE { $this evrepo:subPopulationOf ?value . ?value evrepo:subPopulationOf* $this }"""
+    ] .
+
+# An Arm's Population is the study's Population, or part of it. Checked only
+# when both are stated.
+
+evsh:ArmPopulationRule a sh:NodeShape ;
+    sh:targetClass evrepo:Arm ;
+    rdfs:label "Arm population"@en ;
+    sh:sparql [
+        sh:message "An Arm's Population is the study's Population or part of it."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this evrepo:hasPopulation ?value .
+                ?investigation evrepo:hasArm $this ; evrepo:hasPopulation ?broader .
+                FILTER NOT EXISTS { ?value evrepo:subPopulationOf* ?broader }
+            }"""
+    ] .
+
+# An Observation in one Arm must not point at the people of another Arm.
+#
+# It fails when its Population is another Arm's Population, or part of one.
+# Two exceptions:
+#   - it is also part of its own Arm's Population;
+#   - the other Arm's Population is the whole study's.
+#
+# Nothing else is required. The people measured need not be the people
+# allocated: teachers are trained and their pupils are tested.
+
+evsh:ObservationPopulationRule a sh:NodeShape ;
+    sh:targetClass evrepo:Observation ;
+    rdfs:label "Observation population"@en ;
+    sh:sparql [
+        sh:message "This Observation's Population belongs to a different Arm. Put the Observation in that Arm."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this evrepo:hasPopulation ?value .
+                ?arm evrepo:hasObservation $this .
+                ?investigation evrepo:hasArm ?arm , ?other .
+                FILTER (?other != ?arm)
+                ?other evrepo:hasPopulation ?theirs .
+                ?value evrepo:subPopulationOf* ?theirs .
+                FILTER NOT EXISTS { ?investigation evrepo:hasPopulation ?theirs }
+                FILTER NOT EXISTS { ?arm evrepo:hasPopulation ?own . ?value evrepo:subPopulationOf* ?own }
             }"""
     ] .
 
