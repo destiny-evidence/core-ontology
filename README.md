@@ -47,7 +47,7 @@ This branch carries the version 2 pre-release, the Observation-centred model.
 An `Investigation` has `Arm`s; each Arm holds `Observation`s; a `Finding`
 compares Observations and carries `EffectEstimate`s, which may record
 `Adjustment`s. Coded values are wrapped in a `CodingAnnotation` that records
-supporting text, coder and status.
+supporting text and status.
 
 See [docs/observation-model.md](docs/observation-model.md) for the model, what
 changed from version 1, and the questions still open. Version 2 is a clean

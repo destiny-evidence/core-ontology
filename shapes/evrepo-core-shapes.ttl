@@ -420,7 +420,7 @@ evsh:ObservationShape a sh:NodeShape ;
         sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
         sh:group evsh:DiagnosticGroup ; sh:order 23
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 # A number as JSON-LD delivers it. The ontology declares xsd:decimal, but a
 # JSON number with a fraction arrives as xsd:double and one without as
@@ -433,7 +433,7 @@ evsh:Number
 # --- Provenance, shared by every node shape but LinkedDataEnhancement's ---
 #
 # Any node may quote the passage from the source that supports it and say
-# where that passage is. codedBy is offered only where its domain allows.
+# where that passage is.
 
 evsh:supportingText a sh:PropertyShape ;
     sh:path evrepo:supportingText ;
@@ -450,12 +450,6 @@ evsh:sourceLocation a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:group evsh:ProvenanceGroup ; sh:order 91 .
 
-evsh:codedBy a sh:PropertyShape ;
-    sh:path evrepo:codedBy ;
-    sh:name "Coded by"@en ;
-    sh:maxCount 1 ;
-    sh:group evsh:ProvenanceGroup ; sh:order 92 .
-
 # A coded value's provenance. Its codedValue and status are not shaped here:
 # what they hold depends on the subclass and on the domain vocabulary that
 # uses the pattern. Every subclass is named as a target, for validators that
@@ -465,7 +459,7 @@ evsh:CodingAnnotationShape a sh:NodeShape ;
         evrepo:StringCodingAnnotation ,
         evrepo:NumericCodingAnnotation ;
     rdfs:label "Coding annotation"@en ;
-    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 # =============================================================================
 # Finding and what it holds
@@ -530,7 +524,7 @@ evsh:FindingShape a sh:NodeShape ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StatisticsGroup ; sh:order 11
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy ;
+    sh:property evsh:supportingText , evsh:sourceLocation ;
     # The base rule: a Finding is a comparison.
     sh:property [ sh:path evrepo:compares ; sh:minCount 2 ;
                   sh:message "A Finding compares at least two things."@en ] .
@@ -605,7 +599,7 @@ evsh:EffectEstimateShape a sh:NodeShape ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StructureGroup ; sh:order 23
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:AdjustmentShape a sh:NodeShape ;
     sh:targetClass evrepo:Adjustment ;
@@ -687,7 +681,7 @@ evsh:HypothesisTestShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         sh:order 9
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy ;
+    sh:property evsh:supportingText , evsh:sourceLocation ;
     sh:or ( [ sh:class evrepo:FTest ] [ sh:class evrepo:Anova ]
             [ sh:property [ sh:path evrepo:denominatorDegreesOfFreedom ; sh:maxCount 0 ] ] ) ;
     sh:message "Only an F-test has denominator degrees of freedom."@en .
@@ -853,7 +847,7 @@ evsh:BenchmarkShape a sh:NodeShape ;
         dash:editor dash:TextAreaEditor ;
         sh:order 3
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:BenchmarkIsComparatorRule a sh:NodeShape ;
     sh:targetClass evrepo:Finding ;

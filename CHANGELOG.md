@@ -4,9 +4,9 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
-## Proposed: supporting text and source location on any node
+## Proposed: provenance property improvements
 
-Widens two terms.
+Widens two terms and removes one.
 
 - Removed the domain of `supportingText`, so any node can carry the passage
   from the source that supports it.
@@ -16,6 +16,7 @@ Widens two terms.
   a form has a place for them on a study, an Arm or a Population too. A
   CodingAnnotation has a shape for its provenance fields; its value and
   status are still not shaped.
+- Removed `codedBy`, recorded in `tests/removed-terms.txt`.
 
 ## Proposed: Observations that belong to the study
 

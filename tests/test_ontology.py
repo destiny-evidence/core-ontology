@@ -171,7 +171,7 @@ def test_a_count_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Gr
 
 
 def test_a_finding_can_be_named_and_described(ontology: Graph) -> None:
-    for prop in ("name", "description", "codedBy"):
+    for prop in ("name", "description"):
         assert EVREPO("Finding") in domain_classes(ontology, EVREPO(prop)), prop
 
 
@@ -255,13 +255,12 @@ def test_only_an_f_test_has_a_second_degrees_of_freedom(ontology: Graph) -> None
 def test_a_benchmark_holds_the_fixed_value_and_can_be_described(ontology: Graph) -> None:
     assert (EVREPO("Benchmark"), RDF.type, OWL.Class) in ontology
     assert domain_classes(ontology, EVREPO("comparatorValue")) == {EVREPO("Benchmark")}
-    for prop in ("name", "description", "codedBy"):
+    for prop in ("name", "description"):
         assert EVREPO("Benchmark") in domain_classes(ontology, EVREPO(prop)), prop
 
 
-def test_a_hypothesis_test_can_be_named_and_say_who_coded_it(ontology: Graph) -> None:
-    for prop in ("codedBy", "name"):
-        assert EVREPO("HypothesisTest") in domain_classes(ontology, EVREPO(prop)), prop
+def test_a_hypothesis_test_can_be_named(ontology: Graph) -> None:
+    assert EVREPO("HypothesisTest") in domain_classes(ontology, EVREPO("name"))
 
 
 def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
