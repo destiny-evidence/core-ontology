@@ -490,9 +490,10 @@ evrepo:estimateSource a owl:ObjectProperty ;
 # Effect size metrics — what an EffectEstimate measures
 #
 # Which metric an estimate is in is the node's type, as the test is for a
-# HypothesisTest. Three kinds group metrics by the scale their values are on:
-# standardised mean differences, ratios and correlations. A domain vocabulary
-# may add its own subclasses. Each points to the Statistical Methods Ontology
+# HypothesisTest. Three kinds group metrics that a paper may name only by
+# family and that are read the same way: standardised mean differences,
+# ratios and correlations. MeanDifference and RiskDifference are single
+# metrics and have no kind. A domain vocabulary may add its own subclasses. Each points to the Statistical Methods Ontology
 # (STATO) for meaning; it is not imported.
 # =============================================================================
 

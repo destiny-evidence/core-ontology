@@ -49,12 +49,20 @@ EffectEstimate
 | `correlationR` | `Correlation` |
 | no concept | a plain `EffectEstimate` with a `name` |
 
-- **Three classes group metrics by the scale their values are on.** A ratio
-  is above zero and its standard error is on the log scale. A correlation lies
-  between -1 and 1 and has no direction. The standardised mean differences
-  share a unit, the standard deviation. A shape needs to know these things
-  before it can check a value, as a reader needs to know whether a statistic
-  is t or F.
+- **Three classes are kinds of metric.** A kind is a family that a paper may
+  report without saying which member it used, and its members are all read
+  the same way. A standardised mean difference is in standard deviations,
+  whichever SD it was divided by. A ratio is above zero, 1 means no
+  difference, and its standard error is on the log scale. A correlation lies
+  between -1 and 1 and has no comparator. A reader needs to know these things
+  before reading a value, as they need to know whether a statistic is t or F.
+  Where a shape checks a value, it checks it by kind: `RatioShape` and
+  `CorrelationRangeShape`.
+- **The two differences have no kind.** `MeanDifference` and `RiskDifference`
+  are each a single metric, so there is no family for a paper to name
+  instead. They are not grouped together either: a mean difference is in the
+  units of the Variable, and a risk difference is a difference between
+  proportions.
 - **Choosing a type.** Use the specific metric where the paper names one. Use
   the kind where it names only the family: "standardised mean difference",
   "effect size (SD units)". Use a plain `EffectEstimate` with a `name` for
