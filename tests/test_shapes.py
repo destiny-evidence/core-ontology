@@ -418,3 +418,30 @@ def test_every_shape_path_is_a_core_term(shapes: Graph, ontology: Graph) -> None
 
     paths = {str(o) for o in shapes.objects(None, SH.path) if isinstance(o, URIRef)}
     assert {p for p in paths if p.startswith(NS)} - core_terms(ontology) == set()
+
+
+def test_every_kind_of_node_offers_supporting_text_and_where_it_is(shapes: Graph, ontology: Graph) -> None:
+    """A form has a place for the passage from the source, and where it is, on
+    every kind of node.
+    
+    Concepts, and classes the ontology defines by listing
+    their members (owl:oneOf), such as CodingStatus and PValueComparator, are
+    values picked in a form, not nodes filled in. LinkedDataEnhancement only
+    wraps a reference. These are all excluded from checks.
+    """
+    from rdflib import OWL, RDF, RDFS, SKOS, URIRef
+    from rdflib.namespace import SH
+
+    provenance = {URIRef(NS + "supportingText"), URIRef(NS + "sourceLocation")}
+    classes = {c for c in ontology.subjects(RDF.type, OWL.Class) if isinstance(c, URIRef) and str(c).startswith(NS)}
+    concepts = {c for c in classes if SKOS.Concept in ontology.transitive_objects(c, RDFS.subClassOf)}
+    defined_by_members = {c for c in classes if (c, OWL.oneOf, None) in ontology}
+    nodes = classes - concepts - defined_by_members - {URIRef(NS + "LinkedDataEnhancement")}
+
+    def offered(cls: URIRef) -> set:
+        return {path
+                for shape in shapes.subjects(SH.targetClass, cls)
+                for prop in shapes.objects(shape, SH.property)
+                for path in shapes.objects(prop, SH.path)}
+
+    assert {str(c)[len(NS):] for c in nodes if not provenance <= offered(c)} == set()

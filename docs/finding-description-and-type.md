@@ -24,7 +24,6 @@ the version 2 pre-release. Independent of the hypothesis-tests proposal.
 | `description` | What the comparison found, in the coder's words |
 | `supportingText` | The verbatim passage it rests on |
 | `sourceLocation` | Where that passage is |
-| `codedBy` | Who wrote the description |
 
 `description` is always the coder's wording and `supportingText` is always
 verbatim, so no flag is needed to tell them apart. A description with no
