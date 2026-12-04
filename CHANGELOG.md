@@ -4,12 +4,14 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
-## Proposed: A name and description for an Investigation
+## Proposed: A name and description on any node
 
 Widens two terms.
 
-- Widened `name` and `description` to an Investigation, for a short title for
-  the study and the coder's account of it.
+- Removed the domain of `name` and `description`, so any node may carry
+  them. There is no longer a list of classes to keep up to date.
+- The Investigation shape offers a name, a short label such as the first
+  author and year, and a description.
 
 ## Proposed: provenance property improvements
 

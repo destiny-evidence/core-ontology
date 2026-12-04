@@ -73,7 +73,7 @@ evsh:InvestigationShape a sh:NodeShape ;
     sh:property [
         sh:path evrepo:name ;
         sh:name "Name"@en ;
-        sh:description "A short title for this study, such as the name the paper gives it."@en ;
+        sh:description "A short label for this investigation, such as the first author and year: Smith (2019). Not the paper's title, which may cover more than one investigation."@en ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         sh:group evsh:AboutGroup ; sh:order 0.1
     ] , [
