@@ -104,6 +104,13 @@ evsh:InvestigationShape a sh:NodeShape ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StructureGroup ; sh:order 3
     ] , [
+        sh:path evrepo:hasObservation ;
+        sh:name "Results for the whole study"@en ;
+        sh:description "Only for a result about the study as a whole: figures pooled across the Arms, a whole-sample baseline, or a result about no group of units. A measurement on one group belongs to its Arm."@en ;
+        sh:class evrepo:Observation ;
+        dash:editor dash:DetailsEditor ;
+        sh:group evsh:StructureGroup ; sh:order 3.5
+    ] , [
         sh:path evrepo:hasFinding ;
         sh:name "Findings"@en ;
         sh:description "Comparisons the study reports. A result with nothing to compare is an Observation on its Arm, not a Finding."@en ;
@@ -167,8 +174,8 @@ evsh:ArmShape a sh:NodeShape ;
     ] , [
         sh:path evrepo:hasObservation ;
         sh:name "Observations"@en ;
-        sh:description "Each measurement taken on this Arm. An Arm measured at two times has two."@en ;
-        sh:class evrepo:Observation ; sh:minCount 1 ;
+        sh:description "Each measurement taken on this Arm. An Arm measured at two times has two. An Arm the paper gives no figures for has none."@en ;
+        sh:class evrepo:Observation ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StructureGroup ; sh:order 6
     ] .
@@ -719,7 +726,7 @@ evsh:ChangeOverTimeShape a sh:NodeShape ;
     rdfs:label "Change over time"@en ;
     evsh:forComparisonType evrepo:changeOverTime ;
     sh:or ( [ sh:not evsh:IsChangeOverTime ] evsh:ChangeOverTimeForm ) ;
-    sh:message "A change-over-time Finding compares Observations of one group, within one Arm, at different time points. A change between two times names the earlier Observation as its comparator; a test across more than two has none."@en .
+    sh:message "A change-over-time Finding compares Observations of one group, within one Arm or the study as a whole, at different time points. A change between two times names the earlier Observation as its comparator; a test across more than two has none."@en .
 
 evsh:IsChangeOverTime a sh:NodeShape ;
     sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:changeOverTime ] .
@@ -782,7 +789,7 @@ evsh:AssociationShape a sh:NodeShape ;
     rdfs:label "Association"@en ;
     evsh:forComparisonType evrepo:association ;
     sh:or ( [ sh:not evsh:IsAssociation ] evsh:AssociationForm ) ;
-    sh:message "An association relates Observations of at least two Variables on one group, within one Arm, and has no comparator."@en .
+    sh:message "An association relates Observations of at least two Variables on one group, within one Arm or the study as a whole, and has no comparator."@en .
 
 evsh:IsAssociation a sh:NodeShape ;
     sh:property [ sh:path evrepo:comparisonType ; sh:hasValue evrepo:association ] .
@@ -907,10 +914,10 @@ evsh:FindingConcernsRule a sh:NodeShape ;
     ] .
 
 evsh:ArmCountRule a sh:NodeShape ;
-    sh:targetClass evrepo:Arm ;
-    rdfs:label "Arm counts"@en ;
+    sh:targetClass evrepo:Arm , evrepo:Investigation ;
+    rdfs:label "Counts"@en ;
     sh:sparql [
-        sh:message "An Observation cannot count more units than its Arm, when both count the same unit."@en ;
+        sh:message "An Observation cannot count more units than the Arm or study it belongs to, when both count the same unit."@en ;
         sh:prefixes evsh: ;
         sh:select """
             SELECT $this ?value WHERE {
@@ -976,6 +983,38 @@ evsh:ObservationPopulationRule a sh:NodeShape ;
                 FILTER NOT EXISTS { ?investigation evrepo:hasPopulation ?theirs }
                 FILTER NOT EXISTS { ?arm evrepo:hasPopulation ?own . ?value evrepo:subPopulationOf* ?own }
             }"""
+    ] .
+
+evsh:StudyObservationPopulationRule a sh:NodeShape ;
+    sh:targetClass evrepo:Observation ;
+    rdfs:label "Study observation population"@en ;
+    sh:sparql [
+        sh:message "This Observation belongs to the study but rests on one Arm's Population. Put the Observation in that Arm."@en ;
+        sh:prefixes evsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                ?investigation evrepo:hasObservation $this ; evrepo:hasArm ?arm .
+                $this evrepo:hasPopulation ?value .
+                ?arm evrepo:hasPopulation ?theirs .
+                ?value evrepo:subPopulationOf* ?theirs .
+                FILTER NOT EXISTS { ?investigation evrepo:hasPopulation ?theirs }
+                FILTER NOT EXISTS {
+                    ?investigation evrepo:hasArm ?other .
+                    FILTER (?other != ?arm)
+                    ?other evrepo:hasPopulation ?also .
+                    ?value evrepo:subPopulationOf* ?also .
+                    FILTER NOT EXISTS { ?investigation evrepo:hasPopulation ?also }
+                }
+            }"""
+    ] .
+
+evsh:ObservationOwnerRule a sh:NodeShape ;
+    sh:targetClass evrepo:Observation ;
+    rdfs:label "Observation owner"@en ;
+    sh:property [
+        sh:path [ sh:inversePath evrepo:hasObservation ] ;
+        sh:maxCount 1 ;
+        sh:message "An Observation belongs to one Arm, or to the study. This one is listed under more than one."@en
     ] .
 
 evsh: sh:declare [ sh:prefix "evrepo" ; sh:namespace "https://vocab.evidence-repository.org/"^^xsd:anyURI ] .

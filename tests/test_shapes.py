@@ -219,6 +219,11 @@ def _outcome_that_is_also_a_characteristic(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"]["measures"]["@type"] = ["Outcome", "Characteristic"]
 
 
+def _study_observation_larger_than_the_study(inv: dict) -> None:
+    inv["n"] = 42
+    inv["hasObservation"] = {"@type": "Observation", "measures": {"@id": "_:isf"}, "n": 60, "mean": 13.1}
+
+
 def _negative_sd(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"]["sd"] = -1
 
@@ -263,6 +268,21 @@ def _unknown_metric(inv: dict) -> None:
     inv["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "betweenGroups"}
 
 
+def _study_observation_on_one_arms_population(inv: dict) -> None:
+    inv["hasArm"][0]["hasPopulation"] = {"@id": "_:music_pupils", "@type": "Population", "name": "Pupils given music therapy"}
+    inv["hasObservation"] = {
+        "@type": "Observation", "measures": {"@id": "_:isf"},
+        "hasPopulation": {"@type": "Population", "name": "Girls given music therapy", "subPopulationOf": {"@id": "_:music_pupils"}}}
+
+
+def _observation_in_two_arms(inv: dict) -> None:
+    inv["hasArm"][1]["hasObservation"] = [inv["hasArm"][1]["hasObservation"], {"@id": "_:music_post"}]
+
+
+def _observation_in_an_arm_and_the_study(inv: dict) -> None:
+    inv["hasObservation"] = {"@id": "_:music_post"}
+
+
 def _no_arms(inv: dict) -> None:
     del inv["hasArm"], inv["hasFinding"]
 
@@ -283,12 +303,13 @@ MISTAKES = {
     _benchmark_that_is_not_the_comparator: "A Benchmark is the comparator",
     _benchmark_with_no_name: "MinCountConstraintComponent",
     _concerns_something_unmeasured: "may only concern a Variable",
-    _observation_larger_than_arm: "cannot count more units than its Arm",
+    _observation_larger_than_arm: "cannot count more units than",
     _population_part_of_itself: "cannot be part of itself",
     _arm_population_not_part_of_the_study: "the study's Population or part of it",
     _observation_on_another_arms_population: "belongs to a different Arm",
     _observation_on_another_arms_population_when_its_own_states_none: "belongs to a different Arm",
     _outcome_that_is_also_a_characteristic: "an Outcome or a Characteristic, not both",
+    _study_observation_larger_than_the_study: "cannot count more units than",
     _negative_sd: "MinInclusiveConstraintComponent",
     _text_for_a_number: "OrConstraintComponent",
     _time_point_that_follows_two: "follows at most one other",
@@ -297,7 +318,34 @@ MISTAKES = {
     _time_point_that_follows_something_else: "follows another TimePoint",
     _unknown_metric: "ClassConstraintComponent",
     _no_arms: "MinCountConstraintComponent",
+    _study_observation_on_one_arms_population: "rests on one Arm's Population",
+    _observation_in_two_arms: "belongs to one Arm, or to the study",
+    _observation_in_an_arm_and_the_study: "belongs to one Arm, or to the study",
 }
+
+
+def test_a_study_observation_may_rest_on_a_population_several_arms_share(shapes: Graph, ontology: Graph) -> None:
+    """The same people in both Arms, as in a crossover: a result on some of
+    them is not one Arm's."""
+
+    def edit(inv: dict) -> None:
+        inv["hasArm"][0]["hasPopulation"] = {"@id": "_:pupils", "@type": "Population", "name": "Pupils"}
+        inv["hasArm"][1]["hasPopulation"] = {"@id": "_:pupils"}
+        inv["hasObservation"] = {
+            "@type": "Observation", "measures": {"@id": "_:isf"},
+            "hasPopulation": {"@type": "Population", "name": "Girls", "subPopulationOf": {"@id": "_:pupils"}}}
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_an_arm_may_have_nothing_measured_on_it(shapes: Graph, ontology: Graph) -> None:
+    """A group the design created is part of the study whether or not the
+    paper reports a figure for it."""
+
+    def edit(inv: dict) -> None:
+        inv["hasArm"].append({"@type": "Arm", "name": "Waiting list"})
+
+    assert problems(broken(edit), shapes, ontology) == ""
 
 
 def test_groups_compared_with_no_time_stated_are_accepted(shapes: Graph, ontology: Graph) -> None:

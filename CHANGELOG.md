@@ -4,6 +4,19 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: Observations that belong to the study
+
+See `docs/study-level-observations.md`. Widens one term.
+
+- Widened `hasObservation` to an Investigation as well as an Arm, for a
+  result about the study as a whole: figures pooled across its Arms, a
+  whole-sample baseline, or a result about no group of units.
+- The shapes read an Observation's group as its Population, otherwise its
+  Arm, otherwise the study.
+- An Observation belongs to one Arm or to the study, never to two. One on
+  the study that rests on a single Arm's Population is rejected.
+- An Arm no longer needs an Observation.
+
 ## Proposed: Characteristics
 
 See `docs/characteristics.md`. Adds one term.

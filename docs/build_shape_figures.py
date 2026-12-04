@@ -72,9 +72,12 @@ def figures_for(doc: dict) -> str:
     nodes = index(doc, {})
     full = lambda n: nodes.get(n.get("@id"), n) if isinstance(n, dict) else {}  # noqa: E731
 
-    # A row is a group: an Arm, or a Population within it where an Observation states one.
+    # A row is a group: an Arm, a Population within one where an Observation states it, or the study as a whole.
     observations, groups = [], []  # (key, row, arm, observation)
-    for number, arm in enumerate(as_list(doc.get("hasArm"))):
+    owners = as_list(doc.get("hasArm"))
+    if "hasObservation" in doc:  # results about the study as a whole, held by the Investigation
+        owners = owners + [{"name": "Whole study", "hasObservation": doc["hasObservation"]}]
+    for number, arm in enumerate(owners):
         for obs in as_list(arm.get("hasObservation")):
             population = obs.get("hasPopulation")
             group = (number, population.get("@id", id(population)) if population else None)

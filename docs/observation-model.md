@@ -26,7 +26,7 @@ erDiagram
 |-------|------------|---------|
 | Investigation | Research reported in a reference | A journal article |
 | Arm | A group of units (people, places…) in a study | Control, intervention |
-| Observation | A single measurement on an arm | Blood pressure |
+| Observation | A single measurement on an arm, or a result about the study as a whole | Blood pressure |
 | TimePoint | When an observation was made | Post-test at 6 weeks |
 | Setting | Where: stated for the study, an arm or an observation | Rural primary schools, Kenya |
 | Finding | A comparison of two or more observations | Drug vs placebo |
@@ -173,10 +173,13 @@ with a `_gap` note):
     proposals in [docs/setting.md](setting.md), which also removes Context,
     and [docs/population.md](population.md).
 13. **Arms cannot be composed**, so pooled results need an unrelated Arm.
+    Addressed for results pooled across a whole study by the proposal in
+    [docs/study-level-observations.md](study-level-observations.md).
 14. **`EffectSizeMetricScheme` is short**: no normalized gain or
     variance-explained measures. Candidate source and mapping target: STATO.
 15. **System-level results** (a policy adopted) are not measurements on a
-    group of units.
+    group of units. Addressed by the same proposal: they belong to the
+    Investigation.
 
 16. **One-sample comparisons.** Addressed by the hypothesis-tests proposal: a
     Finding compares the Observation with a `Benchmark` that holds the fixed

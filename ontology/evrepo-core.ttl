@@ -39,7 +39,7 @@ evrepo:LinkedDataEnhancement a owl:Class ;
 
 evrepo:Investigation a owl:Class ;
     rdfs:label "Investigation"@en ;
-    rdfs:comment "Research reported within a Reference. An Investigation has Arms, which hold its Observations, and may report Findings."@en .
+    rdfs:comment "Research reported within a Reference. An Investigation has Arms, which hold the Observations made on each group. It holds the Observations about the study as a whole itself, and may report Findings."@en .
 
 evrepo:Arm a owl:Class ;
     rdfs:label "Arm"@en ;
@@ -47,7 +47,7 @@ evrepo:Arm a owl:Class ;
 
 evrepo:Observation a owl:Class ;
     rdfs:label "Observation"@en ;
-    rdfs:comment "A single measurement on an Arm. When it was taken is its TimePoint and where is its Setting. Quantitative Observations carry summary statistics (n, mean, sd, events, etc.); qualitative Observations are carried by description and supportingText. An Observation stands on its own and need not take part in a Finding."@en .
+    rdfs:comment "A single measurement on an Arm, or a result about the study as a whole, held by the Investigation. When it was taken is its TimePoint and where is its Setting. Quantitative Observations carry summary statistics (n, mean, sd, events, etc.); qualitative Observations are carried by description and supportingText. An Observation stands on its own and need not take part in a Finding."@en .
 
 evrepo:Finding a owl:Class ;
     rdfs:label "Finding"@en ;
@@ -175,8 +175,11 @@ evrepo:hasIntervention a owl:ObjectProperty ;
 
 evrepo:hasObservation a owl:ObjectProperty ;
     rdfs:label "has observation"@en ;
-    rdfs:domain evrepo:Arm ;
+    rdfs:domain [ a owl:Class ;
+        owl:unionOf ( evrepo:Investigation evrepo:Arm )
+    ] ;
     rdfs:range evrepo:Observation ;
+    rdfs:comment "A measurement on this Arm, or, on an Investigation, a result about the study as a whole: figures pooled across its Arms, a whole-sample baseline, or a result about no group of units at all, such as an agreement signed. A study with one group keeps that group as an Arm; Observations on the Investigation sit beside its Arms, not in place of them."@en ;
     evrepo:allowMultiple true .
 
 evrepo:hasFinding a owl:ObjectProperty ;
@@ -347,8 +350,9 @@ evrepo:NumericCodingAnnotation a owl:Class ;
 # =============================================================================
 # Observation Properties — Summary Statistics
 #
-# Each Observation holds one measurement on one Arm. Generic property names
-# (n, mean, sd) because the Arm is given by hasObservation.
+# Each Observation holds one measurement on one Arm, or on the study as a
+# whole. Generic property names (n, mean, sd) because the Arm or Investigation
+# is given by hasObservation.
 # =============================================================================
 
 evrepo:n a owl:DatatypeProperty ;
