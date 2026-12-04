@@ -13,6 +13,9 @@ See `docs/study-level-observations.md`. Widens one term.
   whole-sample baseline, or a result about no group of units.
 - The shapes read an Observation's group as its Population, otherwise its
   Arm, otherwise the study.
+- An Observation belongs to one Arm or to the study, never to two. One on
+  the study that rests on a single Arm's Population is rejected.
+- An Arm no longer needs an Observation.
 
 ## Proposed: Characteristics
 

@@ -39,7 +39,7 @@ evrepo:LinkedDataEnhancement a owl:Class ;
 
 evrepo:Investigation a owl:Class ;
     rdfs:label "Investigation"@en ;
-    rdfs:comment "Research reported within a Reference. An Investigation has Arms, which hold its Observations, and may report Findings."@en .
+    rdfs:comment "Research reported within a Reference. An Investigation has Arms, which hold the Observations made on each group. It holds the Observations about the study as a whole itself, and may report Findings."@en .
 
 evrepo:Arm a owl:Class ;
     rdfs:label "Arm"@en ;

@@ -26,7 +26,7 @@ erDiagram
 |-------|------------|---------|
 | Investigation | Research reported in a reference | A journal article |
 | Arm | A group of units (people, places…) in a study | Control, intervention |
-| Observation | A single measurement on an arm | Blood pressure |
+| Observation | A single measurement on an arm, or a result about the study as a whole | Blood pressure |
 | TimePoint | When an observation was made | Post-test at 6 weeks |
 | Setting | Where: stated for the study, an arm or an observation | Rural primary schools, Kenya |
 | Finding | A comparison of two or more observations | Drug vs placebo |
