@@ -286,11 +286,8 @@ evrepo:codedBy a rdf:Property ;
 
 evrepo:sourceLocation a rdf:Property ;
     rdfs:label "source location"@en ;
-    rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Observation evrepo:EffectEstimate evrepo:Finding evrepo:HypothesisTest evrepo:Benchmark )
-    ] ;
     rdfs:range xsd:string ;
-    rdfs:comment "Location in the source document where the data was found (e.g. table number, page reference)."@en .
+    rdfs:comment "Where in the source document what is recorded was found (e.g. table number, page reference). Any node may carry it."@en .
 
 # --- Coding Status Enumeration ---
 # A closed set of named individuals representing workflow states of a

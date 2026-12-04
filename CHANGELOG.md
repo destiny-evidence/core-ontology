@@ -4,12 +4,14 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
-## Proposed: supporting text on any node
+## Proposed: supporting text and source location on any node
 
-Widens one term.
+Widens two terms.
 
 - Removed the domain of `supportingText`, so any node can carry the passage
   from the source it rests on.
+- Removed the domain of `sourceLocation`, so any node can say where in the
+  source it was found.
 
 ## Proposed: Observations that belong to the study
 
