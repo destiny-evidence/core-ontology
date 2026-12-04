@@ -10,7 +10,7 @@ import pytest
 from pyshacl import validate
 from rdflib import Graph
 
-from conftest import NS, ROOT, example_sources
+from conftest import NS, ROOT, example_sources, shape_figures
 
 EXAMPLES = example_sources()
 
@@ -494,6 +494,15 @@ def test_a_contrast_with_no_comparison_type_may_report_a_difference(shapes: Grap
         del inv["hasFinding"]["comparator"], inv["hasFinding"]["comparisonType"]
 
     assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_an_association_may_report_a_ratio_with_no_comparator(shapes: Graph, ontology: Graph) -> None:
+    """An odds ratio from a regression takes its direction from the regression,
+    not from a comparator."""
+    doc = json.loads(shape_figures.snippets()["5-association"])
+    doc["hasFinding"]["hasEffectEstimate"] = {
+        "@type": "OddsRatio", "pointEstimate": 1.4, "confidenceIntervalLower": 1.1, "confidenceIntervalUpper": 1.8}
+    assert problems(Graph().parse(data=json.dumps(doc), format="json-ld"), shapes, ontology) == ""
 
 
 def test_estimates_computed_from_the_figures_they_need_are_accepted(shapes: Graph, ontology: Graph) -> None:

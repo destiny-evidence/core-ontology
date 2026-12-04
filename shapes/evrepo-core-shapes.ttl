@@ -629,13 +629,17 @@ evsh:CorrelationHasNoComparatorShape a sh:NodeShape ;
 
 # A difference or a ratio means nothing without knowing which way round it is.
 # Findings with no comparison type, such as contrasts between groups of Arms,
-# are not checked: no comparator can yet say which side is which.
+# are not checked: no comparator can yet say which side is which. Nor are
+# associations: an odds ratio or a difference from a regression is per unit
+# or per category of the other measure, and an association has no comparator.
 evsh:DirectionalEstimateShape a sh:NodeShape ;
     sh:targetClass evrepo:MeanDifference , evrepo:StandardisedMeanDifference ,
         evrepo:CohensD , evrepo:HedgesG , evrepo:GlassDelta ,
         evrepo:Ratio , evrepo:OddsRatio , evrepo:RiskRatio , evrepo:RiskDifference ;
     rdfs:label "Difference or ratio, with a direction"@en ;
     sh:or ( [ sh:property [ sh:path ( [ sh:inversePath evrepo:hasEffectEstimate ] evrepo:comparisonType ) ; sh:maxCount 0 ] ]
+            [ sh:property [ sh:path ( [ sh:inversePath evrepo:hasEffectEstimate ] evrepo:comparisonType ) ;
+                            sh:hasValue evrepo:association ] ]
             [ sh:property [ sh:path ( [ sh:inversePath evrepo:hasEffectEstimate ] evrepo:comparator ) ; sh:minCount 1 ] ] ) ;
     sh:message "A difference or a ratio has a direction: the Finding it belongs to names its comparator."@en .
 

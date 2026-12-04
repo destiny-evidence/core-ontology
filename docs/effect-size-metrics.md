@@ -79,7 +79,7 @@ proposal, if one is wanted.
 | `RatioShape` | `Ratio` and its subclasses | Point estimate and both bounds above 0 |
 | `BetweenMinusOneAndOneShape` | `RiskDifference`, `Correlation` | Point estimate and both bounds in [-1, 1] |
 | `CorrelationHasNoComparatorShape` | `Correlation` | Its Finding names no comparator |
-| `DirectionalEstimateShape` | differences and ratios | If its Finding has a comparison type, the Finding names a comparator |
+| `DirectionalEstimateShape` | differences and ratios | If its Finding has a comparison type other than association, the Finding names a comparator |
 | `ComputedMeanDifferenceShape` | `MeanDifference` | Computed from summary statistics: derived from Observations that each have a mean |
 | `ComputedStandardisedMeanDifferenceShape` | the SMD family | The same, with an SD or SE as well |
 | `ComputedProportionsShape` | ratios, `RiskDifference` | The same, with events and n |
@@ -97,6 +97,11 @@ and their interaction. Each carries a mean difference and no comparator,
 because one comparator cannot say which Arms are set against which (open
 question 8 in [observation-model.md](observation-model.md)). Asking them for a
 comparator would reject results the model has no other way to write.
+
+**A difference or a ratio on an association is not checked either.** An
+association never has a comparator. Its estimates still have a direction, but
+the regression gives it. An odds ratio of 1.4 for age, for example, means the
+odds rise 1.4 times with each extra year.
 
 ## Relationship to STATO and FHIR
 
