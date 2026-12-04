@@ -35,8 +35,8 @@ stated for the study, an Arm or an Observation.
 **A study with one group keeps that group as an Arm.** Observations on the
 Investigation sit beside its Arms, not in place of them. Otherwise a survey
 could be written with one Arm or with none, and the Arm is where an
-Intervention attaches. The example checks and the shapes both require an
-Investigation to have an Arm.
+Intervention attaches. The shapes require an Investigation to have an Arm.
+Whether a result is the study's or its only Arm's is left to the coder.
 
 **The shapes read a group one step further.** An Observation's group is its
 own Population where it states one, otherwise its Arm, otherwise the study. A

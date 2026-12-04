@@ -99,16 +99,6 @@ def test_no_observation_counts_more_units_than_its_arm(example: Graph) -> None:
                 assert float(obs_n) <= float(arm_n), (arm, obs)
 
 
-def test_a_study_with_observations_of_its_own_still_has_its_arms(example: Graph) -> None:
-    """Observations on the Investigation are for results across its Arms. A
-    study with one group keeps that group as an Arm, so there is one way to
-    write it."""
-    ev = lambda name: URIRef(NS + name)  # noqa: E731
-    for investigation in set(example.subjects(RDF.type, ev("Investigation"))):
-        if (investigation, ev("hasObservation"), None) in example:
-            assert (investigation, ev("hasArm"), None) in example, "no Arm beside the study's own Observations"
-
-
 def test_an_observation_belongs_to_one_arm_or_to_the_study(example: Graph) -> None:
     """An Observation is one group's figures. Listed under two Arms, or under
     an Arm and the study, it would say two things about whose they are."""
