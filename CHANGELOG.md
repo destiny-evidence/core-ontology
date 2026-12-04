@@ -4,6 +4,23 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: Study factors, and Exposure beside Intervention
+
+See `docs/study-factors.md`. Adds four terms and gives one a parent.
+Existing records keep their meaning.
+
+- Added `Exposure`, for something an Arm's units were exposed to that nobody
+  applied: a flood, a heatwave, air pollution. It attaches to an Arm with
+  `hasExposure`.
+- Added `StudyFactor`, the parent of `Intervention` and `Exposure`: what sets
+  an Arm apart and what the study asks the effect of. It is abstract; the
+  shapes reject a bare `StudyFactor` and a node that is both kinds.
+- Added `hasStudyFactor`. `hasIntervention` and `hasExposure` are its
+  sub-properties, so a reader can ask for either with one property.
+- `Intervention` is now a kind of `StudyFactor`, and its comment no longer
+  says it covers exposures.
+- The Arm shape offers Exposures beside Interventions.
+
 ## Proposed: A name and description on any node
 
 Widens two terms.

@@ -250,5 +250,21 @@ def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
         assert EVREPO("Observation") in domain_classes(ontology, EVREPO(prop)), prop
 
 
-def test_an_intervention_is_not_a_kind_of_anything(ontology: Graph) -> None:
-    assert list(ontology.objects(EVREPO("Intervention"), RDFS.subClassOf)) == []
+def test_intervention_and_exposure_are_the_two_study_factors(ontology: Graph) -> None:
+    """One light parent for what sets an Arm apart, and no more. StudyFactor
+    has no parent of its own, and an Intervention is a StudyFactor and nothing
+    else: it is no longer a kind of version 1's Condition."""
+    assert set(ontology.subjects(RDFS.subClassOf, EVREPO("StudyFactor"))) == {EVREPO("Intervention"), EVREPO("Exposure")}
+    assert list(ontology.objects(EVREPO("StudyFactor"), RDFS.subClassOf)) == []
+    assert list(ontology.objects(EVREPO("Intervention"), RDFS.subClassOf)) == [EVREPO("StudyFactor")]
+    assert (EVREPO("Exposure"), OWL.disjointWith, EVREPO("Intervention")) in ontology
+
+
+def test_an_arm_names_its_study_factors_with_one_property_each(ontology: Graph) -> None:
+    """A reader asks for either with hasStudyFactor; a record says which."""
+    for prop, cls in (("hasIntervention", "Intervention"), ("hasExposure", "Exposure")):
+        assert list(ontology.objects(EVREPO(prop), RDFS.subPropertyOf)) == [EVREPO("hasStudyFactor")], prop
+        assert domain_classes(ontology, EVREPO(prop)) == {EVREPO("Arm")}, prop
+        assert ontology.value(EVREPO(prop), RDFS.range) == EVREPO(cls), prop
+    assert domain_classes(ontology, EVREPO("hasStudyFactor")) == {EVREPO("Arm")}
+    assert ontology.value(EVREPO("hasStudyFactor"), RDFS.range) == EVREPO("StudyFactor")

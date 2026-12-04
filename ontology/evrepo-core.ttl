@@ -80,9 +80,20 @@ evrepo:description a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:comment "Free-text description in the coder's own words. For a qualitative Observation this carries the observation itself; for a Finding, what the comparison found. The verbatim source passage belongs in supportingText, not here. Any node may carry it."@en .
 
+evrepo:StudyFactor a owl:Class ;
+    rdfs:label "Study Factor"@en ;
+    rdfs:comment "What sets an Arm apart and what the study asks the effect of: the I in PICO, or the E in PECO. Every StudyFactor is an Intervention or an Exposure; a record never uses StudyFactor itself. It exists so that a reader can ask for either with one class, and hasStudyFactor, without a list to keep up to date. It is deliberately one level deep and has no parent."@en .
+
 evrepo:Intervention a owl:Class ;
+    rdfs:subClassOf evrepo:StudyFactor ;
     rdfs:label "Intervention"@en ;
-    rdfs:comment "An active treatment, programme, policy or exposure, applied to an Arm with hasIntervention. Carries coded properties describing its characteristics (theme, duration, fidelity, funder, etc.)."@en .
+    rdfs:comment "A treatment, programme or policy that someone applied to an Arm, attached with hasIntervention. Something the units were exposed to that nobody applied, such as a flood or air pollution, is an Exposure. Carries coded properties describing its characteristics (theme, duration, fidelity, funder, etc.)."@en .
+
+evrepo:Exposure a owl:Class ;
+    rdfs:subClassOf evrepo:StudyFactor ;
+    owl:disjointWith evrepo:Intervention ;
+    rdfs:label "Exposure"@en ;
+    rdfs:comment "Something an Arm's units were exposed to that nobody applied as a treatment: a flood, a heatwave, air pollution, job loss. It sets the Arm apart in the way an Intervention does, as in a cohort study that compares an exposed group with an unexposed one, and attaches with hasExposure. It is not a measurement: an exposure measured on each unit, such as a pollutant concentration, is a Variable, which an Observation measures. Domain vocabularies build their exposure coding on it."@en .
 
 # =============================================================================
 # EffectEstimate and Adjustment
@@ -160,11 +171,27 @@ evrepo:hasArm a owl:ObjectProperty ;
     rdfs:range evrepo:Arm ;
     evrepo:allowMultiple true .
 
+evrepo:hasStudyFactor a owl:ObjectProperty ;
+    rdfs:label "has study factor"@en ;
+    rdfs:domain evrepo:Arm ;
+    rdfs:range evrepo:StudyFactor ;
+    rdfs:comment "An Intervention or Exposure that sets this Arm apart. Records use hasIntervention or hasExposure, never this property itself; it lets a reader ask for both at once."@en ;
+    evrepo:allowMultiple true .
+
 evrepo:hasIntervention a owl:ObjectProperty ;
+    rdfs:subPropertyOf evrepo:hasStudyFactor ;
     rdfs:label "has intervention"@en ;
     rdfs:domain evrepo:Arm ;
     rdfs:range evrepo:Intervention ;
     rdfs:comment "The intervention(s) applied to this Arm. Absent for untreated or business-as-usual arms."@en ;
+    evrepo:allowMultiple true .
+
+evrepo:hasExposure a owl:ObjectProperty ;
+    rdfs:subPropertyOf evrepo:hasStudyFactor ;
+    rdfs:label "has exposure"@en ;
+    rdfs:domain evrepo:Arm ;
+    rdfs:range evrepo:Exposure ;
+    rdfs:comment "The exposure(s) this Arm's units had. Absent for an unexposed comparison group."@en ;
     evrepo:allowMultiple true .
 
 evrepo:hasObservation a owl:ObjectProperty ;

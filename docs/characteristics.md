@@ -21,7 +21,7 @@ age, sex, prior attainment.
 |------------------|---------|
 | `Outcome` | Reading score |
 | `Characteristic` | Age; sex |
-| `Variable`, neither | An exposure or predictor, such as the personality trait in `analysed-subset` |
+| `Variable`, neither | An exposure measured on each unit, or a predictor, such as the personality trait in `analysed-subset`. An exposure that sets a group apart is an `Exposure` on the Arm: see [study-factors.md](study-factors.md) |
 
 **The two are disjoint.** A Variable is the measure as one study used it, not
 the shared concept, so within a record it is an outcome or a characteristic
