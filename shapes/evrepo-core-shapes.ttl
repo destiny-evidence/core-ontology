@@ -267,6 +267,13 @@ evsh:VariableShape a sh:NodeShape ;
         sh:description "What this study recorded it in, as the paper gives it: days, mmHg, points on the scale."@en ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         sh:order 3
+        ] , [
+        sh:path evrepo:desirableDirection ;
+        sh:name "Desirable direction"@en ;
+        sh:description "Whether more of it is better or worse. About the measure, not about any result."@en ;
+        sh:class evrepo:DesirableDirectionConcept ; sh:maxCount 1 ;
+        dash:editor dash:EnumSelectEditor ;
+        sh:order 4
     ] ;
     sh:property evsh:supportingText , evsh:sourceLocation .
 

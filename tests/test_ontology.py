@@ -296,3 +296,16 @@ def test_a_variable_can_state_its_unit(ontology: Graph) -> None:
     sits on the study's own Variable."""
     assert domain_classes(ontology, EVREPO("measurementUnit")) == {EVREPO("Variable")}
     assert (EVREPO("measurementUnit"), RDFS.range, URIRef("http://www.w3.org/2001/XMLSchema#string")) in ontology
+
+
+def test_a_variable_can_say_which_direction_is_better(ontology: Graph) -> None:
+    """Not the direction of an effect: which way the measure itself runs."""
+    assert domain_classes(ontology, EVREPO("desirableDirection")) == {EVREPO("Variable")}
+    assert (EVREPO("desirableDirection"), RDFS.range, EVREPO("DesirableDirectionConcept")) in ontology
+    assert (EVREPO("DesirableDirectionConcept"), RDFS.subClassOf, SKOS.Concept) in ontology
+    directions = set(ontology.subjects(SKOS.inScheme, EVREPO("DesirableDirectionScheme")))
+    assert directions == {EVREPO("higherIsBetter"), EVREPO("lowerIsBetter"), EVREPO("neitherIsBetter")}
+    for direction in directions:
+        assert (direction, RDF.type, EVREPO("DesirableDirectionConcept")) in ontology, direction
+        assert (direction, SKOS.definition, None) in ontology, direction
+        assert (EVREPO("DesirableDirectionScheme"), SKOS.hasTopConcept, direction) in ontology, direction

@@ -11,7 +11,8 @@
         "hasIntervention": { "@type": "Intervention", "name": "Teacher professional development and instructional coaching" },
         "hasObservation": [
           { "@id": "_:pd_baseline", "@type": "ContinuousObservation",
-            "measures": { "@id": "_:letter_fluency", "@type": "Outcome", "name": "English letter fluency", "description": "Letters read correctly per minute.", "measurementUnit": "letters per minute" },
+            "measures": { "@id": "_:letter_fluency", "@type": "Outcome", "name": "English letter fluency", "description": "Letters read correctly per minute.", "measurementUnit": "letters per minute",
+              "desirableDirection": { "@id": "https://vocab.evidence-repository.org/higherIsBetter" } },
             "hasTimePoint": { "@id": "_:baseline", "@type": "TimePoint", "name": "baseline, March 2013" },
             "mean": 5.2, "se": 2.1, "sourceLocation": "Table 2" },
           { "@id": "_:pd_endline", "@type": "ContinuousObservation",
