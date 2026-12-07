@@ -289,3 +289,10 @@ def test_an_interval_can_state_its_level_wherever_it_sits(ontology: Graph) -> No
     """An interval without its level could be 90% or 95%."""
     for bound in ("confidenceIntervalLower", "confidenceIntervalUpper"):
         assert domain_classes(ontology, EVREPO("confidenceLevel")) == domain_classes(ontology, EVREPO(bound))
+
+
+def test_a_variable_can_state_its_unit(ontology: Graph) -> None:
+    """Two studies may record the same thing in different units, so the unit
+    sits on the study's own Variable."""
+    assert domain_classes(ontology, EVREPO("measurementUnit")) == {EVREPO("Variable")}
+    assert (EVREPO("measurementUnit"), RDFS.range, URIRef("http://www.w3.org/2001/XMLSchema#string")) in ontology

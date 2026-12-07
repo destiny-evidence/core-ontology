@@ -537,6 +537,14 @@ evrepo:clusteringAdjusted a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:comment "Whether clustering was accounted for. Values: yes, no, unknown, not-applicable."@en .
 
+# --- What a Variable is measured in ---
+
+evrepo:measurementUnit a owl:DatatypeProperty ;
+    rdfs:label "unit of measurement"@en ;
+    rdfs:domain evrepo:Variable ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The unit this study recorded the Variable in, as the paper gives it: days, mmHg, points on the scale. It belongs to the study's own Variable because two studies may record the same thing in different units. It is not unitOfAnalysis, which says what a count counts."@en .
+
 # --- Effect size provenance (ObjectProperties pointing to SKOS concepts) ---
 
 evrepo:effectSizeMetric a owl:ObjectProperty ;

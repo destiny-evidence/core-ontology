@@ -261,6 +261,12 @@ evsh:VariableShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
+        ] , [
+        sh:path evrepo:measurementUnit ;
+        sh:name "Unit of measurement"@en ;
+        sh:description "What this study recorded it in, as the paper gives it: days, mmHg, points on the scale."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:order 3
     ] ;
     sh:property evsh:supportingText , evsh:sourceLocation .
 
