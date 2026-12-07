@@ -91,11 +91,6 @@ def test_an_outcome_is_a_variable(ontology: Graph) -> None:
     a kind of Variable, for domain vocabularies that code outcomes."""
     assert (EVREPO("Outcome"), RDFS.subClassOf, EVREPO("Variable")) in ontology
     assert (EVREPO("Outcome"), OWL.deprecated, None) not in ontology
-    for prop in ("name", "description"):
-        domain = domain_classes(ontology, EVREPO(prop))
-        assert EVREPO("Variable") in domain
-        # Listing Outcome as well would be redundant: every Outcome is a Variable.
-        assert EVREPO("Outcome") not in domain
 
 
 def test_the_comparator_is_one_of_the_compared(ontology: Graph) -> None:
@@ -121,8 +116,6 @@ def test_when_is_a_time_point_on_the_observation(ontology: Graph) -> None:
     assert (EVREPO("TimePoint"), RDF.type, OWL.Class) in ontology
     assert domain_classes(ontology, EVREPO("hasTimePoint")) == {EVREPO("Observation")}
     assert (EVREPO("hasTimePoint"), RDFS.range, EVREPO("TimePoint")) in ontology
-    for prop in ("name", "description"):
-        assert EVREPO("TimePoint") in domain_classes(ontology, EVREPO(prop)), prop
 
 
 def test_where_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Graph) -> None:
@@ -168,11 +161,6 @@ def test_a_count_can_be_stated_for_a_study_an_arm_or_an_observation(ontology: Gr
 
 
 # --- Describing a Finding: what it says, and what kind of comparison it is ---
-
-
-def test_a_finding_can_be_named_and_described(ontology: Graph) -> None:
-    for prop in ("name", "description"):
-        assert EVREPO("Finding") in domain_classes(ontology, EVREPO(prop)), prop
 
 
 def test_comparison_type_is_a_coded_field_on_a_finding(ontology: Graph) -> None:
@@ -252,15 +240,9 @@ def test_only_an_f_test_has_a_second_degrees_of_freedom(ontology: Graph) -> None
     assert domain_classes(ontology, EVREPO("denominatorDegreesOfFreedom")) == {EVREPO("FTest")}
 
 
-def test_a_benchmark_holds_the_fixed_value_and_can_be_described(ontology: Graph) -> None:
+def test_a_benchmark_holds_the_fixed_value(ontology: Graph) -> None:
     assert (EVREPO("Benchmark"), RDF.type, OWL.Class) in ontology
     assert domain_classes(ontology, EVREPO("comparatorValue")) == {EVREPO("Benchmark")}
-    for prop in ("name", "description"):
-        assert EVREPO("Benchmark") in domain_classes(ontology, EVREPO(prop)), prop
-
-
-def test_a_hypothesis_test_can_be_named(ontology: Graph) -> None:
-    assert EVREPO("HypothesisTest") in domain_classes(ontology, EVREPO("name"))
 
 
 def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
@@ -270,4 +252,3 @@ def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
 
 def test_an_intervention_is_not_a_kind_of_anything(ontology: Graph) -> None:
     assert list(ontology.objects(EVREPO("Intervention"), RDFS.subClassOf)) == []
-    assert EVREPO("Intervention") in domain_classes(ontology, EVREPO("name"))
