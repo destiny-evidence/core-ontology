@@ -13,7 +13,7 @@
         "hasIntervention": { "@type": "Intervention", "name": "Small-group reading programme" },
         "hasObservation": [
           { "@id": "_:prog_age", "@type": "ContinuousObservation", "sourceLocation": "Table 1",
-            "measures": { "@id": "_:age", "@type": "Characteristic", "name": "Age in years" },
+            "measures": { "@id": "_:age", "@type": "Characteristic", "name": "Age", "measurementUnit": "years" },
             "hasTimePoint": { "@id": "_:baseline", "@type": "TimePoint", "name": "baseline" },
             "n": 60, "mean": 6.8, "sd": 0.4 },
           { "@type": "DichotomousObservation", "sourceLocation": "Table 1",

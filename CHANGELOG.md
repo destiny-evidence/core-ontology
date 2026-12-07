@@ -4,6 +4,13 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: The unit a Variable is measured in
+
+See `docs/measurement-unit.md`. Adds one term.
+
+- Added `measurementUnit` on a Variable: the unit this study recorded it in,
+  as text.
+
 ## Proposed: Kinds of Observation
 
 See `docs/observation-kinds.md`. Changes how existing Observations are typed.

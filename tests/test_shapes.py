@@ -295,6 +295,10 @@ def _quartiles_out_of_order(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"].update(median=14, lowerQuartile=18, upperQuartile=11)
 
 
+def _two_units_for_one_variable(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["measures"]["measurementUnit"] = ["sounds per minute", "sounds"]
+
+
 def _unknown_metric(inv: dict) -> None:
     inv["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "betweenGroups"}
 
@@ -374,6 +378,7 @@ MISTAKES = {
     _events_of_a_continuous_observation: "is summarised, not counted",
     _quartiles_out_of_order: "lower quartile cannot be above the upper",
     _unknown_metric: "ClassConstraintComponent",
+    _two_units_for_one_variable: "MaxCountConstraintComponent",
     _no_arms: "MinCountConstraintComponent",
     _observation_confidence_level_as_a_percentage: "MaxExclusiveConstraintComponent",
     _observation_confidence_level_of_one: "MaxExclusiveConstraintComponent",
