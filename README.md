@@ -1,11 +1,14 @@
-# Evidence Repository Core Ontology
+# Evidence Repository Core Model
 
 Namespace: `https://vocab.evidence-repository.org/` (prefix `evrepo`)
 
-The core ontology is the domain-free structure that every sector vocabulary
+The core model is the domain-free structure that every sector vocabulary
 (education, health, climate) plugs into: the kinds of thing an evidence record
 contains and how they relate. Tools learn this structure once and can then
 interpret any record, whatever the domain.
+
+The model is written as an OWL ontology, so the file names, the `evrepo`
+namespace and the `owl:Ontology` declaration keep that word.
 
 Domain content, such as outcome and intervention taxonomies, does not belong
 here. It lives in the sector vocabularies managed in the
@@ -22,10 +25,10 @@ released as numbered versions; consumers pin a version.
 
 | Path | What it is |
 |------|------------|
-| `ontology/evrepo-core.ttl` | The ontology (OWL, Turtle) |
+| `ontology/evrepo-core.ttl` | The core model (OWL, Turtle) |
 | `shapes/evrepo-core-shapes.ttl` | SHACL shapes for version 2: validation, and what a form needs |
 | `docs/` | The model explained, with open questions |
-| `examples/` | Worked records, checked against the ontology by the tests |
+| `examples/` | Worked records, checked against the model by the tests |
 | `migration/` | Version 1 fixtures and a script that rewrites them as version 2 |
 | `tests/` | Checks run on every change |
 | `CHANGELOG.md` | What changed in each version |
@@ -34,11 +37,11 @@ Not here yet:
 
 - The version 1 SHACL shapes, which live in destiny-repository
   (`app/static/evrepo-core-shapes.ttl`). The version 2 shapes in `shapes/`
-  were written fresh from the ontology and `docs/shapes.md` and have not been
+  were written fresh from the model and `docs/shapes.md` and have not been
   reconciled with them.
 - A JSON-LD context. The taxonomy builder generates one today.
 - A licence.
-- A version IRI. The ontology declares `owl:versionInfo` only, until it is
+- A version IRI. The model declares `owl:versionInfo` only, until it is
   decided where released versions are published.
 
 ## The model
@@ -63,7 +66,7 @@ against it.
    stays published so records written for it keep their meaning.
 3. **An IRI never changes meaning.** A removed term is never defined again. If
    the meaning has to change, use a new name. The tests enforce this.
-4. **Every term needs a label**, and every term the ontology uses must be
+4. **Every term needs a label**, and every term the model uses must be
    defined in it.
 5. **Add a changelog entry.** A breaking change also needs a migration note
    and, where records exist, a way to convert them.

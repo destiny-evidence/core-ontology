@@ -1,4 +1,4 @@
-"""Checks that keep the core ontology reliable for its consumers."""
+"""Checks that keep the core model reliable for its consumers."""
 
 from rdflib import OWL, RDF, RDFS, SKOS, Graph, URIRef
 

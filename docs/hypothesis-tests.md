@@ -126,7 +126,7 @@ cohort with its own count, mean and spread is an Arm with an Observation.
 
 ### Relationship to STATO and FHIR
 
-The tests are this ontology's own classes. Each points with `rdfs:seeAlso`
+The tests are the core model's own classes. Each points with `rdfs:seeAlso`
 to a term in the Statistical Methods Ontology (STATO) or OBI, as do `pValue`
 and the degrees-of-freedom properties. `rdfs:seeAlso` and not
 `owl:equivalentClass`, because a `HypothesisTest` here is one test as a paper

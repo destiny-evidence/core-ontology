@@ -6,7 +6,7 @@
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
 
 # =============================================================================
-# Evidence Repository Core Vocabulary
+# Evidence Repository Core Model
 # Namespace: https://vocab.evidence-repository.org/
 #
 # Domain-agnostic structural model for evidence. Defines the core classes,
@@ -22,7 +22,7 @@
 
 evrepo: a owl:Ontology ;
     owl:versionInfo "2.0.0-alpha.2" ;
-    rdfs:label "Evidence Repository Core Vocabulary"@en ;
+    rdfs:label "Evidence Repository Core Model"@en ;
     rdfs:comment "Foundational infrastructure for evidence repositories. Defines the evidence graph structure (Investigation, Arm, Observation, Finding, EffectEstimate, Adjustment) and the CodingAnnotation provenance pattern."@en .
 
 evrepo:allowMultiple a owl:AnnotationProperty ;
@@ -501,7 +501,7 @@ evrepo:estimateSource a owl:ObjectProperty ;
 # =============================================================================
 # Core SKOS Concept Schemes — EffectSizeMetric and EstimateSource
 #
-# These are domain-agnostic and belong in the core vocabulary.
+# These are domain-agnostic and belong in the core model.
 # =============================================================================
 
 # --- Effect Size Metric ---
