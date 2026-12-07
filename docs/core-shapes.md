@@ -7,8 +7,8 @@ Changes no term.
 ## What it is for
 
 The README has said since the start that the SHACL shapes should be versioned
-with the ontology. The version 1 shapes live in destiny-repository. These are
-the version 2 shapes, written fresh from the ontology and
+with the model. The version 1 shapes live in destiny-repository. These are
+the version 2 shapes, written fresh from the model and
 [shapes.md](shapes.md).
 
 ## What the file does
@@ -32,7 +32,7 @@ the field:
 | `sh:group`, `sh:order` | Section and position |
 | `sh:minCount`, `sh:maxCount` | Required; one value or several |
 | `sh:datatype`, `sh:in` | Text, number, yes/no, or a fixed list |
-| `sh:class` with `dash:EnumSelectEditor` | A list of the concepts in a scheme, read from the ontology |
+| `sh:class` with `dash:EnumSelectEditor` | A list of the concepts in a scheme, read from the model |
 | `sh:class` with `dash:DetailsEditor` | A nested block: the value belongs to this node |
 | `sh:class` with `dash:InstancesSelectEditor` | A pick list of nodes already in the record |
 
@@ -52,13 +52,13 @@ at the same one, and two spellings of a name cannot pass as two times.
 
 ## Found while writing them
 
-- **Numbers.** The ontology gives statistics the range `xsd:decimal`. A JSON
+- **Numbers.** The model gives statistics the range `xsd:decimal`. A JSON
   number with a fraction is `xsd:double` in JSON-LD, and one without is
-  `xsd:integer`. The shapes accept all three. To decide: say in the ontology
+  `xsd:integer`. The shapes accept all three. To decide: say in the model
   that any numeric type is acceptable, or publish a context that types these
   terms and write them as strings.
 - **Two validators, two readings.** pyshacl follows `rdfs:subClassOf` when the
-  ontology is validated with the record. shacl-engine, the usual choice in a
+  model is validated with the record. shacl-engine, the usual choice in a
   browser, does not, and reads only one `sh:sparql` per shape, so each SPARQL
   rule has a shape to itself.
 - **`comparator` is not limited to what is compared** by anything in
