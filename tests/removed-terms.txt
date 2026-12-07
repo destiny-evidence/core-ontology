@@ -5,6 +5,7 @@ https://vocab.evidence-repository.org/Context	When is a TimePoint and where is a
 https://vocab.evidence-repository.org/ControlCondition	An Arm with no Intervention, or with the comparator as its Intervention.
 https://vocab.evidence-repository.org/ObservedResult	Observation, held by an Arm.
 https://vocab.evidence-repository.org/TemporalCondition	A TimePoint on the Observation.
+https://vocab.evidence-repository.org/codedBy	Not currently adding value and will be replaced by an improved construction if necessary.
 https://vocab.evidence-repository.org/comparedTo	comparator.
 https://vocab.evidence-repository.org/evaluates	compares.
 https://vocab.evidence-repository.org/forCondition	An Observation belongs to its Arm.

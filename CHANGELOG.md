@@ -4,6 +4,47 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: Study factors, and Exposure beside Intervention
+
+See `docs/study-factors.md`. Adds four terms and gives one a parent.
+Existing records keep their meaning.
+
+- Added `Exposure`, for something an Arm's units were exposed to that nobody
+  applied: a flood, a heatwave, air pollution. It attaches to an Arm with
+  `hasExposure`.
+- Added `StudyFactor`, the parent of `Intervention` and `Exposure`: what sets
+  an Arm apart and what the study asks the effect of. It is abstract; the
+  shapes reject a bare `StudyFactor` and a node that is both kinds.
+- Added `hasStudyFactor`. `hasIntervention` and `hasExposure` are its
+  sub-properties, so a reader can ask for either with one property.
+- `Intervention` is now a kind of `StudyFactor`, and its comment no longer
+  says it covers exposures.
+- The Arm shape offers Exposures beside Interventions.
+
+## Proposed: A name and description on any node
+
+Widens two terms.
+
+- Removed the domain of `name` and `description`, so any node may carry
+  them. There is no longer a list of classes to keep up to date.
+- The Investigation shape offers a name, a short label such as the first
+  author and year, and a description.
+
+## Proposed: provenance property improvements
+
+Widens two terms and removes one.
+
+- Removed the domain of `supportingText`, so any node can carry the passage
+  from the source that supports it.
+- Removed the domain of `sourceLocation`, so any node can say where in the
+  source it was found.
+- The shapes offer both on every kind of node but `LinkedDataEnhancement`, so
+  a form has a place for them on a study, an Arm or a Population too. A
+  CodingAnnotation has a shape for its provenance fields; its value and
+  status are still not shaped.
+- Removed `codedBy`, recorded in `tests/removed-terms.txt`.
+  `migration/v1_to_v2.py` drops it from converted records.
+
 ## Proposed: Observations that belong to the study
 
 See `docs/study-level-observations.md`. Widens one term.

@@ -71,6 +71,18 @@ evsh:InvestigationShape a sh:NodeShape ;
     sh:targetClass evrepo:Investigation ;
     rdfs:label "Investigation"@en ;
     sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "A short label for this investigation, such as the first author and year: Smith (2019). Not the paper's title, which may cover more than one investigation."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        sh:group evsh:AboutGroup ; sh:order 0.1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:group evsh:AboutGroup ; sh:order 0.2
+    ] , [
         sh:path evrepo:n ;
         sh:name "Units in the study"@en ;
         sh:description "How many units (people, schools, places) were in the study, as the paper reports it."@en ;
@@ -117,7 +129,8 @@ evsh:InvestigationShape a sh:NodeShape ;
         sh:class evrepo:Finding ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StructureGroup ; sh:order 4
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 # =============================================================================
 # Arm and what it holds
@@ -172,13 +185,21 @@ evsh:ArmShape a sh:NodeShape ;
         dash:editor dash:InstancesSelectEditor ;
         sh:group evsh:StructureGroup ; sh:order 5
     ] , [
+        sh:path evrepo:hasExposure ;
+        sh:name "Exposures"@en ;
+        sh:description "What this Arm's units were exposed to that nobody applied: a flood, a heatwave, air pollution. Leave empty for an unexposed Arm."@en ;
+        sh:class evrepo:Exposure ;
+        dash:editor dash:InstancesSelectEditor ;
+        sh:group evsh:StructureGroup ; sh:order 5.5
+    ] , [
         sh:path evrepo:hasObservation ;
         sh:name "Observations"@en ;
         sh:description "Each measurement taken on this Arm. An Arm measured at two times has two. An Arm the paper gives no figures for has none."@en ;
         sh:class evrepo:Observation ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StructureGroup ; sh:order 6
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:InterventionShape a sh:NodeShape ;
     sh:targetClass evrepo:Intervention ;
@@ -194,7 +215,36 @@ evsh:InterventionShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
+
+evsh:ExposureShape a sh:NodeShape ;
+    sh:targetClass evrepo:Exposure ;
+    rdfs:label "Exposure"@en ;
+    sh:property [
+        sh:path evrepo:name ;
+        sh:name "Name"@en ;
+        sh:description "What the units were exposed to, as this study defined it: homes flooded in the winter 2013-14 floods."@en ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:order 1
+    ] , [
+        sh:path evrepo:description ;
+        sh:name "Description"@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
+        dash:editor dash:TextAreaEditor ;
+        sh:order 2
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
+
+# StudyFactor is abstract: a node is an Intervention or an Exposure, exactly
+# one, and never a bare StudyFactor. The subclasses are listed as targets
+# because a validator sees rdfs:subClassOf only when the ontology is loaded
+# with the record.
+evsh:StudyFactorShape a sh:NodeShape ;
+    sh:targetClass evrepo:StudyFactor , evrepo:Intervention , evrepo:Exposure ;
+    rdfs:label "Study factor"@en ;
+    sh:xone ( [ sh:class evrepo:Intervention ] [ sh:class evrepo:Exposure ] ) ;
+    sh:message "A study factor is an Intervention or an Exposure: exactly one of them, and never a bare StudyFactor. Something someone applied is an Intervention; something the units were exposed to that nobody applied is an Exposure."@en .
 
 evsh:VariableShape a sh:NodeShape ;
     sh:targetClass evrepo:Variable , evrepo:Outcome , evrepo:Characteristic ;
@@ -211,7 +261,8 @@ evsh:VariableShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:CharacteristicShape a sh:NodeShape ;
     sh:targetClass evrepo:Characteristic ;
@@ -242,7 +293,8 @@ evsh:TimePointShape a sh:NodeShape ;
         sh:message "A TimePoint follows another TimePoint, and follows at most one other: the latest time it is known to come after."@en ;
         dash:editor dash:InstancesSelectEditor ;
         sh:order 3
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:TimePointOrderRule a sh:NodeShape ;
     sh:targetClass evrepo:TimePoint ;
@@ -276,7 +328,8 @@ evsh:PopulationShape a sh:NodeShape ;
         sh:class evrepo:Population ;
         dash:editor dash:InstancesSelectEditor ;
         sh:order 3
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:SettingShape a sh:NodeShape ;
     sh:targetClass evrepo:Setting ;
@@ -293,7 +346,8 @@ evsh:SettingShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:ObservationShape a sh:NodeShape ;
     sh:targetClass evrepo:Observation ;
@@ -413,7 +467,7 @@ evsh:ObservationShape a sh:NodeShape ;
         sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ;
         sh:group evsh:DiagnosticGroup ; sh:order 23
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 # A number as JSON-LD delivers it. The ontology declares xsd:decimal, but a
 # JSON number with a fraction arrives as xsd:double and one without as
@@ -423,7 +477,10 @@ evsh:Number
     rdf:first [ sh:datatype xsd:decimal ] ;
     rdf:rest ( [ sh:datatype xsd:double ] [ sh:datatype xsd:integer ] ) .
 
-# --- Provenance, shared by Observation, Finding, EffectEstimate, HypothesisTest ---
+# --- Provenance, shared by every node shape but LinkedDataEnhancement's ---
+#
+# Any node may quote the passage from the source that supports it and say
+# where that passage is.
 
 evsh:supportingText a sh:PropertyShape ;
     sh:path evrepo:supportingText ;
@@ -440,11 +497,16 @@ evsh:sourceLocation a sh:PropertyShape ;
     sh:datatype xsd:string ;
     sh:group evsh:ProvenanceGroup ; sh:order 91 .
 
-evsh:codedBy a sh:PropertyShape ;
-    sh:path evrepo:codedBy ;
-    sh:name "Coded by"@en ;
-    sh:maxCount 1 ;
-    sh:group evsh:ProvenanceGroup ; sh:order 92 .
+# A coded value's provenance. Its codedValue and status are not shaped here:
+# what they hold depends on the subclass and on the domain vocabulary that
+# uses the pattern. Every subclass is named as a target, for validators that
+# do not follow rdfs:subClassOf.
+evsh:CodingAnnotationShape a sh:NodeShape ;
+    sh:targetClass evrepo:CodingAnnotation ,
+        evrepo:StringCodingAnnotation ,
+        evrepo:NumericCodingAnnotation ;
+    rdfs:label "Coding annotation"@en ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 # =============================================================================
 # Finding and what it holds
@@ -509,7 +571,7 @@ evsh:FindingShape a sh:NodeShape ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StatisticsGroup ; sh:order 11
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy ;
+    sh:property evsh:supportingText , evsh:sourceLocation ;
     # The base rule: a Finding is a comparison.
     sh:property [ sh:path evrepo:compares ; sh:minCount 2 ;
                   sh:message "A Finding compares at least two things."@en ] .
@@ -584,7 +646,7 @@ evsh:EffectEstimateShape a sh:NodeShape ;
         dash:editor dash:DetailsEditor ;
         sh:group evsh:StructureGroup ; sh:order 23
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:AdjustmentShape a sh:NodeShape ;
     sh:targetClass evrepo:Adjustment ;
@@ -608,7 +670,8 @@ evsh:AdjustmentShape a sh:NodeShape ;
         sh:class evrepo:Population ; sh:maxCount 1 ;
         dash:editor dash:InstancesSelectEditor ;
         sh:order 3
-    ] .
+    ] ;
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 # Which test was used is the node's type, so there is no field for it. Every
 # kind of test is named as a target, for validators that do not follow
@@ -665,7 +728,7 @@ evsh:HypothesisTestShape a sh:NodeShape ;
         sh:datatype xsd:string ; sh:maxCount 1 ;
         sh:order 9
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy ;
+    sh:property evsh:supportingText , evsh:sourceLocation ;
     sh:or ( [ sh:class evrepo:FTest ] [ sh:class evrepo:Anova ]
             [ sh:property [ sh:path evrepo:denominatorDegreesOfFreedom ; sh:maxCount 0 ] ] ) ;
     sh:message "Only an F-test has denominator degrees of freedom."@en .
@@ -831,7 +894,7 @@ evsh:BenchmarkShape a sh:NodeShape ;
         dash:editor dash:TextAreaEditor ;
         sh:order 3
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+    sh:property evsh:supportingText , evsh:sourceLocation .
 
 evsh:BenchmarkIsComparatorRule a sh:NodeShape ;
     sh:targetClass evrepo:Finding ;
