@@ -41,7 +41,7 @@
         "hasObservation": [
           {
             "@id": "_:ng1_pre",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "name": "Pre-training score",
             "measures": {
               "@id": "_:o_knowledge"
@@ -57,7 +57,7 @@
           },
           {
             "@id": "_:ng1_post",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "name": "Post-training score",
             "measures": {
               "@id": "_:o_knowledge"
@@ -72,7 +72,7 @@
           },
           {
             "@id": "_:ng1_women",
-            "@type": "Observation",
+            "@type": "DichotomousObservation",
             "name": "Women attending",
             "measures": {
               "@id": "_:o_women"
@@ -105,7 +105,7 @@
         "hasObservation": [
           {
             "@id": "_:sn1_pre",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "name": "Pre-training score",
             "measures": {
               "@id": "_:o_knowledge"
@@ -121,7 +121,7 @@
           },
           {
             "@id": "_:sn1_post",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "name": "Post-training score",
             "measures": {
               "@id": "_:o_knowledge"
@@ -136,7 +136,7 @@
           },
           {
             "@id": "_:sn1_women",
-            "@type": "Observation",
+            "@type": "DichotomousObservation",
             "name": "Women attending",
             "measures": {
               "@id": "_:o_women"
@@ -169,7 +169,7 @@
         "hasObservation": [
           {
             "@id": "_:ng2_pre",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "name": "Pre-training score",
             "measures": {
               "@id": "_:o_knowledge"
@@ -185,7 +185,7 @@
           },
           {
             "@id": "_:ng2_post",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "name": "Post-training score",
             "measures": {
               "@id": "_:o_knowledge"
@@ -200,7 +200,7 @@
           },
           {
             "@id": "_:ng2_women",
-            "@type": "Observation",
+            "@type": "DichotomousObservation",
             "name": "Women attending",
             "measures": {
               "@id": "_:o_women"
@@ -231,7 +231,7 @@
         "hasObservation": [
           {
             "@id": "_:sn2_pre",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "name": "Pre-training score",
             "measures": {
               "@id": "_:o_knowledge"
@@ -247,7 +247,7 @@
           },
           {
             "@id": "_:sn2_post",
-            "@type": "Observation",
+            "@type": "ContinuousObservation",
             "name": "Post-training score",
             "measures": {
               "@id": "_:o_knowledge"
@@ -262,7 +262,7 @@
           },
           {
             "@id": "_:sn2_women",
-            "@type": "Observation",
+            "@type": "DichotomousObservation",
             "name": "Women attending",
             "measures": {
               "@id": "_:o_women"
@@ -478,7 +478,7 @@
     "hasObservation": [
       {
         "@id": "_:all_pre",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "Pre-training score, all rounds",
         "measures": {
           "@id": "_:o_knowledge"
@@ -493,7 +493,7 @@
       },
       {
         "@id": "_:all_post",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "Post-training score, all rounds",
         "measures": {
           "@id": "_:o_knowledge"
@@ -508,7 +508,7 @@
       },
       {
         "@id": "_:all_women",
-        "@type": "Observation",
+        "@type": "DichotomousObservation",
         "name": "Women attending, all rounds",
         "measures": {
           "@id": "_:o_women"
@@ -523,7 +523,7 @@
       },
       {
         "@id": "_:A1_pre",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A1 pre-training, all rounds",
         "measures": {
           "@id": "_:o_A1"
@@ -538,7 +538,7 @@
       },
       {
         "@id": "_:A1_post",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A1 post-training, all rounds",
         "measures": {
           "@id": "_:o_A1"
@@ -553,7 +553,7 @@
       },
       {
         "@id": "_:A7_pre",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A7 pre-training, all rounds",
         "measures": {
           "@id": "_:o_A7"
@@ -568,7 +568,7 @@
       },
       {
         "@id": "_:A7_post",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A7 post-training, all rounds",
         "measures": {
           "@id": "_:o_A7"
@@ -583,7 +583,7 @@
       },
       {
         "@id": "_:A4_pre",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A4 pre-training, all rounds",
         "measures": {
           "@id": "_:o_A4"
@@ -598,7 +598,7 @@
       },
       {
         "@id": "_:A4_post",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A4 post-training, all rounds",
         "measures": {
           "@id": "_:o_A4"
@@ -613,7 +613,7 @@
       },
       {
         "@id": "_:A6_pre",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A6 pre-training, all rounds",
         "measures": {
           "@id": "_:o_A6"
@@ -628,7 +628,7 @@
       },
       {
         "@id": "_:A6_post",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A6 post-training, all rounds",
         "measures": {
           "@id": "_:o_A6"
@@ -643,7 +643,7 @@
       },
       {
         "@id": "_:A3_pre",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A3 pre-training, all rounds",
         "measures": {
           "@id": "_:o_A3"
@@ -658,7 +658,7 @@
       },
       {
         "@id": "_:A3_post",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A3 post-training, all rounds",
         "measures": {
           "@id": "_:o_A3"
@@ -673,7 +673,7 @@
       },
       {
         "@id": "_:A5_pre",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A5 pre-training, all rounds",
         "measures": {
           "@id": "_:o_A5"
@@ -688,7 +688,7 @@
       },
       {
         "@id": "_:A5_post",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A5 post-training, all rounds",
         "measures": {
           "@id": "_:o_A5"
@@ -703,7 +703,7 @@
       },
       {
         "@id": "_:A2_pre",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A2 pre-training, all rounds",
         "measures": {
           "@id": "_:o_A2"
@@ -718,7 +718,7 @@
       },
       {
         "@id": "_:A2_post",
-        "@type": "Observation",
+        "@type": "ContinuousObservation",
         "name": "A2 post-training, all rounds",
         "measures": {
           "@id": "_:o_A2"

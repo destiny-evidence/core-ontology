@@ -245,8 +245,23 @@ def test_a_benchmark_holds_the_fixed_value(ontology: Graph) -> None:
     assert domain_classes(ontology, EVREPO("comparatorValue")) == {EVREPO("Benchmark")}
 
 
-def test_statistics_belong_to_an_observation(ontology: Graph) -> None:
-    for prop in ("n", "mean", "sd", "events"):
+DICHOTOMOUS = {"events", "percentage"}
+CONTINUOUS = {"mean", "sd", "se", "median", "lowerQuartile", "upperQuartile", "minimum", "maximum"}
+
+
+def test_an_observation_is_dichotomous_or_continuous(ontology: Graph) -> None:
+    """Experiment. What numbers an Observation may hold follows from the kind
+    of measure: a count of those with the outcome, or a summary of a quantity.
+    One that reports no number, or a number of neither kind, is a plain
+    Observation."""
+    kinds = {str(c)[len(NS):] for c in ontology.subjects(RDFS.subClassOf, EVREPO("Observation"))}
+    assert kinds == {"DichotomousObservation", "ContinuousObservation"}
+    for prop in DICHOTOMOUS:
+        assert domain_classes(ontology, EVREPO(prop)) == {EVREPO("DichotomousObservation")}, prop
+    for prop in CONTINUOUS:
+        assert domain_classes(ontology, EVREPO(prop)) == {EVREPO("ContinuousObservation")}, prop
+    assert EVREPO("Observation") in domain_classes(ontology, EVREPO("n"))
+    for prop in ("confidenceIntervalLower", "confidenceIntervalUpper", "confidenceLevel"):
         assert EVREPO("Observation") in domain_classes(ontology, EVREPO(prop)), prop
 
 
@@ -268,3 +283,9 @@ def test_an_arm_names_its_study_factors_with_one_property_each(ontology: Graph) 
         assert ontology.value(EVREPO(prop), RDFS.range) == EVREPO(cls), prop
     assert domain_classes(ontology, EVREPO("hasStudyFactor")) == {EVREPO("Arm")}
     assert ontology.value(EVREPO("hasStudyFactor"), RDFS.range) == EVREPO("StudyFactor")
+
+
+def test_an_interval_can_state_its_level_wherever_it_sits(ontology: Graph) -> None:
+    """An interval without its level could be 90% or 95%."""
+    for bound in ("confidenceIntervalLower", "confidenceIntervalUpper"):
+        assert domain_classes(ontology, EVREPO("confidenceLevel")) == domain_classes(ontology, EVREPO(bound))
