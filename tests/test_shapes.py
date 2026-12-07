@@ -299,6 +299,15 @@ def _two_units_for_one_variable(inv: dict) -> None:
     inv["hasArm"][0]["hasObservation"]["measures"]["measurementUnit"] = ["sounds per minute", "sounds"]
 
 
+def _direction_that_is_not_a_direction(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["measures"]["desirableDirection"] = {"@id": NS + "betweenGroups"}
+
+
+def _two_directions_for_one_variable(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["measures"]["desirableDirection"] = [
+        {"@id": NS + "higherIsBetter"}, {"@id": NS + "lowerIsBetter"}]
+
+
 def _unknown_metric(inv: dict) -> None:
     inv["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "betweenGroups"}
 
@@ -378,6 +387,8 @@ MISTAKES = {
     _events_of_a_continuous_observation: "is summarised, not counted",
     _quartiles_out_of_order: "lower quartile cannot be above the upper",
     _unknown_metric: "ClassConstraintComponent",
+    _direction_that_is_not_a_direction: "ClassConstraintComponent",
+    _two_directions_for_one_variable: "MaxCountConstraintComponent",
     _two_units_for_one_variable: "MaxCountConstraintComponent",
     _no_arms: "MinCountConstraintComponent",
     _observation_confidence_level_as_a_percentage: "MaxExclusiveConstraintComponent",

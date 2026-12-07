@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: Which way a Variable runs
+
+See `docs/desirable-direction.md`. Adds one property and three values.
+
+- Added `desirableDirection` on a Variable, with the values `higherIsBetter`,
+  `lowerIsBetter` and `neitherIsBetter`. It describes the measure, not a
+  result.
+
 ## Proposed: The unit a Variable is measured in
 
 See `docs/measurement-unit.md`. Adds one term.

@@ -545,6 +545,41 @@ evrepo:measurementUnit a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:comment "The unit this study recorded the Variable in, as the paper gives it: days, mmHg, points on the scale. It belongs to the study's own Variable because two studies may record the same thing in different units. It is not unitOfAnalysis, which says what a count counts."@en .
 
+# --- Which way a Variable runs ---
+
+evrepo:desirableDirection a owl:ObjectProperty ;
+    rdfs:label "desirable direction"@en ;
+    rdfs:domain evrepo:Variable ;
+    rdfs:range evrepo:DesirableDirectionConcept ;
+    rdfs:comment "Which way the Variable runs: whether more of it is better or worse. For a count of events, more of it means more events. It describes the measure, not any result: the direction of an effect is read from the estimate. It is the coder's reading of the measure, and a Variable that states none says nothing either way."@en .
+
+evrepo:DesirableDirectionConcept a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Desirable Direction Concept"@en .
+
+evrepo:DesirableDirectionScheme a skos:ConceptScheme ;
+    rdfs:label "Desirable Direction"@en ;
+    rdfs:comment "Which way a Variable runs."@en ;
+    skos:hasTopConcept evrepo:higherIsBetter , evrepo:lowerIsBetter , evrepo:neitherIsBetter .
+
+evrepo:higherIsBetter a evrepo:DesirableDirectionConcept , skos:Concept ;
+    skos:inScheme evrepo:DesirableDirectionScheme ;
+    skos:topConceptOf evrepo:DesirableDirectionScheme ;
+    skos:prefLabel "Higher is better"@en ;
+    skos:definition "A higher value, or more events, is the better result: a reading score, survival."@en .
+
+evrepo:lowerIsBetter a evrepo:DesirableDirectionConcept , skos:Concept ;
+    skos:inScheme evrepo:DesirableDirectionScheme ;
+    skos:topConceptOf evrepo:DesirableDirectionScheme ;
+    skos:prefLabel "Lower is better"@en ;
+    skos:definition "A lower value, or fewer events, is the better result: pain, days to recovery, treatment failure."@en .
+
+evrepo:neitherIsBetter a evrepo:DesirableDirectionConcept , skos:Concept ;
+    skos:inScheme evrepo:DesirableDirectionScheme ;
+    skos:topConceptOf evrepo:DesirableDirectionScheme ;
+    skos:prefLabel "Neither is better"@en ;
+    skos:definition "The Variable has no better direction: age, class size."@en .
+
 # --- Effect size provenance (ObjectProperties pointing to SKOS concepts) ---
 
 evrepo:effectSizeMetric a owl:ObjectProperty ;
