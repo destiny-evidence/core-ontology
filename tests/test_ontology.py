@@ -309,3 +309,12 @@ def test_a_variable_can_say_which_direction_is_better(ontology: Graph) -> None:
         assert (direction, RDF.type, EVREPO("DesirableDirectionConcept")) in ontology, direction
         assert (direction, SKOS.definition, None) in ontology, direction
         assert (EVREPO("DesirableDirectionScheme"), SKOS.hasTopConcept, direction) in ontology, direction
+
+
+def test_what_a_study_measured_or_studied_can_point_at_a_shared_concept(ontology: Graph) -> None:
+    """A study's Variable is its own. The concept that joins it to other
+    studies' Variables lives in a domain vocabulary, and this is the link.
+    The same goes for what sets an Arm apart."""
+    assert domain_classes(ontology, EVREPO("sharedConcept")) == {EVREPO("Variable"), EVREPO("StudyFactor")}
+    assert (EVREPO("sharedConcept"), RDFS.range, SKOS.Concept) in ontology
+    assert (EVREPO("sharedConcept"), EVREPO("allowMultiple"), None) in ontology
