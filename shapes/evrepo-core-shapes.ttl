@@ -514,14 +514,27 @@ evsh:FindingShape a sh:NodeShape ;
     sh:property [ sh:path evrepo:compares ; sh:minCount 2 ;
                   sh:message "A Finding compares at least two things."@en ] .
 
+# Which metric an estimate is in is the node's type, so there is no field for
+# it. Every metric is named as a target, for validators that do not follow
+# rdfs:subClassOf.
 evsh:EffectEstimateShape a sh:NodeShape ;
-    sh:targetClass evrepo:EffectEstimate ;
+    sh:targetClass evrepo:EffectEstimate ,
+        evrepo:MeanDifference ,
+        evrepo:StandardisedMeanDifference ,
+        evrepo:CohensD ,
+        evrepo:HedgesG ,
+        evrepo:GlassDelta ,
+        evrepo:Ratio ,
+        evrepo:OddsRatio ,
+        evrepo:RiskRatio ,
+        evrepo:RiskDifference ,
+        evrepo:Correlation ;
     rdfs:label "Effect estimate"@en ;
     sh:property [
-        sh:path evrepo:effectSizeMetric ;
-        sh:name "Metric"@en ;
-        sh:class evrepo:EffectSizeMetricConcept ; sh:maxCount 1 ;
-        dash:editor dash:EnumSelectEditor ;
+        sh:path evrepo:name ;
+        sh:name "Name of the metric"@en ;
+        sh:description "Name the metric here only when it has no type of its own: normalised gain, partial eta-squared."@en ;
+        sh:datatype xsd:string ; sh:maxCount 1 ;
         sh:group evsh:StatisticsGroup ; sh:order 1
     ] , [
         sh:path evrepo:pointEstimate ; sh:name "Point estimate"@en ;
@@ -585,6 +598,50 @@ evsh:EffectEstimateShape a sh:NodeShape ;
         sh:group evsh:StructureGroup ; sh:order 23
     ] ;
     sh:property evsh:supportingText , evsh:sourceLocation , evsh:codedBy .
+
+# --- What each kind of metric makes checkable ---
+
+evsh:RatioShape a sh:NodeShape ;
+    sh:targetClass evrepo:Ratio , evrepo:OddsRatio , evrepo:RiskRatio ;
+    rdfs:label "Ratio"@en ;
+    sh:property [ sh:path evrepo:pointEstimate ; sh:minExclusive 0 ;
+                  sh:message "A ratio is greater than zero."@en ] ,
+                [ sh:path evrepo:confidenceIntervalLower ; sh:minInclusive 0 ;
+                  sh:message "A ratio's interval does not go below zero."@en ] ,
+                [ sh:path evrepo:confidenceIntervalUpper ; sh:minInclusive 0 ;
+                  sh:message "A ratio's interval does not go below zero."@en ] .
+
+evsh:CorrelationRangeShape a sh:NodeShape ;
+    sh:targetClass evrepo:Correlation ;
+    rdfs:label "Correlation, between -1 and 1"@en ;
+    sh:property [ sh:path evrepo:pointEstimate ; sh:minInclusive -1 ; sh:maxInclusive 1 ;
+                  sh:message "A correlation lies between -1 and 1."@en ] ,
+                [ sh:path evrepo:confidenceIntervalLower ; sh:minInclusive -1 ; sh:maxInclusive 1 ;
+                  sh:message "A correlation lies between -1 and 1."@en ] ,
+                [ sh:path evrepo:confidenceIntervalUpper ; sh:minInclusive -1 ; sh:maxInclusive 1 ;
+                  sh:message "A correlation lies between -1 and 1."@en ] .
+
+evsh:CorrelationHasNoComparatorShape a sh:NodeShape ;
+    sh:targetClass evrepo:Correlation ;
+    rdfs:label "Correlation, with no comparator"@en ;
+    sh:property [ sh:path ( [ sh:inversePath evrepo:hasEffectEstimate ] evrepo:comparator ) ; sh:maxCount 0 ;
+                  sh:message "A correlation has no direction: the Finding it belongs to names no comparator."@en ] .
+
+# A difference or a ratio means nothing without knowing which way round it is.
+# Findings with no comparison type, such as contrasts between groups of Arms,
+# are not checked: no comparator can yet say which side is which. Nor are
+# associations: an odds ratio or a difference from a regression is per unit
+# or per category of the other measure, and an association has no comparator.
+evsh:DirectionalEstimateShape a sh:NodeShape ;
+    sh:targetClass evrepo:MeanDifference , evrepo:StandardisedMeanDifference ,
+        evrepo:CohensD , evrepo:HedgesG , evrepo:GlassDelta ,
+        evrepo:Ratio , evrepo:OddsRatio , evrepo:RiskRatio , evrepo:RiskDifference ;
+    rdfs:label "Difference or ratio, with a direction"@en ;
+    sh:or ( [ sh:property [ sh:path ( [ sh:inversePath evrepo:hasEffectEstimate ] evrepo:comparisonType ) ; sh:maxCount 0 ] ]
+            [ sh:property [ sh:path ( [ sh:inversePath evrepo:hasEffectEstimate ] evrepo:comparisonType ) ;
+                            sh:hasValue evrepo:association ] ]
+            [ sh:property [ sh:path ( [ sh:inversePath evrepo:hasEffectEstimate ] evrepo:comparator ) ; sh:minCount 1 ] ] ) ;
+    sh:message "A difference or a ratio has a direction: the Finding it belongs to names its comparator."@en .
 
 evsh:AdjustmentShape a sh:NodeShape ;
     sh:targetClass evrepo:Adjustment ;

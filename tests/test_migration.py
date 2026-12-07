@@ -53,6 +53,18 @@ def test_migration_keeps_the_numbers_and_the_direction(migrated: Graph) -> None:
     assert difference == pytest.approx(float(next(migrated.objects(estimate, ev("pointEstimate")))), abs=0.01)
 
 
+def test_the_metric_becomes_the_estimate_type() -> None:
+    """Version 1 named the metric with a concept; version 2 makes it the type."""
+    from rdflib import RDF
+
+    record = json.loads((ROOT / "migration" / "v1-two-arm-trial.jsonld").read_text())
+    migrated = Graph().parse(data=json.dumps(load_converter()(record)), format="json-ld")
+    ev = lambda name: URIRef(NS + name)  # noqa: E731
+    estimate = next(migrated.objects(None, ev("hasEffectEstimate")))
+    assert (estimate, RDF.type, ev("MeanDifference")) in migrated
+    assert list(migrated.objects(estimate, ev("effectSizeMetric"))) == []
+
+
 def test_a_version_1_context_with_content_is_not_dropped_silently() -> None:
     """Version 2 has no Context. An empty one goes; one that holds anything
     stops the conversion, because only the vocabulary that defined those
@@ -60,4 +72,11 @@ def test_a_version_1_context_with_content_is_not_dropped_silently() -> None:
     record = json.loads((ROOT / "migration" / "v1-two-arm-trial.jsonld").read_text())
     record["hasInvestigation"]["hasFinding"]["hasContext"] = {"@type": "Context", "name": "Year 3, urban schools"}
     with pytest.raises(ValueError, match="Context"):
+        load_converter()(record)
+
+
+def test_a_version_1_metric_with_no_class_stops_the_conversion() -> None:
+    record = json.loads((ROOT / "migration" / "v1-two-arm-trial.jsonld").read_text())
+    record["hasInvestigation"]["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "somethingElse"}
+    with pytest.raises(ValueError, match="effect size metric"):
         load_converter()(record)

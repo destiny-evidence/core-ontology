@@ -53,8 +53,7 @@
         "compares": [ { "@id": "_:prog_post" }, { "@id": "_:ctrl_post" } ],
         "comparator": { "@id": "_:ctrl_post" },
         "hasEffectEstimate": {
-          "@type": "EffectEstimate", "pointEstimate": 6.6,
-          "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/meanDifference" },
+          "@type": "MeanDifference", "pointEstimate": 6.6,
           "derivedFrom": [ { "@id": "_:prog_post" }, { "@id": "_:ctrl_post" } ] } },
       { "@type": "Finding",
         "name": "Baseline balance: age",

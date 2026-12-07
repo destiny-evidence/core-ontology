@@ -26,9 +26,8 @@
       "@type": "Finding",
       "compares": [ { "@id": "_:trait" }, { "@id": "_:cooperation" } ],
       "hasEffectEstimate": {
-        "@type": "EffectEstimate", "pointEstimate": 0.3, "variance": 0.02116279,
-        "confidenceIntervalLower": 0.01487025, "confidenceIntervalUpper": 0.5851298,
-        "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/correlationR" }
+        "@type": "Correlation", "pointEstimate": 0.3, "variance": 0.02116279,
+        "confidenceIntervalLower": 0.01487025, "confidenceIntervalUpper": 0.5851298
       }
     }
   }

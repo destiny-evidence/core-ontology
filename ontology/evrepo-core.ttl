@@ -73,10 +73,10 @@ evrepo:Characteristic a owl:Class ;
 evrepo:name a owl:DatatypeProperty ;
     rdfs:label "name"@en ;
     rdfs:domain [ a owl:Class ;
-        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:HypothesisTest evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
+        owl:unionOf ( evrepo:Intervention evrepo:Variable evrepo:Arm evrepo:Observation evrepo:Adjustment evrepo:Finding evrepo:EffectEstimate evrepo:HypothesisTest evrepo:Population evrepo:Setting evrepo:Benchmark evrepo:TimePoint )
     ];
     rdfs:range xsd:string ;
-    rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic)."@en .
+    rdfs:comment "Short name or title (e.g. arm label, intervention programme name, outcome measure, adjustment characteristic, or the metric of an EffectEstimate that has no class of its own)."@en .
 
 evrepo:description a owl:DatatypeProperty ;
     rdfs:label "description"@en ;
@@ -96,7 +96,7 @@ evrepo:Intervention a owl:Class ;
 
 evrepo:EffectEstimate a owl:Class ;
     rdfs:label "Effect Estimate"@en ;
-    rdfs:comment "The quantified comparison made by a Finding, computed from its Observations or extracted from the paper. Multiple EffectEstimates per Finding are permitted (e.g. unadjusted, adjusted, author-reported)."@en .
+    rdfs:comment "The quantified comparison made by a Finding, computed from its Observations or extracted from the paper. Multiple EffectEstimates per Finding are permitted (e.g. unadjusted, adjusted, author-reported). Which metric it is in is the node's type: a subclass such as MeanDifference or HedgesG. A metric with no class here is a plain EffectEstimate with a name, or the kind of metric (StandardisedMeanDifference, Ratio) where the paper names only that."@en .
 
 evrepo:Adjustment a owl:Class ;
     rdfs:label "Adjustment"@en ;
@@ -222,7 +222,7 @@ evrepo:comparator a owl:ObjectProperty ;
     rdfs:range [ a owl:Class ;
         owl:unionOf ( evrepo:Observation evrepo:Finding evrepo:Benchmark )
     ] ;
-    rdfs:comment "The one a directional comparison is made against: the control, the pre-test, the unexposed group, the change in the control Arm where a Finding compares Findings, or a Benchmark. It is one of the things the Finding compares, and a Finding that names one compares exactly two: the comparator and one other. A positive effect size means the other exceeded it. Omitted for comparisons with no direction or over more than two things, such as correlations and overall tests."@en .
+    rdfs:comment "The one a directional comparison is made against: the control, the pre-test, the unexposed group, the change in the control Arm where a Finding compares Findings, or a Benchmark. It is one of the things the Finding compares, and a Finding that names one compares exactly two: the comparator and one other. A positive effect size, or a ratio above 1, means the other exceeded it. Omitted for comparisons with no direction or over more than two things, such as correlations and overall tests."@en .
 
 # --- Quantitative data ---
 
@@ -440,12 +440,14 @@ evrepo:pointEstimate a owl:DatatypeProperty ;
 evrepo:standardError a owl:DatatypeProperty ;
     rdfs:label "standard error"@en ;
     rdfs:domain evrepo:EffectEstimate ;
-    rdfs:range xsd:decimal .
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Standard error of the estimate. For a Ratio, of its natural logarithm."@en .
 
 evrepo:variance a owl:DatatypeProperty ;
     rdfs:label "variance"@en ;
     rdfs:domain evrepo:EffectEstimate ;
-    rdfs:range xsd:decimal .
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Variance of the estimate. For a Ratio, of its natural logarithm."@en .
 
 evrepo:confidenceLevel a owl:DatatypeProperty ;
     rdfs:label "confidence level"@en ;
@@ -476,13 +478,7 @@ evrepo:clusteringAdjusted a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:comment "Whether clustering was accounted for. Values: yes, no, unknown, not-applicable."@en .
 
-# --- Effect size provenance (ObjectProperties pointing to SKOS concepts) ---
-
-evrepo:effectSizeMetric a owl:ObjectProperty ;
-    rdfs:label "effect size metric"@en ;
-    rdfs:domain evrepo:EffectEstimate ;
-    rdfs:range evrepo:EffectSizeMetricConcept ;
-    rdfs:comment "What metric was used: Hedges' g, Cohen's d, odds ratio, etc."@en .
+# --- Effect size provenance (ObjectProperty pointing to SKOS concepts) ---
 
 evrepo:estimateSource a owl:ObjectProperty ;
     rdfs:label "estimate source"@en ;
@@ -491,63 +487,77 @@ evrepo:estimateSource a owl:ObjectProperty ;
     rdfs:comment "How this estimate was obtained: computed from summary stats, extracted from paper, etc."@en .
 
 # =============================================================================
-# Core SKOS Concept Schemes — EffectSizeMetric and EstimateSource
+# Effect size metrics — what an EffectEstimate measures
 #
-# These are domain-agnostic and belong in the core vocabulary.
+# Which metric an estimate is in is the node's type, as the test is for a
+# HypothesisTest. Three kinds group metrics that a paper may name only by
+# family and that are read the same way: standardised mean differences,
+# ratios and correlations. MeanDifference and RiskDifference are single
+# metrics and have no kind. A domain vocabulary may add its own subclasses. Each points to the Statistical Methods Ontology
+# (STATO) for meaning; it is not imported.
 # =============================================================================
 
-# --- Effect Size Metric ---
+evrepo:MeanDifference a owl:Class ;
+    rdfs:subClassOf evrepo:EffectEstimate ;
+    rdfs:label "Mean difference"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000457> ;
+    rdfs:comment "A difference between means, in the units of the Variable measured."@en .
 
-evrepo:EffectSizeMetricConcept a owl:Class ;
-    rdfs:subClassOf skos:Concept ;
-    rdfs:label "Effect Size Metric Concept"@en .
+evrepo:StandardisedMeanDifference a owl:Class ;
+    rdfs:subClassOf evrepo:EffectEstimate ;
+    rdfs:label "Standardised mean difference"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000100> ;
+    rdfs:comment "A difference between means divided by a standard deviation. Use a more specific class where the paper says which; use this one where it reports a standardised mean difference or an effect size without saying how it was standardised."@en .
 
-evrepo:EffectSizeMetricScheme a skos:ConceptScheme ;
-    rdfs:label "Effect Size Metric"@en ;
-    rdfs:comment "Controlled vocabulary of effect size metrics."@en ;
-    skos:hasTopConcept evrepo:hedgesG , evrepo:cohensD , evrepo:glassDelta ,
-        evrepo:oddsRatio , evrepo:riskRatio , evrepo:riskDifference ,
-        evrepo:meanDifference , evrepo:correlationR .
+evrepo:CohensD a owl:Class ;
+    rdfs:subClassOf evrepo:StandardisedMeanDifference ;
+    rdfs:label "Cohen's d"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000618> .
 
-evrepo:hedgesG a evrepo:EffectSizeMetricConcept , skos:Concept ;
-    skos:inScheme evrepo:EffectSizeMetricScheme ;
-    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
-    skos:prefLabel "Hedges' g"@en .
+evrepo:HedgesG a owl:Class ;
+    rdfs:subClassOf evrepo:StandardisedMeanDifference ;
+    rdfs:label "Hedges' g"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000319> .
 
-evrepo:cohensD a evrepo:EffectSizeMetricConcept , skos:Concept ;
-    skos:inScheme evrepo:EffectSizeMetricScheme ;
-    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
-    skos:prefLabel "Cohen's d"@en .
+evrepo:GlassDelta a owl:Class ;
+    rdfs:subClassOf evrepo:StandardisedMeanDifference ;
+    rdfs:label "Glass's delta"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000320> ;
+    rdfs:comment "Standardised by the standard deviation of the comparator."@en .
 
-evrepo:glassDelta a evrepo:EffectSizeMetricConcept , skos:Concept ;
-    skos:inScheme evrepo:EffectSizeMetricScheme ;
-    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
-    skos:prefLabel "Glass's delta"@en .
+evrepo:Ratio a owl:Class ;
+    rdfs:subClassOf evrepo:EffectEstimate ;
+    rdfs:label "Ratio"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000622> ;
+    rdfs:comment "A ratio measure of effect. Its point estimate is greater than zero, and its interval does not go below zero (a paper may round a bound to 0). No difference is 1. Its standardError and variance are on the log scale. Use a more specific class where the paper says which ratio."@en .
 
-evrepo:oddsRatio a evrepo:EffectSizeMetricConcept , skos:Concept ;
-    skos:inScheme evrepo:EffectSizeMetricScheme ;
-    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
-    skos:prefLabel "Odds ratio"@en .
+evrepo:OddsRatio a owl:Class ;
+    rdfs:subClassOf evrepo:Ratio ;
+    rdfs:label "Odds ratio"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000182> .
 
-evrepo:riskRatio a evrepo:EffectSizeMetricConcept , skos:Concept ;
-    skos:inScheme evrepo:EffectSizeMetricScheme ;
-    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
-    skos:prefLabel "Risk ratio"@en .
+evrepo:RiskRatio a owl:Class ;
+    rdfs:subClassOf evrepo:Ratio ;
+    rdfs:label "Risk ratio"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000245> .
 
-evrepo:meanDifference a evrepo:EffectSizeMetricConcept , skos:Concept ;
-    skos:inScheme evrepo:EffectSizeMetricScheme ;
-    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
-    skos:prefLabel "Mean difference"@en .
+evrepo:RiskDifference a owl:Class ;
+    rdfs:subClassOf evrepo:EffectEstimate ;
+    rdfs:label "Risk difference"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000424> ;
+    rdfs:comment "A difference between two proportions, recorded as the paper reports it: as a fraction or in percentage points. Which of the two is not recorded."@en .
 
-evrepo:correlationR a evrepo:EffectSizeMetricConcept , skos:Concept ;
-    skos:inScheme evrepo:EffectSizeMetricScheme ;
-    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
-    skos:prefLabel "Correlation (r)"@en .
+evrepo:Correlation a owl:Class ;
+    rdfs:subClassOf evrepo:EffectEstimate ;
+    rdfs:label "Correlation (r)"@en ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/STATO_0000142> ;
+    rdfs:comment "A correlation coefficient. It lies between -1 and 1, and has no direction, so the Finding it belongs to names no comparator."@en .
 
-evrepo:riskDifference a evrepo:EffectSizeMetricConcept , skos:Concept ;
-    skos:inScheme evrepo:EffectSizeMetricScheme ;
-    skos:topConceptOf evrepo:EffectSizeMetricScheme ;
-    skos:prefLabel "Risk difference"@en .
+# =============================================================================
+# Core SKOS Concept Scheme — EstimateSource
+#
+# Domain-agnostic, so it belongs in the core vocabulary.
+# =============================================================================
 
 # --- Estimate Source ---
 

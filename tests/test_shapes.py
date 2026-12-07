@@ -10,7 +10,7 @@ import pytest
 from pyshacl import validate
 from rdflib import Graph
 
-from conftest import NS, ROOT, example_sources
+from conftest import NS, ROOT, example_sources, shape_figures
 
 EXAMPLES = example_sources()
 
@@ -264,8 +264,37 @@ def _time_point_that_follows_something_else(inv: dict) -> None:
     week0["follows"] = {"@id": "_:isf"}
 
 
-def _unknown_metric(inv: dict) -> None:
-    inv["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "betweenGroups"}
+def _estimate(inv: dict) -> dict:
+    return inv["hasFinding"]["hasEffectEstimate"]
+
+
+def _observations(inv: dict) -> list:
+    return [arm["hasObservation"] for arm in inv["hasArm"]]
+
+
+def _estimate_that_is_not_an_estimate(inv: dict) -> None:
+    _estimate(inv)["@type"] = "PairedTTest"
+
+
+def _ratio_of_zero(inv: dict) -> None:
+    _estimate(inv).update({"@type": "OddsRatio", "pointEstimate": 0, "confidenceIntervalLower": 0.5, "confidenceIntervalUpper": 1.5})
+
+
+def _ratio_interval_below_zero(inv: dict) -> None:
+    _estimate(inv).update({"@type": "RiskRatio", "pointEstimate": 1.2})
+
+
+def _correlation_above_one(inv: dict) -> None:
+    del inv["hasFinding"]["comparator"], inv["hasFinding"]["comparisonType"]
+    _estimate(inv).update({"@type": "Correlation", "pointEstimate": 1.2, "confidenceIntervalLower": 0.5, "confidenceIntervalUpper": 0.9})
+
+
+def _correlation_with_a_comparator(inv: dict) -> None:
+    _estimate(inv).update({"@type": "Correlation", "pointEstimate": 0.3, "confidenceIntervalLower": 0.1, "confidenceIntervalUpper": 0.5})
+
+
+def _difference_with_no_comparator(inv: dict) -> None:
+    del inv["hasFinding"]["comparator"]
 
 
 def _study_observation_on_one_arms_population(inv: dict) -> None:
@@ -316,7 +345,12 @@ MISTAKES = {
     _time_point_that_follows_itself: "cannot come after itself",
     _time_points_in_a_ring: "cannot come after itself",
     _time_point_that_follows_something_else: "follows another TimePoint",
-    _unknown_metric: "ClassConstraintComponent",
+    _estimate_that_is_not_an_estimate: "ClassConstraintComponent",
+    _ratio_of_zero: "A ratio is greater than zero",
+    _ratio_interval_below_zero: "A ratio's interval does not go below zero",
+    _correlation_above_one: "lies between -1 and 1",
+    _correlation_with_a_comparator: "names no comparator",
+    _difference_with_no_comparator: "names its comparator",
     _no_arms: "MinCountConstraintComponent",
     _study_observation_on_one_arms_population: "rests on one Arm's Population",
     _observation_in_two_arms: "belongs to one Arm, or to the study",
@@ -418,3 +452,75 @@ def test_every_shape_path_is_a_core_term(shapes: Graph, ontology: Graph) -> None
 
     paths = {str(o) for o in shapes.objects(None, SH.path) if isinstance(o, URIRef)}
     assert {p for p in paths if p.startswith(NS)} - core_terms(ontology) == set()
+
+
+def test_a_metric_with_no_class_is_named(shapes: Graph, ontology: Graph) -> None:
+    def edit(inv: dict) -> None:
+        _estimate(inv).update({"@type": "EffectEstimate", "name": "Normalized gain"})
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_a_contrast_with_no_comparison_type_may_report_a_difference(shapes: Graph, ontology: Graph) -> None:
+    """Nothing can yet say which side of a contrast between groups of Arms is
+    which, so a difference on an untyped Finding is not asked for a comparator."""
+
+    def edit(inv: dict) -> None:
+        del inv["hasFinding"]["comparator"], inv["hasFinding"]["comparisonType"]
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_an_association_may_report_a_ratio_with_no_comparator(shapes: Graph, ontology: Graph) -> None:
+    """An odds ratio from a regression takes its direction from the regression,
+    not from a comparator."""
+    doc = json.loads(shape_figures.snippets()["5-association"])
+    doc["hasFinding"]["hasEffectEstimate"] = {
+        "@type": "OddsRatio", "pointEstimate": 1.4, "confidenceIntervalLower": 1.1, "confidenceIntervalUpper": 1.8}
+    assert problems(Graph().parse(data=json.dumps(doc), format="json-ld"), shapes, ontology) == ""
+
+
+def test_a_ratio_interval_may_be_rounded_to_zero(shapes: Graph, ontology: Graph) -> None:
+    """OR 0.02 (0.00 to 0.31), as the paper prints it."""
+
+    def edit(inv: dict) -> None:
+        _estimate(inv).update({"@type": "OddsRatio", "pointEstimate": 0.02,
+                               "confidenceIntervalLower": 0, "confidenceIntervalUpper": 0.31})
+        del _estimate(inv)["standardError"]
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_a_risk_difference_may_be_in_percentage_points(shapes: Graph, ontology: Graph) -> None:
+    """12.5 percentage points, recorded as the paper gives it."""
+
+    def edit(inv: dict) -> None:
+        _estimate(inv).update({"@type": "RiskDifference", "pointEstimate": 12.5,
+                               "confidenceIntervalLower": 4.0, "confidenceIntervalUpper": 21.0})
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_an_estimate_computed_from_figures_the_record_does_not_hold_is_accepted(shapes: Graph, ontology: Graph) -> None:
+    """A paper may not give every figure an estimate was computed from, and
+    the estimate is still worth recording."""
+
+    def edit(inv: dict) -> None:
+        _estimate(inv).update({"@type": "HedgesG", "pointEstimate": 0.31, "estimateSource": {"@id": NS + "computedFromStats"}})
+        del _estimate(inv)["derivedFrom"], _estimate(inv)["standardError"]
+        del _estimate(inv)["confidenceIntervalLower"], _estimate(inv)["confidenceIntervalUpper"]
+        for observation in _observations(inv):
+            del observation["sd"]
+
+    assert problems(broken(edit), shapes, ontology) == ""
+
+
+def test_every_metric_is_a_target_of_the_estimate_shape(shapes: Graph, ontology: Graph) -> None:
+    """shacl-engine does not follow rdfs:subClassOf, so each metric is named."""
+    from rdflib import RDFS, URIRef
+    from rdflib.namespace import SH
+
+    estimate = URIRef(NS + "EffectEstimate")
+    metrics = set(ontology.transitive_subjects(RDFS.subClassOf, estimate))
+    targets = set(shapes.objects(URIRef("https://vocab.evidence-repository.org/shapes/EffectEstimateShape"), SH.targetClass))
+    assert metrics <= targets

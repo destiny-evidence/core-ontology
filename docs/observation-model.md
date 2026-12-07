@@ -175,8 +175,11 @@ with a `_gap` note):
 13. **Arms cannot be composed**, so pooled results need an unrelated Arm.
     Addressed for results pooled across a whole study by the proposal in
     [docs/study-level-observations.md](study-level-observations.md).
-14. **`EffectSizeMetricScheme` is short**: no normalized gain or
-    variance-explained measures. Candidate source and mapping target: STATO.
+14. **The effect size metrics are few**: no normalized gain or
+    variance-explained measures. The metrics are now classes, each mapped to
+    STATO, and a metric with no class is a plain EffectEstimate with a name:
+    see [docs/effect-size-metrics.md](effect-size-metrics.md). Which metrics
+    to add is still open.
 15. **System-level results** (a policy adopted) are not measurements on a
     group of units. Addressed by the same proposal: they belong to the
     Investigation.

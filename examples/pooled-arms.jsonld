@@ -42,8 +42,7 @@
       "compares": [ { "@id": "_:either_quit" }, { "@id": "_:placebo_quit" } ],
       "comparator": { "@id": "_:placebo_quit" },
       "hasEffectEstimate": {
-        "@type": "EffectEstimate",
-        "effectSizeMetric": { "@id": "https://vocab.evidence-repository.org/riskRatio" },
+        "@type": "RiskRatio",
         "estimateSource": { "@id": "https://vocab.evidence-repository.org/extractedFromPaper" },
         "pointEstimate": 1.87, "confidenceLevel": 0.95,
         "confidenceIntervalLower": 1.11, "confidenceIntervalUpper": 3.13 } }
