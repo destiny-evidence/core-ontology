@@ -27,8 +27,7 @@ Cochrane's study data splits its rows.
 All three take `confidenceIntervalLower`, `confidenceIntervalUpper` and
 `confidenceLevel`. The level is new on an Observation: it could hold an
 interval before, but only an EffectEstimate could say whether it was a 90% or
-a 95% one. The class says what the interval is around: the mean of a
-ContinuousObservation, the percentage of a DichotomousObservation.
+a 95% one. 
 
 The class follows the kind of measure, not whether a number was printed. An
 Observation of smoking abstinence is a DichotomousObservation even when the
