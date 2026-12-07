@@ -7,8 +7,9 @@ The core model is the domain-free structure that every sector vocabulary
 contains and how they relate. Tools learn this structure once and can then
 interpret any record, whatever the domain.
 
-The model is written as an OWL ontology, so the file names, the `evrepo`
-namespace and the `owl:Ontology` declaration keep that word.
+The model is written as an OWL ontology, but should be treated as a
+*schematic ontology* where the primary aim is to provide an adequate schema
+for the data rather than seeking to provide reasoning or other capabilities.
 
 Domain content, such as outcome and intervention taxonomies, does not belong
 here. It lives in the sector vocabularies managed in the
