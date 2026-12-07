@@ -308,6 +308,18 @@ def _two_directions_for_one_variable(inv: dict) -> None:
         {"@id": NS + "higherIsBetter"}, {"@id": NS + "lowerIsBetter"}]
 
 
+def _shared_concept_written_as_text(inv: dict) -> None:
+    inv["hasArm"][0]["hasObservation"]["measures"]["sharedConcept"] = "Early literacy"
+
+
+def _intervention_shared_concept_written_as_text(inv: dict) -> None:
+    inv["hasArm"][0]["hasIntervention"]["sharedConcept"] = "Phonics teaching"
+
+
+def _exposure_shared_concept_written_as_text(inv: dict) -> None:
+    inv["hasArm"][0]["hasExposure"] = {"@type": "Exposure", "name": "Flooded home", "sharedConcept": "Flooding"}
+
+
 def _unknown_metric(inv: dict) -> None:
     inv["hasFinding"]["hasEffectEstimate"]["effectSizeMetric"] = {"@id": NS + "betweenGroups"}
 
@@ -387,6 +399,9 @@ MISTAKES = {
     _events_of_a_continuous_observation: "is summarised, not counted",
     _quartiles_out_of_order: "lower quartile cannot be above the upper",
     _unknown_metric: "ClassConstraintComponent",
+    _shared_concept_written_as_text: "points at a concept in a vocabulary",
+    _intervention_shared_concept_written_as_text: "points at a concept in a vocabulary",
+    _exposure_shared_concept_written_as_text: "points at a concept in a vocabulary",
     _direction_that_is_not_a_direction: "ClassConstraintComponent",
     _two_directions_for_one_variable: "MaxCountConstraintComponent",
     _two_units_for_one_variable: "MaxCountConstraintComponent",

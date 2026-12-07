@@ -216,7 +216,7 @@ evsh:InterventionShape a sh:NodeShape ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation .
+    sh:property evsh:sharedConcept , evsh:supportingText , evsh:sourceLocation .
 
 evsh:ExposureShape a sh:NodeShape ;
     sh:targetClass evrepo:Exposure ;
@@ -234,7 +234,7 @@ evsh:ExposureShape a sh:NodeShape ;
         dash:editor dash:TextAreaEditor ;
         sh:order 2
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation .
+    sh:property evsh:sharedConcept , evsh:supportingText , evsh:sourceLocation .
 
 # StudyFactor is abstract: a node is an Intervention or an Exposure, exactly
 # one, and never a bare StudyFactor. The subclasses are listed as targets
@@ -275,7 +275,7 @@ evsh:VariableShape a sh:NodeShape ;
         dash:editor dash:EnumSelectEditor ;
         sh:order 4
     ] ;
-    sh:property evsh:supportingText , evsh:sourceLocation .
+    sh:property evsh:sharedConcept , evsh:supportingText , evsh:sourceLocation .
 
 evsh:CharacteristicShape a sh:NodeShape ;
     sh:targetClass evrepo:Characteristic ;
@@ -524,6 +524,16 @@ evsh:Number
 #
 # Any node may quote the passage from the source that supports it and say
 # where that passage is.
+
+# The concept lives in a vocabulary that is not part of the record, so all
+# that can be checked here is that the link is an IRI.
+evsh:sharedConcept a sh:PropertyShape ;
+    sh:path evrepo:sharedConcept ;
+    sh:name "Shared concept"@en ;
+    sh:description "The concept this is a case of, in a review's or a community's vocabulary."@en ;
+    sh:nodeKind sh:IRI ;
+    sh:message "sharedConcept points at a concept in a vocabulary, by its IRI."@en ;
+    sh:order 10 .
 
 evsh:supportingText a sh:PropertyShape ;
     sh:path evrepo:supportingText ;

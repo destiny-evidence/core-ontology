@@ -55,7 +55,7 @@ evrepo:Finding a owl:Class ;
 
 evrepo:Variable a owl:Class ;
     rdfs:label "Variable"@en ;
-    rdfs:comment "The specific thing a study measured or recorded: a particular test, scale, count or question, as that study used it. It is not the shared concept. Two studies that use different literacy tests have two Variables; a domain vocabulary links each to the same concept, and that link is where results are joined across studies. Whether a Variable is the outcome or the predictor is its role in a particular Finding, not a property of the Variable."@en .
+    rdfs:comment "The specific thing a study measured or recorded: a particular test, scale, count or question, as that study used it. It is not the shared concept. Two studies that use different literacy tests have two Variables; sharedConcept links each to the same concept in a domain vocabulary, and that link is where results are joined across studies. Whether a Variable is the outcome or the predictor is its role in a particular Finding, not a property of the Variable."@en .
 
 evrepo:Outcome a owl:Class ;
     rdfs:subClassOf evrepo:Variable ;
@@ -579,6 +579,17 @@ evrepo:neitherIsBetter a evrepo:DesirableDirectionConcept , skos:Concept ;
     skos:topConceptOf evrepo:DesirableDirectionScheme ;
     skos:prefLabel "Neither is better"@en ;
     skos:definition "The Variable has no better direction: age, class size."@en .
+
+# --- The link to a domain vocabulary ---
+
+evrepo:sharedConcept a owl:ObjectProperty ;
+    rdfs:label "shared concept"@en ;
+    rdfs:domain [ a owl:Class ;
+        owl:unionOf ( evrepo:Variable evrepo:StudyFactor )
+    ] ;
+    rdfs:range skos:Concept ;
+    rdfs:comment "The concept, in a review's or a community's vocabulary, that this study's own Variable, Intervention or Exposure is a case of. A study's Variable is the measure as that study used it; this link is where results from different studies are joined. A vocabulary may declare its own property as a sub-property of this one."@en ;
+    evrepo:allowMultiple true .
 
 # --- Effect size provenance (ObjectProperties pointing to SKOS concepts) ---
 

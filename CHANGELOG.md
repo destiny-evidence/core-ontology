@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org/): a major version
 may change what existing records mean, a minor version only adds terms, and a
 patch only changes labels, comments or documentation.
 
+## Proposed: The link to a shared concept
+
+See `docs/shared-concept.md`. Adds one term.
+
+- Added `sharedConcept`, linking a study's own Variable, Intervention or
+  Exposure to the concept a review's or a community's vocabulary shares
+  across studies.
+
 ## Proposed: Which way a Variable runs
 
 See `docs/desirable-direction.md`. Adds one property and three values.

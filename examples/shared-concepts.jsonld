@@ -1,0 +1,34 @@
+{
+  "@context": {
+    "@vocab": "https://vocab.evidence-repository.org/",
+    "review": "https://example.org/vocab/asthma-review/",
+    "_comment": null
+  },
+  "_comment": "Illustrative only, not from a study. Each Outcome and Intervention is the study's own, and points at the concept a review's vocabulary shares across studies. The vocabulary is not part of the record.",
+  "@type": "LinkedDataEnhancement",
+  "hasInvestigation": {
+    "@type": "Investigation",
+    "name": "Example 2020",
+    "hasArm": [
+      { "@type": "Arm", "name": "Doubled dose",
+        "hasIntervention": { "@type": "Intervention", "name": "Budesonide 800 micrograms twice daily for 14 days",
+          "sharedConcept": { "@id": "review:intervention-increased-dose" } },
+        "hasObservation": [
+          { "@id": "_:doubled_steroids", "@type": "DichotomousObservation", "n": 60, "events": 12,
+            "measures": { "@id": "_:steroids", "@type": "Outcome", "name": "Started oral prednisolone",
+              "sharedConcept": { "@id": "review:outcome-treatment-failure" } } },
+          { "@id": "_:doubled_days", "@type": "ContinuousObservation", "n": 60, "mean": 6.8, "sd": 5.8,
+            "measures": { "@id": "_:days", "@type": "Outcome", "name": "Days until peak flow returned to baseline",
+              "measurementUnit": "days",
+              "sharedConcept": { "@id": "review:outcome-time-to-recovery" } } }
+        ] },
+      { "@type": "Arm", "name": "Usual dose",
+        "hasIntervention": { "@type": "Intervention", "name": "Placebo inhaler beside usual budesonide",
+          "sharedConcept": { "@id": "review:intervention-stable-dose" } },
+        "hasObservation": [
+          { "@id": "_:usual_steroids", "@type": "DichotomousObservation", "n": 60, "events": 18, "measures": { "@id": "_:steroids" } },
+          { "@id": "_:usual_days", "@type": "ContinuousObservation", "n": 60, "mean": 7.0, "sd": 6.4, "measures": { "@id": "_:days" } }
+        ] }
+    ]
+  }
+}
